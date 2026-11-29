@@ -1,13 +1,37 @@
 """Versioned transport author-review render, retaining original figure and document helpers."""
-import argparse,hashlib,json,shutil,subprocess,sys,zipfile
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import zipfile
 from pathlib import Path
+
 import cairosvg
 import fitz
 from build_chapter1_geb_integrated_candidate import (
-    ROOT,R,P,BANNED,ORIGINAL_TABLES,NEW_TABLES,read,sha,render_geb,
-    safe_pdf_copy,legend_groups,save_blind_doc,configure,_setup_document,
-    _add_markdown,convert_review_pdfs,check_docx,raster_qa,counts,
+    BANNED,
+    NEW_TABLES,
+    ORIGINAL_TABLES,
+    ROOT,
+    P,
+    R,
+    _add_markdown,
+    _setup_document,
+    check_docx,
+    configure,
+    convert_review_pdfs,
+    counts,
+    legend_groups,
+    raster_qa,
+    read,
+    render_geb,
+    safe_pdf_copy,
+    save_blind_doc,
+    sha,
 )
+
 
 def select_review(polished):
     manuscript="MANUSCRIPT_BLINDED_REVIEW_TRANSPORT_20261128.md"
