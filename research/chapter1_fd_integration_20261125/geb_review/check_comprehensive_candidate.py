@@ -72,12 +72,21 @@ def check(out):
  old=read(R/"MANUSCRIPT_BLINDED_REVIEW_POLISHED_20261128.md")
  assert blob(R/"MANUSCRIPT_BLINDED_REVIEW_POLISHED_20261128.md")=="ba18179f87f11fba40ff2708f4121aefd7b89707"
  assert blob(R/"SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_TRANSPORT_20261128.md")=="f61e852a9a8d37e5c74cfa63211afee877b159fd"
- assert s.startswith(read(R/"SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_TRANSPORT_20261128.md").rstrip()+"\n")
+ # Preserve S1–S8 except the overview and the rights statement in S2.2.
+ previous_si = read(R/"SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_TRANSPORT_20261128.md").rstrip() + "\n"
+ previous_rights = "Omitted cells are omitted because of redistribution-rights status, not biological missingness or exclusion from the analysis."
+ current_rights = "All 176,414 cells omitted from the public derivative contributed to the scientific ledger. Of these, 176,413 await source-specific rights review and one awaits semantic review."
+ assert previous_si.count(previous_rights) == 1
+ previous_overview = 'This Supplementary Information accompanies the GEB-first-shot research article and the unchanged corrected scientific result selector config/chapter1_submission_current.json. Appendices S1–S7 retain the frozen primary results. Appendix S8 documents the new, explicitly post-hoc paired-trait extension.'
+ current_overview = 'Appendices S1–S7 describe the data, models, H1–H4 results and limits of inference. Appendix S8 examines floral symmetry at different flower depths. Appendices S9–S12 report exploratory comparisons with candidate mainland floras, floral diversity and rare profiles, the influence of scale and reference choice, and the limits of trait-based predictions and pollinator evidence.'
+ assert previous_si.count(previous_overview) == 1
+ expected_si_prefix = previous_si.replace(previous_overview, current_overview).replace(previous_rights, current_rights)
+ assert s.startswith(expected_si_prefix)
  def result(t):return t.split("## Results\n",1)[1].split("## Discussion\n",1)[0]
  assert all(p in result(m) for p in result(old).strip().split("\n\n") if p.strip())
  a=m.split("## Abstract",1)[1].split("**Keywords:**",1)[0]
  b="## Introduction"+m.split("## Introduction",1)[1].split("## References",1)[0]
- assert len(a.split())==260 and len(b.split())==4983
+ assert len(a.split())==268 and len(b.split())==4983
  for h in ("Aim","Location","Time period","Major taxa studied","Methods","Results","Main conclusions"):
   assert a.count("**"+h+":**")==1
  assert not BANNED.search(m+s)
@@ -110,7 +119,7 @@ def check(out):
   assert n in s
   write(out/n,rs)
  for n in INV:shutil.copy2(R/n,out/n)
- audit={"status":"GEB_COMPREHENSIVE_SOURCE_PASS","abstract_words":len(a.split()),"body_words":len(b.split()),"original_results_preserved":True,"old_si_preserved":True,"inventory_records":len(inv),"excluded_records":len(excluded),"later_families":len(late),"panel_counts":[len(p),len(q),len(d)],"export_rows":{n:len(rs) for n,rs in exports},"source_scope":"report-level inventory plus exact three pinned recent aggregate receipts; not full verification of 73 historical files","ready_to_submit":False,"new_biological_fit":False}
+ audit={"status":"GEB_COMPREHENSIVE_SOURCE_PASS","abstract_words":len(a.split()),"body_words":len(b.split()),"original_results_preserved":True,"si_science_preserved":True,"si_rights_statement_corrected":True,"inventory_records":len(inv),"excluded_records":len(excluded),"later_families":len(late),"panel_counts":[len(p),len(q),len(d)],"export_rows":{n:len(rs) for n,rs in exports},"source_scope":"report-level inventory plus exact three pinned recent aggregate receipts; not full verification of 73 historical files","ready_to_submit":False,"new_biological_fit":False}
  print(json.dumps(audit,allow_nan=False),flush=True)
  return audit
 if __name__=="__main__":

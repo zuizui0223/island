@@ -30,6 +30,7 @@ from build_chapter1_geb_integrated_candidate import (
     save_blind_doc,
     sha,
 )
+from present_chapter1_geb_comprehensive import present_legends, restart_si_lists
 
 
 def build(out,commit):
@@ -49,7 +50,13 @@ def build(out,commit):
     assert len(manifest["figures"])==6
     mains=[]
     for i,r in enumerate(manifest["figures"],1):
-        dst=main_fig/f"Figure_{i}.pdf";safe_pdf_copy(work/"main"/r["pdf"],dst);mains.append((str(i),dst))
+        source = work / "main" / r["pdf"]
+        if i == 2:
+            source = work / "Figure_2_comprehensive_workflow.pdf"
+            cairosvg.svg2pdf(url=str(R / "Figure_2_comprehensive_workflow.svg"), write_to=str(source))
+        dst = main_fig / f"Figure_{i}.pdf"
+        safe_pdf_copy(source, dst)
+        mains.append((str(i), dst))
     supp=[]
     for i in range(1,8):
         paths=list((ROOT/"submission/chapter1_current/supplement/figures").glob(f"Figure_S{i}_*.pdf"))
@@ -58,18 +65,22 @@ def build(out,commit):
     svg=read(R/"Figure_S8.svg");assert not BANNED.search(svg)
     cairosvg.svg2pdf(bytestring=svg.encode(),write_to=str(work/"S8_raw.pdf"))
     dst=supp_fig/"Figure_S8.pdf";safe_pdf_copy(work/"S8_raw.pdf",dst);supp.append(("S8",dst))
-    legends=legend_groups(read(R/"FIGURE_CAPTIONS_REVIEW.md"))
+    legends = present_legends(legend_groups(read(R / "FIGURE_CAPTIONS_REVIEW.md")))
     main_doc=blind/f"Manuscript_GEB_{version}_REVIEW.docx"
     si_doc=blind/f"Supporting_Information_GEB_{version}_REVIEW.docx"
     save_blind_doc(R/manuscript,main_doc,"GEB manuscript",mains,work,legends)
-    save_blind_doc(R/"SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_COMPREHENSIVE_20261128.md",si_doc,"GEB supporting information",supp,work,{"S8":legends["S8"]})
+    save_blind_doc(R/"SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_COMPREHENSIVE_20261128.md",si_doc,"GEB supporting information",supp,work,legends)
+    restart_si_lists(si_doc)
     # Metadata placeholders remain segregated and are never inferred.
     for source,filename in [(R/cover,"Cover_Letter_UNAPPROVED.docx"),(ROOT/"submission/geb_current/TITLE_PAGE_IDENTIFYING_TEMPLATE.md","Title_Page_IDENTIFYING_INCOMPLETE.docx")]:
         d=configure(_setup_document("GEB author-only",source.name),"Author-only",False)
         _add_markdown(d,read(source));d.save(ident/filename)
-    for name in (manuscript,"SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_COMPREHENSIVE_20261128.md","FIGURE_CAPTIONS_REVIEW.md"):
+    for name in (manuscript,"SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_COMPREHENSIVE_20261128.md"):
         shutil.copy2(R/name,blind/name)
-    for name in (cover,"README.md"):
+    caption_order = ("1", "2", "3", "4", "5", "6", "S3", "S4", "S8")
+    caption_text = "\n\n".join(legends[key] for key in caption_order)
+    (blind / "FIGURE_CAPTIONS_REVIEW.md").write_text(caption_text + "\n", encoding="utf-8")
+    for name in (cover,"README.md","EDITORIAL_ACCESS_INQUIRY_COMPREHENSIVE_UNSENT.md"):
         shutil.copy2(R/name,ident/name)
     for name in ("TITLE_PAGE_IDENTIFYING_TEMPLATE.md","DATA_CODE_AVAILABILITY.md","SUBMISSION_CHECKLIST_GEB.md"):
         shutil.copy2(ROOT/"submission/geb_current"/name,ident/name)

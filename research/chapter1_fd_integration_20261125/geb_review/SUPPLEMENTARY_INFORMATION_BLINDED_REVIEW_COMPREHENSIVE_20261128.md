@@ -2,7 +2,7 @@
 
 ## Island isolation is associated with recurrent reproductive assurance but regionally contingent floral change
 
-This Supplementary Information accompanies the GEB-first-shot research article and the unchanged corrected scientific result selector config/chapter1_submission_current.json. Appendices S1–S7 retain the frozen primary results. Appendix S8 documents the new, explicitly post-hoc paired-trait extension.
+Appendices S1–S7 describe the data, models, H1–H4 results and limits of inference. Appendix S8 examines floral symmetry at different flower depths. Appendices S9–S12 report exploratory comparisons with candidate mainland floras, floral diversity and rare profiles, the influence of scale and reference choice, and the limits of trait-based predictions and pollinator evidence.
 
 The geography correction is a post-hoc repair of a known exposure mismatch. H4 is post-hoc functional triangulation. Neither is reclassified here as prospective confirmation.
 
@@ -84,7 +84,7 @@ a6eef8d731b2730a99e388ddd0683d7ac9b2af30d43f1f9569c857f89f664b2a
 
 The rights-filtered public derivative contains 46,274 redistribution-authorized cells and is archived separately. The public derivative DOI is withheld pending the anonymous-access decision.
 
-This public derivative is not the complete scientific analysis ledger. Omitted cells are omitted because of redistribution-rights status, not biological missingness or exclusion from the analysis.
+This public derivative is not the complete scientific analysis ledger. All 176,414 cells omitted from the public derivative contributed to the scientific ledger. Of these, 176,413 await source-specific rights review and one awaits semantic review.
 
 Supporting documentation:
 
