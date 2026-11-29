@@ -765,5 +765,5 @@ A complementary publisher-only diagnostic uses official GIFT native checklists (
 
 ## S13.5 Claim boundary
 
-Conditional composition skill and environmental-gradient transport are distinct prediction tasks. These overlapping post-result panels and fixed-fold ranges do not establish independent replication, general biological convergence, colonization, or a causal floral syndrome. No new primary claim is assigned. All planned slots, including unsupported and adverse results, remain in the anonymous aggregate analysis receipts; the reviewer-access route remains pending.
+Conditional composition skill and environmental-gradient transport are distinct prediction tasks. These overlapping post-result panels and fixed-fold ranges do not establish independent replication, general biological convergence, colonization, or a causal floral syndrome. No new primary claim is assigned. Tables S13c–S13e retain all 210 planned panel slots (60 matched-carrier, 120 internal prediction and 30 external prediction), including unsupported and adverse results. Nested aggregate fields are encoded as JSON within CSV cells; blank fields denote unavailable results. These tables include the original and both subsequent OR comparisons without counting their reused panels as independent studies. The reviewer-access route remains pending.
 
