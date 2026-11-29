@@ -100,3 +100,10 @@ def check(out):
     for name in PINS:
         shutil.copy2(R/name, out/name)
     print("S13_AGGREGATE_CHECK_PASS " + json.dumps({"rows": [60,120,30], "scope_counts": counts, "raw_refit": False}), flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", required=True, type=Path)
+    check(p.parse_args().out)
