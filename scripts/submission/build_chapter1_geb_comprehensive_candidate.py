@@ -88,7 +88,8 @@ def build(out,commit):
     for name in NEW_TABLES:shutil.copy2(P/"supplement"/name,tables/name)
     subprocess.run([sys.executable,str(R/"check_transport_candidate.py"),"--out",str(tables)],check=True)
     subprocess.run([sys.executable,str(R/"check_comprehensive_candidate.py"),"--out",str(tables)],check=True)
-    assert len(list(tables.glob("*.csv")))==19
+    subprocess.run([sys.executable,str(R/"check_s13_aggregates.py"),"--out",str(tables)],check=True)
+    assert len(list(tables.glob("*.csv")))==22
     convert_review_pdfs(bundle)
     page_audit={}
     for docx in sorted(bundle.rglob("*.docx")):
@@ -101,13 +102,13 @@ def build(out,commit):
         for marker in ("0.02762","0.01967","0.02463","0.02089","0.000221","0.00397","0.00371","0.06981","0.06057","0.03669","0.02003","0.13458","0.01296"):assert marker in t,marker
     with fitz.open(si_doc.with_suffix(".pdf")) as d:
         text=" ".join(p.get_text() for p in d)
-        for marker in ("S8.7","S8.8","S8.9","0.05087","0.01298","0.01066","S9.1","S10.2","S11.3","S12.4","0.129073"):assert marker in text,marker
+        for marker in ("S8.7","S8.8","S8.9","0.05087","0.01298","0.01066","S9.1","S10.2","S11.3","S12.4","S13.5","0.129073"):assert marker in text,marker
     # Only put anonymous aggregate derivatives in the reviewer-facing tree.
     for p in blind.rglob("*"):
         if p.suffix in {".md",".csv",".txt"} and p.is_file():assert not BANNED.search(read(p)),p.name
     flags=[{"document":k,"page":p["page"],"flags":p["flags"]} for k,a in page_audit.items() for p in a if p["flags"]]
     aw,bw=counts(read(R/manuscript))
-    audit={"source_commit":commit,"review_version":version,"manuscript_source":manuscript,"manuscript_sha256":sha(R/manuscript),"cover_source":cover,"ready_to_submit":False,"raw_restricted_cells_exported":False,"original_science_selector_changed":False,"new_H4_fit":False,"figure1_equal_area":True,"main_figures":6,"supplementary_figures":8,"aggregate_tables":19,"historical_inventory_records":53,"later_families":13,"archived_repertoire_panels":[12,14,7],"full_historical_panel_verification":False,"transport_table_rows":20,"source_receipts_replayed":True,"abstract_words":aw,"body_words":bw,"page_counts":{k:len(v) for k,v in page_audit.items()},"page_flags":flags,"all_pages_rasterized":True,"human_all_page_visual_proof":False,"automated_anonymity_scan_passed":True}
+    audit={"source_commit":commit,"review_version":version,"manuscript_source":manuscript,"manuscript_sha256":sha(R/manuscript),"cover_source":cover,"ready_to_submit":False,"raw_restricted_cells_exported":False,"original_science_selector_changed":False,"new_H4_fit":False,"figure1_equal_area":True,"main_figures":6,"supplementary_figures":8,"aggregate_tables":22,"s13_panel_counts":[60,120,30],"s13_aggregate_checks_passed":True,"historical_inventory_records":53,"later_families":13,"archived_repertoire_panels":[12,14,7],"full_historical_panel_verification":False,"transport_table_rows":20,"source_receipts_replayed":True,"abstract_words":aw,"body_words":bw,"page_counts":{k:len(v) for k,v in page_audit.items()},"page_flags":flags,"all_pages_rasterized":True,"human_all_page_visual_proof":False,"automated_anonymity_scan_passed":True}
     (out/"PAGE_QA"/"PAGE_AUDIT.json").write_text(json.dumps({"summary":audit,"pages":page_audit},indent=2)+"\n")
     shutil.copy2(P/"MORPHOLOGY_ADOPTION_TRANSPORT_20261128.md",ident/"MORPHOLOGY_ADOPTION_TRANSPORT_20261128.md")
     shutil.copy2(R/"COMPREHENSIVE_REVIEW_STATUS_20261128.md",ident/"COMPREHENSIVE_REVIEW_STATUS_20261128.md")

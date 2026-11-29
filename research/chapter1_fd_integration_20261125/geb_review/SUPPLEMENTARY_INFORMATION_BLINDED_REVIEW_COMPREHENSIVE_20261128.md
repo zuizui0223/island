@@ -2,7 +2,7 @@
 
 ## Island isolation is associated with recurrent reproductive assurance but regionally contingent floral change
 
-Appendices S1–S7 describe the data, models, H1–H4 results and limits of inference. Appendix S8 examines floral symmetry at different flower depths. Appendices S9–S12 report exploratory comparisons with candidate mainland floras, floral diversity and rare profiles, the influence of scale and reference choice, and the limits of trait-based predictions and pollinator evidence.
+Appendices S1–S7 describe the data, models, H1–H4 results and limits of inference. Appendix S8 examines floral symmetry at different flower depths. Appendices S9–S12 report exploratory comparisons with candidate mainland floras, floral diversity and rare profiles, the influence of scale and reference choice, and the limits of trait-based predictions and pollinator evidence. Appendix S13 compares matched carriers and held-out joint-profile predictions.
 
 The geography correction is a post-hoc repair of a known exposure mismatch. H4 is post-hoc functional triangulation. Neither is reclassified here as prospective confirmation.
 
@@ -715,3 +715,55 @@ The local five-guild by four-region positivity audit qualified 0/20 comparisons;
 Electronic Table_S12b_migrated_evidence_inventory.csv records all eligible and excluded entries in the historical source-first registry, with source support, reported result, inference ceiling and appendix disposition; Table_S12c_recent_evidence_inventory.csv records the later analysis families and source-aggregation/eligibility extensions. These inventories summarize archived reports and are not full statistical panel tables. Full archived numerical panels, code and provenance require a lawful editor-approved reviewer access mechanism. Two incomplete-ancestry records and one independent external-only readiness entry are excluded from empirical synthesis, not counted as negative biological effects. The historical directional results and limited support assessments do not alter the corrected H1–H4 selector. All new appendices are outcome-motivated; no new models were fitted to compile this version.
 
 Reference for the additional candidate floras: Weigelt, P., König, C. & Kreft, H. (2020). GIFT – A Global Inventory of Floras and Traits for macroecology and biogeography. J. Biogeogr., 47, 16–43. https://doi.org/10.1111/jbi.13623
+
+# Appendix S13. Matched-carrier inference and held-out joint-profile prediction
+
+## S13.1 Regional reproductive and floral recurrence
+
+These post-result analyses do not replace H1–H4. For each of twelve fixed reproductive–floral binary trait pairs, use the same documented species per island, equal island weights, identical covariates and the intersection of four regional 5th–95th log-isolation percentile ranges. Require a positive reproductive slope in every region and a negative floral slope with positive paired reproductive-minus-floral slope in at least one region. Apply one-sided intersection–union tests with spatial clustering, Bonferroni over the four candidate opposing regions and Holm across all twelve slots per scope, retaining unestimable slots. Among 60 planned panels, only three exact atomic Direct and three axis-level Direct pairs were estimable in all four regions; all six Holm-adjusted P values equal 1. Self-compatibility slopes were positive in every region in the three complete exact atomic Direct pairs. High-only, literal-native and ≥30-carrier scopes yielded no complete regional pair. Shared genus/geography reweighting was not consistently favorable. This does not demonstrate equivalence or reject the separate H1 associations.
+
+## S13.2 Prediction with identical marginal probabilities
+
+Use all six floral pairs across four regions and five evidence/support scopes (120 slots). Hold out geographic blocks and embargo all pair-carrier species recorded anywhere in the target block, including ineligible islands. Train on unique other-block species with at least 100 donors and ten donor blocks, smoothing genus-specific four-cell frequencies with five pseudo-observations toward the donor-only prior (0.5 per cell). Supply the observed target genus counts and pair-carrier availability; compare within-genus independence and joint profiles averaged by carrier counts. Both models predict identical marginal probabilities. Require at least 50 target islands, ten blocks and complete scoring of all eligible targets per region. Report paired block-equal squared profile-error gains (equivalent to Brier gains), log-loss gains, species/genus-equal sensitivities and association-slope absolute error. Fixed-fold resampling ranges (499 draws) describe sensitivity, not calibrated confidence intervals.
+
+Under exact atomic Direct evidence, 19/24 panels were estimable; joint profiles improved both proper scores in 13/19, with both lower resampling ranges positive in 10/19. Association-slope error improved in 9/19. Colour–symmetry improved both scores in every region; the High-only northern-high-latitude Brier gain reversed. Literal-native support was restricted to ten estimable panels.
+
+## S13.3 Common and genus-specific coupling
+
+A pooled donor common odds ratio (OR) model imposes the smoothed donor-wide four-cell OR on each genus's unchanged marginals. It includes between-genus structure. For colour–symmetry it recovered 78.7–97.6% of the original squared-error gain across the four exact atomic Direct regions; this is predictive accounting, not a biological causal contribution.
+
+A stricter benchmark computes Mantel–Haenszel cross-products within donor genera, adding 0.5 to the summed numerator and denominator, and imposes that OR on the same smoothed genus marginals. All three new matched comparisons (independence, stratified common OR, genus joint) use the same joint prior for unseen genera. Original panel fields and pooled-OR results were replayed at absolute tolerance 10⁻¹⁰. Zero informative strata imply a regularized fallback, not measured independence.
+
+### Table S13a. Matched unknown-genus fallback, all evidence scopes
+
+Positive counts require both proper-score gains; parentheses give counts with both fixed-fold lower ranges positive. Last column: association-slope absolute error improves for genus joint versus matched independence.
+
+| Scope | Fit | Common vs independence | Genus joint vs common | Genus joint vs independence | Slope improved |
+|---|---:|---:|---:|---:|---:|
+| Exact atomic Direct | 19/24 | 10 (8) | 16 (13) | 13 (10) | 10 |
+| Axis-level Direct | 19/24 | 10 (8) | 16 (12) | 11 (9) | 9 |
+| High only | 18/24 | 7 (7) | 11 (7) | 10 (8) | 11 |
+| Literal native | 10/24 | 6 (4) | 6 (3) | 6 (3) | 5 |
+| Exact atomic Direct, ≥30 | 17/24 | 10 (9) | 14 (11) | 11 (9) | 9 |
+
+### Table S13b. Colour–symmetry, exact atomic Direct
+
+Positive differences favor the added model. First two gains use squared profile error (Brier); next two use log loss. Final column: genus-equal Brier gain for joint versus stratified common OR.
+
+| Region | Islands | Common Brier | Joint increment Brier | Common log loss | Joint increment log loss | Genus-equal joint increment |
+|---|---:|---:|---:|---:|---:|---:|
+| Northern midlatitude | 1440 | 0.00243 | 0.00142 | 0.00835 | 0.00703 | -0.00058 |
+| Northern high latitude | 161 | 0.00259 | 0.00051 | 0.00911 | 0.00737 | -0.00024 |
+| Tropical | 610 | 0.00523 | 0.00292 | 0.01329 | 0.00843 | -0.00021 |
+| Southern extratropical | 135 | 0.00391 | 0.00259 | 0.01105 | 0.00802 | 0.00136 |
+
+Genus joint improved both scores over the stratified common OR in 16/19 strict panels (13 with both lower ranges positive), but in only 11/19 under genus-equal weighting. The stratified common OR improved both scores over pooled OR in only 4/19. For colour–symmetry only 10–18 genera per donor fold supplied informative cross-products; some other pairs had zero to two informative genera. The additional genus-specific gains therefore do not identify heterogeneous ecological mechanisms. Against matched independence, genus joint improved association-slope error in ten of nineteen panels; for colour–symmetry it retained the wrong slope sign in three of four regions.
+
+## S13.4 Separately published flora and trait sources
+
+A complementary publisher-only diagnostic uses official GIFT native checklists (288 fixed target entities, 363/363 lists retrieved including mainland comparators), NHM flower traits (doi:10.5519/p3dm31kc) and Wang et al. (2023) publisher-coded floral symmetry (doi:10.1126/sciadv.adg2555; data doi:10.5061/dryad.ghx3ffbrh). Donors are other target-checklist blocks, not the mainland comparator lists. Use the same predicted margins, known target genera and an exact-name embargo across available loose-native target-block lists. Restrict to comparable lexical colours and shapes; conservative primary symmetry excludes annotated records and four disputed families. Unannotated is not direct-measurement certification. The primary native scope permits missing question flags. Only one of six primary panels met support: northern colour–symmetry (71 entities/35 blocks), squared-error and log-loss gains +0.00663 and +0.01910. At five carriers, northern (106 entities) and tropical (56 entities) comparisons both favored joint profiles. Northern primary genus-equal Brier gain was negative (−0.00154); southern, shape–symmetry and strict-native comparisons lacked required support. These separately published sources can share botanical descriptions; GIFT entities may include groups of islands. No comparable coastline-isolation gradient was tested.
+
+## S13.5 Claim boundary
+
+Conditional composition skill and environmental-gradient transport are distinct prediction tasks. These overlapping post-result panels and fixed-fold ranges do not establish independent replication, general biological convergence, colonization, or a causal floral syndrome. No new primary claim is assigned. Tables S13c–S13e retain all 210 planned panel slots (60 matched-carrier, 120 internal prediction and 30 external prediction), including unsupported and adverse results. Nested aggregate fields are encoded as JSON within CSV cells; blank fields denote unavailable results. These tables include the original and both subsequent OR comparisons without counting their reused panels as independent studies. The reviewer-access route remains pending.
+

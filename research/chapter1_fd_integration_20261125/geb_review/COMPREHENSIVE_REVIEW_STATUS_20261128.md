@@ -6,6 +6,8 @@ The review renderer preserves six main and eight supplementary figures. The cove
 
 Use the versioned comprehensive source and manifest for author review, not the inherited historical checklist. Prior review versions and their verification receipts are retained unchanged.
 
-The [comprehensive pre-submission inquiry](EDITORIAL_ACCESS_INQUIRY_COMPREHENSIVE_UNSENT.md) is the author-only draft for this version. It describes the 19 CSVs, the scope of aggregate checks, and the status of the WCVP inputs and anonymous reviewer access.
+The [comprehensive pre-submission inquiry](EDITORIAL_ACCESS_INQUIRY_COMPREHENSIVE_UNSENT.md) is the author-only draft for this version. It describes the 22 CSVs, the scope of aggregate checks, and the status of the WCVP inputs and anonymous reviewer access.
 
 The candidate Figure 2 shows the three data inputs for the plant analysis (H1–H2), experimental isolation gradient (H3), and exact-species trait comparison (H4). The figure captions identify the heatmap significance thresholds and the numbered lists restart at each section.
+
+The S13 addendum preserves the active GEB selector and the 4,994-word review text. Three additional CSVs retain all 210 planned panel slots and are checked for pinned contents, support counts and predictive-gain identities. No aggregate audit grants rights to source observations. The earlier 19-table package remains archived; a new render and final author proof are required.
