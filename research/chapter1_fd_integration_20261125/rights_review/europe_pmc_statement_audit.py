@@ -19,7 +19,7 @@ import requests
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from europe_pmc_license_audit import load_inputs, get_metadata, normalize_license
+from europe_pmc_license_audit import load_inputs, get_metadata, normalize_license, self_test_metadata_recovery
 
 OAI="https://europepmc.org/oai.cgi"
 REST="https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -141,7 +141,7 @@ def run(source,out,pub,sealed):
     eligible=[c for c in cells if c[3] and all(k[0] in {"MED","PMC"} for k in c[0])]
     roster=set().union(*(c[0] for c in eligible))
     assert len(eligible)==451 and len(roster)==368
-    records,req=get_metadata(roster)
+    records,req=get_metadata(roster,batch_size=12,recover_failed=True)
     candidates={k for k,v in records.items() if v["status"]=="permissive_metadata_candidate"}
     targeted=[c for c in eligible if c[0]<=candidates]
     target_keys=set().union(*(c[0] for c in targeted)) if targeted else set()
@@ -158,7 +158,7 @@ def run(source,out,pub,sealed):
     keep=[c for c in targeted if c[0]<=verified]
     exception_ids={k for k in verified if checked[k]["possible_third_party_exception_mentioned"]}
     keep_with_notice=[c for c in keep if c[0]&exception_ids]
-    result={"timestamp_utc":datetime.now(timezone.utc).isoformat(),"eligible_sole_family_med_pmc":summary(eligible),"metadata_ids":len(roster),"metadata_statuses":dict(C.Counter(v["status"] for v in records.values())),"metadata_requests":req,"metadata_candidate_cells":summary(targeted),"previous_full_audit_candidate_cells":87,"target_article_ids":len(target_keys),"statement_statuses":dict(C.Counter(v["status"] for v in checked.values())),"verified_article_license_uri_counts":dict(by_uri),"article_statement_retrieval":dict(C.Counter(v.get("retrieval","unavailable") for v in checked.values())),"all_required_article_statements_verified_cells":summary(keep),"verified_article_cells_with_third_party_notice":summary(keep_with_notice),"new_cells_authorized":0,"policy_changed":False,"scope":"Explicit article license URI/identity verification, not original evidence version/third-party-material clearance or attribution approval. No rights promotion."}
+    result={"timestamp_utc":datetime.now(timezone.utc).isoformat(),"eligible_sole_family_med_pmc":summary(eligible),"metadata_ids":len(roster),"metadata_statuses":dict(C.Counter(v["status"] for v in records.values())),"metadata_requests":req,"metadata_complete":req["metadata_complete"],"metadata_candidate_cells":summary(targeted),"previous_full_audit_candidate_cells":87,"target_article_ids":len(target_keys),"statement_statuses":dict(C.Counter(v["status"] for v in checked.values())),"verified_article_license_uri_counts":dict(by_uri),"article_statement_retrieval":dict(C.Counter(v.get("retrieval","unavailable") for v in checked.values())),"all_required_article_statements_verified_cells":summary(keep),"verified_article_cells_with_third_party_notice":summary(keep_with_notice),"new_cells_authorized":0,"policy_changed":False,"scope":"Explicit article license URI/identity verification, not original evidence version/third-party-material clearance or attribution approval. No rights promotion."}
     out.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n")
     if pub and sealed:
         private={"summary":result,"records":[{"historical_source":k[0],"historical_id":k[1],"search_metadata":records[k],"statement":checked[k]} for k in sorted(target_keys)]}
@@ -166,6 +166,7 @@ def run(source,out,pub,sealed):
     print("EPMC_STATEMENT_RESULT "+json.dumps(result,sort_keys=True,allow_nan=False),flush=True)
     if not req["successful_batches"]:raise SystemExit("Metadata request failure")
 def self_test():
+    self_test_metadata_recovery()
     rec={"pmcid":"PMC123","doi":"10.1/x","license":"cc by","isOpenAccess":"Y"}
     x=b'<article><front><article-meta><article-id pub-id-type="pmc">123</article-id><article-id pub-id-type="pmid">456</article-id><article-id pub-id-type="doi">10.1/x</article-id><permissions><license xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by/4.0/"><license-p>Licensed under CC BY.</license-p></license></permissions></article-meta></front></article>'
     r=parse_xml(x,rec,("MED","456"))
