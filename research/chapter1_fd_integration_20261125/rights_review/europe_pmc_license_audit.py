@@ -130,12 +130,52 @@ def get_metadata(keys, *, batch_size=35, recover_failed=False):
             records.update(rescued)
             report["rescue_batch_size"]=5
             report["rescue_requests"]=retry_report
+            report["initial_request_summary"]={k:report[k] for k in ("successful_batches","failed_batches","conflicting_matches","unexpected_returned_records")}
+            for name in report["initial_request_summary"]:
+                report[name]+=retry_report[name]
             report["recovered_ids"]=sum(v["status"]!="request_failed" for v in rescued.values())
         else:
             report["recovered_ids"]=0
         report["unresolved_request_ids"]=sum(v["status"]=="request_failed" for v in records.values())
         report["metadata_complete"]=report["unresolved_request_ids"]==0
     return records,report
+def self_test_metadata_recovery():
+    """Synthetic request failure: only failed batches are retried."""
+    from unittest.mock import patch
+    calls=[]
+    keys={("MED",str(i)) for i in range(1,10)}
+    class FakeResponse:
+        def __init__(self, ids):self.ids=ids
+        def raise_for_status(self):pass
+        def json(self):
+            hits=[{"source":"MED","id":k,"pmcid":"PMC"+k,"doi":"10.1000/"+k,
+                   "license":"cc by","isOpenAccess":"Y"} for k in self.ids if k!="9"]
+            return {"hitCount":len(hits),"resultList":{"result":hits}}
+    class FakeSession:
+        def __init__(self):self.headers={}
+        def get(self, url, params, timeout):
+            ids=re.findall(r'EXT_ID:"([^"]+)"',params["query"])
+            calls.append(tuple(ids))
+            if len(ids)>5:raise requests.Timeout("synthetic failed batch")
+            return FakeResponse(ids)
+    with patch.object(requests,"Session",FakeSession),patch.object(time,"sleep",lambda _:None):
+        records,report=get_metadata(keys,batch_size=6,recover_failed=True)
+    assert set(records)==keys
+    assert report["initial_failed_ids"]==6 and report["recovered_ids"]==6
+    assert report["metadata_complete"] and report["unresolved_request_ids"]==0
+    assert report["successful_batches"]==3 and report["failed_batches"]==1
+    assert records[("MED","9")]["status"]=="not_returned"
+    assert sum("9" in call for call in calls)==1
+    assert all(records[("MED",str(i))]["status"]=="permissive_metadata_candidate" for i in range(1,9))
+    class FailedSession(FakeSession):
+        def get(self,*args,**kwargs):raise requests.Timeout("synthetic persistent failure")
+    with patch.object(requests,"Session",FailedSession),patch.object(time,"sleep",lambda _:None):
+        records,report=get_metadata(keys,batch_size=6,recover_failed=True)
+    assert set(records)==keys and not report["metadata_complete"]
+    assert report["unresolved_request_ids"]==len(keys) and report["recovered_ids"]==0
+    assert all(v["status"]=="request_failed" for v in records.values())
+    print("EPMC_METADATA_BOUNDED_RETRY_SELF_TEST_PASS",flush=True)
+
 def load_inputs(folder):
     z={}
     for k,(name,h) in PINS.items():
