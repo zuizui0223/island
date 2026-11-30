@@ -149,7 +149,11 @@ def build(archive, renderer, out):
         p.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(renderer / "scripts/submission"))
     from build_chapter1_geb_integrated_candidate import (
-        BANNED, check_docx, convert_review_pdfs, raster_qa, save_blind_doc,
+        BANNED,
+        check_docx,
+        convert_review_pdfs,
+        raster_qa,
+        save_blind_doc,
     )
     from present_chapter1_geb_comprehensive import restart_si_lists
 
@@ -175,7 +179,7 @@ def build(archive, renderer, out):
                 (blind / rel).write_bytes(z.read(f"{OLD_ROOT}/{p}"))
         captions = z.read(prefix + "FIGURE_CAPTIONS_REVIEW.md").decode()
         (blind / "FIGURE_CAPTIONS_REVIEW.md").write_text(captions, encoding="utf-8")
-        for part in re.split(r"(?=^## (?:Supplementary )?Figure (?:[1-6]|S[1-8]) \|)", captions, flags=re.M):
+        for part in re.split(r"(?=^## (?:Supplementary )?Figure (?:[1-6]|S[1-8]) \|)", captions, flags=re.MULTILINE):
             m = re.match(r"^## (?:Supplementary )?Figure ([1-6]|S[1-8]) \|", part)
             if m:
                 groups[m[1]] = part.strip()
