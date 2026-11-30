@@ -32,3 +32,7 @@ Royal Society general author guidelines: https://www.royalsociety.org/journals/a
 5. Only after all gates close, authorize submission and any external data/software release.
 
 No external correspondence, deposit, approval or submission is implied by changing the journal target.
+
+## Technical author-editing copy (30 November 2026)
+
+[Numbered working manuscript](MANUSCRIPT_NUMBERED_WORKING.md) and [reference-order audit](REFERENCE_ORDER_AUDIT.json): 182-word proposed abstract, 29 cited references in first-appearance order, 22 mapped citation groups. The sole uncited original entry (Abe 2006) is retained in the audit. Compared against the exact source, the Introduction through Conclusion is identical apart from mapped citation replacements. Bibliographic details, complete Vancouver presentation, SI numbering, actual dataset/software citations and author-led scientific and prose review remain pending. This copy is AI-assisted preparation, not a submission-ready manuscript.
