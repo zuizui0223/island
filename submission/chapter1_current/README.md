@@ -1,11 +1,11 @@
-> **EL-ERA EDITORIAL PACKAGE (provenance only).** The selected first-shot journal changed to GEB on 17 November 2026; see [active GEB files](../geb_current/README.md). The corrected scientific H1–H4 results remain unchanged.
+> **EL-ERA EDITORIAL PACKAGE (provenance only).** The target changed to GEB on 17 November 2026 and to [PRSB](../prsb_current/README.md) on 30 November 2026. The corrected scientific H1–H4 results remain unchanged. The journal instructions below record the historical EL plan, not current submission authorization.
 
 > **Current scientific surface: final traitwise H1 + corrected geography (4 October 2026).**  
 > No pooled or domain H1 score is active. Use config/chapter1_submission_current.json and results/h1_final_traitwise_t_20261004/.
 
 # Chapter 1 submission package — corrected geography, traitwise H1
 
-Status: **Ecology Letters first-shot draft conditional on data-policy clearance; Global Ecology and Biogeography fallback if that gate cannot be closed**.
+Historical status: **EL-era draft**. The active editorial target is PRSB; this folder preserves the original scientific and editorial provenance.
 
 ## Current package
 
@@ -64,4 +64,4 @@ The manuscript must not claim:
 
 ## Remaining work
 
-Ecology Letters remains the first-shot target only after the data-policy gate is closed. External/author inputs still required are final author metadata, funding/acknowledgements/conflicts/contributions, final DOI/tag freeze and journal-ready compilation.
+The earlier Ecology Letters first-shot plan is superseded. Refer to the PRSB workspace for the active editorial gates. External/author inputs still required are final author metadata, funding/acknowledgements/conflicts/contributions, final DOI/tag freeze and journal-ready compilation.

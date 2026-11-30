@@ -1,0 +1,34 @@
+# Proceedings of the Royal Society B — Chapter 1 first-shot
+
+**Selected by the author, 30 November 2026. First-shot journal: PRSB. Not submitted.** The active editorial selector is `config/chapter1_editorial_target.json`. The October 4 scientific lock remains `config/chapter1_submission_current.json`; this decision does not select or refit any scientific result. The GEB package is retained as a fallback candidate, not an automatic submission route.
+
+## Starting material
+
+Use the verified positive-narrative [PR370 review](https://github.com/zuizui0223/island/pull/370), immutable manuscript/SI commit `3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7`, [review ZIP](https://github.com/zuizui0223/island/actions/runs/46272755995/artifacts/15314384434), rather than the older 17 November GEB package. It has 4,840 body words, a 268-word structured abstract, 6 main and 8 supplementary figures, S1–S13 and 22 aggregate CSVs (2,291 rows). This is an **AI-assisted working review source**, not a PRSB submission file. Preserve all original results, source pins, adverse/unsupported evidence, and review histories. No stack of GEB review/analysis PRs needs merging to change the editorial target.
+
+## Editorial direction
+
+Biological question: how are shared reproductive constraints expressed in diverse trait combinations across communities? The strongest supported findings are recurrent self-compatibility, region-dependent floral associations, information in joint profiles, and contemporary pollen-limitation context. Explain their value to non-specialist biologists. Retain the distinction between compatibility and autonomous reproduction; distinguish current assemblage associations from evolutionary transitions and causal mechanisms. Do not claim a demonstrated difference in cross-region recurrence between entire trait families, universal convergence, or historical pollinator replacement.
+
+See [author adaptation brief](AUTHOR_ADAPTATION_BRIEF.md), [data-access gate and inquiry](DATA_ACCESS_GATE.md), and [AI-use and author verification gate](AI_USE_AND_AUTHOR_VERIFICATION.md).
+
+## Journal requirements verified on 30 November 2026
+
+Royal Society general author guidelines: https://www.royalsociety.org/journals/authors/author-guidelines/
+
+- Initial submission needs Word for Proceedings B length assessment. Abstract at most 200 words, no references or unexplained abbreviations; 3–10 keywords. Use clear sections, British English, Vancouver numbered references.
+- Double-anonymised review; published review history is mandatory. Keep identifying metadata separate and verify all review links. https://www.royalsociety.org/journals/ethics-policies/editorial-standards/
+- The journal-specific current length calculation and file rules still need confirmation on the actual Proceedings B author information page; the general guidance and historical 2023 length change do not by themselves certify a current cap. Do not label the existing Word package journal-ready. Media summary (maximum 100 words) is requested at final-file stage.
+- Data sharing and restrictions: https://www.royalsociety.org/journals/ethics-policies/data-sharing-mining/ . Contact the editorial office before submission where restrictions apply; a request-only statement is not sufficient.
+- AI policy updated 25 November 2026: https://www.royalsociety.org/journals/ethics-policies/artificial-intelligence/ . Substantive AI writing, data handling, code and analysis require accurate disclosure and author verification. AI cannot substitute for researchers' intellectual tasks; primarily AI-generated text is not considered. Require genuine author-led revision and independent validation, not cosmetic rewriting or a declaration claiming review that did not happen.
+- Subscribe to Open was confirmed for 2026 (no APC for covered journals in that year); do not assume 2027 terms: https://www.royalsociety.org/journals/authors/subscribe-to-open-for-authors/ .
+
+## Next steps
+
+1. Author-led adaptation of the verified source: short unstructured abstract, broad biological rationale, numbered references with source-by-source citation checks, concise contribution-driven discussion. Keep Methods/Results and the evidence boundary intact.
+2. Verify study inputs, executable code, data dictionary and outputs, and assemble a proportionate AI-use record. Human authors must evaluate the scientific arguments and actual manuscript, not merely approve an automated draft.
+3. Seek prior editorial guidance on third-party restrictions and the proposed lawful reviewer-access path. Complete the provider-specific rights assessment and document the missing WCVP replay inputs.
+4. Build a PRSB-specific anonymous Word/PDF review package, separate author-only declarations, and verify current journal-specific length and files; complete final human proof and author approvals.
+5. Only after all gates close, authorize submission and any external data/software release.
+
+No external correspondence, deposit, approval or submission is implied by changing the journal target.
