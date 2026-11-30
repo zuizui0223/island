@@ -1,7 +1,7 @@
 name: Chapter 1 targeted Europe PMC license statements
 on:
   push:
-    branches: [docs/chapter1-h1-h4-own-db-fd-integration-20261125]
+    branches: [docs/chapter1-h1-h4-own-db-fd-integration-20261125, audit/prsb-epmc-statement-recovery-20261130]
     paths:
       - 'research/chapter1_fd_integration_20261125/rights_review/europe_pmc_statement_audit.py'
       - '.github/workflows/chapter1-epmc-statement-audit.yml'
@@ -12,7 +12,7 @@ permissions:
 jobs:
   article-statements:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 75
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
