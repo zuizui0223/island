@@ -9,7 +9,7 @@
 ## Start here
 
 1. [H1–H4 publication evidence map](submission/chapter1_current/H1_H4_EVIDENCE_MAP.md) — claim, estimand, regional pattern, source and inferential ceiling
-2. [PRSB author preparation and pinned verified review source](submission/prsb_current/README.md)
+2. [PRSB author preparation and pinned verified review source](submission/prsb_current/README.md) — [frozen scientific manuscript (provenance)](submission/chapter1_current/MANUSCRIPT.md)
 3. [Current submission contract](config/chapter1_submission_current.json)
 4. [Corrected geography audit and historical September replay](docs/chapter1_corrected_submission_20260924.md)
 5. [Final H1 + WCVP results](results/h1_final_traitwise_t_20261004/)
