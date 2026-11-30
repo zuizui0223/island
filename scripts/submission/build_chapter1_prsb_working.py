@@ -131,10 +131,12 @@ def verify_text(oldmain, oldsi):
         expected_si = replace_once(expected_si, g["original"], g["replacement"])
     assert si.split("# Appendix S14.", 1)[0].rstrip() == expected_si.rstrip()
     assert "Table_GBIF_download_citations.csv" in si
+    assert not re.search(r"\bGEB\b|geb_current|chapter1_geb_submission", main + si), "stale journal route"
     assert all(1 <= int(n) <= 34 for m in CITE.finditer(si) for n in m[1].split(","))
     return {"abstract_words": 182, "body_words": 4865, "references": 34,
             "source_body_preserved_except_audited_edits": True,
-            "source_si_preserved_except_citations_and_S14": True}
+            "source_si_preserved_except_citations_and_S14": True,
+            "audited_si_journal_label_correction": True}
 
 
 def build(archive, renderer, out):
