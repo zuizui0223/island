@@ -1,0 +1,61 @@
+name: PRSB author-editing package
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'submission/prsb_current/**'
+      - 'scripts/submission/build_chapter1_prsb_working.py'
+      - '.github/workflows/build-chapter1-prsb-working.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/prsb-reference-audit-20261130')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7
+          path: _pinned_renderer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact prior author-review archive
+        uses: actions/download-artifact@v4
+        with:
+          name: geb-comprehensive-author-review-only
+          run-id: 46272755995
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/prior-review
+      - name: Install renderer
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libreoffice-writer libcairo2 fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
+          python -m pip install -e ".[figures]" python-docx pymupdf cairosvg pillow
+      - name: Verify exact inputs and render PRSB working package
+        run: |
+          python scripts/submission/build_chapter1_prsb_working.py --archive "$RUNNER_TEMP/prior-review/Chapter1_GEB_Comprehensive_AUTHOR_REVIEW_ONLY.zip" --renderer "$GITHUB_WORKSPACE/_pinned_renderer" --out "$RUNNER_TEMP/prsb-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-author-editing-only
+          path: ${{ runner.temp }}/prsb-review/Chapter1_PRSB_AUTHOR_EDITING_ONLY.zip
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-page-qa
+          path: ${{ runner.temp }}/prsb-review/PAGE_QA
+          if-no-files-found: error
+          retention-days: 14
