@@ -108,6 +108,18 @@
     {
       "original": "NHM flower traits (doi:10.5519/p3dm31kc) and Wang et al. (2023) publisher-coded floral symmetry (doi:10.1126/sciadv.adg2555; data doi:10.5061/dryad.ghx3ffbrh)",
       "replacement": "NHM flower traits [23] and Wang et al.'s publisher-coded floral symmetry [24,25]"
+    },
+    {
+      "original": "# Supplementary Information — GEB research article (anonymous review)",
+      "replacement": "# Supplementary Information — Proceedings B research article (author-editing copy)"
+    },
+    {
+      "original": "Data and code access must be reviewed with the GEB editor. The third-party legal/reuse permissions are not automatically waived; permissible paths require either:",
+      "replacement": "Data and code access must be reviewed with the Proceedings B editorial office before submission. Third-party legal/reuse permissions are not automatically waived; permissible paths require either:"
+    },
+    {
+      "original": "- submission/geb_current/DATA_CODE_AVAILABILITY.md\n- config/chapter1_geb_submission.json",
+      "replacement": "- submission/prsb_current/DATA_ACCESS_GATE.md\n- config/chapter1_editorial_target.json"
     }
   ],
   "new_references": {
@@ -123,5 +135,6 @@
   "gbif_dois": 103,
   "source_raster_bytes_reverified": false,
   "author_approval": false,
-  "policy_status": "author editing working copy only"
+  "policy_status": "author editing working copy only",
+  "journal_label_correction_only": true
 }
