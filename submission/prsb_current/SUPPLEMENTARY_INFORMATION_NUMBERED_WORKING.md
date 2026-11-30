@@ -1,4 +1,4 @@
-# Supplementary Information — GEB research article (anonymous review)
+# Supplementary Information — Proceedings B research article (author-editing copy)
 
 ## Island isolation is associated with recurrent reproductive assurance but regionally contingent floral change
 
@@ -344,15 +344,15 @@ Table S4 is intentionally represented by the complete corrected raw-pattern file
 
 The rights-filtered trait derivative is publicly archived; the DOI is withheld pending the anonymous-access decision. The complete 222,688-cell scientific analysis ledger is not yet wholly redistributable.
 
-Data and code access must be reviewed with the GEB editor. The third-party legal/reuse permissions are not automatically waived; permissible paths require either:
+Data and code access must be reviewed with the Proceedings B editorial office before submission. Third-party legal/reuse permissions are not automatically waived; permissible paths require either:
 
 1. redistribution rights for the analysis-used trait cells are closed; or
 2. the editors explicitly approve a legal/licensing exception and reviewer-access/reconstruction plan that is lawful for the affected source records.
 
 See:
 
-- submission/geb_current/DATA_CODE_AVAILABILITY.md
-- config/chapter1_geb_submission.json
+- submission/prsb_current/DATA_ACCESS_GATE.md
+- config/chapter1_editorial_target.json
 
 ## S7.3 Reproducibility receipts
 
