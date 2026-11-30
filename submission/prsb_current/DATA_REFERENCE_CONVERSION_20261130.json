@@ -1,0 +1,127 @@
+{
+  "source_main_blob": "4f2d491922a7d1057aced39434c80448209ba125",
+  "source_si_blob": "c4aaf39c24f93bdd81742315e1cccff3decd5c07",
+  "prior_references": 29,
+  "current_references": 34,
+  "first_appearance": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+  ],
+  "old_to_new": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13,
+    "14": 14,
+    "15": 15,
+    "16": 16,
+    "17": 17,
+    "18": 18,
+    "19": 20,
+    "20": 22,
+    "21": 26,
+    "22": 27,
+    "23": 28,
+    "24": 29,
+    "25": 30,
+    "26": 31,
+    "27": 32,
+    "28": 33,
+    "29": 34
+  },
+  "main_additions": [
+    {
+      "original": "Candidate units originated from GSHHG 2.3.7 high-resolution island geometry.",
+      "replacement": "Candidate units originated from GSHHG 2.3.7 high-resolution island geometry [19]."
+    },
+    {
+      "original": "Observed island floras were assembled from GBIF occurrence records assigned to island units.",
+      "replacement": "Observed island floras were assembled from Global Biodiversity Information Facility (GBIF) occurrence records assigned to island units. The original acquisition campaign used 103 spatial-block downloads, with exact-polygon assignment and global deduplication. All 103 recorded download DOIs are listed in electronic supplementary material, table S14 (Appendix S14)."
+    },
+    {
+      "original": "Plant models used standardized log distance, log island area and climate PC1-PC4.",
+      "replacement": "Plant models used standardized log distance, log island area and climate PC1-PC4. The archived environmental acquisition code used WorldClim 2.1 at 10 arc-minute resolution (1970–2000 climate normals [21]), with deterministic interior polygon sampling (up to 64 points per island, representative-point fallback), island medians of BIO1, BIO4, BIO5, BIO6, BIO12, BIO15, BIO18, BIO19 and elevation, and four principal components fitted on complete islands from the standardised environmental variables. Appendix S14 documents the source and processing chain; the original raster bytes have not been reverified."
+    },
+    {
+      "original": "These post-hoc analyses retain their original cohorts, corrections, nulls and unsupported panels (Appendices S10–S12), not independent tests of evolutionary change.",
+      "replacement": "These post-hoc analyses retain their original cohorts, corrections, nulls and unsupported panels (Appendices S10–S12), not independent tests of evolutionary change. Additional held-block joint-profile comparisons use identical predicted marginal trait probabilities and recorded genus composition; a separate publisher-data diagnostic uses GIFT native checklists, NHM floral trait data [23], and published floral symmetry data [24,25], with source-specific coding and support gates (Appendix S13)."
+    }
+  ],
+  "si_replacements": [
+    {
+      "original": "Appendix S13 compares matched carriers and held-out joint-profile predictions.",
+      "replacement": "Appendix S13 compares matched carriers and held-out joint-profile predictions. Appendix S14 records data-source citations and the plant occurrence acquisition roster. Numbered literature citations refer to the main manuscript reference list."
+    },
+    {
+      "original": "(Meyer et al. 2016; Daru et al. 2018)",
+      "replacement": "[33,34]"
+    },
+    {
+      "original": "(Weigelt et al. 2020)",
+      "replacement": "[22]"
+    },
+    {
+      "original": "Reference for the additional candidate floras: Weigelt, P., König, C. & Kreft, H. (2020). GIFT – A Global Inventory of Floras and Traits for macroecology and biogeography. J. Biogeogr., 47, 16–43. https://doi.org/10.1111/jbi.13623",
+      "replacement": "Reference for the additional candidate floras: GIFT [22]."
+    },
+    {
+      "original": "NHM flower traits (doi:10.5519/p3dm31kc) and Wang et al. (2023) publisher-coded floral symmetry (doi:10.1126/sciadv.adg2555; data doi:10.5061/dryad.ghx3ffbrh)",
+      "replacement": "NHM flower traits [23] and Wang et al.'s publisher-coded floral symmetry [24,25]"
+    }
+  ],
+  "new_references": {
+    "19": "Wessel P, Smith WHF. 1996 A global, self-consistent, hierarchical, high-resolution shoreline database. *J. Geophys. Res. Solid Earth* 101, 8741–8743. (doi:10.1029/96JB00104).",
+    "21": "Fick SE, Hijmans RJ. 2017 WorldClim 2: new 1-km spatial resolution climate surfaces for global land areas. *Int. J. Climatol.* 37, 4302–4315. (doi:10.1002/joc.5086).",
+    "23": "Araujo AC, Hartley B, Brummit N. 2026 Angiosperm functional traits extracted from botanical descriptions [dataset]. Natural History Museum. (doi:10.5519/p3dm31kc).",
+    "24": "Wang Y, Luo A, Lyu T, Dimitrov D, Liu Y, Li Y, Xu X, Freckleton RP, Hao Z, Wang Z. 2023 Global distribution and evolutionary transitions of floral symmetry in angiosperms. *Sci. Adv.* 9, eadg2555. (doi:10.1126/sciadv.adg2555).",
+    "25": "Wang Y, Luo A, Lyv T, Dimitrov D, Liu Y, Li Y, Xu X, Freckleton R, Hao Z, Wang Z. 2023 Global distribution and evolutionary transitions of floral symmetry in angiosperms [dataset, 27 June 2023 version]. Dryad Digital Repository. (doi:10.5061/dryad.ghx3ffbrh)."
+  },
+  "abstract_words": 182,
+  "body_words": 4865,
+  "results_preserved": true,
+  "gbif_dois": 103,
+  "source_raster_bytes_reverified": false,
+  "author_approval": false,
+  "policy_status": "author editing working copy only"
+}
