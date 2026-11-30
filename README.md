@@ -1,6 +1,6 @@
 # Island — Chapter 1 corrected submission baseline
 
-> **Active journal first-shot (17 November 2026): Global Ecology and Biogeography**. See [submission/geb_current](submission/geb_current/README.md) and [config/chapter1_geb_submission.json](config/chapter1_geb_submission.json) for editorial files. The scientific H1–H4 selector remains `config/chapter1_submission_current.json` and its frozen data are unchanged. The former Ecology Letters material remains as historical editorial provenance.
+> **Active journal first-shot (30 November 2026): Proceedings of the Royal Society B: Biological Sciences (PRSB)**. See [PRSB author workspace](submission/prsb_current/README.md) and [active editorial selector](config/chapter1_editorial_target.json). PRSB conversion and author/data-policy gates remain pending; not submitted. The verified GEB review (PR #370) and older EL/GEB editorial files are retained as provenance/fallback candidates, not active submission instructions. The scientific H1–H4 selector and frozen results remain unchanged.
 
 > **Current scientific surface: corrected geography + traitwise H1, no composite score (4 October 2026).**
 > Use `config/chapter1_submission_current.json` as the machine-readable selector.
@@ -9,7 +9,7 @@
 ## Start here
 
 1. [H1–H4 publication evidence map](submission/chapter1_current/H1_H4_EVIDENCE_MAP.md) — claim, estimand, regional pattern, source and inferential ceiling
-2. [Current submission manuscript](submission/chapter1_current/MANUSCRIPT.md)
+2. [PRSB author preparation and pinned verified review source](submission/prsb_current/README.md)
 3. [Current submission contract](config/chapter1_submission_current.json)
 4. [Corrected geography audit and historical September replay](docs/chapter1_corrected_submission_20260924.md)
 5. [Final H1 + WCVP results](results/h1_final_traitwise_t_20261004/)
@@ -20,7 +20,7 @@
 
 ## Research boundary with FD (source-first, 28 November 2026)
 
-All research dependent directly or transitively on the project GBIF flora, integrated traits or own-data cohort selection belongs to island, including floral FD, joint architecture, animal-channel models and GIFT mainland comparisons. FD hosts verified external-source-only studies. GloPL H3 remains independent supporting evidence in Chapter 1. See [source-first policy](docs/source_first_research_ownership_20261128.md) and [integrated evidence review](research/fd_own_db/current/functional_reassembly_20261128/INTEGRATION_REVIEW.md). This supersedes island #355 / fd #76. Frozen GEB unchanged.
+All research dependent directly or transitively on the project GBIF flora, integrated traits or own-data cohort selection belongs to island, including floral FD, joint architecture, animal-channel models and GIFT mainland comparisons. FD hosts verified external-source-only studies. GloPL H3 remains independent supporting evidence in Chapter 1. See [source-first policy](docs/source_first_research_ownership_20261128.md) and [integrated evidence review](research/fd_own_db/current/functional_reassembly_20261128/INTEGRATION_REVIEW.md). This supersedes island #355 / fd #76. Frozen science and prior GEB review unchanged.
 
 ## Current baseline
 
@@ -125,4 +125,4 @@ It must not claim:
 
 ## Research ownership (2026-11-25)
 
-Analyses using the project's own GBIF occurrence flora, integrated trait ledger or derived aggregates (including mixed-source models) are owned by this repository. Standalone external-database-only studies belong to [fd](https://github.com/zuizui0223/fd). See [source ownership](docs/fd_data_ownership_20261125.md), [verified archive of former fd research](research/fd_own_db/README.md) and [current syndrome research workspace](research/fd_own_db/current/plant_syndrome/README.md). These historical research files do not modify the active GEB submission selector or constitute new scientific claims.
+Analyses using the project's own GBIF occurrence flora, integrated trait ledger or derived aggregates (including mixed-source models) are owned by this repository. Standalone external-database-only studies belong to [fd](https://github.com/zuizui0223/fd). See [source ownership](docs/fd_data_ownership_20261125.md), [verified archive of former fd research](research/fd_own_db/README.md) and [current syndrome research workspace](research/fd_own_db/current/plant_syndrome/README.md). These historical research files do not modify the active PRSB editorial target or scientific selector or constitute new scientific claims.
