@@ -36,3 +36,9 @@ No external correspondence, deposit, approval or submission is implied by changi
 ## Technical author-editing copy (30 November 2026)
 
 [Numbered working manuscript](MANUSCRIPT_NUMBERED_WORKING.md) and [reference-order audit](REFERENCE_ORDER_AUDIT.json): 182-word proposed abstract, 29 cited references in first-appearance order, 22 mapped citation groups. The sole uncited original entry (Abe 2006) is retained in the audit. Compared against the exact source, the Introduction through Conclusion is identical apart from mapped citation replacements. Bibliographic details, complete Vancouver presentation, SI numbering, actual dataset/software citations and author-led scientific and prose review remain pending. This copy is AI-assisted preparation, not a submission-ready manuscript.
+
+## Reference metadata audit — completed source identity check
+
+[Reference metadata and DOI audit](REFERENCE_METADATA_VERIFIED_20261130.json): 29 cited entries and the sole uncited Abe 2006 entry identified against publisher, repository or PubMed records. The working manuscript now has 29 unique DOI-bearing references, using up to ten authors before et al. Re-fetched PR370 source comparison confirms unchanged Introduction–Conclusion except the original 22 mapped citation groups; 182-word abstract and data availability statement preserved. Full bibliographic proof and citation-context review remain author tasks.
+
+[Data citation audit](DATA_CITATION_AUDIT_20261130.md): GloPL, GSHHG, WCVP, GIFT, NHM and Wang data identities and available source pins distinguished from actual GBIF download DOI closure and permissions. The GBIF exact DOI roster, covariate-source citations and permanent code/results archive remain open. Main numbering is not shifted for new data citations until the exact source roster is closed. This is not a final bibliography or submission package.
