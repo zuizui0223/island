@@ -199,15 +199,20 @@ def make_figures(data, main_dir):
                          "pdf.fonttype":42,"axes.labelsize":9.1,"legend.fontsize":8.1})
     navy="#224c68"; blue="#397fa4"; orange="#c78c3c"; gray="#737b80"
     def save(fig, ident, title):
+        fig.canvas.draw()
+        bbox=fig.get_tightbbox(fig.canvas.get_renderer())
+        width,height=fig.get_size_inches()
+        require(bbox.x0>=.015 and bbox.y0>=.015 and bbox.x1<=width-.015
+                and bbox.y1<=height-.015, "figure content outside safe margins")
         p=main_dir/f"Figure_{ident}.pdf"
         fig.savefig(p,format="pdf",metadata={"Author":"Anonymous","Title":title,"Creator":"Archived aggregate figure renderer"})
         plt.close(fig)
 
     fig=plt.figure(figsize=(8.4,7.2))
-    a=fig.add_axes([.28,.56,.69,.36])
+    a=fig.add_axes([.32,.56,.65,.36])
     b=fig.add_axes([.18,.15,.34,.25])
     c=fig.add_axes([.66,.15,.30,.25])
-    a.set_title("A   Tropical symmetry–depth contrast after reproductive conditioning",loc="left")
+    a.set_title("A   Symmetry–depth contrast after reproductive conditioning",loc="left")
     cond=data["S8b"]["rows"]
     labs=[]
     for i,r in enumerate(cond):
@@ -257,7 +262,7 @@ def make_figures(data, main_dir):
     axes=np.array([[fig.add_axes([.20,.57,.29,.36]),fig.add_axes([.60,.57,.29,.36])],
                    [fig.add_axes([.20,.15,.29,.29]),fig.add_axes([.60,.15,.29,.29])]])
     allpan=data["S13d"]["strict_panels"]
-    for ax,metric,title in [(axes[0,0],"brier","A   Squared profile-error gain"),(axes[0,1],"log_loss","B   Log-loss gain")]:
+    for ax,metric,title in [(axes[0,0],"brier","A   Profile-error gain"),(axes[0,1],"log_loss","B   Log-loss gain")]:
         mat=np.array([[next(z[metric] if z[metric] is not None else np.nan for z in allpan
                             if z["pair"]==list(pair) and z["region"]==reg) for reg in REGIONS] for pair in PAIRS])*1000
         lim=max(abs(mat[np.isfinite(mat)]).max(),1e-5)
