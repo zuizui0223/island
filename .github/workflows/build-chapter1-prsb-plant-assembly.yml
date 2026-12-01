@@ -42,7 +42,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libreoffice-writer libcairo2 fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
-          python -m pip install -e ".[figures]" python-docx pymupdf cairosvg pillow
+          python -m pip install -e ".[figures]" python-docx "pymupdf==1.26.7" "matplotlib==3.10.8" cairosvg pillow
+          python -c "import fitz, matplotlib; print(fitz.VersionBind, matplotlib.__version__)"
       - name: Verify parent and render plant-side empirical figures and author-editing package
         run: |
           python scripts/submission/build_chapter1_prsb_plant_assembly.py --archive "$RUNNER_TEMP/parent-review/Chapter1_PRSB_FOCUSED_AUTHOR_EDITING_ONLY.zip" --renderer "$GITHUB_WORKSPACE/_pinned_renderer" --out "$RUNNER_TEMP/plant-review"
