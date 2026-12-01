@@ -1,12 +1,12 @@
 # Proceedings B author decision sheet — identifying information stays author-only
 
-Status: **not approved for submission**. The focused candidate is the recommended working version, not a journal submission or an assertion of independent author review. Baseline: PR372 run 46546457895, artifact 15438234651; frozen science and GEB/comprehensive PRSB versions preserved.
+Status: **not approved for submission**. The focused candidate is the recommended working version, not a journal submission or an assertion of independent author review. Baseline: PR372 run 46575776851, artifact 15452528226; frozen science and GEB/comprehensive PRSB versions preserved.
 
 ## 1. Confirm the scientific and editorial choices
 
 - Proposed title: Recurrent self-compatibility and region-dependent floral composition along island isolation gradients.
-- Review the 165-word abstract and 4,029-word main text. Four main narrative figures: 1, 4, 5 and 6. Figures 2 and 3 remain as supporting main figures; approve the final figure selection before renumbering.
-- Read the preserved adverse and insufficient-support results in Appendices S8–S15. H1 is pointwise recurrence of self-compatibility, not a demonstrated difference between reproductive and floral families. H2 is measured-trait conditioning, not causal mediation. H3/H4 give contemporary functional context, not historical selection. Joint-profile prediction is not isolation-slope prediction.
+- Review the 165-word abstract and 4,062-word main text. Four main narrative figures: 1, 4, 5 and 6. Figures 2 and 3 remain as supporting main figures; approve the final figure selection before renumbering.
+- Read the preserved adverse and insufficient-support results in Appendices S8–S15. H1 is pointwise recurrence of self-compatibility, not a demonstrated difference between reproductive and floral families. H2 is measured-trait conditioning, not causal mediation. H3/H4 give contemporary functional context, not historical selection. Joint-profile prediction is not isolation-slope prediction. The Table S9b between-/within-genus decomposition is of the tropical radial–deep covariance difference, not total floral composition or proof against within-lineage evolution.
 - Check the original trait evidence, statistical assumptions, actual code and interpretation independently. Use the portable verifier as a numerical cross-check of delivered aggregate results; it is not a model refit or human validation.
 
 Author decision: [ ] approve [ ] revise [ ] hold — notes/date: [pending]

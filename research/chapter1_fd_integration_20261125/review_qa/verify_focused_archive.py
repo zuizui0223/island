@@ -16,8 +16,8 @@ import math
 from pathlib import Path
 import zipfile
 
-OUTER_SHA = "7f8474267eb3f8bbabb9e6b88357cf9734b6ad0e179174686bebb8ba2b93bf2f"
-INNER_SHA = "676a2c26c33013e8fa9b1655094a9df220a4564d0b6455c9598728054e385401"
+OUTER_SHA = "73dc83dead0fef913353171cdbe20bc06f65f117a6df08eefeeccd398d6d50d7"
+INNER_SHA = "b714e1fef620352a948a60294149506725098a2c9f663681d57657a75b2e28ef"
 
 
 def require(condition, label):
@@ -160,6 +160,39 @@ def verify(path):
     near(t["beta"],.02762020672544175,"tropical paired slope")
     require(int(t["islands"]) == 257 and int(t["species"]) == 718,"paired cohort")
 
+    # Table S9b is a preserved SI aggregate, not a new raw-data calculation.
+    si = files["BLINDED_WORKING/SUPPLEMENTARY_INFORMATION_FOCUSED_AUTHOR_EDITING.md"].decode("utf-8")
+    main = files["BLINDED_WORKING/MANUSCRIPT_FOCUSED_AUTHOR_EDITING.md"].decode("utf-8")
+    plan = json.loads(files["AUTHOR_ONLY/FOCUSED_EDIT_PLAN.json"])
+    addendum = plan["discussion_genus_covariance_addendum"]
+    table = si.split("### Table S9b. Joint morphology contrasts (percentage points)", 1)[1].split("## S9.3", 1)[0]
+    row = [line for line in table.splitlines() if line.startswith("| Tropical radial × deep |")]
+    require(len(row) == 1 and row[0] == addendum["table_row"], "S9b source row")
+    label, n, joint_pp, covariance_pp, between_pp, within_pp = [x.strip() for x in row[0].strip("|").split("|")]
+    n = int(n)
+    joint_pp, covariance_pp, between_pp, within_pp = [float(x.replace("−","-")) for x in (joint_pp, covariance_pp, between_pp, within_pp)]
+    require(n == 666 == addendum["cohort_islands"], "S9b tropical cohort")
+    for observed, expected in ((joint_pp,10.989),(covariance_pp,4.018),(between_pp,4.057),(within_pp,-.039)):
+        near(observed,expected,"S9b archived estimate")
+    near(between_pp + within_pp,covariance_pp,"S9b covariance sum")
+    near(between_pp,addendum["between_genus_pp"],"between-genus value")
+    near(within_pp,addendum["within_genus_pp"],"within-genus value")
+    near(covariance_pp,addendum["covariance_difference_pp"],"covariance difference")
+    discussion = main.split("## Discussion",1)[1].split("## References",1)[0]
+    require(discussion.count(addendum["sentence"]) == 1
+            and f"{between_pp:+.2f} percentage points versus {within_pp:+.2f}".replace("-","−") in addendum["sentence"]
+            and "without excluding within-lineage evolution" in addendum["sentence"],
+            "S9b discussion sentence and inference boundary")
+    require(manifest["audit"]["genus_covariance_discussion_addendum_verified"] is True
+            and manifest["audit"]["body_words"] == 4062
+            and manifest["audit"]["abstract_words"] == 165,
+            "revised focused edition")
+    genus_covariance = {"source":"Table S9b, tropical radial × deep",
+                        "islands":n,"joint_difference_pp":joint_pp,
+                        "covariance_difference_pp":covariance_pp,
+                        "between_genus_pp":between_pp,"within_genus_pp":within_pp,
+                        "interpretation":"Descriptive covariance partition; not a causal turnover or evolution estimate."}
+
     identities = 0
     for fn in ("Table_S11d_repertoire_all_panels.csv","Table_S11e_sampling_baseline_all_panels.csv"):
         for r in tables[fn]:
@@ -204,6 +237,7 @@ def verify(path):
             "H2_BH_q_recomputed":h2,"H3_primary":{"estimate":float(h3["estimate"]),
             "p":float(h3["finite_publication_t_two_sided_p"])},"H4_primary":h4,
             "paired_depth_beta":float(t["beta"]),"repertoire_arithmetic_checks":identities,
+            "S9b_genus_covariance_partition":genus_covariance,
             "S13":{"recurrence_fit":6,"recurrence_supported":0,"strict_joint_fit":19,
                    "both_scores_improved":better,"slope_error_improved":slope_better,
                    "external_fit":5,"strict_native_fit":0},
