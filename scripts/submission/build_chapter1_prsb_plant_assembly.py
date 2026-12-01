@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
 """Render a plant-side PRSB author-review candidate from immutable aggregates.
 
 No original biological rows, new fits, outcome selection, permission changes,
 or final author approval. The parent focused archive remains unchanged.
 """
 from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "submission/prsb_current/plant_assembly"
 QA = ROOT / "research/chapter1_fd_integration_20261125/review_qa"
 sys.path.insert(0, str(QA))
-from verify_focused_archive import verify as verify_parent, read_archive
+from verify_focused_archive import read_archive
+from verify_focused_archive import verify as verify_parent
 
 MAIN = "MANUSCRIPT_PLANT_ASSEMBLY_AUTHOR_EDITING.md"
 SI = "SUPPLEMENTARY_INFORMATION_PLANT_ASSEMBLY_AUTHOR_EDITING.md"
@@ -191,22 +192,22 @@ def make_figures(data, main_dir):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
-    from matplotlib.lines import Line2D
-    from matplotlib.patches import Patch
     from matplotlib.colors import TwoSlopeNorm
+    from matplotlib.lines import Line2D
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9.2,"axes.titlesize":10.4,
                          "axes.titleweight":"bold","axes.spines.top":False,"axes.spines.right":False,
                          "pdf.fonttype":42,"axes.labelsize":9.1,"legend.fontsize":8.1})
-    navy="#224c68"; blue="#397fa4"; orange="#c78c3c"; gray="#737b80"; red="#aa493c"
+    navy="#224c68"; blue="#397fa4"; orange="#c78c3c"; gray="#737b80"
     def save(fig, ident, title):
         p=main_dir/f"Figure_{ident}.pdf"
         fig.savefig(p,format="pdf",metadata={"Author":"Anonymous","Title":title,"Creator":"Archived aggregate figure renderer"})
         plt.close(fig)
 
-    fig=plt.figure(figsize=(8.4,6.4),layout="constrained")
-    gs=fig.add_gridspec(2,2,height_ratios=[1.55,1])
-    a=fig.add_subplot(gs[0,:]);b=fig.add_subplot(gs[1,0]);c=fig.add_subplot(gs[1,1])
-    a.set_title("A   Reproductive conditioning of the tropical symmetry–depth contrast",loc="left")
+    fig=plt.figure(figsize=(8.4,7.2))
+    a=fig.add_axes([.28,.56,.69,.36])
+    b=fig.add_axes([.18,.15,.34,.25])
+    c=fig.add_axes([.66,.15,.30,.25])
+    a.set_title("A   Tropical symmetry–depth contrast after reproductive conditioning",loc="left")
     cond=data["S8b"]["rows"]
     labs=[]
     for i,r in enumerate(cond):
@@ -229,18 +230,18 @@ def make_figures(data, main_dir):
     a.legend(handles=[Line2D([],[],marker="D",markerfacecolor="white",markeredgecolor=orange,ls="",label="Matched baseline"),
                       Line2D([],[],marker="o",color=navy,lw=2,label="Adjusted, 95% interval"),
                       Line2D([],[],color=gray,ls="--",label="Joint sensitivity range")],
-             loc="upper center",bbox_to_anchor=(.5,-.17),ncol=3,frameon=False)
+             loc="lower center",bbox_to_anchor=(.5,.445),bbox_transform=fig.transFigure,ncol=3,frameon=False)
     v=data["S9b"]["rows"][:3]
     y=np.arange(3)
-    b.set_title("B   Island–source covariance partition",loc="left")
+    b.set_title("B   Covariance partition",loc="left")
     b.barh(y-.16,[x["between_pp"] for x in v],height=.28,color=blue,label="Between genera")
     b.barh(y+.16,[x["within_pp"] for x in v],height=.28,color=orange,label="Within genera")
     b.scatter([x["covariance_pp"] for x in v],y,marker="D",s=22,color="#333333",zorder=5,label="Total")
     b.set_yticks(y,[f"Radial × deep\n(n={v[0]['islands']})",f"Bilateral × deep\n(n={v[1]['islands']})",f"Tubular/bell × deep\n(n={v[2]['islands']})"])
     b.invert_yaxis();b.axvline(0,color=gray,lw=.7);b.set_xlim(-4.8,5.2)
-    b.set_xlabel("Covariance difference (percentage points)")
-    b.legend(loc="lower center",bbox_to_anchor=(.5,-.38),ncol=2,frameon=False)
-    c.set_title("C   Radial–deep prevalence partition",loc="left")
+    b.set_xlabel("Covariance difference (pp)")
+    b.legend(loc="lower left",bbox_to_anchor=(.15,.015),bbox_transform=fig.transFigure,ncol=2,frameon=False)
+    c.set_title("C   Radial–deep prevalence",loc="left")
     f=data["S9c"]["rows"][:2]; x=np.arange(2)
     d=[r["depth_pp"] for r in f];q=[r["conditional_symmetry_pp"] for r in f]
     c.bar(x,d,color=blue,width=.62,label="Depth prevalence")
@@ -248,11 +249,13 @@ def make_figures(data, main_dir):
     for i,row in enumerate(f):
         c.text(i,row["joint_pp"]+.25,f'{row["joint_pp"]:+.2f}',ha="center",va="bottom",fontsize=9)
     c.set_xticks(x,["North mid\n(n=264)","Tropical\n(n=201)"]);c.set_ylim(0,12.8)
-    c.set_ylabel("Joint difference (percentage points)")
-    c.legend(loc="lower center",bbox_to_anchor=(.5,-.38),ncol=1,frameon=False)
+    c.set_ylabel("Joint difference (pp)")
+    c.legend(loc="lower right",bbox_to_anchor=(.965,.015),bbox_transform=fig.transFigure,ncol=1,frameon=False)
     save(fig,4,"Floral combinations and taxonomic composition")
 
-    fig,axes=plt.subplots(2,2,figsize=(8.4,6.2),layout="constrained",gridspec_kw={"height_ratios":[1.22,1]})
+    fig=plt.figure(figsize=(8.6,6.8))
+    axes=np.array([[fig.add_axes([.20,.57,.29,.36]),fig.add_axes([.60,.57,.29,.36])],
+                   [fig.add_axes([.20,.15,.29,.29]),fig.add_axes([.60,.15,.29,.29])]])
     allpan=data["S13d"]["strict_panels"]
     for ax,metric,title in [(axes[0,0],"brier","A   Squared profile-error gain"),(axes[0,1],"log_loss","B   Log-loss gain")]:
         mat=np.array([[next(z[metric] if z[metric] is not None else np.nan for z in allpan
@@ -270,7 +273,10 @@ def make_figures(data, main_dir):
                         color="white" if np.isfinite(val) and abs(val)>.57*lim else "#202020",fontsize=8.1)
         ax.set_xticks(np.arange(-.5,4,1),minor=True);ax.set_yticks(np.arange(-.5,6,1),minor=True)
         ax.grid(which="minor",color="white",lw=1);ax.tick_params(which="minor",bottom=False,left=False)
-        cb=fig.colorbar(im,ax=ax,fraction=.042,pad=.025);cb.set_label("Gain × 1,000",fontsize=8.2)
+        pos=ax.get_position()
+        cax=fig.add_axes([pos.x1+.012,pos.y0,.012,pos.height])
+        cb=fig.colorbar(im,cax=cax)
+        cb.ax.set_title("×1,000",fontsize=8.0,pad=4)
     part=data["S13d"]["colour_symmetry_matched_fallback"]; x=np.arange(4)
     for ax,key,title in [(axes[1,0],"brier_components","C   Colour–symmetry: Brier"),
                          (axes[1,1],"log_loss_components","D   Colour–symmetry: log loss")]:
@@ -280,9 +286,11 @@ def make_figures(data, main_dir):
         ax.bar(x,extra,bottom=common,color=orange,width=.68,label="Genus-specific increment")
         ax.set_title(title,loc="left");ax.set_xticks(x,[f"{l}\n{z['islands']}" for l,z in zip(["N-mid","N-high","Trop","S-extra"],part)])
         ax.set_ylabel("Gain × 1,000");ax.set_ylim(0,max(common+extra)*1.23)
-        ax.grid(axis="y",alpha=.15);ax.legend(loc="upper left",frameon=False,fontsize=7.7)
+        ax.grid(axis="y",alpha=.15)
         for i,total in enumerate(common+extra):
             ax.text(i,total+max(common+extra)*.025,f"{total:.2f}",ha="center",va="bottom",fontsize=8.1)
+    handles,labels=axes[1,0].get_legend_handles_labels()
+    fig.legend(handles,labels,loc="lower center",bbox_to_anchor=(.5,.023),ncol=2,frameon=False)
     save(fig,5,"Joint floral profile prediction")
 
 
@@ -346,7 +354,7 @@ def captions_for(files):
 
 def build(archive, renderer, out):
     parent_result=verify_parent(archive)
-    parent_manifest,files=read_archive(archive)
+    _parent_manifest,files=read_archive(archive)
     main,si,plan=verify_text(files)
     data=source_data(files,si)
     out.mkdir(parents=True,exist_ok=True)
@@ -382,9 +390,15 @@ def build(archive, renderer, out):
     require(len(list(main_dir.glob("*.pdf")))==6 and len(list(supp_dir.glob("*.pdf")))==10,"figure roster")
 
     sys.path.insert(0,str(renderer/"scripts/submission"))
-    from build_chapter1_geb_integrated_candidate import BANNED, check_docx, convert_review_pdfs, raster_qa, save_blind_doc
-    from present_chapter1_geb_comprehensive import restart_si_lists
     import fitz
+    from build_chapter1_geb_integrated_candidate import (
+        BANNED,
+        check_docx,
+        convert_review_pdfs,
+        raster_qa,
+        save_blind_doc,
+    )
+    from present_chapter1_geb_comprehensive import restart_si_lists
     mdoc=blind/"Manuscript_PRSB_PLANT_ASSEMBLY_AUTHOR_EDITING.docx"
     sdoc=blind/"Supporting_Information_PRSB_PLANT_ASSEMBLY_AUTHOR_EDITING.docx"
     mains=[(str(i),main_dir/f"Figure_{i}.pdf") for i in range(1,7)]
