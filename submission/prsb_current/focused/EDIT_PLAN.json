@@ -4,7 +4,7 @@
   "parent_main_blob": "1860018ed0087bd5dd3125728acffe4abfb941cc",
   "parent_si_blob": "6a3899541500129718e13c1147bb91b125d4cf02",
   "parent_body_words": 4865,
-  "body_words": 4029,
+  "body_words": 4062,
   "abstract_words": 165,
   "title": "Recurrent self-compatibility and region-dependent floral composition along island isolation gradients",
   "paragraph_moves": [
@@ -131,6 +131,10 @@
     {
       "original": "Island isolation is associated with recurrent self-compatibility and regionally contingent floral assembly. Joint trait profiles add information about functional composition beyond individual frequencies, while contemporary pollen limitation and trait–limitation associations provide a reproductive context. These results motivate a multidimensional view of the island syndrome that considers reproductive strategies and floral combinations together.",
       "replacement": "Recurrent self-compatibility associations with island isolation coexist with region-dependent floral composition. Contemporary pollen-limitation gradients and trait–limitation associations place these patterns in a reproductive-function context. The results motivate a multidimensional view of island syndromes in which reproductive strategies and floral combinations are considered together."
+    },
+    {
+      "original": "The implications of a single state depend on the traits with which it occurs.",
+      "replacement": "The implications of a single state depend on the traits with which it occurs. The tropical island–candidate-mainland contrast in radial–deep covariance was dominated by its between-genus component (+4.06 percentage points versus −0.04 within genera; Table S9b), consistent with a role for taxonomic composition without excluding within-lineage evolution."
     }
   ],
   "si_edits": [
@@ -162,5 +166,19 @@
   "all_reference_strings_preserved": true,
   "ready_to_submit": false,
   "new_empirical_fit": false,
-  "author_approval": false
+  "author_approval": false,
+  "discussion_genus_covariance_addendum": {
+    "source": "Appendix S9.2, Table S9b",
+    "supplementary_source_blob": "d4c1cc50e2814c9f2528825fb3dfc335bf6917c4",
+    "table_row": "| Tropical radial × deep | 666 | +10.989 | +4.018 | +4.057 | −0.039 |",
+    "cohort_islands": 666,
+    "contrast": "Tropical radial × deep, observed island flora minus candidate mainland source; descriptive covariance decomposition, not the total joint prevalence contrast",
+    "between_genus_pp": 4.057,
+    "within_genus_pp": -0.039,
+    "covariance_difference_pp": 4.018,
+    "previous_body_words": 4029,
+    "words_added": 33,
+    "sentence": "The tropical island–candidate-mainland contrast in radial–deep covariance was dominated by its between-genus component (+4.06 percentage points versus −0.04 within genera; Table S9b), consistent with a role for taxonomic composition without excluding within-lineage evolution.",
+    "scientific_inference": "consistent with taxonomic composition; does not identify causal genus turnover or exclude within-lineage evolution"
+  }
 }

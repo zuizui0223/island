@@ -9,6 +9,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
 import shutil
 import sys
@@ -169,7 +170,14 @@ def verify_focused():
     for p in plan["paragraph_moves"]:
         assert p["original"] in appendix
     body = section(actual, "## Introduction", "## References")
-    assert len(body.split()) == plan["body_words"] == 4029
+    assert len(body.split()) == plan["body_words"] == 4062
+    addendum = plan["discussion_genus_covariance_addendum"]
+    assert blob(si.encode("utf-8")) == addendum["supplementary_source_blob"]
+    assert si.count(addendum["table_row"]) == 1
+    assert math.isclose(addendum["between_genus_pp"] + addendum["within_genus_pp"],
+                        addendum["covariance_difference_pp"], rel_tol=0, abs_tol=1e-10)
+    assert actual.split("## Discussion", 1)[1].split("## References", 1)[0].count(addendum["sentence"]) == 1
+    assert addendum["words_added"] == 33
     abstract = section(actual, "## Abstract", "**Keywords:**").split("\n", 1)[1]
     assert len(abstract.split()) == plan["abstract_words"] == 165
     assert actual[actual.index("## References"): ] == original[original.index("## References"): ]
@@ -177,7 +185,8 @@ def verify_focused():
     assert list(dict.fromkeys(cited)) == list(range(1, 35))
     assert len(plan["paragraph_moves"]) == 13
     assert plan["ready_to_submit"] is False and plan["new_empirical_fit"] is False
-    return {"focused_author_editing": True, "abstract_words": 165, "body_words": 4029,
+    return {"focused_author_editing": True, "abstract_words": 165, "body_words": 4062,
+            "genus_covariance_discussion_addendum_verified": True,
             "relocated_or_condensed_paragraphs_preserved": 13,
             "original_references_and_availability_unchanged": True,
             "first_appearance_reference_order_preserved": True,
