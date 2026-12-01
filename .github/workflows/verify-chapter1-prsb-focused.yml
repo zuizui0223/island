@@ -1,0 +1,58 @@
+name: PRSB focused portable verification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'research/chapter1_fd_integration_20261125/review_qa/**'
+      - '.github/workflows/verify-chapter1-prsb-focused.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/prsb-reference-audit-20261130')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: prsb-focused-author-editing-only
+          run-id: 46546457895
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/focused-original
+      - name: Independently check exact archive and selected aggregate claims
+        run: |
+          set -euo pipefail
+          kit="$RUNNER_TEMP/verification-kit"
+          source="research/chapter1_fd_integration_20261125/review_qa"
+          original="$RUNNER_TEMP/focused-original/Chapter1_PRSB_FOCUSED_AUTHOR_EDITING_ONLY.zip"
+          mkdir -p "$kit"
+          cp "$source/verify_focused_archive.py" "$source/PORTABLE_VERIFIER_README.md" "$source/AUTHOR_SIGNOFF_AND_SUBMISSION_GATE.md" "$kit/"
+          python "$kit/verify_focused_archive.py" "$original" --out "$kit/verification.json"
+          python - "$original" "$RUNNER_TEMP/altered.zip" <<'PY'
+          import sys
+          from pathlib import Path
+          data = bytearray(Path(sys.argv[1]).read_bytes())
+          data[len(data)//2] ^= 1
+          Path(sys.argv[2]).write_bytes(data)
+          PY
+          if python "$kit/verify_focused_archive.py" "$RUNNER_TEMP/altered.zip" > /dev/null 2>&1; then
+            echo "Unexpectedly accepted altered archive"
+            exit 1
+          fi
+          echo "PRSB_ARCHIVE_TAMPER_REJECTION_PASS"
+          echo "PRSB_PORTABLE_VERIFICATION_PASS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-focused-author-verification-kit
+          path: ${{ runner.temp }}/verification-kit
+          if-no-files-found: error
+          retention-days: 30
