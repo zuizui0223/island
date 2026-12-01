@@ -139,11 +139,56 @@ def verify_text(oldmain, oldsi):
             "audited_si_journal_label_correction": True}
 
 
-def build(archive, renderer, out):
+def verify_focused():
+    """Replay every audited textual edit, retaining all secondary evidence."""
+    f = R / "focused"
+    plan = json.loads(read(f / "EDIT_PLAN.json"))
+    parent = (R / MAIN).read_bytes()
+    parent_si = (R / SI).read_bytes()
+    assert blob(parent) == plan["parent_main_blob"]
+    assert blob(parent_si) == plan["parent_si_blob"]
+    original = parent.decode("utf-8")
+    actual = read(f / "MANUSCRIPT_FOCUSED_AUTHOR_EDITING.md")
+    expected = original
+    for p in plan["paragraph_moves"]:
+        assert expected.count(p["original"]) == 1, p["index"]
+        expected = replace_once(expected, p["original"], p["replacement"])
+    expected = re.sub(r"\n{3,}", "\n\n", expected)
+    for p in plan["main_edits"]:
+        assert expected.count(p["original"]) == 1
+        expected = replace_once(expected, p["original"], p["replacement"])
+    assert actual == expected
+    si = read(f / "SUPPLEMENTARY_INFORMATION_FOCUSED_AUTHOR_EDITING.md")
+    expected_si = parent_si.decode("utf-8")
+    for p in plan["si_edits"]:
+        assert expected_si.count(p["original"]) == 1
+        expected_si = replace_once(expected_si, p["original"], p["replacement"])
+    expected_si = expected_si.rstrip() + "\n\n---\n\n" + plan["appendix"] + "\n"
+    assert si == expected_si
+    appendix = si.split("# Appendix S15.", 1)[1]
+    for p in plan["paragraph_moves"]:
+        assert p["original"] in appendix
+    body = section(actual, "## Introduction", "## References")
+    assert len(body.split()) == plan["body_words"] == 4029
+    abstract = section(actual, "## Abstract", "**Keywords:**").split("\n", 1)[1]
+    assert len(abstract.split()) == plan["abstract_words"] == 165
+    assert actual[actual.index("## References"): ] == original[original.index("## References"): ]
+    cited = [int(n) for m in CITE.finditer(body) for n in m[1].split(",")]
+    assert list(dict.fromkeys(cited)) == list(range(1, 35))
+    assert len(plan["paragraph_moves"]) == 13
+    assert plan["ready_to_submit"] is False and plan["new_empirical_fit"] is False
+    return {"focused_author_editing": True, "abstract_words": 165, "body_words": 4029,
+            "relocated_or_condensed_paragraphs_preserved": 13,
+            "original_references_and_availability_unchanged": True,
+            "first_appearance_reference_order_preserved": True,
+            "figure_numbering_unchanged": True}
+
+
+def build(archive, renderer, out, focused=False):
     assert sha(archive.read_bytes()) == PARENT
     roster = verify_roster()
     out.mkdir(parents=True, exist_ok=True)
-    bundle = out / "PRSB_AUTHOR_EDITING_ONLY"
+    bundle = out / ("PRSB_FOCUSED_AUTHOR_EDITING_ONLY" if focused else "PRSB_AUTHOR_EDITING_ONLY")
     blind = bundle / "BLINDED_WORKING"
     author = bundle / "AUTHOR_ONLY"
     work = out / "working"
@@ -171,6 +216,8 @@ def build(archive, renderer, out):
             assert len(raw) == v["bytes"] and sha(raw) == v["sha256"], p
         prefix = f"{OLD_ROOT}/BLINDED_REVIEW/"
         audit = verify_text(z.read(prefix + OLD_MAIN), z.read(prefix + OLD_SI))
+        if focused:
+            audit.update(verify_focused())
         groups = {}
         for name in ("MAIN_FIGURES", "SUPPLEMENTARY_FIGURES", "AGGREGATE_RESULTS"):
             (blind / name).mkdir()
@@ -192,8 +239,13 @@ def build(archive, renderer, out):
     tables = sorted((blind / "AGGREGATE_RESULTS").glob("*.csv"))
     assert len(tables) == 22 and sum(len(rows(p)) for p in tables) == 2291
     shutil.copy2(R / ROSTER, blind / ROSTER)
-    for name in (MAIN, SI):
-        shutil.copy2(R / name, blind / name)
+    main_source, si_source = R / MAIN, R / SI
+    if focused:
+        main_source = R / "focused/MANUSCRIPT_FOCUSED_AUTHOR_EDITING.md"
+        si_source = R / "focused/SUPPLEMENTARY_INFORMATION_FOCUSED_AUTHOR_EDITING.md"
+        shutil.copy2(R / "focused/EDIT_PLAN.json", author / "FOCUSED_EDIT_PLAN.json")
+    for source in (main_source, si_source):
+        shutil.copy2(source, blind / source.name)
     for name in ("README.md", "AUTHOR_ADAPTATION_BRIEF.md", "AI_USE_AND_AUTHOR_VERIFICATION.md",
                  "DATA_ACCESS_GATE.md", "DATA_CITATION_AUDIT_20261130.md",
                  "REFERENCE_ORDER_AUDIT.json", "REFERENCE_METADATA_VERIFIED_20261130.json",
@@ -201,8 +253,8 @@ def build(archive, renderer, out):
         shutil.copy2(R / name, author / name)
     mdoc = blind / "Manuscript_PRSB_AUTHOR_EDITING.docx"
     sdoc = blind / "Supporting_Information_PRSB_AUTHOR_EDITING.docx"
-    save_blind_doc(R / MAIN, mdoc, "PRSB manuscript", mains, work, groups)
-    save_blind_doc(R / SI, sdoc, "PRSB supporting information", supp, work, groups)
+    save_blind_doc(main_source, mdoc, "PRSB manuscript", mains, work, groups)
+    save_blind_doc(si_source, sdoc, "PRSB supporting information", supp, work, groups)
     restart_si_lists(sdoc)
     convert_review_pdfs(blind)
     pages = {}
@@ -212,12 +264,17 @@ def build(archive, renderer, out):
     import fitz
     with fitz.open(mdoc.with_suffix(".pdf")) as pdf:
         text = " ".join(p.get_text() for p in pdf)
-        for key in ("0.02762", "0.01967", "0.02463", "0.02089", "10.1002/joc.5086",
-                    "0.09191", "0.22031", "10.5061/dryad.ghx3ffbrh"):
+        main_keys = ("0.02762", "10.1002/joc.5086", "0.09191", "0.22031", "10.5061/dryad.ghx3ffbrh")
+        if not focused:
+            main_keys += ("0.01967", "0.02463", "0.02089")
+        for key in main_keys:
             assert key in text, key
     with fitz.open(sdoc.with_suffix(".pdf")) as pdf:
         text = " ".join(p.get_text() for p in pdf)
-        for key in ("S13.5", "S14.1", "S14.2", "S14.3", "Table_GBIF_download_citations.csv"):
+        si_keys = ("S13.5", "S14.1", "S14.2", "S14.3", "Table_GBIF_download_citations.csv")
+        if focused:
+            si_keys += ("S15.1", "S15.2", "S15.3", "0.01967", "0.02463", "0.02089")
+        for key in si_keys:
             assert key in text, key
     for p in blind.rglob("*"):
         if p.suffix in {".csv", ".md"}:
@@ -239,7 +296,7 @@ def build(archive, renderer, out):
         "audit": audit, "files": {str(p.relative_to(bundle)): {
             "sha256": sha(p.read_bytes()), "bytes": p.stat().st_size}
             for p in sorted(bundle.rglob("*")) if p.is_file()}}, indent=2) + "\n")
-    target = out / "Chapter1_PRSB_AUTHOR_EDITING_ONLY.zip"
+    target = out / ("Chapter1_PRSB_FOCUSED_AUTHOR_EDITING_ONLY.zip" if focused else "Chapter1_PRSB_AUTHOR_EDITING_ONLY.zip")
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for p in sorted(bundle.rglob("*")):
             if p.is_file():
@@ -253,5 +310,6 @@ if __name__ == "__main__":
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--renderer", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--focused", action="store_true")
     args = parser.parse_args()
-    build(args.archive, args.renderer, args.out)
+    build(args.archive, args.renderer, args.out, focused=args.focused)
