@@ -1,0 +1,109 @@
+name: Island-B native status frame and direct regional contrasts
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-native-status-frame.yml'
+      - 'scripts/run_island_b_native_status_frame.py'
+      - 'scripts/island_b_status_frame_core.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  protected-post-primary-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE: /tmp/island-b-native-status-frame
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Match historical WCVP numerical dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.1.1 scipy==1.17.1 python-dateutil==4.0.0 tzdata==2026.6 pytest==9.2.0
+      - name: Pinned historical WCVP and unchanged reference implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: zuizui0223/fd
+          ref: a384161d0bf1b1f8306e25e1e5a5ce71e08b2d4d
+          path: work/fd
+          persist-credentials: false
+      - name: Check exact expected coverage and native-status safeguards
+        run: |
+          set -euo pipefail
+          PYTHONPATH=work/fd/src python -m pytest -q work/fd/tests/test_regional_native_provenance_volume.py
+          PYTHONPATH=src:work/fd/src python scripts/run_island_b_native_status_frame.py --self-test
+      - name: Require successful previous bridge and frozen source archives
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/46820771418 --jq '.conclusion')" = success
+          for id in 10058653212 15575882646 15583116160; do
+            test "$(gh api "repos/zuizui0223/island/actions/artifacts/$id" --jq '.expired')" = false
+          done
+      - name: Restore original source checkpoint only inside source job
+        run: |
+          set -euo pipefail
+          ARTIFACT_ID=10058653212
+          SOURCE_RUN="$(gh api "repos/zuizui0223/island/actions/artifacts/$ARTIFACT_ID" --jq '.workflow_run.id')"
+          SOURCE_NAME="$(gh api "repos/zuizui0223/island/actions/artifacts/$ARTIFACT_ID" --jq '.name')"
+          test -n "$SOURCE_RUN" && test -n "$SOURCE_NAME"
+          gh run download "$SOURCE_RUN" --repo zuizui0223/island --name "$SOURCE_NAME" --dir "$STAGE/original"
+          LEDGER="$(find "$STAGE/original" -path '*/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz' -type f -print -quit)"
+          if [ -z "$LEDGER" ]; then
+            NESTED="$(find "$STAGE/original" -name '*.zip' -type f -print -quit)"
+            if [ -n "$NESTED" ]; then
+              mkdir -p "$STAGE/unpacked"
+              unzip -q "$NESTED" -d "$STAGE/unpacked"
+              LEDGER="$(find "$STAGE/unpacked" -path '*/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz' -type f -print -quit)"
+            fi
+          fi
+          test -n "$LEDGER" && test -s "$LEDGER"
+          ORIGINAL_ROOT="$(dirname "$(dirname "$(dirname "$(dirname "$(dirname "$LEDGER")")")")")"
+          for p in fixed/canonical/input/chapter1_status_flora.csv.gz fixed/isolation/results/purpose_shortest_island_data.csv fixed/source/result/island_source_assignments.csv.gz fixed/source/source/gift_native_mainland_flora.csv.gz; do
+            test -s "$ORIGINAL_ROOT/$p"
+          done
+          echo "ORIGINAL_ROOT=$ORIGINAL_ROOT" >> "$GITHUB_ENV"
+      - name: Verify protected inputs and authenticated axis result
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/prior" "$STAGE/public"
+          echo "9ddac1cedf2bf6235f3b426f37688550391ee8d96586e8d6a095ea3150bbe745  $ORIGINAL_ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" | sha256sum --check --strict
+          echo "6b5006322d15dd87aa3aad3b4dd050d4c6420485521be314ae511f39e05b859a  $ORIGINAL_ROOT/fixed/canonical/input/chapter1_status_flora.csv.gz" | sha256sum --check --strict
+          test "$(gh api repos/zuizui0223/island/actions/artifacts/15575882646 --jq '.workflow_run.id')" = 46820771418
+          gh run download 46820771418 --repo zuizui0223/island --name island-b-axis-neighborhood-aggregate --dir "$STAGE/prior"
+          echo "4aa0f7069809f49286bc182d80971cbd012a8ab729759d46cfd3feb9ea67d22b  $STAGE/prior/anonymous_axis_neighborhood.json" | sha256sum --check --strict
+      - name: Verify canonical native opportunity aggregate
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/artifacts/15583116160 --jq '.workflow_run.id')" = 46836566144
+          gh run download 46836566144 --repo zuizui0223/island --name island-b-native-opportunity-literal --dir "$STAGE/prior/native"
+          echo "5d21d628be331d60792a5efbb045a20118736321287667ed80711845dfaf4066  $STAGE/prior/native/anonymous_native_opportunity.json" | sha256sum --check --strict
+      - name: Replay original endpoints and run fixed native status-frame contrasts
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src:work/fd/src python scripts/run_island_b_native_status_frame.py \
+            --root "$ORIGINAL_ROOT" --prior "$STAGE/prior/anonymous_axis_neighborhood.json" \
+            --native "$STAGE/prior/native/anonymous_native_opportunity.json" \
+            --output "$STAGE/public/anonymous_status_frame.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["STAGE"])/"public/anonymous_status_frame.json").read_text())
+          assert d["baseline_checks"]=={"historical_axis_points":2880,"native_opportunity_points":1296}
+          assert d["primary_gate_unchanged"] and len(d["panels"])==32 and len(d["regional"])==8
+          print("All fixed status-frame and regional slots verified")
+          PY
+      - name: Upload anonymous aggregate only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-native-status-frame-aggregate
+          path: /tmp/island-b-native-status-frame/public/anonymous_status_frame.json
+          if-no-files-found: error
+          retention-days: 90
