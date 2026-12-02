@@ -24,3 +24,17 @@ Independent visitor trait or visitation data are needed to test a mechanism (sho
 ## Execution and custody
 
 Only original island's authorized execution environment. The existing broad parent artifact for run 34232450884 was listed on 2 December (ID 10058653212, expiry 7 December). The original WCVP mapping and range artifacts for runs 32559322028 and 37093097826 were absent from their artifact listings; old full taxonomy-depth artifact also absent. Do not infer raw replay from the committed aggregates. Run the exact parent broad inputs while available; no substitution. Workflow uploads only aggregate result tables and a hash/status receipt, never original species/island rows, evidence text, credentials or cohort keys. Block labels are the pre-existing coarse geography grid, not individual islands. The main submission selector and Article A manuscript are unchanged.
+
+
+## Geography-only support and first execution receipt (2 December)
+
+The committed corrected geography table (blob 04fb3a8e8a1f7fb44b37231cee85b1989a366844; 8,264 island units) was independently read and aggregated by the fixed analysis-regime labels. These are universe counts, not H1 trait carriers.
+
+| Region | Island units | Absolute latitude median | Central 5–95% absolute latitude |
+|---|---:|---:|---:|
+| Northern high latitude | 1,357 | 71.487 | 67.138–80.576 |
+| Southern extratropical | 776 | 48.454 | 27.598–55.284 |
+
+There is no central marginal absolute-latitude overlap in the geographic universe. Extreme latitude ranges intersect only from 66.565 to 68.848 degrees. A fitted carrier-specific common-support gate is still necessary; the geography-only result cannot substitute for it. This is not a valid symmetrical north-versus-south polar comparison.
+
+First execution 46809394252 at 62aa85a: three synthetic/aggregate tests and exact source-archive download succeeded. The fit stopped before reading biological inputs because checkout YAML LF bytes did not match the Windows-worktree SHA256. Independent byte-hash calculations matched the manifest exactly after CRLF reconstruction (checkout f8a19583f1cd34cb8bf484e385691134ecb30539ac4515a749be67e67ceae676; original b20a672f9a23463f21d1be6d713c5550ced69cc303d620f49fb1f54871d1e9a7). Corrected geography CSV bytes independently matched their original SHA256 without modification. Commit 7bb588e reconstructs the exact original config representation in memory, verifies the original hash, and records both checksums in its receipt. No frozen input or threshold changed. Retry run 46809694741 started; results not yet verified. Original WCVP raw inputs remain unavailable.
