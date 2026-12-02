@@ -1,0 +1,95 @@
+name: Island-B nested genus sampling-frame diagnostic
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-nested-genus-frame.yml'
+      - 'scripts/run_island_b_nested_genus_frame.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  protected-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE: /tmp/island-b-nested-frame
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Match historical dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.1.1 python-dateutil==4.0.0 tzdata==2026.6 pytest==9.2.0
+      - name: Exact historical richness implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: zuizui0223/fd
+          ref: a2ac4f1b9be5f302d4824fbb366b8d76afe65528
+          path: work/richness
+          persist-credentials: false
+      - name: Synthetic tests before opening source input
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src:work/richness/src python scripts/run_island_b_nested_genus_frame.py --self-test
+      - name: Verify and retrieve completed prior anonymous aggregate
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/prior" "$STAGE/public"
+          for id in 10058653212 15570832645; do
+            test "$(gh api "repos/zuizui0223/island/actions/artifacts/$id" --jq '.expired')" = false
+          done
+          test "$(gh api repos/zuizui0223/island/actions/artifacts/15570832645 --jq '.workflow_run.id')" = 46810006361
+          gh run download 46810006361 --repo zuizui0223/island --name island-b-same-k-identity-aggregate --dir "$STAGE/prior"
+          echo "d030ef6bfcb3a59cf8ea9965138803a01eb2dd4abe6626a90eb289a3956b0f06  $STAGE/prior/anonymous_identity_bridge.json" | sha256sum -c -
+      - name: Restore original source checkpoint only inside source job
+        run: |
+          set -euo pipefail
+          ARTIFACT_ID=10058653212
+          SOURCE_RUN="$(gh api "repos/zuizui0223/island/actions/artifacts/$ARTIFACT_ID" --jq '.workflow_run.id')"
+          SOURCE_NAME="$(gh api "repos/zuizui0223/island/actions/artifacts/$ARTIFACT_ID" --jq '.name')"
+          test -n "$SOURCE_RUN" && test -n "$SOURCE_NAME"
+          gh run download "$SOURCE_RUN" --repo zuizui0223/island --name "$SOURCE_NAME" --dir "$STAGE/original"
+          LEDGER="$(find "$STAGE/original" -path '*/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz' -type f -print -quit)"
+          if [ -z "$LEDGER" ]; then
+            NESTED="$(find "$STAGE/original" -name '*.zip' -type f -print -quit)"
+            if [ -n "$NESTED" ]; then
+              mkdir -p "$STAGE/unpacked"
+              unzip -q "$NESTED" -d "$STAGE/unpacked"
+              LEDGER="$(find "$STAGE/unpacked" -path '*/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz' -type f -print -quit)"
+            fi
+          fi
+          test -n "$LEDGER" && test -s "$LEDGER"
+          ORIGINAL_ROOT="$(dirname "$(dirname "$(dirname "$(dirname "$(dirname "$LEDGER")")")")")"
+          for p in fixed/canonical/input/chapter1_status_flora.csv.gz fixed/isolation/results/purpose_shortest_island_data.csv fixed/source/result/island_source_assignments.csv.gz fixed/source/source/gift_native_mainland_flora.csv.gz; do
+            test -s "$ORIGINAL_ROOT/$p"
+          done
+          echo "ORIGINAL_ROOT=$ORIGINAL_ROOT" >> "$GITHUB_ENV"
+      - name: Nested five and eight draw-size diagnostic on exact original common cohorts
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src:work/richness/src python scripts/run_island_b_nested_genus_frame.py \
+            --root "$ORIGINAL_ROOT" --previous "$STAGE/prior/anonymous_identity_bridge.json" \
+            --output "$STAGE/public/anonymous_nested_frame.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["STAGE"])/"public/anonymous_nested_frame.json"
+          d=json.loads(p.read_text())
+          assert d["no_confirmatory_promotion"] and d["draw_count"] == 1000
+          assert len(d["panels"])==8 and len(d["nested"])==4
+          print("Aggregate structure and non-promotion gate verified")
+          PY
+      - name: Upload anonymous aggregate only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-nested-genus-frame-aggregate
+          path: /tmp/island-b-nested-frame/public/anonymous_nested_frame.json
+          if-no-files-found: error
+          retention-days: 90
