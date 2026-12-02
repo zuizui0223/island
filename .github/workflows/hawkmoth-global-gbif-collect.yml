@@ -1,0 +1,46 @@
+name: Hawkmoth global GBIF exact island support
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['config/hawkmoth_global_gbif_collection_request.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely
+      - name: Restore exact source request and protected plant parent
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/hawkmoth-global"
+          mkdir -p "$p/source" "$p/original" "$p/output"
+          run="$(python -c 'import json; print(json.load(open("config/hawkmoth_global_gbif_collection_request.json"))["source_run_id"])')"
+          gh run download "$run" --repo zuizui0223/island --name "hawkmoth-global-gbif-source-$run" --dir "$p/source"
+          gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$p/original"
+          FLORA="$(find "$p/original" -path '*/fixed/canonical/input/chapter1_status_flora.csv.gz' -type f -print -quit)"
+          test -s "$FLORA"
+          ROOT="${FLORA%/fixed/canonical/input/chapter1_status_flora.csv.gz}"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv' -o "$p/geography.csv"
+          python scripts/hawkmoth_global_gbif_collect.py --source "$p/source" --flora "$FLORA" --ledger "$ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" --geography "$p/geography.csv" --work "$p/work" --out "$p/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hawkmoth-global-gbif-support-${{ github.run_id }}
+          path: ${{ runner.temp }}/hawkmoth-global/output/receipt.json
+          if-no-files-found: error
+      - name: Remove temporary inputs
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/hawkmoth-global"
