@@ -145,7 +145,7 @@ def main():
         get(META,p.work/"networks.csv",30_000_000)
         m=read_csv((p.work/"networks.csv").read_bytes())
         report.update(metadata_sha256=digest(p.work/"networks.csv"),metadata_rows=len(m),metadata_columns=list(m.columns),metadata_preview=m.head(2).to_dict("records"))
-        fields={"network":pick(m,{"network","networkid","networkname"}),"interaction":pick(m,{"interactiontype"}),"ref":pick(m,{"reference","references","citation","publication","doi"}),"lat":pick(m,{"latitude","lat"}),"lon":pick(m,{"longitude","lon","long"})}
+        fields={"network":pick(m,{"network","networkid","networkname"}),"interaction":pick(m,{"interactiontype"}),"ref":pick(m,{"reference"}),"lat":pick(m,{"latitude","lat"}),"lon":pick(m,{"longitude","lon","long"})}
         m=m[list(fields.values())].rename(columns={v:k for k,v in fields.items()})
         m=m[m.interaction.str.strip().str.casefold().eq("pollination")].copy()
         assert m.network.is_unique and m.network.ne("").all()
