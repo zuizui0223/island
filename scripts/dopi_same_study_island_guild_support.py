@@ -44,6 +44,7 @@ def clean(q):
     q=q.copy()
     for c in COLS:q[c]=q[c].fillna("").str.strip()
     for c in ("latitude","longitude","year","pollination","interactions"):q[c+"_num"]=pd.to_numeric(q[c],errors="coerce")
+    # Preserve literal source missing markers in profile; reject them from matched strata.
     q["study"]=q.publication.str.strip()
     # Publication text is the source grouping; require nonempty. DOI variation
     # within same publication is audited separately rather than silently split.
@@ -71,7 +72,14 @@ def key_counts(d):
 def audit(d,geo,anchors,radius,evidence,year_match):
     # Survey "All" is a reported taxon scope, not a detection guarantee.
     x=d[d.pollinator_survey.str.casefold().eq("all")&d.pollination_num.isin(evidence)].copy()
-    x=x[x.methodology.ne("")&x.habitat.ne("")&x.plant_survey.ne("")]
+    # Source uses literal NA; equal missing fields are not a valid design match.
+    missing={"","na","n/a","nan","none","unknown","not available","not reported"}
+    for col in ("study","methodology","habitat","plant_survey"):
+        x=x[~norm(x[col]).isin(missing)]
+    # Require recognized methodology code, not merely a matching text label.
+    x=x[x.methodology.isin({"DO","PA","PP"})]
+    # Zero/negative documented interaction counts are not positive records.
+    x=x[x.interactions_num.isna()|x.interactions_num.gt(0)]
     if year_match:x=x[x.year_num.notna()&x.year_num.between(1800,2026)&x.year_num.mod(1).eq(0)]
     x=x[x.plant_species.map(binomial)&x.pollinator_species.map(binomial)]
     # Exact same source, collection method, habitat, plant survey scope and
@@ -141,7 +149,18 @@ def main():
     d=pd.read_csv(raw,usecols=COLS,dtype=str,encoding="utf-8-sig",keep_default_na=False,low_memory=False)
     d=clean(d)
     profile={"rows":len(d),"columns":len(h.columns),"distinct_nonempty_record_ids":int(d.loc[d.record.ne(""),"record"].nunique()),"nonempty_record_rows":int(d.record.ne("").sum()),"countries":d.country.value_counts().to_dict(),"pollinator_survey":d.pollinator_survey.value_counts().to_dict(),"plant_survey":d.plant_survey.value_counts().to_dict(),"methodology":d.methodology.value_counts().to_dict(),"pollination":d.pollination.value_counts().to_dict(),"guild_rows":d.guild.value_counts().to_dict(),"order_top":d.pollinator_order.value_counts().head(30).to_dict(),"study_count":int(d.loc[d.study.ne(""),"study"].nunique())}
-    ok=d.latitude_num.between(-90,90)&d.longitude_num.between(-180,180)&~(d.latitude_num.eq(0)&d.longitude_num.eq(0))&d.study.ne("")
+    # Fail closed on a reused record ID: exact duplicate rows collapse;
+    # conflicting uses of the same ID are all removed from the audit.
+    before=len(d)
+    d=d.drop_duplicates(subset=COLS).copy()
+    dup=d.record.ne("")&d.record.duplicated(keep=False)
+    profile["exact_duplicate_rows_removed"]=before-len(d)
+    profile["conflicting_record_id_rows_excluded"]=int(dup.sum())
+    profile["conflicting_record_ids"]=int(d.loc[dup,"record"].nunique())
+    d=d[~dup].copy()
+    profile["explicit_nonpositive_interaction_rows"]=int(d.interactions_num.le(0).sum())
+    profile["missing_method_or_habitat_or_plant_scope_rows"]=int(np.logical_or.reduce([norm(d[c]).isin({"","na","n/a","nan","none","unknown","not available","not reported"}).to_numpy() for c in ("methodology","habitat","plant_survey")]).sum())
+    ok=d.latitude_num.between(-90,90)&d.longitude_num.between(-180,180)&~(d.latitude_num.eq(0)&d.longitude_num.eq(0))&~norm(d.study).isin({"","na","n/a","nan","none","unknown","not available","not reported"})
     d=d[ok].copy()
     sites,siteflow=classify_sites(d,islands,coast)
     d=d.merge(sites,on=["latitude_num","longitude_num"],how="inner",validate="many_to_one")
