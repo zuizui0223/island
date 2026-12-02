@@ -82,57 +82,130 @@ def ogasawara():
             "forest":one(d.columns,{"foreststatus","forest","habitatcondition"}),
             "anole":one(d.columns,{"anole","anolepresence"}),
             "season":one(d.columns,{"season","samplingperiod"}),
-            "plant":one(d.columns,{"plantspecies","plant","plantscientificname"}),
-            "visitor":one(d.columns,{"specificidentity","pollinatorspecies","pollinator","visitor"}),
+            "plant":one(d.columns,{"plantspecies","plant","plantscientificname","plantsp"}),
+            "visitor":one(d.columns,{"specificidentity","pollinatorspecies","pollinator","visitor","pollsp"}),
             "count":one(d.columns,{"nint","ninteractions","numberofinteractions"})
         }
         out["sheets"][sheet]["recognized_columns"]=cols
         if all(cols.values()) and len(set(cols.values()))==len(cols):candidates.append((sheet,d,cols))
     if len(candidates)!=1:return out|{"analysis_status":"explicit_schema_review_required","candidate_sheets":len(candidates)}
-    name,d,c=candidates[0];x=d[list(c.values())].rename(columns={v:k for k,v in c.items()})
+    name,d,c=candidates[0]
+    # These columns and underscore-delimited labels were verified in run 46891477264.
+    expected={"Island","Invasional Context","Season","Forest_Status","Anole","Plant_sp","Clase","Order","Ord_Fam","Poll_sp","N.Int"}
+    if name!="Data interactions" or set(d.columns)!=expected:raise ValueError("reviewed sheet schema changed")
+    c.update(order="Order",group="Ord_Fam",class_label="Clase")
+    x=d[list(c.values())].rename(columns={v:k for k,v in c.items()})
     for k in c:
         if k!="count":x[k]=x[k].fillna("").str.strip()
     x["count"]=pd.to_numeric(x["count"],errors="coerce")
     missing={"","na","n/a","nan","unknown","not reported"}
     ok=x["count"].notna()&x["count"].gt(0)&x["count"].mod(1).eq(0)
-    for k in c:
-        if k!="count":ok &= ~x[k].str.casefold().isin(missing)
+    for k in ("island","site","forest","anole","season","plant","visitor"):
+        ok &= ~x[k].str.casefold().isin(missing)
     z=x[ok].copy()
-    out["screen"]={"positive_complete_rows":len(z),"excluded_rows":int((~ok).sum()),"islands":z.island.value_counts().to_dict(),"anole_labels":z.anole.value_counts().to_dict(),"forest_labels":z.forest.value_counts().to_dict(),"season_labels":z.season.value_counts().to_dict(),"site_context_labels":z.site.value_counts().to_dict(),"plant_labels":int(z.plant.nunique()),"visitor_labels":int(z.visitor.nunique())}
-    # Source labels must explicitly identify presence and absence; no arbitrary 0/1 recode.
+    out["screen"]={"positive_complete_rows":len(z),"excluded_rows":int((~ok).sum()),
+                   "interaction_total":int(z["count"].sum()),"raw_numeric_interaction_total":float(x["count"].sum()),
+                   "repeated_full_rows":int(z.duplicated().sum()),
+                   "islands":z.island.value_counts().to_dict(),"anole_labels":z.anole.value_counts().to_dict(),
+                   "forest_labels":z.forest.value_counts().to_dict(),"season_labels":z.season.value_counts().to_dict(),
+                   "site_context_labels":z.site.value_counts().to_dict(),"plant_labels":int(z.plant.nunique()),
+                   "visitor_labels":int(z.visitor.nunique()),"source_group_labels":z.group.value_counts().to_dict(),
+                   "source_order_labels":z.order.value_counts().to_dict(),"class_labels":z.class_label.value_counts().to_dict()}
+    # Without an event ID, retain repeated rows as supplied; do not assume duplicates.
     mapping={"present":"present","presence":"present","absent":"absent","absence":"absent","yes":"present","no":"absent"}
     z["exposure"]=z.anole.str.casefold().map(mapping)
     if z.exposure.isna().any() or set(z.exposure)!={"present","absent"}:
         return out|{"analysis_status":"explicit_anole_code_review_required"}
-    z["honeybee"]=z.visitor.str.casefold().eq("apis mellifera")
+    z["honeybee"]=z.visitor.str.replace("_"," ",regex=False).str.casefold().eq("apis mellifera")
+    def partition(r):
+        if r.honeybee:return "Apis_mellifera"
+        # Source group labels are documented as Apoidea/Wasps etc.
+        # Apoidea excluding exact honeybee is NOT asserted to be native bees.
+        if r.group.casefold()=="apoidea":return "other_Apoidea"
+        for o in ("Diptera","Lepidoptera","Coleoptera","Orthoptera"):
+            if r.order.casefold()==o.casefold():return o
+        return "other_or_unclassified"
+    z["guild"]=z.apply(partition,axis=1)
+    guilds=["Apis_mellifera","other_Apoidea","Diptera","Lepidoptera","Coleoptera","Orthoptera","other_or_unclassified"]
+    assert z.loc[z.honeybee,"order"].str.casefold().eq("hymenoptera").all()
+    out["context_inventory"]=[]
+    for k,g in z.groupby(["island","site","forest","exposure"],sort=True):
+        out["context_inventory"].append({"island":k[0],"context":k[1],"forest":k[2],"exposure":k[3],
+            "rows":len(g),"interactions":int(g["count"].sum()),"plant_labels":int(g.plant.nunique()),
+            "visitor_labels":int(g.visitor.nunique()),"seasons":sorted(g.season.unique().tolist()),
+            "guild_interactions":{a:int(g.loc[g.guild.eq(a),"count"].sum()) for a in guilds}})
+    def named_plant(s):
+        v=s.replace("_"," ").split()
+        return len(v)==2 and bool(re.fullmatch(r"[A-Z][a-z-]+",v[0])) and bool(re.fullmatch(r"[a-z-]+",v[1])) and v[1] not in {"sp","spp","cf","aff","indet"}
+    def compare(a,p):
+        A=a.groupby("visitor")["count"].sum();P=p.groupby("visitor")["count"].sum()
+        aset=set(A.index);pset=set(P.index);both=aset&pset
+        # Exact labels, not validated species or true loss/gain.
+        ap=A/A.sum();pp=P/P.sum();idx=sorted(aset|pset)
+        s0=np.array([a.loc[a.guild.eq(k),"count"].sum()/A.sum() for k in guilds])
+        s1=np.array([p.loc[p.guild.eq(k),"count"].sum()/P.sum() for k in guilds])
+        return {"absent_interactions":int(A.sum()),"present_interactions":int(P.sum()),
+                "absent_labels":len(A),"present_labels":len(P),"shared_labels":len(both),
+                "absent_only_labels":len(aset-pset),"present_only_labels":len(pset-aset),
+                "partner_jaccard":len(both)/len(aset|pset),
+                "visitor_share_total_variation":float(np.abs(ap.reindex(idx,fill_value=0)-pp.reindex(idx,fill_value=0)).sum()/2),
+                "guild_share_total_variation":float(np.abs(s0-s1).sum()/2),
+                "guild_absent_pct":dict(zip(guilds,(100*s0).tolist())),
+                "guild_present_pct":dict(zip(guilds,(100*s1).tolist())),
+                "guild_difference_pp":dict(zip(guilds,(100*(s1-s0)).tolist()))}
     rec=[]
-    # Same island, forest condition, season, and plant label. Pooled source site
-    # contexts within exposure; do not call repeated labels independent sites.
     for k,g in z.groupby(["island","forest","season","plant"],sort=True):
         if g.exposure.nunique()!=2:continue
         a=g[g.exposure.eq("absent")];p=g[g.exposure.eq("present")]
-        A=set(a.visitor);P=set(p.visitor)
-        row={"island":k[0],"absent_labels":len(A),"present_labels":len(P),"shared_labels":len(A&P),
-             "partner_jaccard":len(A&P)/len(A|P),
-             "absent_honeybee_share":float(a.loc[a.honeybee,"count"].sum()/a["count"].sum()),
-             "present_honeybee_share":float(p.loc[p.honeybee,"count"].sum()/p["count"].sum()),
-             "absent_site_contexts":a.site.nunique(),"present_site_contexts":p.site.nunique()}
-        rec.append(row)
-    r=pd.DataFrame(rec)
-    out["analysis_status"]="descriptive_only";out["paired_plant_season_forest_island_units"]=len(r)
-    out["paired_islands"]=int(r.island.nunique()) if len(r) else 0
-    if len(r):
-        r["honeybee_share_difference_pp"]=100*(r.present_honeybee_share-r.absent_honeybee_share)
-        r["visitor_label_difference"]=r.present_labels-r.absent_labels
-        out["by_island"]=r.groupby("island")[["partner_jaccard","honeybee_share_difference_pp","visitor_label_difference"]].agg(["mean","count"]).to_string()
-        out["equal_unit_means"]={k:float(r[k].mean()) for k in ("partner_jaccard","honeybee_share_difference_pp","visitor_label_difference")}
-        out["equal_island_means"]={k:float(r.groupby("island")[k].mean().mean()) for k in ("partner_jaccard","honeybee_share_difference_pp","visitor_label_difference")}
-    out["warning"]="Positive documented visitor labels and interaction counts only. No comparable effort or stable morphospecies cross-site identity established; site context is not an independent replicate. Honeybee share is a compositional observation, not effective pollination or causal displacement. Four islands in one archipelago, no global isolation test."
+        rec.append({"island":k[0],"forest":k[1],"season":k[2],"plant":k[3],"named_plant":named_plant(k[3]),
+                    "absent_contexts":sorted(a.site.unique().tolist()),"present_contexts":sorted(p.site.unique().tolist()),**compare(a,p)})
+    def aggregate(r):
+        if not r:return {"units":0}
+        t=pd.DataFrame(r)
+        mean=lambda k:float(t[k].mean())
+        gv=pd.DataFrame(t.guild_difference_pp.tolist(),index=t.index)
+        gv0=pd.DataFrame(t.guild_absent_pct.tolist(),index=t.index)
+        gv1=pd.DataFrame(t.guild_present_pct.tolist(),index=t.index)
+        # Equal plant weighting sensitivity: repeated seasons within a plant
+        # are not independent replicates.
+        gvp=gv.assign(plant=t.plant).groupby("plant").mean()
+        return {"units":len(t),"plant_labels":int(t.plant.nunique()),"islands":int(t.island.nunique()),
+                "mean_jaccard":mean("partner_jaccard"),"mean_visitor_share_total_variation":mean("visitor_share_total_variation"),
+                "mean_guild_share_total_variation":mean("guild_share_total_variation"),
+                "mean_absent_labels":mean("absent_labels"),"mean_present_labels":mean("present_labels"),
+                "mean_absent_only_labels":mean("absent_only_labels"),"mean_present_only_labels":mean("present_only_labels"),
+                "mean_absent_guild_pct":gv0.mean().to_dict(),"mean_present_guild_pct":gv1.mean().to_dict(),
+                "mean_guild_difference_pp":gv.mean().to_dict(),"equal_plant_guild_difference_pp":gvp.mean().to_dict(),
+                "honeybee_share_increased_units":int((gv.Apis_mellifera>0).sum()),"honeybee_share_decreased_units":int((gv.Apis_mellifera<0).sum()),
+                "interactions_absent":int(t.absent_interactions.sum()),"interactions_present":int(t.present_interactions.sum())}
+    out["within_island"]={"all":aggregate(rec),"named_plant":aggregate([r for r in rec if r["named_plant"]]),
+                          "min5_each":aggregate([r for r in rec if min(r["absent_interactions"],r["present_interactions"])>=5]),
+                          "by_island":{i:aggregate([r for r in rec if r["island"]==i]) for i in sorted({r["island"] for r in rec})},
+                          "units":rec}
+    # Cross-island matched natural-forest comparisons, presented only as
+    # distinct context-pair descriptions. Exposure is confounded with island.
+    # No pooled cross-island estimate or inference.
+    other=[]
+    for k,g in z.groupby(["forest","season","plant"],sort=True):
+        if k[0].casefold()!="natural":continue
+        for (i,si),a in g[g.exposure.eq("absent")].groupby(["island","site"]):
+            for (j,sj),p in g[g.exposure.eq("present")].groupby(["island","site"]):
+                if i==j:continue
+                other.append({"island":str(i)+"__"+str(j),"absent_context":si,"present_context":sj,
+                              "season":k[1],"plant":k[2],"named_plant":named_plant(k[2]),**compare(a,p)})
+    pairs={}
+    for s in sorted({(r["absent_context"],r["present_context"]) for r in other}):
+        rows=[r for r in other if (r["absent_context"],r["present_context"])==s]
+        pairs["__".join(s)]={"all":aggregate(rows),"min5_each":aggregate([r for r in rows if min(r["absent_interactions"],r["present_interactions"])>=5])}
+    out["cross_island_natural_context_pairs"]=pairs
+    out["analysis_status"]="descriptive_only"
+    out["warning"]="Positive documented visitor labels and interaction counts only. No verified equal effort, species identity of morphospecies across contexts, or independent site-level replication (source contexts pool sites). No causal anole effect, pollination effectiveness, demographic compensation, global isolation test or floral trait link. No inferential p-values. Repeated source rows retained in absence of event ID."
     return out
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     report={}
-    for key,fun in [("brito",get_brito),("ogasawara",ogasawara)]:
+    for key,fun in [("ogasawara",ogasawara)]:
         try:report[key]=fun()
         except Exception as e:report[key]={"status":"source_unavailable_or_schema_failed","reason":str(e)[:500]}
         print("INTAKE_RESULT",key,json.dumps(report[key],ensure_ascii=False,allow_nan=False),flush=True)
