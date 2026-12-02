@@ -31,10 +31,74 @@ def field(cols,name):
 def table(folder,name):
     t=pd.read_csv(folder/f"glonaf_{name}.csv",dtype=str,keep_default_na=False,encoding="utf-8-sig")
     return t
-def pk(t,name="id"):
+def valid_id(series):
+    return series.str.fullmatch(r"\d+") & series.ne("0")
+
+def pk(t,report,name="id"):
     t=t.copy();t[name]=t[name].map(idstr)
-    assert t[name].is_unique and t[name].ne("").all()
-    return t
+    bad=~valid_id(t[name]);dup=t[name].duplicated(keep=False)&~bad
+    keep=t[~(bad|dup)].copy()
+    report.update(rows=len(t),invalid_key_rows=int(bad.sum()),ambiguous_key_rows=int(dup.sum()),
+                  usable_unique_rows=len(keep))
+    assert keep[name].is_unique
+    return keep
+
+def public_join(data,report,folder):
+    # Public integrity audit first, even if the protected catalogue replay
+    # later fails. All dropped key classes are visible, never repaired by guess.
+    audit={};report["key_audit"]=audit
+    ts={}
+    for nm in ("taxon_wcvp","list","reference","region"):
+        audit[nm]={};ts[nm]=pk(data[nm],audit[nm])
+    fl=data["flora2"].copy()
+    fk={"taxon_wcvp_id":"taxon_wcvp","list_id":"list","ref_id":"reference","region_id":"region"}
+    assert set(fk)<=set(fl)
+    assert len(fl)==349271 and len(data["region"])==1343
+    for k in fk:fl[k]=fl[k].map(idstr)
+    report["public_status_vocab"]=dict(fl.status.value_counts(dropna=False).items())
+    report["public_wcvp_status_vocab"]=dict(data["taxon_wcvp"].wcvp_taxon_status.value_counts(dropna=False).items())
+    report["public_wcvp_rank_vocab"]=dict(data["taxon_wcvp"].wcvp_taxon_rank.value_counts(dropna=False).items())
+    report["public_region_island_vocab"]=dict(data["region"].island.value_counts(dropna=False).items())
+    report["public_list_flag_vocab"]={k:dict(data["list"][k].value_counts(dropna=False).items()) for k in
+         ("taxon_group_id","naturalized_explicit_id","casuals_listed","cultivated_listed")}
+    d=pd.read_csv(folder/"glonaf_flora2_datadictionary.csv",dtype=str,keep_default_na=False,encoding="utf-8-sig")
+    dc=field(d.columns,"Column name");dd=field(d.columns,"Description")
+    desc=d.loc[d[dc].str.strip().str.casefold().eq("status"),dd]
+    assert len(desc)==1
+    # Dictionary is public, but record only a digest and vocabulary support,
+    # not long source text. Readme specifies positive status only.
+    txt=desc.iloc[0]
+    report["status_dictionary_sha256"]=hashlib.sha256(txt.encode()).hexdigest()
+    status=fl.status.map(lambda x:canon(x))
+    # Explicit lexical labels, with exact documented spelling variants.
+    # Other codes cannot be interpreted without dictionary evidence.
+    allowed={"naturalized","naturalised","invasive"}
+    # A source dictionary may instead define numeric codes explicitly.
+    for m in re.finditer(r"""['"]?(\d+)['"]?\s*(?:=|:|-)\s*['"]?(naturalized|naturalised|invasive)\b""",txt,re.I):
+        allowed.add(m.group(1))
+    report["positive_status_values_recognized"]=sorted(set(status)&allowed)
+    keep=status.isin(allowed);report["status_rows_excluded"]=int((~keep).sum())
+    for key,nm in fk.items():
+        good=fl[key].isin(ts[nm].id)
+        audit[key]={"rows_unlinked_or_ambiguous":int((~good).sum())}
+        keep &= good
+    fl=fl[keep].copy()
+    ls=ts["list"].copy()
+    for k in ("ref_id","region_id"):ls[k]=ls[k].map(idstr)
+    ts["list"]=ls
+    x=fl.merge(ls[["id","region_id","ref_id"]].rename(columns={"id":"list_id","region_id":"list_region","ref_id":"list_ref"}),on="list_id",validate="many_to_one")
+    good=x.region_id.eq(x.list_region)&x.ref_id.eq(x.list_ref)
+    audit["list_link_consistency"]={"linked_rows":len(x),"inconsistent_region_or_reference_rows":int((~good).sum()),
+                                    "consistent_rows":int(good.sum())}
+    fl=x.loc[good,fl.columns].copy()
+    report["public_integrity_retained_rows"]=len(fl)
+    return fl,ts
+
+def selftest_public():
+    q=pd.DataFrame({"id":["1","2","2","bad"],"v":[1,2,3,4]})
+    a={};z=pk(q,a)
+    assert z.id.tolist()==["1"] and a["ambiguous_key_rows"]==2 and a["invalid_key_rows"]==1
+
 def verify_files(folder):
     out={}
     for n,md5 in FILES.items():
@@ -83,8 +147,18 @@ def map_regions(folder,reg,geo,q):
     rc=field(reg.columns,"OBJIDsic");gc=field(raw.columns,"OBJIDsic")
     rr=reg[["id",rc]].copy();rr[rc]=rr[rc].map(idstr)
     rr=rr[rr[rc].ne("")&rr[rc].ne("NA")]
-    assert rr[rc].is_unique
+    # Exclude ambiguous shared geometry keys rather than assign to one unit.
+    dup=rr[rc].duplicated(keep=False);ambiguous=int(dup.sum())
+    rr=rr[~dup].copy()
+    # Provider's explicit island flag is required for the island-source diagnostic.
+    island_ids=set(reg.loc[reg.island.map(canon).isin(["1","true","yes","island"]),"id"])
+    rr=rr[rr.id.isin(island_ids)]
     raw["link"]=raw[gc].map(idstr)
+    matched_shape_rows=int(raw.link.isin(rr[rc]).sum())
+    shape_receipt={"raw_shape_rows":len(raw),"raw_shape_columns":list(raw.columns),
+                   "ambiguous_region_geometry_key_rows":ambiguous,
+                   "explicit_island_region_rows_with_unique_geometry_key":len(rr),
+                   "shape_rows_linked_to_unique_island_region":matched_shape_rows}
     raw=raw[["link","geometry"]].merge(rr,left_on="link",right_on=rc,how="inner",validate="many_to_one")
     raw=raw.rename(columns={"id":"entity_ID"})[["entity_ID","geometry"]]
     raw=raw.dissolve(by="entity_ID",as_index=False)
@@ -101,7 +175,7 @@ def map_regions(folder,reg,geo,q):
     if matches.empty:raise ValueError("no geometry matches")
     a=matches[matches.spatial_match_status.eq("accepted")&matches.island_id.isin(q.key)].copy()
     a["strong"]=a.bidirectional_overlap.ge(.90)&a.iou.ge(.80)
-    return a,dict(shape_count=len(raw),plausible_regions=len(ix),all_match_status_counts={str(k):int(v) for k,v in matches.spatial_match_status.value_counts().items()},
+    return a,dict(**shape_receipt,shape_count=len(raw),plausible_regions=len(ix),all_match_status_counts={str(k):int(v) for k,v in matches.spatial_match_status.value_counts().items()},
         priority_accepted_regions=len(a),priority_islands=a.island_id.nunique(),strong_priority_regions=int(a.strong.sum()),strong_priority_islands=a.loc[a.strong,"island_id"].nunique())
 
 def candidate_summary(q,base,cat,glo):
@@ -127,27 +201,30 @@ def main(root,folder,poly,pdf,out):
         schema[nm]=dict(rows=len(t),columns=list(t.columns))
     result=dict(status="GloNAF_2_02_priority_review_only",source_record="10.5281/zenodo.17105725",
         source_files=receipts,public_schema=schema,new_origin_labels_promoted=0,new_traits_promoted=0,no_new_effect_fit=True)
+    stage="public_integrity"
     try:
+        selftest_public()
+        fl,ts=public_join(data,result,folder)
+        tx,ls,rf,reg=(ts[k] for k in ("taxon_wcvp","list","reference","region"))
+        stage="priority_replay"
         q,u,f,priority=priorities(root)
+        result["priority"]=priority
+        stage="original_geometry"
         geo=gpd.read_file(poly).to_crs(4326);assert len(geo)==8265 and geo.island_id.is_unique and set(f.island_id)<=set(geo.island_id)
+        stage="catalogue_replay"
         cat,entries,catmap=catalogue(q,u,f,geo,pdf)
+        result.update(catalogue_candidate_replay=len(cat),catalogue_quota_replay=35)
+        stage="current_native_support_replay"
         d,_=load(root);base=d[(d.region=="tropical")&(d.g>=15)&(d.donor>=15)&((50*d.t+99)//100<=d.r)]
         assert len(base)==17
-        fl=data["flora2"];tx=pk(data["taxon_wcvp"]);ls=pk(data["list"]);rf=pk(data["reference"]);reg=pk(data["region"])
-        required=("taxon_wcvp_id","list_id","ref_id","region_id")
-        assert set(required)<=set(fl)
-        for k in required:fl[k]=fl[k].map(idstr)
-        for k in ("ref_id","region_id"):ls[k]=ls[k].map(idstr)
-        assert set(fl.list_id)<=set(ls.id) and set(fl.ref_id)<=set(rf.id) and set(fl.region_id)<=set(reg.id)
-        assert set(fl.taxon_wcvp_id)<=set(tx.id)
-        # Published flora2 specifically excludes other establishment states.
-        assert len(fl)==349271 and len(reg)==1343
-        result["public_flora_status_fields"]={k:{str(v):int(n) for v,n in fl[k].value_counts().items()} for k in fl.columns
-              if re.search(r"status|natural|establish|invas",k,re.I) and fl[k].nunique()<=20}
+        stage="reference_provenance"
         refs=bibliography(rf)
+        result['reference_class_counts']=dict(Counter(refs.values()))
+        stage='region_geometry_link'
         maps,gm=map_regions(folder,reg,geo,q)
         result.update(priority=priority,geometry=gm,catalogue_candidate_replay=len(cat),catalogue_quota_replay=35,
                       reference_class_counts=dict(Counter(refs.values())))
+        stage="local_verified_joins"
         mp=maps[["entity_ID","island_id","strong"]].rename(columns={"entity_ID":"region_id"})
         mp["region_id"]=mp.region_id.map(idstr)
         assert mp.region_id.is_unique
@@ -160,17 +237,22 @@ def main(root,folder,poly,pdf,out):
         x=x.merge(tx[fields].rename(columns={"id":"taxon_wcvp_id"}),on="taxon_wcvp_id",validate="many_to_one")
         result["public_wcvp_status_vocab"]={str(k):int(v) for k,v in tx.wcvp_taxon_status.value_counts().items()}
         result["public_wcvp_rank_vocab"]={str(k):int(v) for k,v in tx.wcvp_taxon_rank.value_counts().items()} if tx.wcvp_taxon_rank.nunique()<30 else {}
+        stage="species_rank_and_name_filter"
+        result["geometry_matched_source_rows_before_taxon_filter"]=len(x)
         good=x.wcvp_taxon_status.str.casefold().eq("accepted")&x.wcvp_taxon_rank.str.casefold().eq("species")&x.accepted_plant_name_id.ne("")&x.accepted_plant_name_id.ne("NA")&x.taxa_accepted.str.fullmatch(r"[A-Z][a-z]+ [a-z][a-z-]+")
+        result["excluded_source_rows_taxon_filter"]=int((~good).sum())
         x=x[good].copy()
         x["accepted_species"]=x.taxa_accepted
         x["exact_source_name"]=x.taxon_corrected.map(norm).eq(x.taxa_accepted.map(norm))|x.taxon_corrected.map(norm).eq(x.taxa_and_authors_accepted.map(norm))
         x["strict_list"]=x.naturalized_explicit_id.eq("1")&x.casuals_listed.eq("0")&x.cultivated_listed.eq("0")&x.taxon_group_id.isin(["1","2","3"])
         x["reference_class"]=x.ref_id.map(refs)
         keys=["island_id","accepted_species"]
+        stage="priority_candidates"
         y=x.merge(u[keys],on=keys,how="inner",validate="many_to_one")
         result["matched_priority_source_rows"]=int(len(y))
         result["matched_priority_reference_classes"]={str(k):int(v) for k,v in y.reference_class.value_counts().items()}
         result["matched_priority_exact_source_name_rows"]=int(y.exact_source_name.sum())
+        stage="candidate_quota_union"
         panels={}
         for label,subset in [("broad_geometry",y),("strong_geometry",y[y.strong]),("strict_list",y[y.strict_list]),("strong_strict_list",y[y.strong&y.strict_list]),("strong_strict_exact_source_name",y[y.strong&y.strict_list&y.exact_source_name])]:
             for prov in ("all_references","other_citation_only"):
@@ -178,6 +260,7 @@ def main(root,folder,poly,pdf,out):
                 gl=set(zip(yy.island_id,yy.accepted_species))
                 panels[label+"__"+prov]=candidate_summary(q,base,cat,gl)
         result["panels"]=panels
+        stage="known_label_reconciliation"
         known=f[f.origin_status.ne("unresolved")&f.island_id.isin(q.key)].merge(x[keys+["reference_class"]].drop_duplicates(),on=keys,how="inner")
         known=known.drop_duplicates(keys)
         result["known_priority_labels_agree"]=int(known.origin_status.eq("introduced").sum())
@@ -194,9 +277,14 @@ def main(root,folder,poly,pdf,out):
         gx=set(zip(x.island_id,x.accepted_species))
         result["catalogue_disagreements_on_priority_islands"]=len(disagreements)
         result["catalogue_disagreement_pairs_with_glonaf_introduced_evidence"]=sum((i,s) in gx for i,s,_,_ in disagreements)
+        result["completed_all_stages"]=True
     except Exception as exc:
+        import traceback
         result["status"]="schema_or_join_blocked_no_candidate_promotion"
+        result["failed_stage"]=stage
         result["error_type"]=type(exc).__name__
+        result["error_line"]=traceback.extract_tb(exc.__traceback__)[-1].lineno
+        # Do not export exception messages, which could contain private data.
     result["limitations"]="GloNAF positive naturalized/invasive list evidence only. Scope and established status not literal island certification, shared source citations not independence. No private joins or original label changes."
     txt=json.dumps(result,indent=2,sort_keys=True,allow_nan=False)
     # Public schema strings may mention source field identifiers, but
