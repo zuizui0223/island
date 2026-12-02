@@ -1,0 +1,33 @@
+name: Island-B public source layout diagnosis
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-public-source-diagnosis.yml'
+      - 'scripts/run_island_b_public_source_diagnosis.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-source-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install public HTML and browser tools
+        run: |
+          pip install requests beautifulsoup4 playwright
+          python -m playwright install --with-deps chromium
+      - name: Inspect actual public source layout without protected inputs
+        run: python scripts/run_island_b_public_source_diagnosis.py --output /tmp/island-b-public-source-diagnosis/receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-public-source-diagnosis
+          path: /tmp/island-b-public-source-diagnosis/receipt.json
+          if-no-files-found: error
+          retention-days: 90
