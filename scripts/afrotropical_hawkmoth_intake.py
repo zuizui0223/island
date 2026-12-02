@@ -1,6 +1,7 @@
 """Bounded public-source intake for an eventual own-flora bridge; not a retention test."""
 import csv
 import hashlib
+from html.parser import HTMLParser
 import io
 import json
 import re
@@ -106,8 +107,27 @@ def dryad():
     download=f.get("_links",{}).get("stash:download",{}).get("href")
     if not download:
         raise ValueError("file download link unavailable")
-    raw=get(urljoin(DRYAD,download),1_000_000)
+    try:
+        raw=get(urljoin(DRYAD,download),1_000_000)
+        route='api'
+    except requests.HTTPError as exc:
+        if exc.response.status_code not in {401,403}: raise
+        page=get(DRYAD+'/dataset/'+quote(DOI,safe=':'),3_000_000)
+        class Links(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.hrefs=[]
+            def handle_starttag(self,tag,attrs):
+                if tag=='a': self.hrefs.extend(v for k,v in attrs if k=='href' and v)
+        parser=Links(); parser.feed(page.decode('utf-8',errors='replace'))
+        file_id=download.rstrip('/').split('/')[-2]
+        exact={urljoin(DRYAD,h) for h in parser.hrefs if h.rstrip('/').endswith('/file_stream/'+file_id)}
+        exact={u for u in exact if u.startswith(DRYAD+'/stash/downloads/') or u.startswith(DRYAD+'/downloads/')}
+        if len(exact)!=1:
+            return {},{'status':'public_download_link_not_confirmed','file_id':file_id,'file':TARGET,'version_id':version.get('id')}
+        raw=get(exact.pop(),1_000_000)
+        route='publisher_public_file_link'
     traits, report=length_rows(raw)
+    report['download_route']=route
     report.update({"doi":DOI,"dataset_title":meta.get("title"),"version_id":version.get("id"),
                    "version_number":version.get("versionNumber"),"published":version.get("publicationDate"),
                    "file":TARGET,"sha256":sha(raw),"bytes":len(raw)})
@@ -152,6 +172,8 @@ def country(row):
 
 def afro():
     raw=get(AFRO)
+    if sha(raw)!='93fd95b319b5bfb9270654739ec99d8f3ae98e925712a7d292b9b67e00bb046f':
+        return {},{'status':'archive_changed_review_required','sha256':sha(raw),'bytes':len(raw)}
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         if z.testzip() is not None:
             raise ValueError("archive CRC failure")
@@ -164,18 +186,40 @@ def afro():
             raise ValueError("expected one DwCA core")
         cols,rows=archive_rows(z,core[0])
         report["tables"].append({"type":core[0].attrib.get("rowType"),"columns":cols})
-        required={"family","taxonRank","scientificName","taxonomicStatus"}
+        required={"taxonID","parentNameUsageID","taxonRank","scientificName","taxonomicStatus"}
         if not required.issubset(cols):
             report["status"]="taxon_schema_review_required"
             return {},report
+        by_id={}
+        keyed=[]
         for key,row in rows:
-            if row["family"].casefold()=="sphingidae" and row["taxonRank"].casefold()=="species" and row["taxonomicStatus"].casefold()=="accepted":
-                name=binomial(row["scientificName"])
-                if name: accepted[key]=name
+            tid=row["taxonID"].strip()
+            if tid in by_id: raise ValueError("non-unique taxonID")
+            by_id[tid]=row
+            keyed.append((key,row))
+        def is_sphingid(row):
+            seen=set()
+            while row:
+                tid=row["taxonID"].strip()
+                if tid in seen: return False
+                seen.add(tid)
+                if row["taxonRank"].strip().casefold()=="family":
+                    return row["scientificName"].split()[0].casefold()=="sphingidae"
+                row=by_id.get(row["parentNameUsageID"].strip())
+            return False
+        statuses=Counter()
+        for key,row in keyed:
+            if row["taxonRank"].strip().casefold()=="species" and is_sphingid(row):
+                statuses[row["taxonomicStatus"].strip().casefold()]+=1
+                if row["taxonomicStatus"].strip().casefold()=="accepted":
+                    name=binomial(row["scientificName"])
+                    if name: accepted[key]=name
+        report["sphingid_taxonomic_status_counts"]=dict(statuses)
         report["accepted_sphingid_species"]=len(set(accepted.values()))
         incidence=defaultdict(set)
         statuses=Counter()
         distributions=0
+        unspecified_incidence=defaultdict(set)
         for n in nodes:
             if local(n.tag)!="extension": continue
             cols,rows=archive_rows(z,n)
@@ -186,11 +230,14 @@ def afro():
             for key,row in rows:
                 if key not in accepted: continue
                 statuses[(row.get("occurrenceStatus","").strip().lower() or "unspecified",row.get("establishmentMeans","").strip().lower() or "unspecified")]+=1
-                if row.get("occurrenceStatus","").strip().lower()!="present":
-                    continue
                 c=country(row)
-                if c: incidence[c].add(accepted[key])
+                if not c: continue
+                status=row.get("occurrenceStatus","").strip().lower()
+                if status=="present": incidence[c].add(accepted[key])
+                elif not status: unspecified_incidence[c].add(accepted[key])
         report["distribution_tables"]=distributions
+        report["country_unspecified_status_species_counts"]={c:len(v) for c,v in sorted(unspecified_incidence.items())}
+        report["country_explicit_present_species_counts"]={c:len(v) for c,v in sorted(incidence.items())}
         report["status_counts"]=[{"occurrence":a,"establishment":b,"rows":n} for (a,b),n in sorted(statuses.items())]
         report["status"]="parsed_positive_country_records" if incidence else "distribution_support_unavailable"
         return incidence,report
