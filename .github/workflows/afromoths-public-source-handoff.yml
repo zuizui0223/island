@@ -1,0 +1,26 @@
+name: Public Afromoths exact source handoff
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/afromoths-public-source-handoff.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve the previously verified public CC BY 4.0 archive
+        run: |
+          mkdir -p public_source
+          curl --fail --silent --show-error --location --max-time 120 'https://ipt.biodiversity.be/archive.do?r=afromoths' -o public_source/afromoths.zip
+          echo '93fd95b319b5bfb9270654739ec99d8f3ae98e925712a7d292b9b67e00bb046f  public_source/afromoths.zip' | sha256sum -c
+          python -m zipfile -t public_source/afromoths.zip
+          printf '%s\n' 'De Prins J, De Prins W, Heughebaert A (2024). Afromoths, online database of Afrotropical moth species. Version 1.23. Belgian Biodiversity Platform. https://doi.org/10.15468/s1kwuw. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Exact unmodified public archive. No own-flora records or uploaded user data.' > public_source/SOURCE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: afromoths-verified-public-source-${{ github.run_id }}
+          path: public_source/
+          if-no-files-found: error
+          retention-days: 7
