@@ -99,48 +99,91 @@ HEAD=re.compile(r"^([A-Z][a-z-]+ [a-z][a-z-]+)(?:\s|$)")
 FIELD=re.compile(r"^(?:Distribution|References?|Common Names?|Note|Notes|Type|Types)\s*:",re.I)
 RANK=re.compile(r"\b(?:subsp\.|ssp\.|var\.|forma|f\.)\s+[a-z]",re.I)
 PUBLIC_TEST={"Hypericum nitidum":("Cuba","native"),"Hypericum perforatum":("Cuba","introduced"),"Barleria repens":("St. Thomas","introduced")}
+def boundary(row):
+    # All leading accepted-name-style text is a barrier, even if the
+    # heading subsequently fails the exact species/rank eligibility test.
+    _,_,txt,lead=row
+    return bool(lead) or bool(HEAD.match(txt) and "=" in txt) or bool(re.match(r"^(?:Genera\.|Taxa\.|Excluded taxa\b)",txt,re.I))
+
+def references(block):
+    return [k for k,t in enumerate(block) if re.match(r"^References?:",t)]
+
+def distribution_fields(block):
+    return [k for k,t in enumerate(block) if t.startswith("Distribution:")]
+
+def extend_reference_only(block, following_column):
+    # The previous segment already contains exactly one Distribution field.
+    # Only an immediately following reference line may close it. Do not
+    # borrow a record's distribution, or skip an intervening taxon boundary.
+    if len(distribution_fields(block))!=1 or references(block):
+        return block,False
+    prefix=[]
+    for row in following_column:
+        if boundary(row):break
+        prefix.append(row[2])
+    if not prefix or not re.match(r"^References?:\s*\d",prefix[0]):
+        return block,False
+    if distribution_fields(prefix) or len(references(prefix))!=1:
+        return block,False
+    # Reference can have continuation lines; the source field start alone
+    # suffices for a review lead. Never treat them as distribution text.
+    return block+prefix,True
+
+def boundary_test():
+    row=lambda txt,lead="":(0.,0.,txt,lead)
+    start=["Genus species","Distribution: Exotic in Cuba."]
+    x,ok=extend_reference_only(start,[row("References: 3, 7."),row("Other species","Other species"),row("Distribution: Native to Cuba.")])
+    assert ok and len(references(x))==1 and len(distribution_fields(x))==1
+    assert not extend_reference_only(start,[row("Other species var. a","Other species"),row("References: 8.")])[1]
+    assert not extend_reference_only(start,[row("Other species = Synonym species"),row("References: 8.")])[1]
+    assert not extend_reference_only(start,[row("References: 3."),row("Distribution: Native to Cuba.")])[1]
+    assert not extend_reference_only(["Genus species"],[row("References: 3.")])[1]
+
 def read_pdf(pdf):
+    boundary_test()
     doc=fitz.open(pdf)
     assert len(doc)==1221 and sha(pdf)=="14f844558530245bcfe67a3b1bde2bbc3f75820b1b60ccc0ee4d7e62d5ce042e"
     front=" ".join(doc[i].get_text() for i in range(min(10,len(doc))))
     if "Catalogue of Seed Plants of the West Indies" not in front or "Acevedo" not in front:
         raise ValueError("wrong_document")
     counts=Counter();res=defaultdict(set);examples={};pages_by_record={}
-    # Printed page 1 occurs after the front matter; locate using the running
-    # printed page number or first catalogue entries. Use Distribution only
-    # and exclude the appendix, which has checklist names but no Distribution.
-    for pn,page in enumerate(doc):
-        if pn<20 or pn>=1000:continue
-        for col in lines_on_page(page):
-            heads=[]
-            for i,(_,_,txt,bold) in enumerate(col):
-                m=HEAD.match(bold)
-                if m and "=" not in txt and not RANK.search(txt) and not re.search(r"\b(?:sensu|non|auct\.)\b",txt,re.I):
-                    # Bold prefix must start with a full binomial.
-                    heads.append((i,m[1]))
-            for j,(i,name) in enumerate(heads):
-                end=heads[j+1][0] if j+1<len(heads) else len(col)
-                block=[x[2] for x in col[i:end]]
-                dist=[k for k,t in enumerate(block) if t.startswith("Distribution:")]
-                refs=[k for k,t in enumerate(block) if re.match(r"^References?:",t)]
-                counts["accepted_heading_candidates"]+=1
-                if len(dist)!=1 or len(refs)!=1 or refs[0]<=dist[0]:continue
-                k=dist[0];stop=next((a for a in range(k+1,len(block)) if FIELD.match(block[a])),len(block))
-                if stop>refs[0]:continue
-                distribution=norm(" ".join(block[k:stop]).removeprefix("Distribution:"))
-                if not distribution or len(distribution)>2500:continue
-                # The accepted heading and explicit distribution are both required;
-                # final human review will inspect the source page and taxonomy.
-                counts["same_column_distribution_and_reference"]+=1
-                st=set(status_clauses(distribution))
-                for a in st:res[name].add(a)
-                if st:counts["explicit_named_island_treatments"]+=1
-                if name in PUBLIC_TEST:
-                    examples[name]=list(sorted(st))
-                    pages_by_record[name]=pn+1
+    # Printed catalogue pp.1–947 are physical pages 29–975 inclusive.
+    columns=[]
+    for pn in range(28,975):
+        for ci,col in enumerate(lines_on_page(doc[pn])):
+            columns.append((pn,ci,col))
+    for ci,(pn,_,col) in enumerate(columns):
+        stops=[i for i,row in enumerate(col) if boundary(row)]
+        for j,i in enumerate(stops):
+            _,_,txt,bold=col[i]
+            m=HEAD.match(bold)
+            if not m or "=" in txt or RANK.search(txt) or re.search(r"\b(?:sensu|non|auct\.)\b",txt,re.I):continue
+            name=m[1]
+            end=stops[j+1] if j+1<len(stops) else len(col)
+            block=[x[2] for x in col[i:end]]
+            counts["accepted_heading_candidates"]+=1
+            extended=False
+            if end==len(col) and ci+1<len(columns):
+                block,extended=extend_reference_only(block,columns[ci+1][2])
+            dist=distribution_fields(block);refs=references(block)
+            if len(dist)!=1 or len(refs)!=1 or refs[0]<=dist[0]:continue
+            k=dist[0];stop=next((a for a in range(k+1,len(block)) if FIELD.match(block[a])),len(block))
+            if stop>refs[0]:continue
+            distribution=norm(" ".join(block[k:stop]).removeprefix("Distribution:"))
+            if not distribution or len(distribution)>2500:continue
+            counts["distribution_and_reference_treatments"]+=1
+            counts["immediate_boundary_reference_continuations" if extended else "same_column_distribution_and_reference"]+=1
+            st=set(status_clauses(distribution))
+            for a in st:res[name].add(a)
+            if st:counts["explicit_named_island_treatments"]+=1
+            if name in PUBLIC_TEST:
+                examples[name]=list(sorted(st))
+                pages_by_record[name]=pn+1
     ok={k:tuple(v) in res.get(k,set()) for k,v in PUBLIC_TEST.items()}
     return res,dict(page_count=len(doc),layout_counts=dict(counts),public_example_checks=ok,
-                    public_example_pdf_pages=pages_by_record,source_sha256=sha(pdf),source_bytes=pdf.stat().st_size)
+                    public_example_pdf_pages=pages_by_record,source_sha256=sha(pdf),source_bytes=pdf.stat().st_size,
+                    exact_printed_catalogue_pages=[1,947],physical_page_range=[29,975],
+                    boundary_fixture_tests_passed=True)
 
 def run(root,pdf,polygons,out):
     test()
