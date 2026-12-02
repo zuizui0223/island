@@ -19,7 +19,7 @@ from run_island_b_same_k_identity import (
 SEEDS = (20261203, 20261204)
 DRAWS = 1000
 METRICS = ("rare", "common", "raw_gap", "adjusted_gap")
-SCOPES = ("all_recorded", "regional_WCVP_compatible")
+SCOPES = ("all_recorded", "source_native", "regional_WCVP_compatible")
 
 
 def expected_coverage(q, n):
@@ -113,14 +113,20 @@ def run(root, status, tdwg, output):
     if gate["n_original_eligible_islands"]!=928:
         raise ValueError("historical cohort drift")
     triple = _complete_direct(ledger)
-    ranges = pd.read_csv(status,dtype=str,usecols=["accepted_species","native_l3_codes"]).drop_duplicates()
-    mapping = pd.read_csv(tdwg,dtype=str,usecols=["island_id","tdwg_l3_code","tdwg_match_status"])
-    if len(mapping)!=8265 or ranges.accepted_species.nunique()!=55137:
-        raise ValueError("WCVP source drift")
     original = original.loc[original.accepted_species.isin(triple.index)]
-    classified = regional_native_candidates(original,mapping,ranges)
-    support = classified.groupby("island_id")[["strict_source_native","regional_native_compatible"]].sum()
-    if len(support)!=928 or int((support.strict_source_native>=30).sum())!=87 or int((support.regional_native_compatible>=30).sum())!=357:
+    wcvp_available = status is not None and tdwg is not None
+    if wcvp_available:
+        ranges = pd.read_csv(status,dtype=str,usecols=["accepted_species","native_l3_codes"]).drop_duplicates()
+        mapping = pd.read_csv(tdwg,dtype=str,usecols=["island_id","tdwg_l3_code","tdwg_match_status"])
+        if len(mapping)!=8265 or ranges.accepted_species.nunique()!=55137:
+            raise ValueError("WCVP source drift")
+        classified = regional_native_candidates(original,mapping,ranges)
+    else:
+        classified = original.assign(strict_source_native=original.origin_status.eq("native"))
+    support = classified.groupby("island_id").strict_source_native.sum()
+    if len(support)!=928 or int((support>=30).sum())!=87:
+        raise ValueError("historical native support drift")
+    if wcvp_available and int((classified.groupby("island_id").regional_native_compatible.sum()>=30).sum())!=357:
         raise ValueError("historical WCVP support drift")
     geo = pd.read_csv(root/"fixed/isolation/results/purpose_shortest_island_data.csv",
                       usecols=["island_id","analysis_regime","spatial_block"]).drop_duplicates()
@@ -150,8 +156,11 @@ def run(root, status, tdwg, output):
         if len(donor)<30:
             continue
         right = _by_genus(donor)
-        for scope,names in (("all_recorded",all_names),
-                            ("regional_WCVP_compatible",set(g.loc[g.regional_native_compatible,"accepted_species"]))):
+        tiers=[("all_recorded",all_names),
+               ("source_native",set(g.loc[g.strict_source_native,"accepted_species"]))]
+        if wcvp_available:
+            tiers.append(("regional_WCVP_compatible",set(g.loc[g.regional_native_compatible,"accepted_species"])))
+        for scope,names in tiers:
             if len(names)<30:
                 continue
             left = _by_genus(names)
@@ -190,6 +199,10 @@ def run(root, status, tdwg, output):
     panels=[]
     for region in REGIONS:
         for scope in SCOPES:
+            if scope=="regional_WCVP_compatible" and not wcvp_available:
+                panels.append(dict(region=region,scope=scope,estimable=False,
+                                   reason="original_WCVP_snapshot_unavailable"))
+                continue
             q=data.loc[(data.region==region)&(data.scope==scope)]
             n5=q.loc[q.n==5].copy()
             n8=q.loc[q.n==8].copy()
@@ -208,7 +221,8 @@ def run(root, status, tdwg, output):
                 panel[label]=summarize(t,cols,(region,scope,label))
             panels.append(panel)
     result=dict(status="post_primary_diagnostic_not_rescue",original_eligible=928,reference_species=2234,
-                wcvp_candidate_eligible=357,original_literal_native_eligible=87,
+                wcvp_candidate_eligible=357 if wcvp_available else None,
+                wcvp_snapshot_available=wcvp_available,original_literal_native_eligible=87,
                 primary_gate_unchanged=True,raw_expected_coverage_exact=True,
                 adjusted_reference_draws=399,adjusted_mc_draws_per_seed=DRAWS,seeds=list(SEEDS),
                 no_causal_or_native_generalization=True,alternative_donors_not_run=True,panels=panels)

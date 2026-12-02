@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api repos/zuizui0223/island/actions/runs/46810006361 --jq '.conclusion')" = success
-          for id in 10058653212 9472549694 15570832645; do
+          for id in 10058653212 15570832645; do
             test "$(gh api "repos/zuizui0223/island/actions/artifacts/$id" --jq '.expired')" = false
           done
       - name: Restore original source checkpoint only inside source job
@@ -75,21 +75,29 @@ jobs:
           mkdir -p "$STAGE/wcvp" "$STAGE/public"
           echo "9ddac1cedf2bf6235f3b426f37688550391ee8d96586e8d6a095ea3150bbe745  $ORIGINAL_ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" | sha256sum --check --strict
           echo "6b5006322d15dd87aa3aad3b4dd050d4c6420485521be314ae511f39e05b859a  $ORIGINAL_ROOT/fixed/canonical/input/chapter1_status_flora.csv.gz" | sha256sum --check --strict
-          test "$(gh api repos/zuizui0223/island/actions/artifacts/9472549694 --jq '.workflow_run.id')" = 32559322028
-          name="$(gh api repos/zuizui0223/island/actions/artifacts/9472549694 --jq '.name')"
-          gh run download 32559322028 --repo zuizui0223/island --name "$name" --dir "$STAGE/wcvp"
-          STATUS="$(find "$STAGE/wcvp" -name resolved_floristic_status_ledger.csv.gz -type f -print -quit)"
-          TDWG="$(find "$STAGE/wcvp" -name island_tdwg_l3_mapping.csv -type f -print -quit)"
-          test -s "$STATUS" && test -s "$TDWG"
-          echo "10e7c56f1cc98c1fabc43c24cb8c456476f2ae057dacaa61aae9e635e2420ab0  $STATUS" | sha256sum --check --strict
-          echo "e28351c297ab1ca7416b50b55a99fafd2c5d4ab6c8b984761fe987e0a57953b3  $TDWG" | sha256sum --check --strict
-          echo "WCVP_STATUS=$STATUS" >> "$GITHUB_ENV"
-          echo "ORIGINAL_TDWG=$TDWG" >> "$GITHUB_ENV"
+          # The August artifact may have expired. Never substitute a newer status ledger.
+          if gh api repos/zuizui0223/island/actions/artifacts/9472549694 --jq '.expired' > "$STAGE/wcvp-state" 2>/dev/null && grep -qx false "$STAGE/wcvp-state"; then
+            test "$(gh api repos/zuizui0223/island/actions/artifacts/9472549694 --jq '.workflow_run.id')" = 32559322028
+            name="$(gh api repos/zuizui0223/island/actions/artifacts/9472549694 --jq '.name')"
+            gh run download 32559322028 --repo zuizui0223/island --name "$name" --dir "$STAGE/wcvp"
+          fi
+          STATUS="$(find "$STAGE/wcvp" "$ORIGINAL_ROOT" -name resolved_floristic_status_ledger.csv.gz -type f -print -quit)"
+          TDWG="$(find "$STAGE/wcvp" "$ORIGINAL_ROOT" -name island_tdwg_l3_mapping.csv -type f -print -quit)"
+          if [ -n "$STATUS" ] && [ -n "$TDWG" ] && echo "10e7c56f1cc98c1fabc43c24cb8c456476f2ae057dacaa61aae9e635e2420ab0  $STATUS" | sha256sum --check --status && echo "e28351c297ab1ca7416b50b55a99fafd2c5d4ab6c8b984761fe987e0a57953b3  $TDWG" | sha256sum --check --status; then
+            echo "WCVP_STATUS=$STATUS" >> "$GITHUB_ENV"
+            echo "ORIGINAL_TDWG=$TDWG" >> "$GITHUB_ENV"
+          else
+            echo "Frozen WCVP snapshot unavailable; report WCVP nonestimable; continue broad and literal-native diagnostic"
+          fi
       - name: Compute exact raw components and common-cohort sample-size diagnostic
         run: |
           set -euo pipefail
+          extra=()
+          if [ -n "${WCVP_STATUS:-}" ] && [ -n "${ORIGINAL_TDWG:-}" ]; then
+            extra=(--status "$WCVP_STATUS" --tdwg "$ORIGINAL_TDWG")
+          fi
           PYTHONPATH=src:work/fd/src python scripts/run_island_b_rare_common_diagnostic.py \
-            --root "$ORIGINAL_ROOT" --status "$WCVP_STATUS" --tdwg "$ORIGINAL_TDWG" \
+            --root "$ORIGINAL_ROOT" "${extra[@]}" \
             --output "$STAGE/public/anonymous_rare_common_diagnostic.json"
           python - <<'PY'
           import json,os
@@ -97,11 +105,15 @@ jobs:
           p=Path(os.environ["STAGE"])/"public/anonymous_rare_common_diagnostic.json"
           d=json.loads(p.read_text())
           assert d["primary_gate_unchanged"] and d["raw_expected_coverage_exact"]
-          assert d["original_eligible"]==928 and d["wcvp_candidate_eligible"]==357
-          assert len(d["panels"])==4
+          assert d["original_eligible"]==928 and d["original_literal_native_eligible"]==87
+          assert d["wcvp_candidate_eligible"]==(357 if d["wcvp_snapshot_available"] else None)
+          assert len(d["panels"])==6
           for x in d["panels"]:
-              assert x["n5_on_n8_cohort"]["support"]==x["n8"]["support"]==x["n8_minus_n5_same_cohort"]["support"]
-          d["source_artifact_ids"]=[10058653212,9472549694]
+              if "reason" in x:
+                  assert x["reason"]=="original_WCVP_snapshot_unavailable"
+              else:
+                  assert x["n5_on_n8_cohort"]["support"]==x["n8"]["support"]==x["n8_minus_n5_same_cohort"]["support"]
+          d["source_artifact_ids"]=[10058653212]+([9472549694] if d["wcvp_snapshot_available"] else [])
           d["previous_bridge_artifact_id"]=15570832645
           d["fd_code"]="a384161d0bf1b1f8306e25e1e5a5ce71e08b2d4d"
           p.write_text(json.dumps(d,indent=2,sort_keys=True,allow_nan=False)+"\n")
