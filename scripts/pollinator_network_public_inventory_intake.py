@@ -116,17 +116,30 @@ def ogasawara():
     z["exposure"]=z.anole.str.casefold().map(mapping)
     if z.exposure.isna().any() or set(z.exposure)!={"present","absent"}:
         return out|{"analysis_status":"explicit_anole_code_review_required"}
+    # Original article excluded Formicidae from primary network analyses.
+    # Retain original all-visitor run 46892957882 as a separately preserved sensitivity.
+    ants=z.group.str.casefold().eq("formicidae")
+    out["ant_exclusion"]={"ant_rows":int(ants.sum()),"ant_interactions":int(z.loc[ants,"count"].sum()),
+        "before_interactions":int(z["count"].sum()),"before_plant_labels":int(z.plant.nunique()),
+        "before_visitor_labels":int(z.visitor.nunique())}
+    z=z.loc[~ants].copy()
+    out["ant_exclusion"].update(after_rows=len(z),after_interactions=int(z["count"].sum()),
+        after_plant_labels=int(z.plant.nunique()),after_visitor_labels=int(z.visitor.nunique()),
+        published_totals_match=(int(z["count"].sum())==4174 and z.plant.nunique()==55 and z.visitor.nunique()==115))
     z["honeybee"]=z.visitor.str.replace("_"," ",regex=False).str.casefold().eq("apis mellifera")
     def partition(r):
         if r.honeybee:return "Apis_mellifera"
         # Source group labels are documented as Apoidea/Wasps etc.
         # Apoidea excluding exact honeybee is NOT asserted to be native bees.
         if r.group.casefold()=="apoidea":return "other_Apoidea"
+        if r.group.casefold()=="aves":return "Aves"
+        if r.group.casefold()=="wasps":return "Wasps"
+        if r.group.casefold()=="reptilia":return "Reptilia"
         for o in ("Diptera","Lepidoptera","Coleoptera","Orthoptera"):
             if r.order.casefold()==o.casefold():return o
         return "other_or_unclassified"
     z["guild"]=z.apply(partition,axis=1)
-    guilds=["Apis_mellifera","other_Apoidea","Diptera","Lepidoptera","Coleoptera","Orthoptera","other_or_unclassified"]
+    guilds=["Apis_mellifera","other_Apoidea","Diptera","Lepidoptera","Coleoptera","Orthoptera","Aves","Wasps","Reptilia","other_or_unclassified"]
     assert z.loc[z.honeybee,"order"].str.casefold().eq("hymenoptera").all()
     out["context_inventory"]=[]
     for k,g in z.groupby(["island","site","forest","exposure"],sort=True):
@@ -137,6 +150,10 @@ def ogasawara():
     def named_plant(s):
         v=s.replace("_"," ").split()
         return len(v)==2 and bool(re.fullmatch(r"[A-Z][a-z-]+",v[0])) and bool(re.fullmatch(r"[a-z-]+",v[1])) and v[1] not in {"sp","spp","cf","aff","indet"}
+    def rarefied_richness(counts,m):
+        from math import comb
+        n=int(counts.sum())
+        return float(sum(1-(comb(n-int(k),m)/comb(n,m) if n-int(k)>=m else 0) for k in counts))
     def compare(a,p):
         A=a.groupby("visitor")["count"].sum();P=p.groupby("visitor")["count"].sum()
         aset=set(A.index);pset=set(P.index);both=aset&pset
@@ -144,7 +161,10 @@ def ogasawara():
         ap=A/A.sum();pp=P/P.sum();idx=sorted(aset|pset)
         s0=np.array([a.loc[a.guild.eq(k),"count"].sum()/A.sum() for k in guilds])
         s1=np.array([p.loc[p.guild.eq(k),"count"].sum()/P.sum() for k in guilds])
-        return {"absent_interactions":int(A.sum()),"present_interactions":int(P.sum()),
+        m=min(int(A.sum()),int(P.sum()))
+        ra=rarefied_richness(A,m);rp=rarefied_richness(P,m)
+        return {"equal_interaction_subsample":m,"rarefied_absent_labels":ra,"rarefied_present_labels":rp,"rarefied_label_difference":rp-ra,
+                "absent_interactions":int(A.sum()),"present_interactions":int(P.sum()),
                 "absent_labels":len(A),"present_labels":len(P),"shared_labels":len(both),
                 "absent_only_labels":len(aset-pset),"present_only_labels":len(pset-aset),
                 "partner_jaccard":len(both)/len(aset|pset),
@@ -169,10 +189,12 @@ def ogasawara():
         # Equal plant weighting sensitivity: repeated seasons within a plant
         # are not independent replicates.
         gvp=gv.assign(plant=t.plant).groupby("plant").mean()
-        return {"units":len(t),"plant_labels":int(t.plant.nunique()),"islands":int(t.island.nunique()),
+        return {"units":len(t),"plant_labels":int(t.plant.nunique()),"island_or_island_pair_labels":int(t.island.nunique()),
                 "mean_jaccard":mean("partner_jaccard"),"mean_visitor_share_total_variation":mean("visitor_share_total_variation"),
                 "mean_guild_share_total_variation":mean("guild_share_total_variation"),
                 "mean_absent_labels":mean("absent_labels"),"mean_present_labels":mean("present_labels"),
+                "mean_rarefied_absent_labels":mean("rarefied_absent_labels"),"mean_rarefied_present_labels":mean("rarefied_present_labels"),
+                "mean_rarefied_label_difference":mean("rarefied_label_difference"),
                 "mean_absent_only_labels":mean("absent_only_labels"),"mean_present_only_labels":mean("present_only_labels"),
                 "mean_absent_guild_pct":gv0.mean().to_dict(),"mean_present_guild_pct":gv1.mean().to_dict(),
                 "mean_guild_difference_pp":gv.mean().to_dict(),"equal_plant_guild_difference_pp":gvp.mean().to_dict(),
@@ -199,7 +221,7 @@ def ogasawara():
         pairs["__".join(s)]={"all":aggregate(rows),"min5_each":aggregate([r for r in rows if min(r["absent_interactions"],r["present_interactions"])>=5])}
     out["cross_island_natural_context_pairs"]=pairs
     out["analysis_status"]="descriptive_only"
-    out["warning"]="Positive documented visitor labels and interaction counts only. No verified equal effort, species identity of morphospecies across contexts, or independent site-level replication (source contexts pool sites). No causal anole effect, pollination effectiveness, demographic compensation, global isolation test or floral trait link. No inferential p-values. Repeated source rows retained in absence of event ID."
+    out["warning"]="Positive documented visitor labels and interaction counts only. No verified equal per-unit effort (rarefaction equalizes interaction count, not field effort), species identity of morphospecies across contexts, or independent site-level replication (source contexts pool sites). No causal anole effect, pollination effectiveness, demographic compensation, global isolation test or floral trait link. No inferential p-values. Repeated source rows retained in absence of event ID."
     return out
 
 def main():
