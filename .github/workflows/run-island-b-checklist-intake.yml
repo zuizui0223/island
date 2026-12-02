@@ -1,0 +1,57 @@
+name: Island-B external checklist intake (schema and source only)
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-checklist-intake.yml'
+      - 'scripts/run_island_b_checklist_intake.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  official-checklist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: caribbean
+            filename: caribbean.xlsx
+            url: 'https://zenodo.org/records/16414460/files/Native%20trees.xlsx?download=1'
+          - name: hawaii
+            filename: hawaii.xlsx
+            url: 'https://editedimages.s3.us-east-1.amazonaws.com/Imadaetal.2025Hawaiianvascularplants.xlsx'
+          - name: galapagos
+            filename: galapagos.csv
+            url: 'https://datazone.darwinfoundation.org/media/pdf/checklist/2018Jan10_Jaramillo-Diaz_et_al_Galapagos_Magnoliophyta_Checklist.csv'
+    env:
+      STAGE: /tmp/island-b-checklist-intake
+      PROVIDER: ${{ matrix.name }}
+      FILENAME: ${{ matrix.filename }}
+      SOURCE_URL: ${{ matrix.url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install parser dependencies
+        run: pip install pandas==3.1.1 openpyxl==3.1.5
+      - name: Download only the official public checklist
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE"
+          curl --fail --location --retry 2 --max-time 180 --max-filesize 100000000 "$SOURCE_URL" -o "$STAGE/$FILENAME"
+      - name: Inspect provider schema, status vocabulary and digest
+        run: |
+          set -euo pipefail
+          python scripts/run_island_b_checklist_intake.py --source "$PROVIDER" --input "$STAGE/$FILENAME" --output "$STAGE/receipt/$PROVIDER.json"
+      - name: Upload schema receipt only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-checklist-intake-${{ matrix.name }}
+          path: /tmp/island-b-checklist-intake/receipt/*.json
+          if-no-files-found: error
+          retention-days: 90
