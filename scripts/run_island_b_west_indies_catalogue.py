@@ -80,7 +80,7 @@ def lines_on_page(page):
             x0,y0,x1,y1=l["bbox"]
             if y0<30 or y1>page.rect.height-25:continue
             if x0<mid-3 and x1>mid+3:continue
-            # Reconstruct leading bold nonitalic text, using actual font metadata.
+            # Recognize the actual provider's Sabon-BoldItalic accepted-name style.
             lead=""
             for s in sp:
                 f=s["font"].lower();v=s["text"]
@@ -89,7 +89,7 @@ def lines_on_page(page):
                     continue
                 bold=bool(s["flags"]&16) or "bold" in f or "demi" in f
                 italic=bool(s["flags"]&2) or "italic" in f or "oblique" in f
-                if not bold or italic:break
+                if not (bold and italic and "sabon-bolditalic" in f):break
                 lead+=v
             lead=norm(lead)
             out[int(x0>=mid)].append((y0,x0,text,lead))
@@ -101,7 +101,7 @@ RANK=re.compile(r"\b(?:subsp\.|ssp\.|var\.|forma|f\.)\s+[a-z]",re.I)
 PUBLIC_TEST={"Hypericum nitidum":("Cuba","native"),"Hypericum perforatum":("Cuba","introduced"),"Barleria repens":("St. Thomas","introduced")}
 def read_pdf(pdf):
     doc=fitz.open(pdf)
-    assert 1100<=len(doc)<=1300
+    assert len(doc)==1221 and sha(pdf)=="14f844558530245bcfe67a3b1bde2bbc3f75820b1b60ccc0ee4d7e62d5ce042e"
     front=" ".join(doc[i].get_text() for i in range(min(10,len(doc))))
     if "Catalogue of Seed Plants of the West Indies" not in front or "Acevedo" not in front:
         raise ValueError("wrong_document")
