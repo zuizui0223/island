@@ -309,8 +309,19 @@ def main():
     if not args.flora:
         return
     manifest = json.loads((FROZEN / "manifest.json").read_text())
-    cfg = yaml.safe_load(CONFIG.read_text())
-    hashes = {"config": checked(CONFIG, "config", manifest)}
+    # Original manifest was generated in a Windows worktree. Git may normalize
+    # the YAML to LF in Linux. Recover its exact bytes; never waive the hash.
+    config_bytes = CONFIG.read_bytes()
+    config_checkout_sha = hashlib.sha256(config_bytes).hexdigest()
+    config_expected = manifest["inputs"]["config"]["sha256"]
+    config_representation = "checkout_exact"
+    if config_checkout_sha != config_expected:
+        config_bytes = config_bytes.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        if hashlib.sha256(config_bytes).hexdigest() != config_expected:
+            raise ValueError("Frozen config checksum mismatch after exact CRLF reconstruction")
+        config_representation = "exact_original_CRLF_reconstructed"
+    cfg = yaml.safe_load(config_bytes)
+    hashes = {"config": config_expected, "config_checkout": config_checkout_sha}
     for key in ("flora", "all_audit", "direct_audit", "covariates"):
         hashes[key] = checked(getattr(args, key), key, manifest)
     flora = pd.read_csv(args.flora, dtype={"island_id": str})
@@ -355,7 +366,7 @@ def main():
     for name, rows in all_rows.items():
         pd.DataFrame(rows).to_csv(args.output / (name + ".csv"), index=False)
     receipt = dict(status="aggregate_only", inputs=hashes, wcvp=wcvp_status,
-                   scopes=list(scopes), table_rows={k: len(v) for k,v in all_rows.items()},
+                   config_representation=config_representation, scopes=list(scopes), table_rows={k: len(v) for k,v in all_rows.items()},
                    claim_ceiling="Post-hoc composition, support and representation audits, not pollinator causation.")
     (args.output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
