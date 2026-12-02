@@ -1,9 +1,5 @@
 name: Afrotropical hawkmoth source intake
 on:
-  pull_request:
-    paths:
-      - 'scripts/afrotropical_hawkmoth_intake.py'
-      - '.github/workflows/afrotropical-hawkmoth-intake.yml'
   workflow_dispatch:
 permissions:
   contents: read

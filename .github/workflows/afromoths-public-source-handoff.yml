@@ -1,8 +1,5 @@
 name: Public Afromoths exact source handoff
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/afromoths-public-source-handoff.yml'
   workflow_dispatch:
 permissions:
   contents: read
