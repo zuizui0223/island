@@ -24,6 +24,9 @@ def schema(name,p):
         w=openpyxl.load_workbook(p,read_only=True,data_only=True)
         sheets=[]
         for sh in w:
+            # Some provider workbooks omit the optional worksheet dimensions.
+            if sh.max_row is None or sh.max_column is None:
+                sh.calculate_dimension(force=True)
             # Report only candidate header rows, not biological data cells.
             top=list(sh.iter_rows(min_row=1,max_row=min(sh.max_row,8),values_only=True))
             candidates=[]
@@ -41,7 +44,11 @@ def schema(name,p):
             sheets.append(d)
         meta["sheets"]=sheets;w.close()
     else:
-        raw=b.decode("utf-8-sig",errors="strict")
+        try:
+            raw=b.decode("utf-8-sig",errors="strict");encoding="utf-8-sig"
+        except UnicodeDecodeError:
+            raw=b.decode("cp1252",errors="strict");encoding="cp1252"
+        meta["encoding"]=encoding
         assert not raw.lstrip().lower().startswith(("<!doctype","<html"))
         dialect=csv.Sniffer().sniff(raw[:16000],delimiters=",;\t")
         d=pd.read_csv(io.StringIO(raw),sep=dialect.delimiter,dtype=str,keep_default_na=False)
