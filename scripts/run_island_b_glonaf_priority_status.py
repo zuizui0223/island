@@ -9,6 +9,7 @@ from shapely.geometry import Point
 from run_island_b_native_status_budget import load
 from run_island_b_priority_gift_source import priorities,support
 from run_island_b_west_indies_catalogue import ANCHORS,read_pdf
+from run_island_b_source_available_support import summarize as all_support
 from island_v2.gift_floristic_status_match import match_gift_islands_to_gshhg
 
 FILES={"glonaf.md":"3b56c8eae3f1cc3a43a4388ffd59de2f","glonaf_flora2.csv":"8e1a5d4e2c08a815cc415a0a9b57e31d",
@@ -125,17 +126,26 @@ def catalogue(q,u,f,geo,pdf):
     return pos,entries,mp
 
 def bibliography(t):
-    # Catalogue reference must be detected explicitly, rather than assuming
-    # that a new provider is an independent biological source.
-    ref={}
-    for row in t.to_dict("records"):
-        txt=canon(" ".join(v for k,v in row.items() if k!="id"))
-        iscat=("catalogue of seed plants of the west indies" in txt or
-               "catalogue of the seed plants of the west indies" in txt or
-               ("acevedo" in txt and "strong" in txt and "2012" in txt))
-        ref[row["id"]]="catalogue" if iscat else "other_reference" if len(txt.strip())>=12 and re.search(r"[a-z]{3,}",txt) else "unknown"
-    assert "catalogue" in ref.values()
-    return ref
+    # The readme's illustrative reference need not be in the actual snapshot.
+    # Inspect all known constituent references, and preserve uncertainty.
+    rows={x["id"]:x for x in t.to_dict("records")}
+    def classify(k,seen):
+        if k in seen or k not in rows:return "unknown"
+        row=rows[k]
+        text=canon(" ".join([row.get("ref_short",""),row.get("reference","")]))
+        if ("catalogue of seed plants of the west indies" in text or
+            "catalogue of the seed plants of the west indies" in text or
+            ("acevedo" in text and "strong" in text and "2012" in text)):
+            return "catalogue"
+        children=[idstr(row.get("ref"+str(n),"")) for n in range(1,6)]
+        children=[x for x in children if x not in ("","0","NA","nan")]
+        if children or idstr(row.get("refset",""))=="1":
+            if not children:return "unknown"
+            values={classify(c,seen|{k}) for c in children}
+            if "catalogue" in values:return "catalogue"
+            return "other_reference" if values=={"other_reference"} else "unknown"
+        return "other_reference" if len(row.get("reference","").strip())>=12 and re.search(r"[a-z]{3,}",text) else "unknown"
+    return {k:classify(k,set()) for k in rows}
 
 def map_regions(folder,reg,geo,q):
     p=folder/"glonaf_2024_regions.zip"
@@ -220,8 +230,20 @@ def main(root,folder,poly,pdf,out):
         stage="reference_provenance"
         refs=bibliography(rf)
         result['reference_class_counts']=dict(Counter(refs.values()))
+        result["explicit_catalogue_reference_detected"]="catalogue" in refs.values()
+        result["other_reference_not_independent"]=True
         stage='region_geometry_link'
-        maps,gm=map_regions(folder,reg,geo,q)
+        eligible=d[(d.region=="tropical")&(d.g>=10)&(d.donor>=10)].copy()
+        assert len(eligible)==42
+        all_u=f[f.island_id.isin(eligible.key)&f.origin_status.eq("unresolved")].copy()
+        all_cat={}
+        for row in all_u.itertuples():
+            place=catmap.get(row.island_id)
+            if place is None:continue
+            vals={v for pl,v in entries.get(row.accepted_species,set()) if pl==place}
+            if len(vals)==1:all_cat[(row.island_id,row.accepted_species)]=next(iter(vals))
+        assert len(all_cat)==171
+        maps,gm=map_regions(folder,reg,geo,eligible)
         result.update(priority=priority,geometry=gm,catalogue_candidate_replay=len(cat),catalogue_quota_replay=35,
                       reference_class_counts=dict(Counter(refs.values())))
         stage="local_verified_joins"
@@ -248,7 +270,8 @@ def main(root,folder,poly,pdf,out):
         x["reference_class"]=x.ref_id.map(refs)
         keys=["island_id","accepted_species"]
         stage="priority_candidates"
-        y=x.merge(u[keys],on=keys,how="inner",validate="many_to_one")
+        all_y=x.merge(all_u[keys],on=keys,how="inner",validate="many_to_one")
+        y=all_y[all_y.island_id.isin(q.key)].copy()
         result["matched_priority_source_rows"]=int(len(y))
         result["matched_priority_reference_classes"]={str(k):int(v) for k,v in y.reference_class.value_counts().items()}
         result["matched_priority_exact_source_name_rows"]=int(y.exact_source_name.sum())
@@ -260,6 +283,22 @@ def main(root,folder,poly,pdf,out):
                 gl=set(zip(yy.island_id,yy.accepted_species))
                 panels[label+"__"+prov]=candidate_summary(q,base,cat,gl)
         result["panels"]=panels
+        stage="all_eligible_candidate_union"
+        all_panels=[]
+        for label,sub in [("broad_geometry",all_y),("strong_geometry",all_y[all_y.strong]),("strict_list",all_y[all_y.strict_list]),("strong_strict_list",all_y[all_y.strong&all_y.strict_list]),("strong_strict_exact_source_name",all_y[all_y.strong&all_y.strict_list&all_y.exact_source_name])]:
+            for prov in ("all_references","other_citation_only"):
+                ss=sub if prov=="all_references" else sub[sub.reference_class.eq("other_reference")]
+                gl=set(zip(ss.island_id,ss.accepted_species))
+                conflict={k for k,v in all_cat.items() if v=="native" and k in gl}
+                uc={k:v for k,v in all_cat.items() if k not in conflict}
+                uc.update({k:"introduced" for k in gl if k not in conflict})
+                for introduced_only in (False,True):
+                    cnt=Counter(k[0] for k,v in uc.items() if not introduced_only or v=="introduced")
+                    name=label+"__"+prov+("__introduced_only" if introduced_only else "__all_status")
+                    aa=all_support(d,name,cnt)
+                    for row in aa:row.update(glonaf_unique_candidate_rows=len(gl),union_unique_candidate_rows=len(uc),conflicting_candidate_rows=len(conflict),catalogue_replay=171)
+                    all_panels.extend(aa)
+        result["all_eligible_union_panels"]=all_panels
         stage="known_label_reconciliation"
         known=f[f.origin_status.ne("unresolved")&f.island_id.isin(q.key)].merge(x[keys+["reference_class"]].drop_duplicates(),on=keys,how="inner")
         known=known.drop_duplicates(keys)
