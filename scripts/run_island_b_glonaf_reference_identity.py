@@ -32,10 +32,14 @@ def run(folder,out):
         rec[name]=dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),md5_verified=True)
     c=table(folder/"current_reference.csv");p=table(folder/"previous_reference.xlsx")
     l=table(folder/"current_list.csv");q=table(folder/"previous_list.xlsx")
-    assert set(c)==set(p) and set(l)==set(q)
-    p=p[c.columns];q=q[l.columns]
     assert len(c)==372 and len(l)==2774
-    cg=groups(c);pg=groups(p)
+    ref_common=[k for k in c.columns if k in p.columns]
+    list_common=[k for k in l.columns if k in q.columns]
+    reference_same_schema=set(c.columns)==set(p.columns)
+    list_same_schema=set(l.columns)==set(q.columns)
+    old_key_usable="id" in p and p.id.ne("").all()
+    old_list_key_usable={"id","ref_id"}<=set(q) and q.id.ne("").all()
+    cg=groups(c);pg=groups(p) if old_key_usable else {}
     dup={k:v for k,v in cg.items() if len(v)>1}
     assert sum(map(len,dup.values()))==2
     panels=[]
@@ -46,24 +50,31 @@ def run(folder,out):
         old=pg.get(k,p.iloc[:0])
         diffs=[col for col in v.columns if v[col].nunique()>1]
         current_l=l[l.ref_id.eq(k)]
-        old_l=q[q.ref_id.eq(k)]
-        keys=set(current_l.id)&set(old_l.id)
+        old_l=q[q.ref_id.eq(k)] if old_list_key_usable else q.iloc[:0]
+        keys=set(current_l.id)&set(old_l.id) if old_list_key_usable else set()
         same=0
         for i in keys:
-            a=current_l[current_l.id.eq(i)]
-            b=old_l[old_l.id.eq(i)]
+            a=current_l[current_l.id.eq(i)][list_common]
+            b=old_l[old_l.id.eq(i)][list_common]
             if len(a)==len(b)==1 and a.reset_index(drop=True).equals(b.reset_index(drop=True)):same+=1
-        variants=set(map(tuple,eq.to_numpy()));old_variants=set(map(tuple,old.drop_duplicates().to_numpy()))
+        variants=set(map(tuple,eq[ref_common].to_numpy())) if ref_common else set()
+        old_variants=set(map(tuple,old[ref_common].drop_duplicates().to_numpy())) if ref_common else set()
         panels.append(dict(current_duplicate_rows=len(v),distinct_complete_metadata_rows=len(eq),
           differing_fields=diffs,current_identical_duplicate_safe_to_collapse=len(eq)==1,
           previous_reference_rows=len(old),previous_distinct_complete_metadata_rows=len(old_variants),
-          complete_metadata_variants_matching_previous=len(variants&old_variants),
+          common_field_variants_matching_previous=len(variants&old_variants),
+          complete_metadata_variants_matching_previous=len(variants&old_variants) if reference_same_schema else None,
           current_referencing_lists=len(current_l),previous_referencing_lists=len(old_l),
-          list_ids_shared_across_releases=len(keys),exact_same_list_metadata_rows=same,
+          list_ids_shared_across_releases=len(keys),common_field_matching_list_rows=same,
+          exact_same_list_metadata_rows=same if list_same_schema else None,
           cross_release_identity_proven=False))
     result=dict(status="public_duplicate_reference_diagnosis_only",source_files=rec,
        current_reference_rows=len(c),previous_reference_rows=len(p),current_list_rows=len(l),previous_list_rows=len(q),
        current_duplicate_id_groups=len(dup),panels=panels,
+       current_reference_columns=list(c.columns),previous_reference_columns=list(p.columns),
+       current_list_columns=list(l.columns),previous_list_columns=list(q.columns),
+       reference_schema_identical=reference_same_schema,list_schema_identical=list_same_schema,
+       old_reference_key_usable=bool(old_key_usable),old_list_key_usable=bool(old_list_key_usable),
        all_current_duplicate_groups_identical=all(x["current_identical_duplicate_safe_to_collapse"] for x in panels),
        protected_data_read=False,source_rows_repaired=0,origin_labels_promoted=0)
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")
