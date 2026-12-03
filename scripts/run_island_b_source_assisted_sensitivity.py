@@ -10,8 +10,26 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import geopandas as gpd
+# Current flora reference and historical matcher live in different versions
+# of the same ordinary Python package. Keep current modules first, append
+# the pinned historical module directory, and check the used helper.
+import ast
+import inspect
+import island_v2
+from island_v2 import flora_status_support as current_status
+from pathlib import Path
+historical_pkg = Path(__file__).resolve().parents[1] / "work/historical/src/island_v2"
+matcher_path = historical_pkg / "gift_floristic_status_match.py"
+matcher_bytes = matcher_path.read_bytes()
+assert hashlib.sha1(("blob "+str(len(matcher_bytes))+"\0").encode()+matcher_bytes).hexdigest()=="c477e7d405871c8ab60bf2136a84f8fd7b82bbea"
+def text_function_ast(source):
+    return ast.dump(next(x for x in ast.parse(source).body if isinstance(x, ast.FunctionDef) and x.name=="_text"),include_attributes=False)
+assert text_function_ast(inspect.getsource(current_status)) == text_function_ast((historical_pkg/"flora_status_support.py").read_text())
+island_v2.__path__.append(str(historical_pkg))
 import island_b_status_frame_core as old
 import run_island_b_glonaf_priority_status as gl
+assert Path(inspect.getfile(gl.match_gift_islands_to_gshhg)).resolve()==matcher_path.resolve()
+
 from run_island_b_native_status_budget import load
 from run_island_b_priority_gift_source import priorities
 from run_island_b_native_status_frame import INPUTS
@@ -251,7 +269,9 @@ def summarize(data,reduced,candidates,conflicts):
 def main(a):
     prev=read_verified(a.prior_glonaf,PREV_GLO);frame=read_verified(a.prior_frame,PREV_FRAME)
     candidates,conflicts,cf_native,review=source_review(a.root,a.folder,a.poly,a.pdf,prev)
+    print("Verified source union support and conflict counts replayed",flush=True)
     data,reduced,checked=original_frames(a.root,frame,cf_native)
+    print("All 4608 historical point estimates replayed",flush=True)
     panels,north=summarize(data,reduced,candidates,conflicts)
     result=dict(status="post_result_source_assisted_selection_boundary_not_literal_resolution",
         original_primary_unchanged=True,original_origin_labels_changed=0,
@@ -268,4 +288,7 @@ if __name__=="__main__":
     for k in ("root","folder","poly","pdf","prior-glonaf","prior-frame","output"):p.add_argument("--"+k,type=Path,required=True)
     a=p.parse_args()
     try:main(a)
-    except Exception as e:raise SystemExit("Source-assisted sensitivity stopped: "+type(e).__name__) from None
+    except Exception as e:
+        import traceback
+        last=traceback.extract_tb(e.__traceback__)[-1]
+        raise SystemExit("Source-assisted sensitivity stopped: "+type(e).__name__+" at "+Path(last.filename).name+":"+str(last.lineno)) from None
