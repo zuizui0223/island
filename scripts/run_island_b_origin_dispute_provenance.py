@@ -373,7 +373,10 @@ def write_json(out,result):
     assert not any('"'+k+'"' in txt for k in ("key","island_id","accepted_species","entity_ID","list_ID","ref_ID","spatial_block","longitude","latitude"))
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(txt+"\n")
 
-def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panels):
+def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panels,prior_same=None,prior_gift=None):
+    # The fresh GIFT snapshot is a separate diagnostic unless bytes match.
+    # All non-GIFT frames are available even if the new source cannot be authenticated.
+
     """Aggregate acquisition diagnostics only; never export linked identities."""
     from run_island_b_catalogue_gift_same_source import gift_source_rows,source_title
     reference_number_fixture()
@@ -387,31 +390,74 @@ def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panel
     op={k for k in conflicts if detail["all_cat"].get(k)=="introduced"}
     assert len(cat)==154 and len(broad)==413 and len(conflicts)==100 and len(op)==18
     assert cat|glo==broad
-    x,refs,acc=gift_source_rows(gift_dir,poly,cat|op)
     expected_hashes={
         "checklists.csv":"80fb447cf3f02d0740f6118ecc0867339b818c699f3ca9bd7b8068a7a93ad5e2",
         "metadata.csv":"810413eea581092e2e17a7bda8b4e40ce78d5a6316547ad3254c895f113f223e",
         "references.csv":"a4bcfee7a28b458486da72a37944ba196cae484e7d77d0220fe6e44999e004f5"}
-    assert all(sha256(gift_dir/k)==v for k,v in expected_hashes.items())
-    citation_map={str(row.ref_ID):source_title(row.ref_long) for row in refs.itertuples()}
-    x["cat_cite"]=x.ref_ID.map(citation_map).fillna(False).astype(bool)
-    native=pairs(x[x.recovered_origin.eq("native")])
-    intro=pairs(x[x.recovered_origin.eq("introduced")])
-    same=(pairs(x[x.cat_cite&x.recovered_origin.eq("unresolved")])&cat)-native-intro
-    assert len(same)==138 and len(native&op)==18 and not (op&pairs(x[x.cat_cite&x.recovered_origin.eq("native")]))
-    assert len(cat&pairs(x))==139 and not (cat&(native|intro))
-    assert len(op&pairs(x[x.cat_cite]))==13
-    xo=x[pd.MultiIndex.from_frame(x[["island_id","accepted_species"]]).isin(op)&x.recovered_origin.eq("native")]
-    assert not xo.cat_cite.any()
-    # Reference identity counts are aggregate, not proof of independent sources.
-    source_ref_counts=dict(opposed_pairs=len(op),explicit_native_source_rows=len(xo),
-        explicit_native_known_reference_count=int(xo.loc[xo.citation_known,"ref_ID"].nunique()),
-        exact_raw_name_known_reference_pairs=len(pairs(xo[xo.raw_exact&xo.citation_known])),
-        strong_geometry_exact_raw_name_known_reference_pairs=len(pairs(xo[xo.raw_exact&xo.citation_known&xo.strong_old_geometry])),
-        unresolved_catalogue_exotic_pairs=len(cat),
-        unresolved_with_any_gift_rows=len(cat&pairs(x)),
-        unresolved_with_exact_raw_name_known_reference=len(cat&pairs(x[x.raw_exact&x.citation_known])),
-        unresolved_with_strong_geometry_exact_raw_name_known_reference=len(cat&pairs(x[x.raw_exact&x.citation_known&x.strong_old_geometry])))
+    same=None
+    source_ref_counts=None
+    snapshot=dict(status="not_requested",exact_table_bytes=None)
+    if gift_dir is not None:
+        if prior_same is None or prior_gift is None:
+            raise ValueError("authenticated prior receipts required for current GIFT diagnostic")
+        # Replay the complete original same-publication procedure, including the
+        # 268 known-native control pairs, against the exact historical receipt.
+        from run_island_b_catalogue_gift_same_source import main as same_main
+        from types import SimpleNamespace
+        from tempfile import TemporaryDirectory
+        expected=sens.read_verified(prior_same,"6a1bebc19add38927045a3b6760dd2744db4d6e17bffaa604200edc5bcdae376")
+        assert expected_hashes=={k:expected["current_gift_source_sha256"][k] for k in expected_hashes}
+        with TemporaryDirectory(prefix="same_source_receipt_") as td:
+            receipt_path=Path(td)/"current.json"
+            same_main(SimpleNamespace(root=root,poly=poly,pdf=pdf,gift_dir=gift_dir,prior=prior_gift,output=receipt_path))
+            current=json.loads(receipt_path.read_text())
+        # Source container hashes and package serialization are allowed to vary
+        # only for the explicitly fresh-snapshot diagnostic, never silently.
+        hashes={k:sha256(gift_dir/k) for k in expected_hashes}
+        hash_matches={k:hashes[k]==v for k,v in expected_hashes.items()}
+        keys=("original_parent","reference_species","catalogue_public_examples","catalogue_sha256",
+              "original_catalogue_disagreements_replayed","original_unresolved_catalogue_candidates_replayed",
+              "original_catalogue_agreements_replayed","source_match","panels",
+              "same_publication_opposing_native_source_rows","same_publication_opposing_source_flag_patterns",
+              "same_publication_opposing_native_distinct_lists","same_publication_opposing_native_distinct_references",
+              "new_literal_origin_labels","original_status_changed","new_effect_fit","primary_unchanged")
+        missing=[k for k in keys if k not in expected or k not in current]
+        assert not missing
+        matching={k:current[k]==expected[k] for k in keys}
+        em={k:v for k,v in expected["source_manifest"].items() if k!="package_version"}
+        cm={k:v for k,v in current["source_manifest"].items() if k!="package_version"}
+        snapshot=dict(status="exact_table_bytes" if all(hash_matches.values()) else "fresh_snapshot_only",
+            exact_table_bytes=all(hash_matches.values()),expected_table_sha256=expected_hashes,
+            observed_table_sha256=hashes,table_byte_matches=hash_matches,
+            semantic_receipt_checks=matching,source_manifest_matches_excluding_package_version=em==cm,
+            historical_package_version=expected["source_manifest"].get("package_version"),
+            current_package_version=current["source_manifest"].get("package_version"),
+            limitations="Matching aggregate receipts do not prove pair-level identity or identical raw source tables.")
+        print("GIFT table byte matches: "+json.dumps(hash_matches,sort_keys=True),flush=True)
+        print("GIFT historical aggregate receipt checks: "+json.dumps(matching,sort_keys=True),flush=True)
+        # Fail closed for any changed source classification. The separate
+        # no-GIFT result remains preserved by the first workflow stage.
+        if not all(matching.values()) or em!=cm:
+            raise ValueError("fresh GIFT snapshot did not reproduce frozen aggregate audit")
+        x,refs,acc=gift_source_rows(gift_dir,poly,cat|op)
+        citation_map={str(row.ref_ID):source_title(row.ref_long) for row in refs.itertuples()}
+        x["cat_cite"]=x.ref_ID.map(citation_map).fillna(False).astype(bool)
+        native=pairs(x[x.recovered_origin.eq("native")])
+        intro=pairs(x[x.recovered_origin.eq("introduced")])
+        same=(pairs(x[x.cat_cite&x.recovered_origin.eq("unresolved")])&cat)-native-intro
+        assert len(same)==138 and len(native&op)==18 and not (op&pairs(x[x.cat_cite&x.recovered_origin.eq("native")]))
+        assert len(cat&pairs(x))==139 and not (cat&(native|intro))
+        assert len(op&pairs(x[x.cat_cite]))==13
+        xo=x[pd.MultiIndex.from_frame(x[["island_id","accepted_species"]]).isin(op)&x.recovered_origin.eq("native")]
+        assert not xo.cat_cite.any()
+        source_ref_counts=dict(opposed_pairs=len(op),explicit_native_source_rows=len(xo),
+            explicit_native_known_reference_count=int(xo.loc[xo.citation_known,"ref_ID"].nunique()),
+            exact_raw_name_known_reference_pairs=len(pairs(xo[xo.raw_exact&xo.citation_known])),
+            strong_geometry_exact_raw_name_known_reference_pairs=len(pairs(xo[xo.raw_exact&xo.citation_known&xo.strong_old_geometry])),
+            unresolved_catalogue_exotic_pairs=len(cat),
+            unresolved_with_any_gift_rows=len(cat&pairs(x)),
+            unresolved_with_exact_raw_name_known_reference=len(cat&pairs(x[x.raw_exact&x.citation_known])),
+            unresolved_with_strong_geometry_exact_raw_name_known_reference=len(cat&pairs(x[x.raw_exact&x.citation_known&x.strong_old_geometry])))
     _,proof,rec=catalogue_with_provenance(pdf)
     assert all(rec["public_example_checks"].values())
     def ref_sets(K):
@@ -427,7 +473,7 @@ def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panel
             distinct_reference_numbers=len(distinct),reference_number_occurrences=sum(len(v) for v in ans)),distinct
     op_refs,op_numbers=ref_sets(op)
     cat_refs,cat_numbers=ref_sets(cat)
-    same_refs,_=ref_sets(same)
+    same_refs=ref_sets(same)[0] if same is not None else None
     d,f=load(root)
     d=d[(d.region=="tropical")&(d.g>=10)&(d.donor>=10)].copy()
     assert len(d)==42
@@ -438,8 +484,9 @@ def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panel
     d["new_g"]=d.key.map(ng).fillna(0).astype(int)
     d["new_r"]=d.r-d.key.map(removed).fillna(0).astype(int)
     assert d.new_g.le(d.g).all() and d.new_r.ge(0).all()
-    frames={"no_candidates":set(),"same_catalogue_unresolved":same,
-        "all_catalogue":cat,"strongest_glonaf":strongest,"broad_glonaf":glo,"full_union":broad}
+    frames={"no_candidates":set(),"all_catalogue":cat,"strongest_glonaf":strongest,"broad_glonaf":glo,"full_union":broad}
+    if same is not None:
+        frames["same_catalogue_unresolved"]=same
     result=[]
     for frame,K in frames.items():
         assert K<=unknown and not K&conflicts
@@ -469,8 +516,10 @@ def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panel
     return dict(status="review_workload_only_not_adjudication",
         candidate_partition=dict(broad_union=len(broad),catalogue=len(cat),broad_glonaf=len(glo),
             catalogue_only=len(cat-glo),glonaf_only=len(glo-cat),both=len(cat&glo),
-            strongest_glonaf=len(strongest),same_catalogue_unresolved=len(same),
-            same_catalogue_unresolved_and_glonaf=len(same&glo),same_catalogue_unresolved_without_glonaf=len(same-glo)),
+            strongest_glonaf=len(strongest),same_catalogue_unresolved=len(same) if same is not None else None,
+            same_catalogue_unresolved_and_glonaf=len(same&glo) if same is not None else None,
+            same_catalogue_unresolved_without_glonaf=len(same-glo) if same is not None else None),
+        gift_snapshot=snapshot,
         gift_reference_workload=source_ref_counts,
         catalogue_reference_workload=dict(opposed=op_refs,unresolved=cat_refs,same_catalogue_unresolved=same_refs,
             shared_distinct_reference_numbers=len(op_numbers&cat_numbers),
@@ -492,13 +541,18 @@ def main(a):
         new_traits=0,new_effect_fit=False,primary_unchanged=True)
     if a.gift_dir is not None:
         result["gift_provenance"]=gift_audit(a.root,a.gift_dir,a.poly,detail,conflicts,z,cat_trace)
-        result["source_review_workload"]=review_workload(a.root,a.pdf,a.gift_dir,a.poly,detail,candidates,conflicts,panels)
+        result["source_review_workload"]=review_workload(a.root,a.pdf,a.gift_dir,a.poly,detail,candidates,conflicts,panels,a.prior_same,a.prior_gift)
+    elif a.workload_no_gift:
+        result["source_review_workload"]=review_workload(a.root,a.pdf,None,a.poly,detail,candidates,conflicts,panels)
     write_json(a.output,result)
     print("Anonymous provenance and remaining support acquisition audit completed",flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("root","folder","poly","pdf","prior-glonaf","prior-sensitivity","output"):p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--gift-dir",type=Path)
+    p.add_argument("--prior-same",type=Path)
+    p.add_argument("--prior-gift",type=Path)
+    p.add_argument("--workload-no-gift",action="store_true")
     a=p.parse_args()
     try:main(a)
     except Exception as e:

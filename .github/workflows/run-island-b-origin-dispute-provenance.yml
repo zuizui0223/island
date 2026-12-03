@@ -108,6 +108,14 @@ jobs:
           gh run download 47002316812 --repo zuizui0223/island --name island-b-source-assisted-sensitivity --dir "$STAGE/prior/sensitivity"
           echo "b91573676bdb736f063bd14d23fa3dd314fed474720ee2251b41ac392c4c3eb3  $STAGE/prior/glonaf/anonymous_glonaf_priority_status.json" | sha256sum --check --strict
           echo "d4800796e10d08f5dd64d8e0f8d893c8370526db8cf764dba9f458b2ed1fe509  $STAGE/prior/sensitivity/anonymous_source_assisted_sensitivity.json" | sha256sum --check --strict
+      - name: Authenticate historical GIFT and same-publication anonymous receipts
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/prior/gift" "$STAGE/prior/same"
+          gh run download 47025832791 --repo zuizui0223/island --name island-b-origin-dispute-gift-provenance --dir "$STAGE/prior/gift"
+          gh run download 47030717586 --repo zuizui0223/island --name island-b-catalogue-gift-same-source --dir "$STAGE/prior/same"
+          echo "94dcd9e323d2051251fae669da38797507a8cb52661a2091395b16e7e0e893b9  $STAGE/prior/gift/anonymous_origin_dispute_gift.json" | sha256sum --check --strict
+          echo "6a1bebc19add38927045a3b6760dd2744db4d6e17bffaa604200edc5bcdae376  $STAGE/prior/same/anonymous_catalogue_gift_same_source.json" | sha256sum --check --strict
       - name: Trace disputed known labels and quantify remaining acquisition support
         run: |
           set -euo pipefail
@@ -115,7 +123,7 @@ jobs:
             --root "$ORIGINAL_ROOT" --folder "$STAGE/glonaf" --poly "$STAGE/gshhg/prepared/islands_v2.gpkg" \
             --pdf "$STAGE/catalogue.pdf" --prior-glonaf "$STAGE/prior/glonaf/anonymous_glonaf_priority_status.json" \
             --prior-sensitivity "$STAGE/prior/sensitivity/anonymous_source_assisted_sensitivity.json" \
-            --output "$STAGE/public/anonymous_origin_dispute_triage.json"
+            --workload-no-gift --output "$STAGE/public/anonymous_origin_dispute_triage.json"
       - name: Upload anonymous triage only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -143,7 +151,10 @@ jobs:
             --root "$ORIGINAL_ROOT" --folder "$STAGE/glonaf" --poly "$STAGE/gshhg/prepared/islands_v2.gpkg" \
             --pdf "$STAGE/catalogue.pdf" --prior-glonaf "$STAGE/prior/glonaf/anonymous_glonaf_priority_status.json" \
             --prior-sensitivity "$STAGE/prior/sensitivity/anonymous_source_assisted_sensitivity.json" \
-            --gift-dir "$STAGE/gift" --output "$STAGE/public/anonymous_origin_dispute_gift.json"
+            --gift-dir "$STAGE/gift" \
+            --prior-gift "$STAGE/prior/gift/anonymous_origin_dispute_gift.json" \
+            --prior-same "$STAGE/prior/same/anonymous_catalogue_gift_same_source.json" \
+            --output "$STAGE/public/anonymous_origin_dispute_gift.json"
       - name: Upload anonymous GIFT provenance only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
