@@ -14,7 +14,9 @@ F_SHA="2576f823ef1e74851b6adcf7721be2269c9fb8768e8828ed977a0f01fdb9ade4"
 MISSING={"","na","n/a","nan","none","unknown","not available","not reported"}
 A="floral_symmetry";O="tube_depth_class"
 def sha(b):return hashlib.sha256(b).hexdigest()
-def load(b):return pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False,encoding="utf-8-sig")
+def load(b):
+    try:return pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False,encoding="utf-8-sig")
+    except UnicodeDecodeError:return pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False,encoding="latin-1")
 def present(s):return str(s).strip().casefold() not in MISSING
 def num(s):
     try:
@@ -104,6 +106,7 @@ def flores():
         add(v,(p,O),next(iter(states)) if len(states)==1 else 2);q["cited_numeric_rows"]+=1
     return resolve(v),{"archive_sha256":sha(b),"raw_sha256":sha(raw),"rows":len(x),"screen":dict(q),"unit":"mm, corolla tube depth (FloRes Table 2 codebook)"}
 def test():
+    assert load(b"Species,Source\nAbc_def,ref\xa0text\n").Source.iloc[0]=="ref\u00a0text"
     assert [depth(x) for x in (0,5,5.1,20,20.1)]==[1,1,2,2,0]
     k={("a b",O):2};v,q=merge(k,[{("a b",O):0,("a b",A):1}],{"a b"})
     assert v["a b",O]==2 and len(frame(v))==0
