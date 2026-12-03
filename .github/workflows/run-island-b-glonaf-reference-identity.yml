@@ -1,0 +1,39 @@
+name: Island-B GloNAF public reference identity audit
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-glonaf-reference-identity.yml'
+      - 'scripts/run_island_b_glonaf_reference_identity.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-reference-identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install table readers
+        run: pip install pandas==3.0.1 openpyxl==3.1.5
+      - name: Obtain only four published reference and list files
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/reference-audit
+          for stem in reference list; do
+            curl --fail --location --retry 1 --max-time 45 'https://zenodo.org/records/17105725/files/glonaf_'"$stem"'.csv?download=1' -o "/tmp/reference-audit/current_$stem.csv"
+            curl --fail --location --retry 1 --max-time 45 'https://zenodo.org/records/14696776/files/glonaf_'"$stem"'.xlsx?download=1' -o "/tmp/reference-audit/previous_$stem.xlsx"
+          done
+      - name: Compare duplicate complete metadata within and across snapshots
+        run: python scripts/run_island_b_glonaf_reference_identity.py --folder /tmp/reference-audit --output /tmp/reference-audit/result/receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-glonaf-reference-identity
+          path: /tmp/reference-audit/result/receipt.json
+          if-no-files-found: error
+          retention-days: 90
