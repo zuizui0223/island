@@ -72,7 +72,7 @@ jobs:
           path: work/historical
           persist-credentials: false
       - name: Install geometry and workbook dependencies
-        run: python -m pip install geopandas pyogrio shapely httpx pyyaml typer openpyxl==3.1.5 requests beautifulsoup4==4.14.3
+        run: python -m pip install geopandas pyogrio shapely httpx pyyaml typer openpyxl==3.1.5 requests beautifulsoup4==4.14.3 pymupdf==1.26.5
       - name: Smoke-test current and pinned historical Python module imports
         run: |
           set -euo pipefail
@@ -93,7 +93,6 @@ jobs:
           if ! curl --fail --location --max-time 180 --max-filesize 30000000 'https://repository.si.edu/bitstreams/07d718c0-deb0-490f-8bf1-0544ec70c43f/download' -o "$STAGE/catalogue.pdf"; then
             curl --fail --location --max-time 180 --max-filesize 30000000 'https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo22808/pdf/GOVPUB-SI-PURL-gpo22808.pdf' -o "$STAGE/catalogue.pdf"
           fi
-          python -m pip install pymupdf==1.26.5
       - name: Fetch publisher-pinned GloNAF 2.02 full source tables
         run: |
           set -euo pipefail
