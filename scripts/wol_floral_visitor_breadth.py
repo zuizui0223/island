@@ -40,7 +40,7 @@ def taxonomy(t):
     bad=x.visitor.duplicated(keep=False)
     audit={"binomial_taxonomy_rows":len(x),"conflicting_labels":int(x.loc[bad,"visitor"].nunique()),
            "rank_labels":x["rank"].value_counts().to_dict(),"kingdom_labels":x.kingdom.value_counts().to_dict()}
-    x=x[~bad&x.kingdom.eq("animalia")].copy()
+    x=x[~bad&x.kingdom.eq("animals")].copy()  # exact Web of Life source kingdom label
     x["guild"]=[guild(o,f) for o,f in zip(x.order,x.family)]
     x.loc[x.order.isin(MISSING),"order"]=None
     audit["known_order_labels"]=int(x.order.notna().sum())
@@ -139,6 +139,8 @@ def analyse(frame):
             out[scope+"__"+label]=x
     return out
 def test():
+    t=pd.DataFrame({"species":["Apis mellifera","Rosa canina"],"kingdom":["Animals","Plants"],"order":["Hymenoptera","Rosales"],"family":["Apidae","Rosaceae"],"rank":["species","species"],"networks":["x","x"]})
+    tx,au=taxonomy(t);assert len(tx)==1 and tx.guild.iloc[0]=="bee" and au["known_order_labels"]==1
     assert abs(rare([2,1],3)-2)<1e-12 and abs(rare([4,1],3)-1.6)<1e-12
     assert guild("hymenoptera","apidae")=="bee" and guild("lepidoptera","") is None
     d=pd.DataFrame({"network":["n"]*4,"ref":["r"]*4,"plant":["a a","b b","c c","d d"],"genus":["a","b","c","d"],"A":[1,0,1,0],"O":[0,0,1,1],"y":[4,1,3,2]})
@@ -162,10 +164,11 @@ def main():
     with zipfile.ZipFile(a.work/"wol.zip") as z:
         assert z.testzip() is None
         eb=z.read("interactions.csv");assert hashlib.sha256(eb).hexdigest()==EDGE_SHA
-        tb=z.read("species.csv")
+        tb=z.read("species.csv");assert hashlib.sha256(tb).hexdigest()=="77cd3b16a224ddfca3af2fb80a89bb322f7e8a57778e63487e0ce67751195a2d"
         e=read_csv(eb);t=read_csv(tb)
     inc,screen=prepare_edges(e,set(m.network));assert len(inc)==33412
-    tax,ta=taxonomy(t);port=portfolios(inc,tax)
+    tax,ta=taxonomy(t);assert ta["known_order_labels"]>0 and ta["known_guild_labels"]>0
+    port=portfolios(inc,tax)
     geo=pd.read_csv(a.geography,dtype={"island_id":str,"spatial_block":str})
     isl,gr=polygons(geo,a.work);assert gr["exact_polygon_ids"]==8264
     assigned=geoassign(m,geo,isl,continents(a.work))
