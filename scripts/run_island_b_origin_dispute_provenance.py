@@ -131,6 +131,19 @@ def review_details(root,folder,poly,pdf,prev):
          source_review_scope="positive provider record, exact accepted name, verified geometry/list/reference; not independent proof of physical-island origin")
     return candidates,known_conflicts,cf_native,source_summary,dict(y=y,all_f=all_f,all_cat=all_cat,catmap=catmap,maps=maps,rf=rf,ls=ls,reg=reg,orig=orig,sets=sets,eligible=eligible)
 
+def exact_reference_numbers(value):
+    """Accept only an entire, unambiguous numeric reference list."""
+    value=norm(value).strip()
+    if not re.fullmatch(r"[1-9][0-9]*(?:\s*[,;]\s*[1-9][0-9]*)*\s*\.?",value):
+        return None
+    return tuple(sorted(set(int(v) for v in re.findall(r"[0-9]+",value))))
+
+def reference_number_fixture():
+    assert exact_reference_numbers("1, 23; 456.")==(1,23,456)
+    assert exact_reference_numbers("23, 23")== (23,)
+    for v in ("", "0", "7–9", "7a", "see 7", "7 (8)", "7 8", "7,"):
+        assert exact_reference_numbers(v) is None
+
 def catalogue_with_provenance(pdf):
     boundary_test()
     doc=fitz.open(pdf)
@@ -170,7 +183,9 @@ def catalogue_with_provenance(pdf):
                 res[name].add(a)
                 reference_start=block[refs[0]]
                 ref_value=re.sub(r'^References?:\s*','',reference_start).strip()
-                proof[(name,*a)].append(dict(pdf_page=pn+1,reference_field_nonempty=bool(ref_value),reference_starts_numeric=bool(re.search(r'\d',ref_value)),continuation=extended))
+                ref_end=next((j for j in range(refs[0]+1,len(block)) if FIELD.match(block[j])),len(block))
+                ref_full=norm(" ".join([ref_value]+block[refs[0]+1:ref_end]))
+                proof[(name,*a)].append(dict(pdf_page=pn+1,reference_field_nonempty=bool(ref_value),reference_starts_numeric=bool(re.search(r'\d',ref_value)),continuation=extended,reference_numbers=exact_reference_numbers(ref_full)))
             if st:counts["explicit_named_island_treatments"]+=1
             if name in PUBLIC_TEST:
                 examples[name]=list(sorted(st))
@@ -358,6 +373,112 @@ def write_json(out,result):
     assert not any('"'+k+'"' in txt for k in ("key","island_id","accepted_species","entity_ID","list_ID","ref_ID","spatial_block","longitude","latitude"))
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(txt+"\n")
 
+def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panels):
+    """Aggregate acquisition diagnostics only; never export linked identities."""
+    from run_island_b_catalogue_gift_same_source import gift_source_rows,source_title
+    reference_number_fixture()
+    orig=detail["orig"]
+    unknown={k for k,v in orig.items() if v=="unresolved"}
+    cat=candidates["catalogue"]
+    broad=candidates["broad_union"]
+    glo=detail["sets"]["broad"]&unknown&broad
+    y=detail["y"]
+    strongest=pairs(y[y.strong&y.strict_list&y.raw_name_exact&y.reference_class.ne("unknown")])&glo
+    op={k for k in conflicts if detail["all_cat"].get(k)=="introduced"}
+    assert len(cat)==154 and len(broad)==413 and len(conflicts)==100 and len(op)==18
+    assert cat|glo==broad
+    x,refs,acc=gift_source_rows(gift_dir,poly,cat|op)
+    expected_hashes={
+        "checklists.csv":"80fb447cf3f02d0740f6118ecc0867339b818c699f3ca9bd7b8068a7a93ad5e2",
+        "metadata.csv":"810413eea581092e2e17a7bda8b4e40ce78d5a6316547ad3254c895f113f223e",
+        "references.csv":"a4bcfee7a28b458486da72a37944ba196cae484e7d77d0220fe6e44999e004f5"}
+    assert all(sha256(gift_dir/k)==v for k,v in expected_hashes.items())
+    citation_map={str(row.ref_ID):source_title(row.ref_long) for row in refs.itertuples()}
+    x["cat_cite"]=x.ref_ID.map(citation_map).fillna(False).astype(bool)
+    native=pairs(x[x.recovered_origin.eq("native")])
+    intro=pairs(x[x.recovered_origin.eq("introduced")])
+    same=(pairs(x[x.cat_cite&x.recovered_origin.eq("unresolved")])&cat)-native-intro
+    assert len(same)==138 and len(native&op)==18 and not (op&pairs(x[x.cat_cite&x.recovered_origin.eq("native")]))
+    assert len(cat&pairs(x))==139 and not (cat&(native|intro))
+    assert len(op&pairs(x[x.cat_cite]))==13
+    xo=x[pd.MultiIndex.from_frame(x[["island_id","accepted_species"]]).isin(op)&x.recovered_origin.eq("native")]
+    assert not xo.cat_cite.any()
+    # Reference identity counts are aggregate, not proof of independent sources.
+    source_ref_counts=dict(opposed_pairs=len(op),explicit_native_source_rows=len(xo),
+        explicit_native_known_reference_count=int(xo.loc[xo.citation_known,"ref_ID"].nunique()),
+        exact_raw_name_known_reference_pairs=len(pairs(xo[xo.raw_exact&xo.citation_known])),
+        strong_geometry_exact_raw_name_known_reference_pairs=len(pairs(xo[xo.raw_exact&xo.citation_known&xo.strong_old_geometry])),
+        unresolved_catalogue_exotic_pairs=len(cat),
+        unresolved_with_any_gift_rows=len(cat&pairs(x)),
+        unresolved_with_exact_raw_name_known_reference=len(cat&pairs(x[x.raw_exact&x.citation_known])),
+        unresolved_with_strong_geometry_exact_raw_name_known_reference=len(cat&pairs(x[x.raw_exact&x.citation_known&x.strong_old_geometry])))
+    _,proof,rec=catalogue_with_provenance(pdf)
+    assert all(rec["public_example_checks"].values())
+    def ref_sets(K):
+        ans=[]
+        for i,sp in sorted(K):
+            rr=proof[(sp,detail["catmap"][i],"introduced")]
+            assert len(rr)==1
+            ns=rr[0]["reference_numbers"]
+            if ns is not None:ans.append(frozenset(ns))
+        distinct=set().union(*ans)
+        return dict(pairs=len(K),complete_numeric_reference_lists=len(ans),
+            grammar_not_resolved=len(K)-len(ans),distinct_reference_sets=len(set(ans)),
+            distinct_reference_numbers=len(distinct),reference_number_occurrences=sum(len(v) for v in ans)),distinct
+    op_refs,op_numbers=ref_sets(op)
+    cat_refs,cat_numbers=ref_sets(cat)
+    same_refs,_=ref_sets(same)
+    d,f=load(root)
+    d=d[(d.region=="tropical")&(d.g>=10)&(d.donor>=10)].copy()
+    assert len(d)==42
+    nat=f[f.origin_status.eq("native")&f.island_id.isin(d.key)]
+    keep=nat[~pd.MultiIndex.from_frame(nat[["island_id","accepted_species"]]).isin(conflicts)]
+    ng=keep.groupby("island_id").accepted_species.agg(lambda a:len(genera(a))).to_dict()
+    removed=Counter(i for i,_ in conflicts)
+    d["new_g"]=d.key.map(ng).fillna(0).astype(int)
+    d["new_r"]=d.r-d.key.map(removed).fillna(0).astype(int)
+    assert d.new_g.le(d.g).all() and d.new_r.ge(0).all()
+    frames={"no_candidates":set(),"same_catalogue_unresolved":same,
+        "all_catalogue":cat,"strongest_glonaf":strongest,"broad_glonaf":glo,"full_union":broad}
+    result=[]
+    for frame,K in frames.items():
+        assert K<=unknown and not K&conflicts
+        counts=Counter(i for i,_ in K)
+        for n in (10,15):
+            t=d[(d.g>=n)&(d.donor>=n)&(d.new_g>=n)].copy()
+            for pct in (50,75):
+                q=t.copy()
+                q["required"]=np.maximum((pct*q.t+99)//100-q.new_r,0)
+                q["available"]=q.key.map(counts).fillna(0).astype(int)
+                q["external"]=np.maximum(q.required-q.available,0)
+                assert (q.new_r+q.available<=q.t).all()
+                current=q[q.required.eq(0)]
+                hyp=q[q.external.eq(0)]
+                opt=choose(q) if old.enough(q) else None
+                row=dict(frame=frame,n=n,resolved_percent=pct,candidate_pairs=len(K),
+                    remaining_eligible_support=old.support(q),current_documented_support=old.support(current),
+                    hypothetical_candidate_support=old.support(hyp),actual_gate=old.enough(current),
+                    hypothetical_gate=old.enough(hyp),optimization_feasible=opt is not None,optimization=opt)
+                if frame=="full_union":
+                    prev=next(p for p in old_panels if p["scope"]=="all" and p["n"]==n and p["resolved_percent"]==pct)
+                    assert row["hypothetical_candidate_support"]==prev["hypothetical_candidate_support"]
+                    assert opt==prev.get("optimization")
+                    if n==15 and pct==50:
+                        assert opt["minimum_external_labels"]==9 and opt["candidate_quota_capacity"]==151 and opt["total_required_new_labels"]==160
+                result.append(row)
+    return dict(status="review_workload_only_not_adjudication",
+        candidate_partition=dict(broad_union=len(broad),catalogue=len(cat),broad_glonaf=len(glo),
+            catalogue_only=len(cat-glo),glonaf_only=len(glo-cat),both=len(cat&glo),
+            strongest_glonaf=len(strongest),same_catalogue_unresolved=len(same),
+            same_catalogue_unresolved_and_glonaf=len(same&glo),same_catalogue_unresolved_without_glonaf=len(same-glo)),
+        gift_reference_workload=source_ref_counts,
+        catalogue_reference_workload=dict(opposed=op_refs,unresolved=cat_refs,same_catalogue_unresolved=same_refs,
+            shared_distinct_reference_numbers=len(op_numbers&cat_numbers),
+            caveat="Only full strict numeric reference lists; reference field is a review lead, not primary source examination."),
+        acquisition_frames=result,previous_full_union_budget_replayed=True,
+        private_packet_exported=False,new_literal_origin_labels=0,original_status_changed=0,new_effect_fit=False,
+        limits="All source frames conditional on successful individual review. No label promotion, no claim of source independence, no effect estimation.")
+
 def main(a):
     prev=sens.read_verified(a.prior_glonaf,sens.PREV_GLO)
     sr=sens.read_verified(a.prior_sensitivity,PREV_SENS)
@@ -369,7 +490,9 @@ def main(a):
     result=dict(status="origin_dispute_source_triage_not_adjudicated",prior_source_replay=True,original_parent=928,reference_species=2234,
         source_triage=receipt,remaining_support_budget=panels,new_literal_origin_labels=0,original_status_changed=0,
         new_traits=0,new_effect_fit=False,primary_unchanged=True)
-    if a.gift_dir is not None:result["gift_provenance"]=gift_audit(a.root,a.gift_dir,a.poly,detail,conflicts,z,cat_trace)
+    if a.gift_dir is not None:
+        result["gift_provenance"]=gift_audit(a.root,a.gift_dir,a.poly,detail,conflicts,z,cat_trace)
+        result["source_review_workload"]=review_workload(a.root,a.pdf,a.gift_dir,a.poly,detail,candidates,conflicts,panels)
     write_json(a.output,result)
     print("Anonymous provenance and remaining support acquisition audit completed",flush=True)
 if __name__=="__main__":
