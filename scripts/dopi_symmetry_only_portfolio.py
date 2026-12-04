@@ -60,6 +60,22 @@ def fit(f,fields,check=False):
         assert np.max(np.abs(sr-r))<1e-6 and np.max(np.abs(sr0-r0))<1e-6
     out["effects"]={k:{"stratum_only":float(x),"stratum_genus":float(t)} for k,x,t in zip(fields,b0,b)}
     return out,mixed,z.ref.unique().tolist()
+def local_congeneric(f,fields):
+    # Strict within network x genus comparison; different estimand from
+    # additive fixed effects that borrow cross-network bridges.
+    z=f[f.groupby(["network","genus"]).A.transform("nunique").eq(2)].copy()
+    q={"units":len(z),"species":int(z.plant.nunique()),"genera":int(z.genus.nunique()),
+       "references":int(z.ref.nunique()),"network_genus_cells":int(z.groupby(["network","genus"]).ngroups)}
+    if z.empty:return q|{"status":"no_comparison"}
+    v=[]
+    for (r,n,g),h in z.groupby(["ref","network","genus"]):
+        y=h.groupby("A")[fields].mean()
+        v.append([r,n,g,*((y.loc[1]-y.loc[0]).tolist())])
+    v=pd.DataFrame(v,columns=["ref","network","genus",*fields])
+    by=v.groupby(["ref","network"])[fields].mean().groupby("ref").mean()
+    q["status"]="descriptive_only_below_gate" if q["genera"]<5 or q["species"]<20 or q["references"]<10 else "descriptive_count_gate_pass"
+    q["observed_equal_reference_difference"]={k:float(by[k].mean()) for k in fields}
+    return q
 def deletion(f,fields,group,labels):
     # Reapply same design gate after deletion. Distinguish loss of
     # identification/support from reversal; never force a coefficient.
@@ -96,6 +112,7 @@ def test():
                     rows.append((f"g{i} {a}{k}",f"g{i}",f"n{i}-{j}",f"r{i}-{j}",a,2*a+i+j))
     q=pd.DataFrame(rows,columns=["plant","genus","network","ref","A","y"])
     ans,_,_=fit(q,["y"],True);assert ans["status"]=="descriptive_support_pass" and abs(ans["effects"]["y"]["stratum_genus"]-2)<1e-9
+    assert abs(local_congeneric(q,["y"])["observed_equal_reference_difference"]["y"]-2)<1e-9
     print("SYMMETRY_PORTFOLIO_SELFTEST_PASS")
 def main():
     p=argparse.ArgumentParser()
@@ -122,6 +139,7 @@ def main():
                     z=g if cohort=="all" else g[g.degree.ge(3)]
                     fields=OUTCOMES+(RARE if cohort=="rare3" else [])
                     q,mixed,refs=fit(z,fields,True)
+                    q["strict_local_congeneric"]=local_congeneric(z,fields)
                     if "effects" in q:
                         q["delete_mixed_genus"]=deletion(z,fields,"genus",mixed)
                         q["delete_reference"]=deletion(z,fields,"ref",refs)
