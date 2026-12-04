@@ -373,7 +373,7 @@ def write_json(out,result):
     assert not any('"'+k+'"' in txt for k in ("key","island_id","accepted_species","entity_ID","list_ID","ref_ID","spatial_block","longitude","latitude"))
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(txt+"\n")
 
-def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panels,prior_same=None,prior_gift=None):
+def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panels,prior_same=None,prior_gift=None,reference_identity=False):
     # The fresh GIFT snapshot is a separate diagnostic unless bytes match.
     # All non-GIFT frames are available even if the new source cannot be authenticated.
 
@@ -513,7 +513,55 @@ def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panel
                     if n==15 and pct==50:
                         assert opt["minimum_external_labels"]==9 and opt["candidate_quota_capacity"]==151 and opt["total_required_new_labels"]==160
                 result.append(row)
-    return dict(status="review_workload_only_not_adjudication",
+    linkage=None
+    if reference_identity:
+        if gift_dir is None or not snapshot["exact_table_bytes"]:
+            raise ValueError("reference linkage requires exact historical GIFT table bytes")
+        from island_b_catalogue_bibliography import extract_index,fold
+        idx,bib=extract_index(pdf)
+        assert len(op_numbers)==34 and len(cat_numbers)==58 and op_numbers<=cat_numbers
+        assert op_numbers|cat_numbers<=set(idx)
+        # Full bibliography strings stay inside this process.
+        ids=set(xo.loc[xo.citation_known,"ref_ID"].astype(str))
+        assert len(ids)==3
+        assert refs.ref_ID.astype(str).is_unique
+        cites=refs.set_index(refs.ref_ID.astype(str)).ref_long.to_dict()
+        assert ids<=set(cites) and all(str(cites[k]).strip() for k in ids)
+        def canonical(t):
+            return re.sub(r"[^a-z0-9]+","",fold(t))
+        matches={}
+        for k in ids:
+            z=canonical(cites[k])
+            assert z
+            matches[k]={n for n,row in idx.items() if canonical(row["citation"])==z}
+        # Compare only unique exact-string matches, never fuzzy guesses.
+        unique={k for k,v in matches.items() if len(v)==1}
+        same_pair=0
+        pair_unresolved=0
+        for k,g in xo.groupby(["island_id","accepted_species"]):
+            assert k in op
+            rr=proof[(k[1],detail["catmap"][k[0]],"introduced")]
+            ns=rr[0]["reference_numbers"]
+            if ns is None:
+                pair_unresolved+=1
+                continue
+            resolved=set().union(*(matches[i] for i in g.ref_ID.astype(str) if i in unique))
+            same_pair+=int(bool(resolved&set(ns)))
+        linkage=dict(status="reference_identity_linkage_only_not_source_adjudication",
+            public_index=bib,catalogue_opposed_reference_numbers=len(op_numbers),
+            catalogue_unresolved_reference_numbers=len(cat_numbers),
+            catalogue_opposed_number_matches=len(op_numbers&set(idx)),
+            catalogue_unresolved_number_matches=len(cat_numbers&set(idx)),
+            gift_native_reference_ids=len(ids),gift_nonempty_bibliography_entries=len(ids),
+            gift_unique_exact_citation_matches=len(unique),
+            gift_ambiguous_exact_matches=sum(len(v)>1 for v in matches.values()),
+            gift_no_exact_match=sum(not v for v in matches.values()),
+            opposed_pairs_with_exact_unique_matching_reference=same_pair,
+            opposed_pairs_reference_grammar_unresolved=pair_unresolved,
+            source_text_exported=False,pair_linked_identity_exported=False,
+            primary_reference_content_read=False,new_origin_labels=0,
+            limits="Number and exact citation linkage establish bibliography identity leads only; unmatched citations may refer to the same work with different formatting. No island-origin status adjudicated.")
+    result=dict(status="review_workload_only_not_adjudication",
         candidate_partition=dict(broad_union=len(broad),catalogue=len(cat),broad_glonaf=len(glo),
             catalogue_only=len(cat-glo),glonaf_only=len(glo-cat),both=len(cat&glo),
             strongest_glonaf=len(strongest),same_catalogue_unresolved=len(same) if same is not None else None,
@@ -527,6 +575,8 @@ def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panel
         acquisition_frames=result,previous_full_union_budget_replayed=True,
         private_packet_exported=False,new_literal_origin_labels=0,original_status_changed=0,new_effect_fit=False,
         limits="All source frames conditional on successful individual review. No label promotion, no claim of source independence, no effect estimation.")
+    if linkage is not None:result["bibliography_identity_linkage"]=linkage
+    return result
 
 def main(a):
     prev=sens.read_verified(a.prior_glonaf,sens.PREV_GLO)
@@ -541,7 +591,13 @@ def main(a):
         new_traits=0,new_effect_fit=False,primary_unchanged=True)
     if a.gift_dir is not None:
         result["gift_provenance"]=gift_audit(a.root,a.gift_dir,a.poly,detail,conflicts,z,cat_trace)
-        result["source_review_workload"]=review_workload(a.root,a.pdf,a.gift_dir,a.poly,detail,candidates,conflicts,panels,a.prior_same,a.prior_gift)
+        result["source_review_workload"]=review_workload(a.root,a.pdf,a.gift_dir,a.poly,detail,candidates,conflicts,panels,a.prior_same,a.prior_gift,a.reference_identity)
+        if a.reference_identity:
+            if a.prior_workload is None:raise ValueError("authenticated completed workload receipt required")
+            prev=sens.read_verified(a.prior_workload,"20c62bb48b89dc5fe6bf85b9ae04c408ea70b81aa6124ecc2c8fe640e515b350")
+            current={k:v for k,v in result["source_review_workload"].items() if k!="bibliography_identity_linkage"}
+            assert current==prev["source_review_workload"]
+            result["source_review_workload"]["bibliography_identity_linkage"]["prior_workload_all_fields_replayed"]=True
     elif a.workload_no_gift:
         result["source_review_workload"]=review_workload(a.root,a.pdf,None,a.poly,detail,candidates,conflicts,panels)
     write_json(a.output,result)
@@ -553,6 +609,8 @@ if __name__=="__main__":
     p.add_argument("--prior-same",type=Path)
     p.add_argument("--prior-gift",type=Path)
     p.add_argument("--workload-no-gift",action="store_true")
+    p.add_argument("--reference-identity",action="store_true")
+    p.add_argument("--prior-workload",type=Path)
     a=p.parse_args()
     try:main(a)
     except Exception as e:

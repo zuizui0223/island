@@ -162,3 +162,29 @@ jobs:
           path: /tmp/island-b-origin-dispute-provenance/public/anonymous_origin_dispute_gift.json
           if-no-files-found: error
           retention-days: 90
+      - name: Authenticate prior completed workload for bibliography identity linkage
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/prior/workload"
+          gh run download 47206351284 --repo zuizui0223/island --name island-b-origin-dispute-gift-provenance --dir "$STAGE/prior/workload"
+          echo "20c62bb48b89dc5fe6bf85b9ae04c408ea70b81aa6124ecc2c8fe640e515b350  $STAGE/prior/workload/anonymous_origin_dispute_gift.json" | sha256sum --check --strict
+      - name: Link complete public bibliography within protected source runtime
+        run: |
+          set -euo pipefail
+          python scripts/island_b_catalogue_bibliography.py --test-only
+          PYTHONPATH=src:work/fd/src python scripts/run_island_b_origin_dispute_provenance.py \
+            --root "$ORIGINAL_ROOT" --folder "$STAGE/glonaf" --poly "$STAGE/gshhg/prepared/islands_v2.gpkg" \
+            --pdf "$STAGE/catalogue.pdf" --prior-glonaf "$STAGE/prior/glonaf/anonymous_glonaf_priority_status.json" \
+            --prior-sensitivity "$STAGE/prior/sensitivity/anonymous_source_assisted_sensitivity.json" \
+            --gift-dir "$STAGE/gift" \
+            --prior-gift "$STAGE/prior/gift/anonymous_origin_dispute_gift.json" \
+            --prior-same "$STAGE/prior/same/anonymous_catalogue_gift_same_source.json" \
+            --prior-workload "$STAGE/prior/workload/anonymous_origin_dispute_gift.json" \
+            --reference-identity --output "$STAGE/public/anonymous_catalogue_reference_identity.json"
+      - name: Upload anonymous bibliography identity counts only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-catalogue-reference-identity
+          path: /tmp/island-b-origin-dispute-provenance/public/anonymous_catalogue_reference_identity.json
+          if-no-files-found: error
+          retention-days: 90
