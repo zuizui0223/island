@@ -122,7 +122,8 @@ def prepare(a):
     y = detail["y"]
     # Preserve all available source rows rather than select agreeable rows.
     gift_refs = refs.set_index(refs.ref_ID.astype(str)).ref_long.to_dict()
-    glonaf_refs = detail["rf"].set_index("id").reference.to_dict()
+    assert detail["rf"].id.astype(str).is_unique
+    glonaf_refs = detail["rf"].set_index(detail["rf"].id.astype(str)).reference.to_dict()
     gifts = dict(tuple((k,g)) for k,g in x.groupby(["island_id","accepted_species"]))
     glonafs = dict(tuple((k,g)) for k,g in y.groupby(["island_id","accepted_species"]))
     records = []
@@ -196,6 +197,25 @@ def fixture():
         parent = Path(tmp)
         parent.chmod(0o700)
         out = parent / "packet"
+        # Explicit production directory guard must reject CI before any data read.
+        env = os.environ.get("GITHUB_ACTIONS")
+        old_ci = os.environ.get("CI")
+        try:
+            os.environ.pop("GITHUB_ACTIONS", None)
+            os.environ.pop("CI", None)
+            assert ensure_private_destination(out, parent/"checkout") == out
+            for bad in (parent/"checkout"/"packet", parent):
+                try:ensure_private_destination(bad, parent/"checkout")
+                except (ValueError, FileNotFoundError):pass
+                else:raise AssertionError("unsafe private destination accepted")
+            os.environ["GITHUB_ACTIONS"]="true"
+            try:ensure_private_destination(out, parent/"checkout")
+            except ValueError:pass
+            else:raise AssertionError("private export accepted in CI")
+        finally:
+            for key,value in (("GITHUB_ACTIONS",env),("CI",old_ci)):
+                if value is None:os.environ.pop(key,None)
+                else:os.environ[key]=value
         pairs = [dict(review_id="fixture", reference_pointer_ids=["catalogue:1"], decision="unreviewed")]
         refs = [dict(pointer_id="catalogue:1", citation="Synthetic source")]
         write_packet(out, pairs, refs, {})
