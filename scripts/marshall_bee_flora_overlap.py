@@ -16,6 +16,16 @@ CODE_SHA="9535b6b76fc07c1d0821ab441ce0a08f068729ed460b0f965787d074adb3c4af"
 THRESHOLDS=(.8,.9,.95)
 EXPECTED={.8:270,.9:234,.95:160}
 
+def read_public_csv(path):
+    # Match the verified intake's strict UTF-8 then Latin-1 decoding.
+    # Never drop or replace undecodable bytes; record the chosen codec.
+    for enc in ("utf-8-sig","latin-1"):
+        try:
+            return pd.read_csv(path,dtype=str,encoding=enc),enc
+        except UnicodeDecodeError:
+            if enc=="latin-1":raise
+    raise ValueError("unreadable locked CSV")
+
 def ids(s):
     t=s.astype("string").str.strip()
     if not t.str.fullmatch(r"\d+(?:\.0+)?").fillna(False).all():
@@ -66,7 +76,7 @@ def audit_tables(g,c,m):
     if not g.sid.is_unique:raise ValueError("geometry ID duplicated")
     names=c.assign(nm=label(c.IslandName)).groupby("sid").nm.agg(lambda x:x.dropna().unique().tolist())
     m=m.copy();m["nm"]=label(m.IslandName)
-    m["checklist_name_match"]=[len(names.get(i,[]))==1 and names.get(i,[])[0]==n for i,n in zip(m.sid,m.nm)]
+    m["checklist_name_match"]=[pd.notna(n) and len(names.get(i,[]))==1 and names.get(i,[])[0]==n for i,n in zip(m.sid,m.nm)]
     if "IslandName" in g:
         gn=g.set_index("sid").IslandName
         gn=label(gn)
@@ -112,6 +122,15 @@ def panel(p,m,d):
 
 def self_test():
     from shapely.geometry import box
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        f=Path(tmp)/"test.csv"
+        f.write_bytes("IslandName\nRéunion\n".encode("latin-1"))
+        x,enc=read_public_csv(f)
+        assert enc=="latin-1" and x.IslandName.iloc[0]=="Réunion"
+        f.write_bytes("IslandName\nRéunion\n".encode("utf-8"))
+        x,enc=read_public_csv(f)
+        assert enc=="utf-8-sig" and x.IslandName.iloc[0]=="Réunion"
     g=gpd.GeoDataFrame({"OBJECTID_1":[10,20],"IslandName":["A","B"],"geometry":[box(0,0,1,1),box(3,3,4,4)]},crs=4326)
     b=gpd.GeoDataFrame({"island_id":["x","y"],"geometry":[box(0,0,1,1),box(3,3,3.5,4)]},crs=4326)
     assert len(unique(pairs(g,b),.9))==1
@@ -142,10 +161,13 @@ def main():
         extract(z,a.work/dest)
     root=a.work/"data"/"Data"
     g=gpd.read_file(root/"islands.shp")
-    c=pd.read_csv(root/"islandspecieslist.csv",dtype=str,encoding="utf-8-sig")
-    m=pd.read_csv(root/"model_table.csv",dtype=str,encoding="utf-8-sig")
+    c,cenc=read_public_csv(root/"islandspecieslist.csv")
+    m,menc=read_public_csv(root/"model_table.csv")
+    print("MARSHALL_CSV_DECODERS "+json.dumps({"checklist":cenc,"model":menc}),flush=True)
     assert len(g)==309 and len(c)==11424 and len(m)==305
     m,table=audit_tables(g,c,m)
+    table["csv_decoders"]={"checklist":cenc,"model":menc}
+    print("MARSHALL_TABLE_AUDIT "+json.dumps(table,allow_nan=False),flush=True)
     geo=pd.read_csv(a.geography,dtype={"island_id":str,"spatial_block":str})
     flora=pd.read_csv(a.flora,dtype=str,usecols=["island_id","accepted_species","origin_status"])
     ledger=pd.read_csv(a.ledger,dtype=str)
