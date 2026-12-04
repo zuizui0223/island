@@ -1,4 +1,4 @@
-name: Island-B catalogue public bibliography and layout verification
+name: Island-B public bibliography duplicate-marker diagnosis
 on:
   push:
     branches: [analysis/island-b-same-k-20261202]
@@ -6,6 +6,7 @@ on:
       - '.github/workflows/run-island-b-catalogue-font-diagnostic.yml'
       - 'scripts/run_island_b_catalogue_font_diagnostic.py'
       - 'scripts/island_b_catalogue_bibliography.py'
+      - 'scripts/island_b_catalogue_bibliography_geometry.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,16 +30,14 @@ jobs:
           fi
           echo "14f844558530245bcfe67a3b1bde2bbc3f75820b1b60ccc0ee4d7e62d5ce042e  /tmp/catalogue/source.pdf" | sha256sum -c
           pip install pymupdf==1.26.5
-      - name: Verify the complete numbered bibliography on front-matter pages
+      - name: Diagnose actual public bibliography marker geometry
         run: |
           set -euo pipefail
           python scripts/island_b_catalogue_bibliography.py --test-only
-          python scripts/island_b_catalogue_bibliography.py --pdf /tmp/catalogue/source.pdf --output /tmp/catalogue/public/bibliography.json
-      - name: Inspect public example font and position schema only
-        run: python scripts/run_island_b_catalogue_font_diagnostic.py --pdf /tmp/catalogue/source.pdf --output /tmp/catalogue/public/layout.json
+          python scripts/island_b_catalogue_bibliography_geometry.py --pdf /tmp/catalogue/source.pdf --output /tmp/catalogue/public/geometry.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: island-b-catalogue-font-diagnostic
+          name: island-b-catalogue-bibliography-geometry
           path: /tmp/catalogue/public/
           if-no-files-found: error
           retention-days: 90
