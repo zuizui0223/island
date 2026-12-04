@@ -39,24 +39,45 @@ def pairs(g,target):
     if "OBJECTID_1" not in g: raise ValueError("geometry lacks exact checklist ID")
     a=g.to_crs(4326).copy().reset_index(drop=True)
     a["sid"]=ids(a.OBJECTID_1)
-    if not a.sid.is_unique: raise ValueError("geometry ID duplicated")
+    a["feature"]=np.arange(len(a)) # feature identity is distinct from checklist ID
     a=a[a.geometry.notna()&~a.is_empty].copy()
     a.geometry=a.geometry.map(make_valid)
     a=a[a.geom_type.isin(["Polygon","MultiPolygon"])]
     aa=a.bounds; a=a[(aa.maxx-aa.minx)<180].copy()
     b=target.copy().reset_index(drop=True);bb=b.bounds
     b=b[(bb.maxx-bb.minx)<180].copy()
-    a=a[["sid","geometry"]].to_crs(6933); b=b[["island_id","geometry"]].to_crs(6933)
+    a=a[["feature","sid","geometry"]].to_crs(6933); b=b[["island_id","geometry"]].to_crs(6933)
     a=a[a.area.gt(0)];b=b[b.area.gt(0)]
     r=[]
     for i,z in gpd.sjoin(a,b,how="inner",predicate="intersects").iterrows():
         x=a.loc[i].geometry;y=b.loc[z.index_right].geometry;m=x.intersection(y).area
-        if m>0:r.append((int(z.sid),str(z.island_id),m/x.area,m/y.area))
-    return pd.DataFrame(r,columns=["sid","island_id","source_fraction","target_fraction"])
+        if m>0:r.append((int(z.feature),int(z.sid),str(z.island_id),m/x.area,m/y.area))
+    return pd.DataFrame(r,columns=["feature","sid","island_id","source_fraction","target_fraction"])
 
 def unique(q,t):
     z=q[q.source_fraction.ge(t)&q.target_fraction.ge(t)].copy()
-    return z[z.sid.map(z.sid.value_counts()).eq(1)&z.island_id.map(z.island_id.value_counts()).eq(1)].copy()
+    return z[z.feature.map(z.feature.value_counts()).eq(1)&z.island_id.map(z.island_id.value_counts()).eq(1)].copy()
+
+def strict_unique(q,t,g):
+    # Exclude ALL features of any duplicated source ID, even if only one
+    # component matches a target. Never assign whole-group richness to a part.
+    freq=ids(g.OBJECTID_1).value_counts()
+    z=unique(q,t)
+    return z[z.sid.map(freq).eq(1)].copy()
+
+def geometry_key_audit(g):
+    x=g.copy();x["sid"]=ids(x.OBJECTID_1)
+    freq=x.sid.value_counts()
+    duplicate=x[x.sid.duplicated(keep=False)]
+    dupgroups=list(duplicate.groupby("sid"))
+    return {"features":len(x),"distinct_ids":int(len(freq)),
+            "duplicated_ids":int(freq.gt(1).sum()),
+            "features_with_duplicated_id":int(len(duplicate)),
+            "multiplicity_histogram":{str(k):int(v) for k,v in freq.value_counts().sort_index().items()},
+            "duplicated_groups_byte_identical_wkb":sum(len(set(z.geometry.to_wkb().tolist()))==1 for _,z in dupgroups),
+            "duplicated_groups_distinct_names":sum(label(z.IslandName).nunique()>1 for _,z in dupgroups) if "IslandName" in x else None,
+            "geometry_name_available":"IslandName" in x,
+            "policy":"exclude all duplicated IDs without dissolving, guessing or selecting a component"}
 
 def numbers(s):
     return pd.to_numeric(s,errors="coerce").replace([np.inf,-np.inf],np.nan)
@@ -73,16 +94,17 @@ def audit_tables(g,c,m):
         d["sid"]=ids(d.OBJECTID_1)
     if not m.sid.is_unique:raise ValueError("model table ID duplicated")
     g=g.copy();g["sid"]=ids(g.OBJECTID_1)
-    if not g.sid.is_unique:raise ValueError("geometry ID duplicated")
+    geom_keys=geometry_key_audit(g)
+    g_unique=g[~g.sid.duplicated(keep=False)].copy()
     names=c.assign(nm=label(c.IslandName)).groupby("sid").nm.agg(lambda x:x.dropna().unique().tolist())
     m=m.copy();m["nm"]=label(m.IslandName)
     m["checklist_name_match"]=[pd.notna(n) and len(names.get(i,[]))==1 and names.get(i,[])[0]==n for i,n in zip(m.sid,m.nm)]
     if "IslandName" in g:
-        gn=g.set_index("sid").IslandName
+        gn=g_unique.set_index("sid").IslandName
         gn=label(gn)
         m["geometry_name_match"]=m.sid.map(gn).eq(m.nm).fillna(False)
     else:
-        m["geometry_name_match"]=m.sid.isin(g.sid) # exact key; report no independent geometry name
+        m["geometry_name_match"]=m.sid.isin(g_unique.sid) # exact unique key; no independent name
     c=c.copy()
     c["taxon"]=c.full_name.astype("string").str.strip()
     c["named"]=c.taxon.str.fullmatch(r"[A-Z][A-Za-z-]+ [a-z][A-Za-z-]+").fillna(False)
@@ -95,7 +117,7 @@ def audit_tables(g,c,m):
     m["model_eligible"]=m.checklist_name_match & m.geometry_name_match & m.named_taxa.gt(0) & m.FinalRichNat.ge(0)
     flags={k:{str(a):int(b) for a,b in c[k].fillna("<missing>").value_counts().items()} for k in ["Uncertain","NonNative"]}
     return m,{"checklist_rows":len(c),"checklist_units":int(c.sid.nunique()),"model_units":len(m),
-      "geometry_units":len(g),"model_checklist_name_matches":int(m.checklist_name_match.sum()),
+      "geometry_units":len(g),"geometry_key_audit":geom_keys,"model_checklist_name_matches":int(m.checklist_name_match.sum()),
       "model_geometry_name_or_key_matches":int(m.geometry_name_match.sum()),
       "geometry_name_available":"IslandName" in g,"model_eligible":int(m.model_eligible.sum()),
       "explicit_binomial_rows":int(c.named.sum()),"flag_counts":flags,
@@ -120,6 +142,48 @@ def panel(p,m,d):
            "n10_both_depth_groups_n5":count(r[r.carrier_n.ge(10)&r.deep_n.ge(5)&r.shallow_n.ge(5)])}
     return result
 
+ATOMIC={
+    "self_compatibility":("self_incompatibility",("SC","SI")),
+    "selfing_mating_system":("mating_system",("predominantly_selfing","obligate_selfing","predominantly_outcrossing")),
+    "autonomous_selfing":("autonomous_selfing_capacity",("autonomous","delayed","absent")),
+    "plain_colour":("flower_primary_color",("white","green_brown_inconspicuous","yellow_orange","red_pink","blue_purple")),
+    "generalized_form":("floral_form",("open_radial","brush_puff","composite_head","tubular","bell_campanulate","funnel_trumpet","urn_urceolate","bilabiate","salverform","papilionaceous","spurred")),
+    "actinomorphic_symmetry":("floral_symmetry",("actinomorphic","zygomorphic")),
+    "shallow_open_tube":("tube_depth_class",("absent_or_open","shallow","deep"))
+}
+
+def atomic_support(flora,ledger,geo,m,q,g):
+    ans={}
+    good=m.loc[m.model_eligible,["sid","FinalRichNat","Cov","bombus_positive_record"]]
+    geo=geo[["island_id","analysis_regime","spatial_block"]].dropna().copy()
+    geo=geo[geo.spatial_block.astype(str).str.strip().ne("")]
+    for scope in ("all_recorded","literal_native","high_only"):
+        fl=flora if scope!="literal_native" else flora[flora.origin_status.eq("native")]
+        l=ledger[ledger.evidence_scope.eq("species_direct")&ledger.evidence_quality.isin(["high"] if scope=="high_only" else ["high","medium"])].copy()
+        l["normalized_value"]=l.normalized_value.str.strip()
+        z=geo.copy()
+        for endpoint,(trait,states) in ATOMIC.items():
+            v=l[l.trait_name.eq(trait)&l.normalized_value.isin(states)]
+            if v.accepted_species.duplicated().any():
+                raise ValueError("duplicated retained atomic state: "+trait)
+            n=fl[fl.accepted_species.isin(v.accepted_species)].groupby("island_id").size()
+            z[endpoint]=z.island_id.map(n).fillna(0).astype(int)
+        ans[scope]={}
+        for t in THRESHOLDS:
+            a=z.merge(strict_unique(q,t,g)[["sid","island_id"]],on="island_id",validate="one_to_one").merge(good,on="sid",validate="one_to_one")
+            rows={}
+            for region in REGIONS:
+                b=a[a.analysis_regime.eq(region)]
+                counts={}
+                for name in ATOMIC:
+                    for k in (10,30):
+                        counts[name+"_n"+str(k)]=count(b[b[name].ge(k)])
+                    if name!="self_compatibility":
+                        counts[name+"_n10_and_SC_n10"]=count(b[b[name].ge(10)&b.self_compatibility.ge(10)])
+                rows[region]=counts
+            ans[scope][str(t)]=rows
+    return {"definition":"same-island endpoint-specific single-state species-direct support; n10 and n30 are separate count diagnostics, not promoted fit gates. SC and floral counts need not be same species.", "panels":ans}
+
 def self_test():
     from shapely.geometry import box
     from tempfile import TemporaryDirectory
@@ -134,10 +198,15 @@ def self_test():
     g=gpd.GeoDataFrame({"OBJECTID_1":[10,20],"IslandName":["A","B"],"geometry":[box(0,0,1,1),box(3,3,4,4)]},crs=4326)
     b=gpd.GeoDataFrame({"island_id":["x","y"],"geometry":[box(0,0,1,1),box(3,3,3.5,4)]},crs=4326)
     assert len(unique(pairs(g,b),.9))==1
+    dup=g.copy();dup.loc[1,"OBJECTID_1"]=10
+    assert len(unique(pairs(dup,b),.9))==1 and strict_unique(pairs(dup,b),.9,dup).empty
+    assert geometry_key_audit(dup)["duplicated_ids"]==1
     c=pd.DataFrame({"OBJECTID_1":["10","20"],"IslandName":["A","B"],"full_name":["Bombus testus","Apis testus"],"Uncertain":["0","1"],"NonNative":["0","0"]})
     m=pd.DataFrame({"OBJECTID_1":["10.0","20"],"IslandName":["A","wrong"],"FinalRichNat":["1","2"],"n_records":["10","10"],"Cov":[".9",".9"],"coverage_adj":["1","2"]})
     x,a=audit_tables(g,c,m)
     assert x.model_eligible.tolist()==[True,False] and x.bombus_positive_record.tolist()==[True,False]
+    xd,_=audit_tables(dup,c.copy(),m.copy())
+    assert not xd.model_eligible.any()
     d=pd.DataFrame({"island_id":["x"],"analysis_regime":["tropical"],"spatial_block":["b"],"carrier_n":[10],"deep_n":[5],"shallow_n":[5]})
     y=panel(unique(pairs(g,b),.9),x,d)
     assert y["tropical"]["n10_both_depth_groups_n5"]["islands"]==1
@@ -183,12 +252,25 @@ def main():
     for t in THRESHOLDS:
         z=unique(q,t)
         if len(z)!=EXPECTED[t]:raise ValueError("intake crosswalk count not reproduced")
-        report["geometry"][str(t)]={"unique":len(z),"eligible_table_joins":int(z.sid.isin(m.loc[m.model_eligible,"sid"]).sum())}
+        strict=strict_unique(q,t,g)
+        report["geometry"][str(t)]={"feature_unique":len(z),"strict_unique_id":len(strict),
+           "excluded_ambiguous_id_features":len(z)-len(strict),
+           "eligible_table_joins":int(strict.sid.isin(m.loc[m.model_eligible,"sid"]).sum())}
+    print("MARSHALL_GEOMETRY_AUDIT "+json.dumps(report["geometry"],allow_nan=False),flush=True)
     for scope in ["all_recorded","literal_native","high_only"]:
         v=trait_pairs(ledger,scope=="high_only");d,_,_,_=make_frame(flora,v,geo,scope)
         parent=d[d.analysis_regime.eq("tropical")&d.carrier_n.ge(10)&d.deep_n.ge(5)&d.shallow_n.ge(5)]
         if scope=="all_recorded" and len(parent)!=257:raise ValueError("original 257 tropical carrier cohort not reproduced")
-        report["support"][scope]={"tropical_parent":len(parent),"thresholds":{str(t):panel(unique(q,t),m,d) for t in THRESHOLDS}}
+        report["support"][scope]={"tropical_parent":len(parent),"thresholds":{str(t):panel(strict_unique(q,t,g),m,d) for t in THRESHOLDS}}
+    # Endpoint-specific counts avoid imposing the paired morphology restriction
+    # on the question of whether a reproductive or single floral axis is testable.
+    # Use only single-state species-direct H/M (or High) evidence. This is not
+    # the full canonical H1 audit, which also accepts compatible multi-states.
+    report["atomic_support"]=atomic_support(flora,ledger,geo,m,q,g)
     a.out.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
-    print("MARSHALL_FLORA_OVERLAP "+json.dumps(report,allow_nan=False),flush=True)
+    # Keep stdout bounded: the full aggregate receipt contains all planned panels.
+    print("MARSHALL_FLORA_OVERLAP "+json.dumps({k:v for k,v in report.items() if k!="atomic_support"},allow_nan=False),flush=True)
+    for scope,panels in report["atomic_support"]["panels"].items():
+        for t,regions in panels.items():
+            print("MARSHALL_ATOMIC_SUPPORT "+json.dumps({"scope":scope,"threshold":t,"regions":{r:{k:{"islands":v["islands"],"blocks":v["blocks"],"gate":v["candidate_gate_50_islands_10_blocks"]} for k,v in z.items()} for r,z in regions.items()}},allow_nan=False),flush=True)
 if __name__=="__main__":main()
