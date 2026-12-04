@@ -519,6 +519,11 @@ def review_workload(root,pdf,gift_dir,poly,detail,candidates,conflicts,old_panel
             raise ValueError("reference linkage requires exact historical GIFT table bytes")
         from island_b_catalogue_bibliography import extract_index,fold
         idx,bib=extract_index(pdf)
+        # Exact in-memory bibliography index authenticated by the independent
+        # public-only run 47248142122, not merely consecutive numbers.
+        assert bib["index_sha256"]=="de8815a47379e4716c44150f4f6cffac02d9ed7ad682f4f61a1d3b82501d5272"
+        assert bib["complete_mode_agreement"]=={"column_baselines":649,"column_lines":649,"native":649}
+        assert all(bib["anchor_checks"].values()) and bib["numeric_continuations_retained"]==2
         assert len(op_numbers)==34 and len(cat_numbers)==58 and op_numbers<=cat_numbers
         assert op_numbers|cat_numbers<=set(idx)
         # Full bibliography strings stay inside this process.
