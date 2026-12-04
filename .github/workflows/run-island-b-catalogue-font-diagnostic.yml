@@ -1,4 +1,4 @@
-name: Island-B public bibliography duplicate-marker diagnosis
+name: Island-B public bibliography geometry-gated index verification
 on:
   push:
     branches: [analysis/island-b-same-k-20261202]
@@ -30,14 +30,15 @@ jobs:
           fi
           echo "14f844558530245bcfe67a3b1bde2bbc3f75820b1b60ccc0ee4d7e62d5ce042e  /tmp/catalogue/source.pdf" | sha256sum -c
           pip install pymupdf==1.26.5
-      - name: Diagnose actual public bibliography marker geometry
+      - name: Replay geometry diagnostic and verify complete bibliography index
         run: |
           set -euo pipefail
           python scripts/island_b_catalogue_bibliography.py --test-only
           python scripts/island_b_catalogue_bibliography_geometry.py --pdf /tmp/catalogue/source.pdf --output /tmp/catalogue/public/geometry.json
+          python scripts/island_b_catalogue_bibliography.py --pdf /tmp/catalogue/source.pdf --output /tmp/catalogue/public/bibliography.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: island-b-catalogue-bibliography-geometry
+          name: island-b-catalogue-bibliography-index
           path: /tmp/catalogue/public/
           if-no-files-found: error
           retention-days: 90

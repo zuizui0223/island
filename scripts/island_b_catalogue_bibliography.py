@@ -36,7 +36,16 @@ def is_header(s):
     squashed=re.sub(r"[\s•·]+","",fold(compact))
     return bool(re.fullmatch(r"(?:[ivxlcdm]*smithsoniancontributionstobotany[ivxlcdm]*|number98[ivxlcdm]+)",squashed))
 
-def physical_lines(page,mode):
+def marker_margin(physical_page,column):
+    # Authenticated geometry receipt (run 47247842602) independently
+    # established every actual number starts at these alternating margins.
+    return (54.0 if physical_page%2 else 36.0)+273.0*column
+
+def physical_lines(page,mode,with_marker=False):
+    physical_page=page.number+1
+    def emit(col,x,text):
+        if not with_marker:return text
+        return (text,abs(x-marker_margin(physical_page,col))<=0.5)
     raw=[]
     for b in page.get_text("dict")["blocks"]:
         for ln in b.get("lines",[]):
@@ -46,10 +55,10 @@ def physical_lines(page,mode):
             if y1<12 or y0>page.rect.height-12:continue
             raw.append((int(x0>=page.rect.width/2),y0,x0,text))
     if mode=="native":
-        return [r[3] for r in raw]
+        return [emit(r[0],r[2],r[3]) for r in raw]
     raw.sort(key=lambda r:(r[0],r[1],r[2]))
     if mode=="column_lines":
-        return [r[3] for r in raw]
+        return [emit(r[0],r[2],r[3]) for r in raw]
     # Split numbers and author text can occur in separate PDF blocks.
     # Group close baselines only within each column, then order by x.
     groups=[]
@@ -57,15 +66,21 @@ def physical_lines(page,mode):
         if groups and row[0]==groups[-1][0][0] and abs(row[1]-groups[-1][0][1])<=1.6:
             groups[-1].append(row)
         else:groups.append([row])
-    return [norm(" ".join(r[3] for r in sorted(g,key=lambda r:r[2]))) for g in groups]
+    return [emit(g[0][0],min(r[2] for r in g),norm(" ".join(r[3] for r in sorted(g,key=lambda r:r[2])))) for g in groups]
 
-def assemble(page_lines,expected_count=N):
-    index={};seq=[];active=None
+def assemble(page_lines,expected_count=N,diagnostic=None):
+    index={};seq=[];active=None;numeric_continuations=[]
     for pn,lines in page_lines:
         for raw in lines:
-            line=norm(raw)
+            # Fixtures may use plain strings; production always passes
+            # a geometry-derived boundary indicator with the source text.
+            text,at_margin=raw if isinstance(raw,tuple) else (raw,True)
+            line=norm(text)
             if not line or is_header(line):continue
-            m=START.fullmatch(line)
+            candidate=START.fullmatch(line)
+            if candidate and not at_margin and 1<=int(candidate[1])<=expected_count:
+                numeric_continuations.append((pn,int(candidate[1])))
+            m=candidate if at_margin else None
             if m:
                 n=int(m[1])
                 if not seq and n!=1:continue
@@ -80,12 +95,18 @@ def assemble(page_lines,expected_count=N):
         raise ValueError("bibliography numbering is not exactly consecutive")
     out={n:{"page":v["page"],"citation":norm(" ".join(v["parts"]))} for n,v in index.items()}
     if any(len(v["citation"])<10 for v in out.values()):raise ValueError("empty or truncated bibliography entry")
+    if diagnostic is not None:diagnostic["numeric_continuations"]=numeric_continuations
     return out
 
 def fixture():
     good=assemble([(15,["References Cited in the Catalogue","1. Howard bibliography","continued line","2.","Adams bibliography"]),(16,["NUMBER 98 • xiv","3. Leon bibliography"])],3)
     assert good[1]["citation"]=="Howard bibliography continued line"
     assert good[2]["citation"]=="Adams bibliography" and good[3]["page"]==16
+    trace={}
+    fixed=assemble([(15,[("1. Howard bibliography",True),("2. continuation citation",False),("2. Adams bibliography",True),("3. Leon bibliography",True)])],3,trace)
+    assert fixed[1]["citation"].endswith("2. continuation citation")
+    assert trace["numeric_continuations"]==[(15,2)]
+    assert marker_margin(19,1)==327 and marker_margin(24,1)==309
     for lines in (["1. Howard bibliography","3. Leon bibliography"],["1. Howard bibliography","2. Adams bibliography","2. Duplicate bibliography","3. Leon bibliography"],["1. Howard bibliography","3. Leon bibliography","2. Adams bibliography"]):
         try:assemble([(15,lines)],3)
         except ValueError:pass
@@ -102,11 +123,17 @@ def extract_index(pdf):
             raise ValueError("bibliography heading missing on physical page 15")
         successes={};diagnostics={}
         for mode in ("column_baselines","column_lines","native"):
-            pages=[(p,physical_lines(d[p-1],mode)) for p in range(FIRST_PAGE,LAST_PAGE+1)]
+            pages=[(p,physical_lines(d[p-1],mode,with_marker=True)) for p in range(FIRST_PAGE,LAST_PAGE+1)]
             try:
-                idx=assemble(pages)
-                checks={str(n):all(t in fold(idx[n]["citation"]) for t in words) for n,words in ANCHORS.items()}
-                diagnostics[mode]={"numbering_complete":True,"anchors":checks}
+                trace={}
+                idx=assemble(pages,diagnostic=trace)
+                # The two known numeric continuations are retained in
+                # citation text, never dropped or counted as new entries.
+                if trace["numeric_continuations"]!=[(19,263),(24,231)]:
+                    raise ValueError("numeric continuation geometry differs from authenticated diagnostic")
+                def compact(t):return re.sub(r"[^a-z0-9]+","",fold(t))
+                checks={str(n):all(compact(t) in compact(idx[n]["citation"]) for t in words) for n,words in ANCHORS.items()}
+                diagnostics[mode]={"numbering_complete":True,"anchors":checks,"numeric_continuations_retained":len(trace["numeric_continuations"])}
                 if all(checks.values()):successes[mode]=idx
             except ValueError as e:
                 diagnostics[mode]={"numbering_complete":False,"reason":str(e)}
@@ -127,6 +154,7 @@ def extract_index(pdf):
         receipt=dict(status="public_bibliography_index_verified",pdf_sha256=PDF_SHA,
             printed_pages=["xiii","xxv"],physical_pages=[FIRST_PAGE,LAST_PAGE],
             reference_count=len(idx),unique_numbers=len(set(idx)),complete_consecutive_numbering=True,
+            geometry_diagnostic_run=47247842602,numeric_continuations_retained=2,
             anchor_checks=diagnostics[mode]["anchors"],selected_mode=mode,mode_diagnostics=diagnostics,
             complete_mode_agreement=agreement,index_sha256=hashlib.sha256(payload).hexdigest(),
             entry_start_page_counts={str(k):v for k,v in sorted(Counter(x["page"] for x in idx.values()).items())},
