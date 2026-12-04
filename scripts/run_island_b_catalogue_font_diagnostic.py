@@ -12,11 +12,11 @@ def bibliography_layout(d):
         "square_brackets":re.compile(r"^\[([1-9][0-9]{0,4})\]\s*([A-Za-zÀ-ž].*)$"),
         "bare_space":re.compile(r"^([1-9][0-9]{0,4})\s+([A-Za-zÀ-ž].*)$"),
     }
-    # Existing authenticated catalogue treatment pages end at physical 975.
-    # Inspect every remaining public page; do not assume bibliography boundaries.
+    # Printed contents and numbered bibliography identify front matter xiii–xxv.
+    # Physical pages 15–27, independently verified by the full-index parser.
     heading=re.compile(r"^(?:references(?:\s+cited)?|literature cited|bibliography|index(?: to .*)?)\s*[:.]?$",re.I)
     headings=[];by_format={k:[] for k in patterns};pages={}
-    for pn in range(975,len(d)):
+    for pn in range(14,27):
         page=d[pn];mid=page.rect.width/2;lines=[]
         for b in page.get_text("dict")["blocks"]:
             for ln in b.get("lines",[]):
@@ -51,7 +51,7 @@ def bibliography_layout(d):
             longest_consecutive_run=len(best),consecutive_run_start=best[0] if best else None,
             consecutive_run_end=best[-1] if best else None,first_public_layout_rows=rows[:8],
             leading_styles=[dict(font=k[0],flags=k[1],count=v) for k,v in Counter((r["leading_font"],r["leading_flags"]) for r in rows).most_common(8)])
-    return dict(scanned_physical_pages=[976,len(d)],public_section_headings=headings,formats=summary,page_counts=pages,
+    return dict(scanned_physical_pages=[15,27],public_section_headings=headings,formats=summary,page_counts=pages,
         status="layout_candidates_only_not_bibliography_identity",protected_pairs_used=False,
         primary_sources_read=False,origin_labels_adopted=0)
 
