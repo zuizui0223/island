@@ -17,6 +17,8 @@ from tempfile import TemporaryDirectory
 
 PRIOR_WORKLOAD_SHA = "20c62bb48b89dc5fe6bf85b9ae04c408ea70b81aa6124ecc2c8fe640e515b350"
 INDEX_SHA = "de8815a47379e4716c44150f4f6cffac02d9ed7ad682f4f61a1d3b82501d5272"
+CATALOGUE_LINKAGE_SHA = "52814c32129e9cdf7871df46a8c15d7d494b90b17dfb2daca4325321164b1d84"
+NON_GIFT_WORKLOAD_SHA = "286f8dc774948eb2c6f8b62b06c093757ee4d85c86136c515c9d4fcfc1433686"
 
 def ensure_private_destination(path, repo):
     if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" or os.environ.get("CI", "").lower() in {"true", "1"}:
@@ -81,6 +83,24 @@ def write_packet(out, pairs, references, receipt):
         write_private_text(out / name, value)
     write_private_text(out / "manifest.json", json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2)+"\n")
 
+def validate_catalogue_linkage(receipt):
+    if receipt.get("status") != "catalogue_only_reference_number_linkage_not_origin_adjudication":
+        raise ValueError("wrong linkage receipt")
+    assert receipt["previous_non_gift_workload_replayed"] is True
+    assert receipt["public_index"]["index_sha256"] == INDEX_SHA
+    assert receipt["new_origin_labels"] == 0
+    assert receipt["GIFT_citation_identity_tested"] is False
+    assert receipt["primary_reference_content_read"] is False
+    for panel,pairs,lists,numbers,occ in (
+        ("disputed_old_native",18,18,34,243),
+        ("previously_unresolved_catalogue_exotic",154,153,58,1694)):
+        q=receipt[panel]
+        assert q["pairs"]==pairs and q["pairs_with_complete_reference_list"]==lists
+        assert q["distinct_reference_numbers"]==q["matched_nonempty_bibliography_entries"]==numbers
+        assert q["pairs_needing_manual_reference_list_review"]==pairs-lists
+        assert q["reference_number_occurrences"]==occ
+    assert receipt["shared_distinct_reference_numbers"]==34
+
 def prepare(a):
     # Validate explicit destination before importing or opening protected data.
     out = ensure_private_destination(a.private_review_dir, Path(__file__).resolve().parents[1])
@@ -89,26 +109,40 @@ def prepare(a):
     from run_island_b_catalogue_gift_same_source import gift_source_rows
     from island_b_catalogue_bibliography import extract_index
 
-    prior = prov.sens.read_verified(a.prior_workload, PRIOR_WORKLOAD_SHA)
-    linked = prov.sens.read_verified(a.prior_linkage, a.prior_linkage_sha256)
-    expected = linked["source_review_workload"]["bibliography_identity_linkage"]
-    assert expected["prior_workload_all_fields_replayed"] is True
-    assert expected["public_index"]["index_sha256"] == INDEX_SHA
-    assert expected["catalogue_opposed_number_matches"] == 34
-    assert expected["catalogue_unresolved_number_matches"] == 58
-    assert expected["gift_native_reference_ids"] == 3
-    assert expected["new_origin_labels"] == 0
+    # Catalogue-only is a distinct documentary pathway, not a bypass of
+    # the exact historical GIFT citation identity gate.
+    workload_sha = NON_GIFT_WORKLOAD_SHA if a.catalogue_only else PRIOR_WORKLOAD_SHA
+    prior = prov.sens.read_verified(a.prior_workload, workload_sha)
+    if a.catalogue_only:
+        linkage_sha = CATALOGUE_LINKAGE_SHA
+        linked = prov.sens.read_verified(a.prior_linkage, linkage_sha)
+        validate_catalogue_linkage(linked)
+    else:
+        linkage_sha = a.prior_linkage_sha256
+        linked = prov.sens.read_verified(a.prior_linkage, linkage_sha)
+        expected = linked["source_review_workload"]["bibliography_identity_linkage"]
+        assert expected["prior_workload_all_fields_replayed"] is True
+        assert expected["public_index"]["index_sha256"] == INDEX_SHA
+        assert expected["catalogue_opposed_number_matches"] == 34
+        assert expected["catalogue_unresolved_number_matches"] == 58
+        assert expected["gift_native_reference_ids"] == 3
+        assert expected["new_origin_labels"] == 0
     prev = prov.sens.read_verified(a.prior_glonaf, prov.sens.PREV_GLO)
     sr = prov.sens.read_verified(a.prior_sensitivity, prov.PREV_SENS)
     candidates, conflicts, cf_native, review, detail = prov.review_details(a.root, a.folder, a.poly, a.pdf, prev)
     assert review == sr["source_review"] and len(conflicts) == len(cf_native) == 100
-    _, removals, _, _ = prov.source_triage(a.root, a.pdf, detail, conflicts, review)
+    triage, removals, _, _ = prov.source_triage(a.root, a.pdf, detail, conflicts, review)
     panels = prov.support_budget(a.root, detail, candidates, removals)
-    result = prov.review_workload(a.root, a.pdf, a.gift_dir, a.poly, detail, candidates,
-                                  conflicts, panels, a.prior_same, a.prior_gift, True)
-    current_link = result.pop("bibliography_identity_linkage")
-    assert result == prior["source_review_workload"]
-    assert current_link == {k:v for k,v in expected.items() if k != "prior_workload_all_fields_replayed"}
+    if a.catalogue_only:
+        assert triage == prior["source_triage"] and panels == prior["remaining_support_budget"]
+        result = prov.review_workload(a.root,a.pdf,None,a.poly,detail,candidates,conflicts,panels)
+        assert result == prior["source_review_workload"]
+    else:
+        result = prov.review_workload(a.root, a.pdf, a.gift_dir, a.poly, detail, candidates,
+                                      conflicts, panels, a.prior_same, a.prior_gift, True)
+        current_link = result.pop("bibliography_identity_linkage")
+        assert result == prior["source_review_workload"]
+        assert current_link == {k:v for k,v in expected.items() if k != "prior_workload_all_fields_replayed"}
 
     cat = candidates["catalogue"]
     op = {k for k in conflicts if detail["all_cat"].get(k) == "introduced"}
@@ -118,13 +152,28 @@ def prepare(a):
     assert bib["index_sha256"] == INDEX_SHA
     _, proof, rec = prov.catalogue_with_provenance(a.pdf)
     assert all(rec["public_example_checks"].values())
-    x, refs, _ = gift_source_rows(a.gift_dir, a.poly, target)
     y = detail["y"]
-    # Preserve all available source rows rather than select agreeable rows.
-    gift_refs = refs.set_index(refs.ref_ID.astype(str)).ref_long.to_dict()
+    # An empty GIFT list in catalogue-only mode means not retrieved,
+    # never "no contrary evidence". Keep all available GloNAF records.
+    if a.catalogue_only:
+        assert bib == linked["public_index"]
+        gift_refs={};gifts={}
+        for K,panel in ((op,"disputed_old_native"),(cat,"previously_unresolved_catalogue_exotic")):
+            lists=[proof[(s,detail["catmap"][i],"introduced")] for i,s in sorted(K)]
+            assert all(len(z)==1 for z in lists)
+            nums=[z[0]["reference_numbers"] for z in lists if z[0]["reference_numbers"] is not None]
+            unique=set().union(*map(set,nums))
+            expected_panel=linked[panel]
+            assert len(nums)==expected_panel["pairs_with_complete_reference_list"]
+            assert len(unique)==expected_panel["matched_nonempty_bibliography_entries"]
+            assert sum(map(len,nums))==expected_panel["reference_number_occurrences"]
+            assert unique<=set(idx)
+    else:
+        x, refs, _ = gift_source_rows(a.gift_dir, a.poly, target)
+        gift_refs = refs.set_index(refs.ref_ID.astype(str)).ref_long.to_dict()
+        gifts = dict(tuple((k,g)) for k,g in x.groupby(["island_id","accepted_species"]))
     assert detail["rf"].id.astype(str).is_unique
     glonaf_refs = detail["rf"].set_index(detail["rf"].id.astype(str)).reference.to_dict()
-    gifts = dict(tuple((k,g)) for k,g in x.groupby(["island_id","accepted_species"]))
     glonafs = dict(tuple((k,g)) for k,g in y.groupby(["island_id","accepted_species"]))
     records = []
     citations = {}
@@ -179,13 +228,17 @@ def prepare(a):
                                 reference_list_requires_manual_read=nums is None,
                                 source_pdf_sha256=rec["source_sha256"]),
                             gift_source_rows=gift_rows, glonaf_source_rows=glonaf_rows,
+                            gift_source_review_state="not_retrieved_requires_review" if a.catalogue_only else "retrieved_not_adjudicated",
                             reference_pointer_ids=sorted(set(ids)), decision="unreviewed",
                             note="Review the actual named-island clause and cited sources. Bibliography association does not itself certify origin."))
     assert len(records) == 172
     receipt = dict(scope="owner_only_local_review_pointers", original_parent=928, reference_species=2234,
                    disputed_old_native=18, unresolved_catalogue_exotic=154, all_other_disputes_not_adjudicated=82,
                    other_unresolved_union_candidates_not_in_packet=259, public_bibliography_index_sha256=INDEX_SHA,
-                   prior_workload_sha256=PRIOR_WORKLOAD_SHA, prior_linkage_sha256=a.prior_linkage_sha256,
+                   prior_workload_sha256=workload_sha, prior_linkage_sha256=linkage_sha,
+                   review_mode="catalogue_only" if a.catalogue_only else "exact_gift_and_catalogue",
+                   gift_citation_identity_tested=not a.catalogue_only,
+                   opposing_gift_evidence_review_required=True,
                    primary_reference_content_read=False, no_effect_fit=True)
     write_packet(out, records, [citations[k] for k in sorted(citations)], receipt)
     # No names, paths or linked identifiers in standard output.
@@ -236,6 +289,7 @@ def fixture():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--test-only", action="store_true")
+    p.add_argument("--catalogue-only", action="store_true",help="Use the independently authenticated catalogue-only receipt; GIFT remains unreviewed")
     for k in ("root","folder","poly","pdf","gift-dir","prior-glonaf","prior-sensitivity","prior-same","prior-gift","prior-workload","prior-linkage","private-review-dir"):
         p.add_argument("--"+k, type=Path)
     p.add_argument("--prior-linkage-sha256")
@@ -244,8 +298,15 @@ def main():
     if a.test_only:
         print("Synthetic private review packet fixtures passed")
         return
-    if any(v is None for k,v in vars(a).items() if k!="test_only"):
-        p.error("all source paths, authenticated receipt SHA256 and private destination required")
+    common=("root","folder","poly","pdf","prior_glonaf","prior_sensitivity","prior_workload","prior_linkage","private_review_dir")
+    extra=("gift_dir","prior_same","prior_gift","prior_linkage_sha256")
+    if any(getattr(a,k) is None for k in common):
+        p.error("all common source paths and private destination required")
+    if a.catalogue_only:
+        if any(getattr(a,k) is not None for k in extra):
+            p.error("catalogue-only mode uses pinned catalogue receipt and no GIFT inputs")
+    elif any(getattr(a,k) is None for k in extra):
+        p.error("full review requires exact historical GIFT inputs and linkage SHA256")
     try:prepare(a)
     except Exception as e:
         # Do not leak protected records through exception tracebacks.
