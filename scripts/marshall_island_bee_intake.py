@@ -13,7 +13,7 @@ DOI="10.5281/zenodo.23222636"
 URL="https://zenodo.org/api/records/23222636"
 GEO_URL="https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv"
 GEO_SHA="08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7"
-MAX_FILE=200_000_000
+MAX_FILE=300_000_000
 MAX_TOTAL=350_000_000
 def table(d):
     out={"rows":len(d),"columns":[str(c) for c in d],"exact_duplicate_rows":int(d.duplicated().sum()),"fields":{}}
@@ -38,7 +38,7 @@ def profile_file(p):
     raise ValueError("unreadable table")
 def extract(p,dest):
     with zipfile.ZipFile(p) as z:
-        if sum(i.file_size for i in z.infolist())>800_000_000:raise ValueError("uncompressed budget exceeded")
+        if sum(i.file_size for i in z.infolist())>2_000_000_000:raise ValueError("uncompressed budget exceeded")
         assert z.testzip() is None
         for i in z.infolist():
             n=PurePosixPath(i.filename)
@@ -112,7 +112,9 @@ def main():
                     while b:=f.read(1024*1024):h.update(b)
                 assert h.hexdigest()==expected
                 q["sha256"]=digest(dest);used+=size;q["status"]="verified"
-                if dest.suffix.lower()==".zip":extract(dest,root/("archive_"+str(i)))
+                if dest.suffix.lower()==".zip":
+                    with zipfile.ZipFile(dest) as z:q["archive_members"]=[{"name":i.filename,"bytes":i.file_size} for i in z.infolist() if not i.is_dir()]
+                    extract(dest,root/("archive_"+str(i)))
             except Exception as e:q["status"]="failed";q["error"]=str(e)[:300]
         for f in sorted(root.rglob("*")):
             if not f.is_file():continue
@@ -132,7 +134,7 @@ def main():
                     g=gpd.read_file(f);q={"path":str(f.relative_to(root)),"profile":geo_profile(g)}
                     q["crosswalk"]=crosswalk(g,target,geo);report["geometry"].append(q)
                 except Exception as e:report["geometry"].append({"path":str(f.relative_to(root)),"error":str(e)[:300]})
-        report["status"]="intake_complete" if any(x.get("status")=="verified" for x in report["files"]) else "metadata_only"
+        report["status"]="data_profiled" if report["tables"] or report["geometry"] else "data_archive_verified_schema_unavailable" if any(x.get("status")=="verified" and x["name"]=="Data.zip" for x in report["files"]) else "metadata_or_code_only"
     except Exception as e:report["status"]="blocked";report["error"]=str(e)[:500]
     dump(a.out/"receipt.json",report)
     print("MARSHALL_INTAKE",json.dumps({"status":report["status"],"metadata":report.get("metadata"),"files":report["files"],"tables":[{"path":x["path"],"rows":x.get("profile",{}).get("rows"),"columns":x.get("profile",{}).get("columns"),"status":x.get("status"),"error":x.get("error")} for x in report["tables"]],"geometry":[{"path":x["path"],"crosswalk":x.get("crosswalk"),"error":x.get("error")} for x in report["geometry"]],"error":report.get("error")},allow_nan=False),flush=True)
