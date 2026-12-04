@@ -88,7 +88,7 @@ def field_summary(s):
             "median":float(x.median()) if x.notna().any() else None,"max":float(x.max()) if x.notna().any() else None}
 
 def audit_tables(g,c,m):
-    for d,cols in [(c,["OBJECTID_1","IslandName","full_name","Uncertain","NonNative"]),
+    for d,cols in [(c,["OBJECTID_1","IslandName","Corrected","full_name","Uncertain","NonNative"]),
                    (m,["OBJECTID_1","IslandName","FinalRichNat","n_records","Cov","coverage_adj"])]:
         if not set(cols)<=set(d):raise ValueError("source table schema changed")
         d["sid"]=ids(d.OBJECTID_1)
@@ -106,29 +106,53 @@ def audit_tables(g,c,m):
     else:
         m["geometry_name_match"]=m.sid.isin(g_unique.sid) # exact unique key; no independent name
     c=c.copy()
-    c["taxon"]=c.full_name.astype("string").str.strip()
-    c["named"]=c.taxon.str.fullmatch(r"[A-Z][A-Za-z-]+ [a-z][A-Za-z-]+").fillna(False)
-    c["bombus_record"]=c.named & c.taxon.str.startswith("Bombus ").fillna(False)
+    # Exact binomial candidates on each public field separately. Corrected has
+    # 4147 distinct raw labels in intake; do not assume full_name is a binomial.
+    name_profiles={}
+    for field in ("Corrected","full_name"):
+        raw=c[field].astype("string").str.strip()
+        normalized=label(raw)
+        ok=normalized.str.fullmatch(r"[a-z][a-z-]+ [a-z][a-z-]+").fillna(False)
+        candidate=ok&normalized.str.startswith("bombus ").fillna(False)
+        name_profiles[field]={"nonblank_rows":int(raw.notna().sum()),"distinct_raw_labels":int(raw.nunique()),
+             "original_case_binomial_rows":int(raw.str.fullmatch(r"[A-Z][A-Za-z-]+ [a-z][A-Za-z-]+").fillna(False).sum()),
+             "case_normalized_binomial_rows":int(ok.sum()),"candidate_bombus_rows":int(candidate.sum()),
+             "candidate_bombus_labels":int(normalized[candidate].nunique()),
+             "public_label_examples":raw.dropna().drop_duplicates().head(8).tolist(),
+             "public_nonbinomial_examples":raw[~ok].dropna().drop_duplicates().head(8).tolist(),
+             "public_candidate_bombus_examples":raw[candidate].drop_duplicates().head(8).tolist()}
+        if field=="Corrected":
+            c["taxon"]=normalized
+            c["named"]=ok
+            c["bombus_record"]=candidate
+    # These are string candidates pending the published code/schema review,
+    # never native absence or a calibrated detection state.
     cg=c.groupby("sid")
     m["checklist_rows"]=m.sid.map(cg.size()).fillna(0).astype(int)
     m["named_taxa"]=m.sid.map(c[c.named].groupby("sid").taxon.nunique()).fillna(0).astype(int)
     m["bombus_positive_record"]=m.sid.isin(c.loc[c.bombus_record,"sid"])
     for k in ["FinalRichNat","n_records","Cov","coverage_adj"]:m[k]=numbers(m[k])
-    m["model_eligible"]=m.checklist_name_match & m.geometry_name_match & m.named_taxa.gt(0) & m.FinalRichNat.ge(0)
+    # Published island-level richness is not contingent on a regex for taxon names.
+    # Require the actual source checklist and exact unique geographic ID/name.
+    m["model_eligible"]=m.checklist_name_match & m.geometry_name_match & m.checklist_rows.gt(0) & m.FinalRichNat.ge(0)
+    m["taxon_candidate_eligible"]=m.model_eligible & m.named_taxa.gt(0)
     flags={k:{str(a):int(b) for a,b in c[k].fillna("<missing>").value_counts().items()} for k in ["Uncertain","NonNative"]}
     return m,{"checklist_rows":len(c),"checklist_units":int(c.sid.nunique()),"model_units":len(m),
       "geometry_units":len(g),"geometry_key_audit":geom_keys,"model_checklist_name_matches":int(m.checklist_name_match.sum()),
       "model_geometry_name_or_key_matches":int(m.geometry_name_match.sum()),
       "geometry_name_available":"IslandName" in g,"model_eligible":int(m.model_eligible.sum()),
-      "explicit_binomial_rows":int(c.named.sum()),"flag_counts":flags,
+      "explicit_binomial_rows":int(c.named.sum()),"taxon_candidate_eligible":int(m.taxon_candidate_eligible.sum()),"public_taxon_schema":name_profiles,"flag_counts":flags,
       "model_fields":{k:field_summary(m[k]) for k in ["FinalRichNat","n_records","Cov","coverage_adj"]},
       "native_bombus_not_inferred":True}
 
 def count(d):
     return {"islands":len(d),"blocks":int(d.spatial_block.nunique()),
-      "positive_bombus_records":int(d.bombus_positive_record.sum()),
+      "positive_bombus_string_candidates":int(d.bombus_positive_record.sum()),
       "native_richness_summary":field_summary(d.FinalRichNat),
       "coverage_summary":field_summary(d.Cov),
+      "record_count_summary":field_summary(d.n_records),
+      "coverage_numeric_ge_0_5":int(d.Cov.ge(.5).sum()),"coverage_numeric_ge_0_8":int(d.Cov.ge(.8).sum()),
+      "n_records_ge_10_and_cov_ge_0_8":int((d.n_records.ge(10)&d.Cov.ge(.8)).sum()),
       "candidate_gate_50_islands_10_blocks":bool(len(d)>=50 and d.spatial_block.nunique()>=10)}
 
 def panel(p,m,d):
@@ -154,7 +178,7 @@ ATOMIC={
 
 def atomic_support(flora,ledger,geo,m,q,g):
     ans={}
-    good=m.loc[m.model_eligible,["sid","FinalRichNat","Cov","bombus_positive_record"]]
+    good=m.loc[m.model_eligible,["sid","FinalRichNat","n_records","Cov","bombus_positive_record"]]
     geo=geo[["island_id","analysis_regime","spatial_block"]].dropna().copy()
     geo=geo[geo.spatial_block.astype(str).str.strip().ne("")]
     for scope in ("all_recorded","literal_native","high_only"):
@@ -201,10 +225,13 @@ def self_test():
     dup=g.copy();dup.loc[1,"OBJECTID_1"]=10
     assert len(unique(pairs(dup,b),.9))==1 and strict_unique(pairs(dup,b),.9,dup).empty
     assert geometry_key_audit(dup)["duplicated_ids"]==1
-    c=pd.DataFrame({"OBJECTID_1":["10","20"],"IslandName":["A","B"],"full_name":["Bombus testus","Apis testus"],"Uncertain":["0","1"],"NonNative":["0","0"]})
+    c=pd.DataFrame({"OBJECTID_1":["10","20"],"IslandName":["A","B"],"Corrected":["bombus testus","apis testus"],"full_name":["Bombus testus Author","Apis testus Author"],"Uncertain":["0","1"],"NonNative":["0","0"]})
     m=pd.DataFrame({"OBJECTID_1":["10.0","20"],"IslandName":["A","wrong"],"FinalRichNat":["1","2"],"n_records":["10","10"],"Cov":[".9",".9"],"coverage_adj":["1","2"]})
     x,a=audit_tables(g,c,m)
     assert x.model_eligible.tolist()==[True,False] and x.bombus_positive_record.tolist()==[True,False]
+    unparsed=c.copy();unparsed["Corrected"]=["unknown-format","unknown-format"]
+    xu,au=audit_tables(g,unparsed,m.copy())
+    assert xu.model_eligible.tolist()==[True,False] and not xu.taxon_candidate_eligible.any()
     xd,_=audit_tables(dup,c.copy(),m.copy())
     assert not xd.model_eligible.any()
     d=pd.DataFrame({"island_id":["x"],"analysis_regime":["tropical"],"spatial_block":["b"],"carrier_n":[10],"deep_n":[5],"shallow_n":[5]})
@@ -212,6 +239,19 @@ def self_test():
     assert y["tropical"]["n10_both_depth_groups_n5"]["islands"]==1
     assert not y["tropical"]["n10_both_depth_groups_n5"]["candidate_gate_50_islands_10_blocks"]
     print("MARSHALL_FLORA_OVERLAP_SELF_TEST_PASS")
+
+def published_code_schema(root):
+    # Only the public deposited R code. Emit narrowly scoped lines for review,
+    # not a guessed interpretation of coverage or native status.
+    out=[]
+    pattern=re.compile(r"FinalRichNat|coverage_adj|\bCov\b|islandspecieslist|mainland_checklist|\bCorrected\b|\bfull_name\b|NonNative|Uncertain",re.I)
+    for f in sorted(root.rglob("*.R")):
+        raw=f.read_bytes()
+        try:t=raw.decode("utf-8-sig");enc="utf-8-sig"
+        except UnicodeDecodeError:t=raw.decode("latin-1");enc="latin-1"
+        hits=[{"line":i,"text":v[:350]} for i,v in enumerate(t.splitlines(),1) if pattern.search(v)]
+        out.append({"file":f.name,"sha256":digest(f),"decoder":enc,"matching_lines":len(hits),"excerpts":hits[:60]})
+    return out
 
 def main():
     p=argparse.ArgumentParser()
@@ -228,6 +268,9 @@ def main():
         z=a.work/n;get(data[n]["links"]["self"],z,limit)
         if digest(z)!=h:raise ValueError("public archive hash mismatch "+n)
         extract(z,a.work/dest)
+    source_semantics=published_code_schema(a.work/"code")
+    for x in source_semantics:
+        print("MARSHALL_PUBLIC_CODE_SCHEMA "+json.dumps(x,ensure_ascii=True),flush=True)
     root=a.work/"data"/"Data"
     g=gpd.read_file(root/"islands.shp")
     c,cenc=read_public_csv(root/"islandspecieslist.csv")
@@ -246,9 +289,9 @@ def main():
     target,ta=polygons(geo,gd);assert ta["exact_polygon_ids"]==8264
     q=pairs(g,target);assert len(q)==468
     report={"source_doi":DOI,"data_sha256":DATA_SHA,"code_sha256":CODE_SHA,
-      "protected_parent_hashes":LOCK,"tables":table,"geometry":{},"support":{},
+      "protected_parent_hashes":LOCK,"tables":table,"public_code_schema":source_semantics,"geometry":{},"support":{},
       "gate":"Same-island roster only; >=50 islands and >=10 blocks within region; additional semantic/effort/source applicability gates before fit",
-      "warning":"No model fit. Presence-only Bombus record count includes unresolved origin; no non-detection or absence interpretation. FinalRichNat is published field, not independently audited native richness. No raw keys/rows exported; no Article A change."}
+      "warning":"No model fit. Bombus string candidates from Corrected are not verified identities or native occurrence; no non-detection or absence interpretation. Published FinalRichNat support does not depend on species-name parsing; source code semantics still require review. No raw keys/rows exported; no Article A change."}
     for t in THRESHOLDS:
         z=unique(q,t)
         if len(z)!=EXPECTED[t]:raise ValueError("intake crosswalk count not reproduced")
@@ -269,8 +312,8 @@ def main():
     report["atomic_support"]=atomic_support(flora,ledger,geo,m,q,g)
     a.out.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     # Keep stdout bounded: the full aggregate receipt contains all planned panels.
-    print("MARSHALL_FLORA_OVERLAP "+json.dumps({k:v for k,v in report.items() if k!="atomic_support"},allow_nan=False),flush=True)
+    print("MARSHALL_FLORA_OVERLAP "+json.dumps({k:v for k,v in report.items() if k not in ("atomic_support","public_code_schema")},allow_nan=False),flush=True)
     for scope,panels in report["atomic_support"]["panels"].items():
         for t,regions in panels.items():
-            print("MARSHALL_ATOMIC_SUPPORT "+json.dumps({"scope":scope,"threshold":t,"regions":{r:{k:{"islands":v["islands"],"blocks":v["blocks"],"gate":v["candidate_gate_50_islands_10_blocks"]} for k,v in z.items()} for r,z in regions.items()}},allow_nan=False),flush=True)
+            print("MARSHALL_ATOMIC_SUPPORT "+json.dumps({"scope":scope,"threshold":t,"regions":{r:{k:{"islands":v["islands"],"blocks":v["blocks"],"gate":v["candidate_gate_50_islands_10_blocks"],"cov_ge_0_8":v["coverage_numeric_ge_0_8"],"n_records10_cov8":v["n_records_ge_10_and_cov_ge_0_8"]} for k,v in z.items()} for r,z in regions.items()}},allow_nan=False),flush=True)
 if __name__=="__main__":main()
