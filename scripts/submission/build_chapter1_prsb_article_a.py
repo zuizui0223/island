@@ -170,7 +170,21 @@ def build(archive, renderer, out):
     for name in ("AI_USE_AND_AUTHOR_VERIFICATION.md","DATA_ACCESS_GATE.md","DATA_CITATION_AUDIT_20261130.md",
                  "REFERENCE_METADATA_VERIFIED_20261130.json"):
         shutil.copy2(r/name,author/name)
-    shutil.copy2(SOURCE/"AUTHOR_REVIEW_GATE.md",author/"AUTHOR_REVIEW_GATE.md")
+    # Review decisions and source-access preflight are author-side material.
+    # Preserve working-package links without exposing these notes in the
+    # blinded manuscript/SI or changing the verified scientific selector.
+    review_notes = (
+        "AUTHOR_REVIEW_GATE.md",
+        "TROPICAL_FLORAL_MECHANISM_AUTHOR_REVIEW_20261202.md",
+        "MARSHALL_BEE_BRIDGE_AUTHOR_REVIEW_20261206.md",
+        "SUBMISSION_PREFLIGHT_20261206.md",
+    )
+    for name in review_notes:
+        shutil.copy2(SOURCE/name,author/name)
+        require((author/name).read_bytes()==(SOURCE/name).read_bytes(),"author-only note bytes "+name)
+        require(not any(blind.rglob(name)),"author-only note leak "+name)
+    for name in review_notes[1:]:
+        require(name in (author/"AUTHOR_REVIEW_GATE.md").read_text(),"missing author review link "+name)
     groups={}
     for part in re.split(r"(?=^## (?:Supplementary )?Figure (?:[1-6]|S(?:10|[1-9])) \|)",
                          captions,flags=re.MULTILINE):
