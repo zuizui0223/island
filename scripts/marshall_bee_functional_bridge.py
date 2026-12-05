@@ -131,6 +131,12 @@ def analyze(d,metric,conditional,effort,min_species,min_fraction,plant_cov=False
     return out
 
 def self_test():
+    # Test exactly the spelling used by the real workflow, not just --self-test.
+    args=["--flora","flora.csv","--ledger","ledger.csv","--geography","geo.csv",
+          "--work","work","--parent","parent.json","--intake-parent","intake.json","--out","out.json"]
+    x=parse_args(args)
+    assert x.intake_parent==Path("intake.json") and x.parent==Path("parent.json") and x.out==Path("out.json")
+    assert parse_args([v.replace("--intake-parent","--intake_parent") for v in args]).intake_parent==x.intake_parent
     t=pd.DataFrame(np.full((6,108),None,dtype=object))
     for i,h in enumerate(("Order","Family","Genus","Species","Genus_and_Species")):t.iloc[0,i]=h
     for i,h in FIELDS.values():t.iloc[2,i]=h
@@ -148,10 +154,19 @@ def self_test():
     assert q.matched.tolist()==[1,0] and q.itd.iloc[0]==1 and q.tongue.iloc[0]==2
     print("MARSHALL_FUNCTIONAL_BRIDGE_SELF_TEST_PASS")
 
-def main():
+def parse_args(argv=None):
     p=argparse.ArgumentParser()
-    for k in ("flora","ledger","geography","work","out","parent","intake_parent"):p.add_argument("--"+k,type=Path)
-    p.add_argument("--self-test",action="store_true");arg=p.parse_args()
+    for k in ("flora","ledger","geography","work","out","parent"):p.add_argument("--"+k,type=Path)
+    p.add_argument("--intake-parent","--intake_parent",dest="intake_parent",type=Path)
+    p.add_argument("--self-test",action="store_true")
+    arg=p.parse_args(argv)
+    if not arg.self_test:
+        for k in ("flora","ledger","geography","work","out","parent","intake_parent"):
+            if getattr(arg,k) is None:p.error("missing --"+k.replace("_","-"))
+    return arg
+
+def main():
+    arg=parse_args()
     if arg.self_test:self_test();return
     assert b.digest(arg.parent)==a.PARENT_SHA and b.digest(arg.intake_parent)==INTAKE_SHA
     parent=json.loads(arg.parent.read_text());old=json.loads(arg.intake_parent.read_text())
