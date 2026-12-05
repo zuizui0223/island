@@ -656,7 +656,7 @@ The corrected H2 results therefore support a partially separable floral response
 
 On 244 matched tropical islands, adjustment for whole-flora selfing_core reduced the paired slope from 0.02796 to 0.01967 (Holm p = 0.00361); its joint genus/geography range crossed zero. Four separate SC/autonomy adjustments retained positive contrasts under joint reweighting, including reproductive-known morphology-carrier subsets (188 and 106 islands; adjusted slopes 0.02463 and 0.02089). The additional response is not absorbed by these measured atomic reproductive traits, although High-only and native robustness remain unresolved (Figure S8; Table S8b).
 
-In strict Direct matched-marginal holdouts, joint profiles improved both prediction scores in 13/19 estimable panels but association-slope error in only 9/19 (Appendix S11). Direct animal-channel tests did not identify a mechanism (Appendix S12).
+In strict Direct matched-marginal holdouts, joint profiles improved both prediction scores in 13/19 estimable panels but association-slope error in only 9/19 (Appendix S11). Direct animal-channel tests did not identify a mechanism (Appendix S10.1).
 
 A further exact-species symmetry-by-depth H4 comparison failed all four support gates before model fitting (32 global, eight tropical matched species). The original H4 score bridge therefore does not test the new combination-specific response (Table S8e).
 
