@@ -304,15 +304,15 @@ def run(a):
                     corrected_geo_complete=i in geo.index and np.isfinite(geo.loc[i,COV].to_numpy(float)).all())
                 support_rows.append(available)
                 if len(ng)<n or not available["corrected_geo_complete"]:continue
-                sc=sc_share(nm,states);obs=score(ref,nm,n)
+                sc=sc_share(nm,states);local_coverage=score(ref,nm,n)
                 for frame in ("focal_SC_original_donor","both_SC"):
                     if frame=="both_SC" and len(dmg)<n:continue
                     dn=dd if frame=="focal_SC_original_donor" else score(ref,dm,n)
                     dn_names=donor if frame=="focal_SC_original_donor" else dm
                     rr=dict(available,frame=frame,sc=sc,genus_overlap=overlap(nm,dn_names),**{c:float(geo.at[i,c]) for c in COV})
-                    rr.update(traits_to_row("gap_",obs-dn))
+                    rr.update(traits_to_row("gap_",local_coverage-dn))
                     rr.update(traits_to_row("original_",orig-dd))
-                    rr.update(traits_to_row("selection_",(obs-dn)-(orig-dd)))
+                    rr.update(traits_to_row("selection_",(local_coverage-dn)-(orig-dd)))
                     rr["w_index"]=len(weights);weights.append(roster_weights(nm,ix))
                     if reg=="northern_midlatitude" and scope=="B" and n==15 and frame=="focal_SC_original_donor":
                         rr["profile_exact"]=(profile_coverage(ref,nm,n)[0]-profile_coverage(ref,donor,n)[0])[ref.rare["species"]]
