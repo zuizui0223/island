@@ -1,0 +1,113 @@
+{
+  "status": "complete_targeted_metadata_roster_article_statement_partial",
+  "run": 46452423198,
+  "job": 141966218479,
+  "source_commit": "b50390f3881d08cefe264b0d334ade1b76aa2ea8",
+  "prior_run": 46444702281,
+  "aggregate": {
+    "artifact": 15398707384,
+    "outer_sha256": "17623cfd3113fd2904b7bb590229d1c7f010e8391db2544a40d040f4e2fc05bb",
+    "json_sha256": "a0668bc888de0dc9119dfc96f5079d7e8173aabb5d62a85144fd75fc7c2024e2"
+  },
+  "sealed": {
+    "artifact": 15397359723,
+    "outer_sha256": "90a15b0bcc01e73734b5f5e384a11d832fba89b75be0bd5bbc7ee12928be1438",
+    "json_sha256": "2d332deb28f31581e7d70bd7d62627a0a7e63da156a6e64cb8aacb6860ad40a9",
+    "recipient_public_key_sha256": "29b26651e151c590033bb0ef446fb637f46abca9fb3e0f72e4c35d114c51ed1c",
+    "decrypted": false,
+    "durable_private_backup_confirmed": false
+  },
+  "verification": "Actual downloaded ZIP SHA256 and CRC, single expected member, recipient key pin and aggregate values checked. No decrypted item-level receipt.",
+  "result": {
+    "all_required_article_statements_verified_cells": {
+      "by_axis": {
+        "flower_colour": 5,
+        "reproductive_assurance": 39
+      },
+      "by_quality": {
+        "high": 43,
+        "medium": 1
+      },
+      "cells": 44,
+      "derived_cells": 0
+    },
+    "article_statement_retrieval": {
+      "REST_fullTextXML_permissions_only": 51,
+      "unavailable": 35
+    },
+    "eligible_sole_family_med_pmc": {
+      "by_axis": {
+        "floral_structural_complexity": 8,
+        "flower_colour": 43,
+        "reproductive_assurance": 400
+      },
+      "by_quality": {
+        "high": 351,
+        "low": 94,
+        "medium": 6
+      },
+      "cells": 451,
+      "derived_cells": 28
+    },
+    "metadata_candidate_cells": {
+      "by_axis": {
+        "floral_structural_complexity": 1,
+        "flower_colour": 10,
+        "reproductive_assurance": 76
+      },
+      "by_quality": {
+        "high": 86,
+        "medium": 1
+      },
+      "cells": 87,
+      "derived_cells": 0
+    },
+    "metadata_complete": true,
+    "metadata_ids": 368,
+    "metadata_requests": {
+      "conflicting_matches": 0,
+      "failed_batches": 0,
+      "initial_batch_size": 12,
+      "initial_failed_ids": 0,
+      "metadata_complete": true,
+      "recovered_ids": 0,
+      "successful_batches": 32,
+      "unexpected_returned_records": 0,
+      "unresolved_request_ids": 0
+    },
+    "metadata_statuses": {
+      "nc_or_nd_metadata": 18,
+      "no_explicit_license": 237,
+      "not_returned": 1,
+      "oa_license_missing": 1,
+      "permissive_label_scope_unverified": 3,
+      "permissive_metadata_candidate": 108
+    },
+    "new_cells_authorized": 0,
+    "policy_changed": false,
+    "previous_full_audit_candidate_cells": 87,
+    "scope": "Explicit article license URI/identity verification, not original evidence version/third-party-material clearance or attribution approval. No rights promotion.",
+    "statement_statuses": {
+      "explicit_permissive_article_license": 46,
+      "statement_unavailable": 35,
+      "version_uri_missing_or_multiple": 5
+    },
+    "target_article_ids": 86,
+    "timestamp_utc": "2026-11-30T16:31:23.246734+00:00",
+    "verified_article_cells_with_third_party_notice": {
+      "by_axis": {
+        "reproductive_assurance": 3
+      },
+      "by_quality": {
+        "high": 3
+      },
+      "cells": 3,
+      "derived_cells": 0
+    },
+    "verified_article_license_uri_counts": {
+      "https://creativecommons.org/licenses/by/2.0/": 2,
+      "https://creativecommons.org/licenses/by/4.0/": 44
+    }
+  },
+  "release_ready": false
+}

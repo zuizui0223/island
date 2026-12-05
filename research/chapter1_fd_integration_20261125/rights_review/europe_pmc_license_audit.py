@@ -73,7 +73,9 @@ def exact_match(rec,key):
     s,k=key
     if s=="PMC":return str(rec.get("pmcid","")).upper()==k or (str(rec.get("source","")).upper()==s and str(rec.get("id","")).upper()==k)
     return str(rec.get("source","")).upper()==s and str(rec.get("id","")).upper()==k
-def get_metadata(keys):
+def get_metadata(keys, *, batch_size=35, recover_failed=False):
+    if not 1 <= batch_size <= 35:
+        raise ValueError("metadata batch size outside supported bounds")
     records={};failures=0;requests_ok=0;duplicate_conflicts=0;unmatched_hits=0
     sess=requests.Session()
     sess.headers["User-Agent"]="island-chapter1-license-audit/1.0 (metadata-only academic reproducibility)"
@@ -82,8 +84,8 @@ def get_metadata(keys):
     groups=C.defaultdict(list)
     for key in sorted(keys):groups[key[0]].append(key)
     for s,group in sorted(groups.items()):
-        for i in range(0,len(group),35):
-            chunk=group[i:i+35]
+        for i in range(0,len(group),batch_size):
+            chunk=group[i:i+batch_size]
             clauses=[f'PMCID:"{k}"' if s=="PMC" else f'(SRC:{s} AND EXT_ID:"{k}")' for _,k in chunk]
             params={"query":" OR ".join(clauses),"format":"json","resultType":"core","pageSize":1000,"synonym":"false"}
             response=None
@@ -116,7 +118,64 @@ def get_metadata(keys):
                     records[k]={"status":classify(rec,k),"record":rec}
             time.sleep(.35)
     assert set(records)==set(keys)
-    return records,{"successful_batches":requests_ok,"failed_batches":failures,"conflicting_matches":duplicate_conflicts,"unexpected_returned_records":unmatched_hits}
+    report={"successful_batches":requests_ok,"failed_batches":failures,"conflicting_matches":duplicate_conflicts,"unexpected_returned_records":unmatched_hits}
+    if recover_failed:
+        unresolved={k for k,v in records.items() if v["status"]=="request_failed"}
+        report["initial_failed_ids"]=len(unresolved)
+        report["initial_batch_size"]=batch_size
+        if unresolved:
+            # Exactly one smaller-batch rescue pass, only for failed requests.
+            # Do not retry a successful response that lacks an exact match.
+            rescued, retry_report=get_metadata(unresolved,batch_size=5,recover_failed=False)
+            records.update(rescued)
+            report["rescue_batch_size"]=5
+            report["rescue_requests"]=retry_report
+            report["initial_request_summary"]={k:report[k] for k in ("successful_batches","failed_batches","conflicting_matches","unexpected_returned_records")}
+            for name in report["initial_request_summary"]:
+                report[name]+=retry_report[name]
+            report["recovered_ids"]=sum(v["status"]!="request_failed" for v in rescued.values())
+        else:
+            report["recovered_ids"]=0
+        report["unresolved_request_ids"]=sum(v["status"]=="request_failed" for v in records.values())
+        report["metadata_complete"]=report["unresolved_request_ids"]==0
+    return records,report
+def self_test_metadata_recovery():
+    """Synthetic request failure: only failed batches are retried."""
+    from unittest.mock import patch
+    calls=[]
+    keys={("MED",str(i)) for i in range(1,10)}
+    class FakeResponse:
+        def __init__(self, ids):self.ids=ids
+        def raise_for_status(self):pass
+        def json(self):
+            hits=[{"source":"MED","id":k,"pmcid":"PMC"+k,"doi":"10.1000/"+k,
+                   "license":"cc by","isOpenAccess":"Y"} for k in self.ids if k!="9"]
+            return {"hitCount":len(hits),"resultList":{"result":hits}}
+    class FakeSession:
+        def __init__(self):self.headers={}
+        def get(self, url, params, timeout):
+            ids=re.findall(r'EXT_ID:"([^"]+)"',params["query"])
+            calls.append(tuple(ids))
+            if len(ids)>5:raise requests.Timeout("synthetic failed batch")
+            return FakeResponse(ids)
+    with patch.object(requests,"Session",FakeSession),patch.object(time,"sleep",lambda _:None):
+        records,report=get_metadata(keys,batch_size=6,recover_failed=True)
+    assert set(records)==keys
+    assert report["initial_failed_ids"]==6 and report["recovered_ids"]==6
+    assert report["metadata_complete"] and report["unresolved_request_ids"]==0
+    assert report["successful_batches"]==3 and report["failed_batches"]==1
+    assert records[("MED","9")]["status"]=="not_returned"
+    assert sum("9" in call for call in calls)==1
+    assert all(records[("MED",str(i))]["status"]=="permissive_metadata_candidate" for i in range(1,9))
+    class FailedSession(FakeSession):
+        def get(self,*args,**kwargs):raise requests.Timeout("synthetic persistent failure")
+    with patch.object(requests,"Session",FailedSession),patch.object(time,"sleep",lambda _:None):
+        records,report=get_metadata(keys,batch_size=6,recover_failed=True)
+    assert set(records)==keys and not report["metadata_complete"]
+    assert report["unresolved_request_ids"]==len(keys) and report["recovered_ids"]==0
+    assert all(v["status"]=="request_failed" for v in records.values())
+    print("EPMC_METADATA_BOUNDED_RETRY_SELF_TEST_PASS",flush=True)
+
 def load_inputs(folder):
     z={}
     for k,(name,h) in PINS.items():
