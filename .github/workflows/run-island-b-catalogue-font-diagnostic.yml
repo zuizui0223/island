@@ -1,0 +1,44 @@
+name: Island-B public bibliography geometry-gated index verification
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-catalogue-font-diagnostic.yml'
+      - 'scripts/run_island_b_catalogue_font_diagnostic.py'
+      - 'scripts/island_b_catalogue_bibliography.py'
+      - 'scripts/island_b_catalogue_bibliography_geometry.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-font-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Download public digital source and validate exact bytes
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/catalogue
+          if ! curl --fail --location --max-time 120 'https://repository.si.edu/bitstreams/07d718c0-deb0-490f-8bf1-0544ec70c43f/download' -o /tmp/catalogue/source.pdf; then
+            curl --fail --location --max-time 120 'https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo22808/pdf/GOVPUB-SI-PURL-gpo22808.pdf' -o /tmp/catalogue/source.pdf
+          fi
+          echo "14f844558530245bcfe67a3b1bde2bbc3f75820b1b60ccc0ee4d7e62d5ce042e  /tmp/catalogue/source.pdf" | sha256sum -c
+          pip install pymupdf==1.26.5
+      - name: Replay geometry diagnostic and verify complete bibliography index
+        run: |
+          set -euo pipefail
+          python scripts/island_b_catalogue_bibliography.py --test-only
+          python scripts/island_b_catalogue_bibliography_geometry.py --pdf /tmp/catalogue/source.pdf --output /tmp/catalogue/public/geometry.json
+          python scripts/island_b_catalogue_bibliography.py --pdf /tmp/catalogue/source.pdf --output /tmp/catalogue/public/bibliography.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-catalogue-bibliography-index
+          path: /tmp/catalogue/public/
+          if-no-files-found: error
+          retention-days: 90
