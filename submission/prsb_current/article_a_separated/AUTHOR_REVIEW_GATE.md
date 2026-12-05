@@ -24,3 +24,7 @@ Official sources checked:
 | Related Article B | Maintain separate outcome/figure allocation. Disclose relationship and shared inputs, with appropriate anonymised companion material if requested. | Article A separation verified; companion validation open. |
 
 No change to the 4,704-word main text, 185-word abstract, frozen scientific selector, figures, SI results, archive or source rights. No submission or editor correspondence. The historical review archive remains immutable.
+
+## Marshall bridge decision — 6 December 2026
+
+The matched-island bee richness analysis on PR #380 is closed and documented in [MARSHALL_BEE_BRIDGE_AUTHOR_REVIEW_20261206.md](MARSHALL_BEE_BRIDGE_AUTHOR_REVIEW_20261206.md). Default recommendation is source citation/context after author review; the optional post-hoc empirical supplement is not incorporated. No change to Article A main, SI, figures, references, frozen fits or existing verified archive. Authors must decide whether to include it, verify the exact source and adverse results, assess data rights and revise prose themselves. Do not equate SC adjustment with the full H2 selfing score, or claim a regional difference or mediation. No submission authorized.
