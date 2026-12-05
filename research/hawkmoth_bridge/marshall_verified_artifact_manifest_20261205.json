@@ -1,0 +1,69 @@
+{
+  "verification": "Downloaded actual ZIP bytes, SHA256 and CRC checked; receipt.json SHA256 checked. Aggregate evidence only, artifact retention applies.",
+  "artifacts": [
+    {
+      "stage": "richness",
+      "run": 47472551194,
+      "artifact": 15912761591,
+      "zip_sha256": "628bbe1652bc708befb8992873eeef4389533f9b1da377cfe3fdd8edd0c09771",
+      "receipt_sha256": "d3a525d3734eb688faf5774c4fb297fcd30b8e0c552e241dae9311a0ff040b69",
+      "crc": "pass"
+    },
+    {
+      "stage": "lineage",
+      "run": 47473422533,
+      "artifact": 15913520947,
+      "zip_sha256": "9a42ef27c6da89b42b42c911c499c27402f8e54a06865b14e0dcbfbce4bb6905",
+      "receipt_sha256": "fcc178dd9c46567810efe184bb2e4392dd1726968d157be6b10f8a8dffd508f2",
+      "crc": "pass"
+    },
+    {
+      "stage": "origin",
+      "run": 47477441827,
+      "artifact": 15915575383,
+      "zip_sha256": "6033525fd4317b72fd3186cbf9b0e80c2bbcbf9aa1e99e115518569c9ed419d2",
+      "receipt_sha256": "a2591fc5c1f1f095f14792bc2be30ea6aecbdbe78df7e5fafc5ac1d6a4f66f36",
+      "crc": "pass"
+    },
+    {
+      "stage": "Bombus",
+      "run": 47482426104,
+      "artifact": 15916798468,
+      "zip_sha256": "a2c8401072aeb273c17b1b47bd86b2848722b2a55f86e791081c6e9f697e7ccd",
+      "receipt_sha256": "7ea88de4f71acc34bd4c104367c1aedd8076c3ffadc0c4ccf5c0b1c620c7d1de",
+      "crc": "pass"
+    },
+    {
+      "stage": "functional",
+      "run": 47499281060,
+      "artifact": 15924436033,
+      "zip_sha256": "ee96f26b1cf821c20740538e4c0bf4b8d386692f887e3ad147c0de2e0388332d",
+      "receipt_sha256": "019a9298ef4087279ab2ad6fc52a88a3b0de1cc36ff79d33cd05e134bf98ee0b",
+      "crc": "pass"
+    },
+    {
+      "stage": "direct_intake",
+      "run": 47499559494,
+      "artifact": 15924316324,
+      "zip_sha256": "c6c41bc87b8147b30bdae53b51512554033874dab22537425f395e05edc65ca8",
+      "receipt_sha256": "e2f34e875653d4a022ce4cd2dfc8ef18b42ffa458701ade47a4a27b8b297fbea",
+      "crc": "pass"
+    },
+    {
+      "stage": "functional_robustness",
+      "run": 47501885664,
+      "artifact": 15924684504,
+      "zip_sha256": "e3eadc9b51c78a0fa55d53c078d3978458ec458fb294ab4b05a481123d263c58",
+      "receipt_sha256": "47a40aff64926bd62437e82dfe03c7b9761c8cd91a0d38f9dafe511f39f8438d",
+      "crc": "pass"
+    },
+    {
+      "stage": "direct_union",
+      "run": 47502479131,
+      "artifact": 15924869924,
+      "zip_sha256": "86a3a30fe9ae1b1f055704918a06988ba88b61bc3de70f5d84d5f6fe465971d0",
+      "receipt_sha256": "7a6c3af692049544c19a344d6a58f1738300caf99453ab551927d6f4fe0583da",
+      "crc": "pass"
+    }
+  ]
+}
