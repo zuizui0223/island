@@ -1,5 +1,5 @@
 {
-  "verification": "Downloaded actual ZIP bytes, SHA256 and CRC checked; receipt.json SHA256 checked. Aggregate evidence only, artifact retention applies.",
+  "verification": "Ten downloaded aggregate ZIPs rechecked in local runtime on 2026-12-05; ZIP SHA256, receipt.json SHA256 and ZIP CRC matched. Artifact retention applies. Matched-link aggregate panels also archived from run logs (not byte-identical original receipt).",
   "artifacts": [
     {
       "stage": "richness",
@@ -63,6 +63,22 @@
       "artifact": 15924869924,
       "zip_sha256": "86a3a30fe9ae1b1f055704918a06988ba88b61bc3de70f5d84d5f6fe465971d0",
       "receipt_sha256": "7a6c3af692049544c19a344d6a58f1738300caf99453ab551927d6f4fe0583da",
+      "crc": "pass"
+    },
+    {
+      "stage": "functional_intake",
+      "run": 47492727397,
+      "artifact": 15920997651,
+      "zip_sha256": "4569db1369ccb417d5691fb4c641b6d9c0ed7523a05c707c0549177163407f1f",
+      "receipt_sha256": "532d6db33fa1f9a0586ecc295d97ceb711af1a1efce7e89de9f37bd34ff41524",
+      "crc": "pass"
+    },
+    {
+      "stage": "matched_isolation_link",
+      "run": 47505951148,
+      "artifact": 15926543288,
+      "zip_sha256": "b29d18cd8dc6113cc7cf245ad3d62a8c1d7a30af406e83cd9dd3819aeb535930",
+      "receipt_sha256": "72790dbf3b986b15d2fa8a90b5898acc2a87c574b8afa3c3774f02f5b1409684",
       "crc": "pass"
     }
   ]
