@@ -1,5 +1,7 @@
 # Island — Chapter 1 corrected submission baseline
 
+> **Current author-review routes (5 December 2026):** [Article A separated PRSB candidate, Article B, protected B analysis, and FD/AG external manuscript](docs/CURRENT_RESEARCH_ROUTES.md). The frozen scientific selector and active PRSB journal choice below remain unchanged; review the linked PRs rather than assuming main contains the latest manuscript.
+
 > **Active journal first-shot (30 November 2026): Proceedings of the Royal Society B: Biological Sciences (PRSB)**. See [PRSB author workspace](submission/prsb_current/README.md) and [active editorial selector](config/chapter1_editorial_target.json). PRSB conversion and author/data-policy gates remain pending; not submitted. The verified GEB review (PR #370) and older EL/GEB editorial files are retained as provenance/fallback candidates, not active submission instructions. The scientific H1–H4 selector and frozen results remain unchanged.
 
 > **Current scientific surface: corrected geography + traitwise H1, no composite score (4 October 2026).**
