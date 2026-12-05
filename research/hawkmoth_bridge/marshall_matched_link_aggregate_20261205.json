@@ -1,0 +1,2827 @@
+{
+  "run_id": 47505951148,
+  "head_sha": "d38e987b8924dc689015f3873f91c0ce2b119829",
+  "artifact_id": 15926543288,
+  "receipt_sha256": "72790dbf3b986b15d2fa8a90b5898acc2a87c574b8afa3c3774f02f5b1409684",
+  "provenance": "Aggregate panel objects extracted verbatim from completed run's MARSHALL_MATCHED_LINK_PANEL and MARSHALL_MATCHED_LINK_SOURCE log records; not the original receipt bytes.",
+  "panels": [
+    {
+      "spec": "primary",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": false,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.19973154365771476,
+        "se": 0.0828980191215179,
+        "interval": [
+          -0.370824646084428,
+          -0.028638441231001482
+        ],
+        "p": 0.024012114350908473,
+        "r2": 0.44482197220197917
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.0013751984178257022,
+        "se": 0.01212059483264242,
+        "interval": [
+          -0.023640479823341057,
+          0.026390876658992462
+        ],
+        "p": 0.9106099232220755,
+        "r2": 0.301826986126546
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.008175675044313213,
+        "se": 0.01413432189836456,
+        "interval": [
+          -0.03734748167993532,
+          0.020996131591308892
+        ],
+        "p": 0.5683645887365636,
+        "r2": 0.36137432646643064
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.04781855328022963,
+        "se": 0.01446139326708422,
+        "interval": [
+          -0.07766540204330195,
+          -0.017971704517157308
+        ],
+        "p": 0.0029635111653765053,
+        "r2": 0.36137432646643064
+      },
+      "accounting": {
+        "distance_without_bee": 0.0013751984178256658,
+        "distance_with_bee": -0.008175675044313248,
+        "bee_coefficient": -0.04781855328022951,
+        "distance_bee_coefficient": -0.19973154365771495,
+        "difference_in_distance_slopes": 0.009550873462138914,
+        "descriptive_product": 0.00955087346213893
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.5423147054064991,
+        "block_equal_mse_plus_bee": 0.49729079390435876,
+        "gain": 0.0450239115021403
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.009821458880365523,
+          0.008183488926503113
+        ],
+        "distance_with_bee": [
+          -0.02735128148734689,
+          -0.0016771383244572613
+        ],
+        "bee_coefficient": [
+          -0.06459781337190248,
+          -0.03571583831101894
+        ],
+        "distance_bee_coefficient": [
+          -0.27136866856558306,
+          -0.15919183949474972
+        ],
+        "difference_in_distance_slopes": [
+          0.005709825245515029,
+          0.01752982260698137
+        ],
+        "descriptive_product": [
+          0.005709825245514021,
+          0.017529822606981195
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit",
+      "upstream_holm2": 0.024012114350908473
+    },
+    {
+      "spec": "primary",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": true,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.2220195395259775,
+        "se": 0.08716325693271954,
+        "interval": [
+          -0.40191566013623126,
+          -0.042123418915723715
+        ],
+        "p": 0.017688188571949443,
+        "r2": 0.4542921749433584
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.006541023627122028,
+        "se": 0.013123478694291098,
+        "interval": [
+          -0.020544505173581393,
+          0.033626552427825446
+        ],
+        "p": 0.6227241627810877,
+        "r2": 0.32569047221025926
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.003366855272557971,
+        "se": 0.016055198317349445,
+        "interval": [
+          -0.03650315598638817,
+          0.029769445441272226
+        ],
+        "p": 0.8356678923079969,
+        "r2": 0.37666772169769047
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.04462615732306176,
+        "se": 0.014834602549719269,
+        "interval": [
+          -0.07524327218775079,
+          -0.014009042458372731
+        ],
+        "p": 0.006085262154924216,
+        "r2": 0.37666772169769047
+      },
+      "accounting": {
+        "distance_without_bee": 0.0065410236271219255,
+        "distance_with_bee": -0.0033668552725579955,
+        "bee_coefficient": -0.04462615732306168,
+        "distance_bee_coefficient": -0.2220195395259775,
+        "difference_in_distance_slopes": 0.009907878899679921,
+        "descriptive_product": 0.009907878899679983
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.5583809785919679,
+        "block_equal_mse_plus_bee": 0.5008021393328125,
+        "gain": 0.05757883925915541
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.0046977616845526055,
+          0.011138537106636405
+        ],
+        "distance_with_bee": [
+          -0.022555038944286804,
+          0.001101614568320631
+        ],
+        "bee_coefficient": [
+          -0.062016124893431716,
+          -0.03349525752749986
+        ],
+        "distance_bee_coefficient": [
+          -0.2879457123517456,
+          -0.1739274338713965
+        ],
+        "difference_in_distance_slopes": [
+          0.005825744188619627,
+          0.017857277259734197
+        ],
+        "descriptive_product": [
+          0.005825744188619628,
+          0.01785727725973402
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "primary",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": false,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.10621023169201918,
+        "se": 0.03618286655980471,
+        "interval": [
+          -0.17913200770707516,
+          -0.0332884556769632
+        ],
+        "p": 0.005278911682445249,
+        "r2": 0.6284644697419423
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.003633310251276701,
+        "se": 0.013245368735753682,
+        "interval": [
+          -0.03032759691286586,
+          0.023060976410312458
+        ],
+        "p": 0.7851317452082346,
+        "r2": 0.40755503923389824
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.005339513085639478,
+        "se": 0.014652882311803768,
+        "interval": [
+          -0.03487045696898936,
+          0.024191430797710408
+        ],
+        "p": 0.7173046707213002,
+        "r2": 0.4096044138703383
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.01606439235826471,
+        "se": 0.029736397739306822,
+        "interval": [
+          -0.07599416414282652,
+          0.04386537942629709
+        ],
+        "p": 0.5917648963020626,
+        "r2": 0.4096044138703383
+      },
+      "accounting": {
+        "distance_without_bee": -0.0036333102512766877,
+        "distance_with_bee": -0.0053395130856395065,
+        "bee_coefficient": -0.016064392358264498,
+        "distance_bee_coefficient": -0.10621023169201954,
+        "difference_in_distance_slopes": 0.0017062028343628188,
+        "descriptive_product": 0.0017062028343627805
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.13470344419105687,
+        "block_equal_mse_plus_bee": 0.12548936109922987,
+        "gain": 0.009214083091827002
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.013049084661602508,
+          0.0032806343600865796
+        ],
+        "distance_with_bee": [
+          -0.01714095030943428,
+          0.0019225831546598564
+        ],
+        "bee_coefficient": [
+          -0.03026113655484657,
+          -0.006432157510497797
+        ],
+        "distance_bee_coefficient": [
+          -0.13521850510853767,
+          -0.08547310294003113
+        ],
+        "difference_in_distance_slopes": [
+          0.0006235204227219918,
+          0.004091865647831771
+        ],
+        "descriptive_product": [
+          0.0006235204227221594,
+          0.004091865647831676
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit",
+      "upstream_holm2": 0.010557823364890497
+    },
+    {
+      "spec": "primary",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": true,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.10341009560021533,
+        "se": 0.035204007493027364,
+        "interval": [
+          -0.17435911079213795,
+          -0.032461080408292695
+        ],
+        "p": 0.005249494416225621,
+        "r2": 0.6448878274641419
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.004610854661944588,
+        "se": 0.012891196189489964,
+        "interval": [
+          -0.030591353458035663,
+          0.02136964413414649
+        ],
+        "p": 0.7222968592269802,
+        "r2": 0.4503378256765269
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.00467928738304909,
+        "se": 0.014285080496259555,
+        "interval": [
+          -0.033468975413529625,
+          0.024110400647431442
+        ],
+        "p": 0.7447943619508406,
+        "r2": 0.450341149666445
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.0006617605438549931,
+        "se": 0.027999450580077915,
+        "interval": [
+          -0.05709094534518465,
+          0.05576742425747466
+        ],
+        "p": 0.9812508017383447,
+        "r2": 0.450341149666445
+      },
+      "accounting": {
+        "distance_without_bee": -0.004610854661944698,
+        "distance_with_bee": -0.004679287383049149,
+        "bee_coefficient": -0.000661760543854951,
+        "distance_bee_coefficient": -0.10341009560021541,
+        "difference_in_distance_slopes": 0.00006843272110445067,
+        "descriptive_product": 0.00006843272110449103
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.13291711798290903,
+        "block_equal_mse_plus_bee": 0.124188992331074,
+        "gain": 0.008728125651835034
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.014125690492244346,
+          0.0021815545557596835
+        ],
+        "distance_with_bee": [
+          -0.016127581957204252,
+          0.0022246733467348144
+        ],
+        "bee_coefficient": [
+          -0.015147483470313215,
+          0.008335674077098867
+        ],
+        "distance_bee_coefficient": [
+          -0.1321600032694113,
+          -0.08642790632903918
+        ],
+        "difference_in_distance_slopes": [
+          -0.0008858996484097173,
+          0.002001891464959906
+        ],
+        "descriptive_product": [
+          -0.0008858996484095301,
+          0.002001891464959948
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "raw_effort",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": false,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.1082132545841972,
+        "se": 0.06989990789741499,
+        "interval": [
+          -0.25247957395160336,
+          0.03605306478320899
+        ],
+        "p": 0.13468073612180248,
+        "r2": 0.658740390404865
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.00046471921947695977,
+        "se": 0.013436624458887362,
+        "interval": [
+          -0.02819654911331052,
+          0.0272671106743566
+        ],
+        "p": 0.9726959079319998,
+        "r2": 0.30559901514309173
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.007564031356383422,
+        "se": 0.014431497783688931,
+        "interval": [
+          -0.03734917887427703,
+          0.022221116161510186
+        ],
+        "p": 0.6049930443309457,
+        "r2": 0.37449497385683017
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.0656048296873164,
+        "se": 0.025300630437540488,
+        "interval": [
+          -0.11782276445563844,
+          -0.01338689491899437
+        ],
+        "p": 0.015954348504398013,
+        "r2": 0.37449497385683017
+      },
+      "accounting": {
+        "distance_without_bee": -0.0004647192194769686,
+        "distance_with_bee": -0.007564031356383404,
+        "bee_coefficient": -0.06560482968731624,
+        "distance_bee_coefficient": -0.108213254584197,
+        "difference_in_distance_slopes": 0.007099312136906436,
+        "descriptive_product": 0.0070993121369064376
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.30462709962057405,
+        "block_equal_mse_plus_bee": 0.2957274320679156,
+        "gain": 0.008899667552658475
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.01402722100116717,
+          0.00587338476356844
+        ],
+        "distance_with_bee": [
+          -0.027382772672326944,
+          -0.002622282390408598
+        ],
+        "bee_coefficient": [
+          -0.08033233403534659,
+          -0.043677342280233296
+        ],
+        "distance_bee_coefficient": [
+          -0.1662537486497454,
+          -0.0661125359866147
+        ],
+        "difference_in_distance_slopes": [
+          0.00405543440593464,
+          0.013355551671159774
+        ],
+        "descriptive_product": [
+          0.004055434405934885,
+          0.0133555516711599
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "raw_effort",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": true,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.109416109016576,
+        "se": 0.07853553811937942,
+        "interval": [
+          -0.2715054931778461,
+          0.05267327514469408
+        ],
+        "p": 0.17632852620699596,
+        "r2": 0.6587577990841603
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.00536803766976706,
+        "se": 0.013369265585739549,
+        "interval": [
+          -0.022224770342663843,
+          0.03296084568219797
+        ],
+        "p": 0.6915897250220915,
+        "r2": 0.3248000511993303
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.0017834864149601504,
+        "se": 0.015980710397859445,
+        "interval": [
+          -0.034766051618896274,
+          0.031199078788975973
+        ],
+        "p": 0.9120667642556025,
+        "r2": 0.3931809249548046
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.06536079695215462,
+        "se": 0.026301069472912268,
+        "interval": [
+          -0.11964353640657699,
+          -0.01107805749773224
+        ],
+        "p": 0.020316179468057978,
+        "r2": 0.3931809249548046
+      },
+      "accounting": {
+        "distance_without_bee": 0.005368037669767048,
+        "distance_with_bee": -0.0017834864149601573,
+        "bee_coefficient": -0.0653607969521545,
+        "distance_bee_coefficient": -0.10941610901657597,
+        "difference_in_distance_slopes": 0.0071515240847272055,
+        "descriptive_product": 0.007151524084727225
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.31478648654752306,
+        "block_equal_mse_plus_bee": 0.3096976717460032,
+        "gain": 0.0050888148015198476
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.007770434407778715,
+          0.009886482586656802
+        ],
+        "distance_with_bee": [
+          -0.021261918665400732,
+          0.0035482514266409002
+        ],
+        "bee_coefficient": [
+          -0.07971455151632578,
+          -0.03849733022423461
+        ],
+        "distance_bee_coefficient": [
+          -0.16924744605580602,
+          -0.06187481597650846
+        ],
+        "difference_in_distance_slopes": [
+          0.0040187385064573075,
+          0.013491484257622017
+        ],
+        "descriptive_product": [
+          0.004018738506457144,
+          0.013491484257622118
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "raw_effort",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": false,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.08758758197395829,
+        "se": 0.026363907521976548,
+        "interval": [
+          -0.14072054632938386,
+          -0.03445461761853272
+        ],
+        "p": 0.0018039731114457209,
+        "r2": 0.737802186630903
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.006372840787267261,
+        "se": 0.013225646048608583,
+        "interval": [
+          -0.03302737898470329,
+          0.02028169741016877
+        ],
+        "p": 0.6322972925705066,
+        "r2": 0.42541349928582683
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.0011934492725740138,
+        "se": 0.013435487420143775,
+        "interval": [
+          -0.028270894965978875,
+          0.025883996420830845
+        ],
+        "p": 0.9296215876607887,
+        "r2": 0.445010692422231
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": 0.059133856626310266,
+        "se": 0.03408719791738549,
+        "interval": [
+          -0.009564376760035437,
+          0.12783209001265597
+        ],
+        "p": 0.0897803982901085,
+        "r2": 0.445010692422231
+      },
+      "accounting": {
+        "distance_without_bee": -0.006372840787267284,
+        "distance_with_bee": -0.0011934492725740433,
+        "bee_coefficient": 0.05913385662631022,
+        "distance_bee_coefficient": -0.08758758197395844,
+        "difference_in_distance_slopes": -0.0051793915146932405,
+        "descriptive_product": -0.005179391514693252
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.09949460065169555,
+        "block_equal_mse_plus_bee": 0.09026778928916807,
+        "gain": 0.009226811362527482
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.016903162983656794,
+          -0.0007735872716373403
+        ],
+        "distance_with_bee": [
+          -0.01200990896709506,
+          0.004879551075350257
+        ],
+        "bee_coefficient": [
+          0.045101662049853754,
+          0.07635092935919875
+        ],
+        "distance_bee_coefficient": [
+          -0.10779214904015633,
+          -0.07579949791322982
+        ],
+        "difference_in_distance_slopes": [
+          -0.006884048040519067,
+          -0.0042281868289205885
+        ],
+        "descriptive_product": [
+          -0.006884048040518986,
+          -0.004228186828920566
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "raw_effort",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": true,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.08737097492337423,
+        "se": 0.026188833897182708,
+        "interval": [
+          -0.14015110157224997,
+          -0.0345908482744985
+        ],
+        "p": 0.0017334432794032298,
+        "r2": 0.7387650008884499
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.00660068492734487,
+        "se": 0.01289741974260692,
+        "interval": [
+          -0.032593726470585685,
+          0.01939235661589595
+        ],
+        "p": 0.6113617843039784,
+        "r2": 0.44818362672136225
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.0010763379781031758,
+        "se": 0.013074475335456465,
+        "interval": [
+          -0.02742621162204688,
+          0.025273535665840532
+        ],
+        "p": 0.9347627503087602,
+        "r2": 0.4705065614362339
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": 0.06322862889062013,
+        "se": 0.03325358462205369,
+        "interval": [
+          -0.0037895672906886474,
+          0.13024682507192892
+        ],
+        "p": 0.06380965256190624,
+        "r2": 0.4705065614362339
+      },
+      "accounting": {
+        "distance_without_bee": -0.006600684927344877,
+        "distance_with_bee": -0.0010763379781032027,
+        "bee_coefficient": 0.06322862889062014,
+        "distance_bee_coefficient": -0.08737097492337433,
+        "difference_in_distance_slopes": -0.005524346949241674,
+        "descriptive_product": -0.005524346949241714
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.1008448655202026,
+        "block_equal_mse_plus_bee": 0.09160022115284937,
+        "gain": 0.009244644367353227
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.016973232542338273,
+          -0.001104202443498287
+        ],
+        "distance_with_bee": [
+          -0.011620564375775164,
+          0.004789773768629234
+        ],
+        "bee_coefficient": [
+          0.049037666967582154,
+          0.07672931062468591
+        ],
+        "distance_bee_coefficient": [
+          -0.10771980224949936,
+          -0.07579745454041265
+        ],
+        "difference_in_distance_slopes": [
+          -0.007213627889937409,
+          -0.00455874318660505
+        ],
+        "descriptive_product": [
+          -0.0072136278899376585,
+          -0.004558743186604944
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "no_effort",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": false,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.19946078846667004,
+        "se": 0.08451863102344861,
+        "interval": [
+          -0.37389866946673533,
+          -0.02502290746660471
+        ],
+        "p": 0.0267470643946442,
+        "r2": 0.3927926142628517
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.0013690314295579792,
+        "se": 0.012155248502749343,
+        "interval": [
+          -0.02371816847149759,
+          0.026456231330613547
+        ],
+        "p": 0.9112616008458349,
+        "r2": 0.300560855947008
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.007740908095366518,
+        "se": 0.014183184596478876,
+        "interval": [
+          -0.03701356238334402,
+          0.021531746192610987
+        ],
+        "p": 0.5902541970778632,
+        "r2": 0.3599750491289727
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.04567283421947778,
+        "se": 0.015462434588327847,
+        "interval": [
+          -0.07758573072559505,
+          -0.013759937713360516
+        ],
+        "p": 0.0069240068067515865,
+        "r2": 0.3599750491289727
+      },
+      "accounting": {
+        "distance_without_bee": 0.001369031429558,
+        "distance_with_bee": -0.007740908095366546,
+        "bee_coefficient": -0.04567283421947767,
+        "distance_bee_coefficient": -0.19946078846667004,
+        "difference_in_distance_slopes": 0.009109939524924546,
+        "descriptive_product": 0.009109939524924523
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.5665642139531236,
+        "block_equal_mse_plus_bee": 0.5290305675457243,
+        "gain": 0.03753364640739931
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.010078347978283917,
+          0.007311948242151631
+        ],
+        "distance_with_bee": [
+          -0.027339256204315328,
+          -0.0016153823301330167
+        ],
+        "bee_coefficient": [
+          -0.06456109742688826,
+          -0.03373436254634574
+        ],
+        "distance_bee_coefficient": [
+          -0.26735772646334655,
+          -0.15187495084517436
+        ],
+        "difference_in_distance_slopes": [
+          0.005309882584680774,
+          0.01726090822603141
+        ],
+        "descriptive_product": [
+          0.005309882584680706,
+          0.017260908226031456
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "no_effort",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": true,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.23802904229578087,
+        "se": 0.08627415556631177,
+        "interval": [
+          -0.41609014787476417,
+          -0.05996793671679759
+        ],
+        "p": 0.010918924596373466,
+        "r2": 0.4274648430253112
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.00604795687712259,
+        "se": 0.012578111693368409,
+        "interval": [
+          -0.019911989754817106,
+          0.03200790350906228
+        ],
+        "p": 0.6349904144690777,
+        "r2": 0.32449684018486336
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.003733128462927726,
+        "se": 0.01544721964306862,
+        "interval": [
+          -0.03561462286540922,
+          0.02814836593955377
+        ],
+        "p": 0.8110888950981524,
+        "r2": 0.3698443654417908
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.04109198291818568,
+        "se": 0.016110991597942038,
+        "interval": [
+          -0.07434343530357944,
+          -0.00784053053279192
+        ],
+        "p": 0.01755431457314881,
+        "r2": 0.3698443654417908
+      },
+      "accounting": {
+        "distance_without_bee": 0.006047956877122578,
+        "distance_with_bee": -0.003733128462927726,
+        "bee_coefficient": -0.041091982918185686,
+        "distance_bee_coefficient": -0.238029042295781,
+        "difference_in_distance_slopes": 0.009781085340050304,
+        "descriptive_product": 0.009781085340050332
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.5673229826728068,
+        "block_equal_mse_plus_bee": 0.5050326621443351,
+        "gain": 0.06229032052847172
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.004536895448130764,
+          0.010877811901520248
+        ],
+        "distance_with_bee": [
+          -0.022472338438325547,
+          0.00037380445171289467
+        ],
+        "bee_coefficient": [
+          -0.060126328028408164,
+          -0.029803254204446534
+        ],
+        "distance_bee_coefficient": [
+          -0.29829599741598606,
+          -0.1878220025473625
+        ],
+        "difference_in_distance_slopes": [
+          0.005597706887107428,
+          0.017935442990194783
+        ],
+        "descriptive_product": [
+          0.005597706887107249,
+          0.017935442990194773
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "no_effort",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": false,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.11391862674473187,
+        "se": 0.043257755854462426,
+        "interval": [
+          -0.20109890523702034,
+          -0.02673834825244341
+        ],
+        "p": 0.011618291820343839,
+        "r2": 0.6005525814669048
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": 0.0008867026312393098,
+        "se": 0.014398917911591737,
+        "interval": [
+          -0.02813240963486019,
+          0.02990581489733881
+        ],
+        "p": 0.9511752326543748,
+        "r2": 0.20242321864502055
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.005483123978310378,
+        "se": 0.01505546524537494,
+        "interval": [
+          -0.03582542045200405,
+          0.024859172495383296
+        ],
+        "p": 0.7174568533332869,
+        "r2": 0.22911747073781485
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.05591558458497918,
+        "se": 0.028601137066655798,
+        "interval": [
+          -0.1135573888213389,
+          0.001726219651380534
+        ],
+        "p": 0.05695252295092551,
+        "r2": 0.22911747073781485
+      },
+      "accounting": {
+        "distance_without_bee": 0.0008867026312390537,
+        "distance_with_bee": -0.005483123978310432,
+        "bee_coefficient": -0.05591558458497922,
+        "distance_bee_coefficient": -0.11391862674473299,
+        "difference_in_distance_slopes": 0.006369826609549486,
+        "descriptive_product": 0.006369826609549794
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.13108006402983693,
+        "block_equal_mse_plus_bee": 0.12471692105333203,
+        "gain": 0.006363142976504907
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.016778180346293414,
+          0.005957978181379008
+        ],
+        "distance_with_bee": [
+          -0.020082572552632794,
+          -0.0004516924815504558
+        ],
+        "bee_coefficient": [
+          -0.06963726143088793,
+          -0.041546308045178795
+        ],
+        "distance_bee_coefficient": [
+          -0.14687513054143342,
+          -0.07953515876178609
+        ],
+        "difference_in_distance_slopes": [
+          0.0033043922063393794,
+          0.010227981863209513
+        ],
+        "descriptive_product": [
+          0.003304392206339366,
+          0.010227981863209591
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "no_effort",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": true,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.10843564626847939,
+        "se": 0.039898426473384416,
+        "interval": [
+          -0.18884564125426698,
+          -0.0280256512826918
+        ],
+        "p": 0.009364551090866325,
+        "r2": 0.6283039311990628
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.0013608021761870059,
+        "se": 0.013319374648233755,
+        "interval": [
+          -0.028204237954105628,
+          0.025482633601731614
+        ],
+        "p": 0.9190882212692263,
+        "r2": 0.3020886084450254
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.004558156039472907,
+        "se": 0.01430571573053406,
+        "interval": [
+          -0.03338943165200133,
+          0.024273119573055515
+        ],
+        "p": 0.7515186303577729,
+        "r2": 0.30899605654794704
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.02948618810616451,
+        "se": 0.028816519983784608,
+        "interval": [
+          -0.08756206808979475,
+          0.02858969187746572
+        ],
+        "p": 0.3117878934618714,
+        "r2": 0.30899605654794704
+      },
+      "accounting": {
+        "distance_without_bee": -0.0013608021761870592,
+        "distance_with_bee": -0.004558156039472974,
+        "bee_coefficient": -0.029486188106164463,
+        "distance_bee_coefficient": -0.10843564626847955,
+        "difference_in_distance_slopes": 0.003197353863285915,
+        "descriptive_product": 0.003197353863285899
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.12655457475283075,
+        "block_equal_mse_plus_bee": 0.12047714202633218,
+        "gain": 0.006077432726498563
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.015820101517251897,
+          0.0046973049746916115
+        ],
+        "distance_with_bee": [
+          -0.01727560832835074,
+          0.0017980907642190028
+        ],
+        "bee_coefficient": [
+          -0.043105501793544415,
+          -0.017557639923759732
+        ],
+        "distance_bee_coefficient": [
+          -0.13994669117114625,
+          -0.08205270980073705
+        ],
+        "difference_in_distance_slopes": [
+          0.0014555068110988431,
+          0.006032472347278195
+        ],
+        "descriptive_product": [
+          0.00145550681109879,
+          0.006032472347278451
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "own_flora",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": false,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.09266527160742591,
+        "se": 0.053545615477052756,
+        "interval": [
+          -0.20317799037200238,
+          0.01784744715715056
+        ],
+        "p": 0.09636562297493678,
+        "r2": 0.6305264193534226
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.002840260016022396,
+        "se": 0.014549629409833764,
+        "interval": [
+          -0.032869219227199105,
+          0.027188699195154313
+        ],
+        "p": 0.8468703352387615,
+        "r2": 0.3153304068129771
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.0076647605792940846,
+        "se": 0.014903256322374273,
+        "interval": [
+          -0.03842356986661611,
+          0.02309404870802794
+        ],
+        "p": 0.6117451288545336,
+        "r2": 0.3623080624245274
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.052063739517330364,
+        "se": 0.01488942704183527,
+        "interval": [
+          -0.08279400657243959,
+          -0.02133347246222114
+        ],
+        "p": 0.0018575005324047234,
+        "r2": 0.3623080624245274
+      },
+      "accounting": {
+        "distance_without_bee": -0.002840260016022427,
+        "distance_with_bee": -0.007664760579294057,
+        "bee_coefficient": -0.05206373951733026,
+        "distance_bee_coefficient": -0.09266527160742574,
+        "difference_in_distance_slopes": 0.00482450056327163,
+        "descriptive_product": 0.004824500563271673
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.28511660453790244,
+        "block_equal_mse_plus_bee": 0.28591620071899315,
+        "gain": -0.0007995961810907115
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.018941406829977137,
+          0.003248396601469236
+        ],
+        "distance_with_bee": [
+          -0.02705846120634077,
+          -0.001741267089613946
+        ],
+        "bee_coefficient": [
+          -0.06831530886207042,
+          -0.04196823642599411
+        ],
+        "distance_bee_coefficient": [
+          -0.11947595249873544,
+          -0.05453649267250435
+        ],
+        "difference_in_distance_slopes": [
+          0.0027598552999247017,
+          0.008117054376363633
+        ],
+        "descriptive_product": [
+          0.0027598552999247086,
+          0.008117054376363318
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "own_flora",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": true,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.12638395508682343,
+        "se": 0.05056000061322976,
+        "interval": [
+          -0.23073466762838035,
+          -0.022033242545266493
+        ],
+        "p": 0.01966806520277552,
+        "r2": 0.6635432850981524
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.0020251323257975754,
+        "se": 0.015389973126191055,
+        "interval": [
+          -0.029738211072842094,
+          0.033788475724437245
+        ],
+        "p": 0.8964072615344463,
+        "r2": 0.3475757937376711
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.003411035418913827,
+        "se": 0.01630056124837583,
+        "interval": [
+          -0.03705374033316622,
+          0.030231669495338565
+        ],
+        "p": 0.836012283837052,
+        "r2": 0.3767748118974332
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.043013116190080296,
+        "se": 0.014093710754492146,
+        "interval": [
+          -0.07210110554427807,
+          -0.013925126835882533
+        ],
+        "p": 0.005483522969445539,
+        "r2": 0.3767748118974332
+      },
+      "accounting": {
+        "distance_without_bee": 0.002025132325797596,
+        "distance_with_bee": -0.003411035418913917,
+        "bee_coefficient": -0.04301311619008018,
+        "distance_bee_coefficient": -0.12638395508682349,
+        "difference_in_distance_slopes": 0.005436167744711513,
+        "descriptive_product": 0.005436167744711414
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.2808881937206366,
+        "block_equal_mse_plus_bee": 0.27312626866565015,
+        "gain": 0.007761925054986463
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.013881924307664446,
+          0.006553929253396266
+        ],
+        "distance_with_bee": [
+          -0.02255284954655073,
+          0.0010574248204015396
+        ],
+        "bee_coefficient": [
+          -0.06206842983922311,
+          -0.03506310117191335
+        ],
+        "distance_bee_coefficient": [
+          -0.14269344384655203,
+          -0.08965368384578531
+        ],
+        "difference_in_distance_slopes": [
+          0.0038357491175478,
+          0.008670925238886285
+        ],
+        "descriptive_product": [
+          0.003835749117548058,
+          0.00867092523888608
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "own_flora",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": false,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.07943706844734001,
+        "se": 0.04109364214563469,
+        "interval": [
+          -0.1622558623434478,
+          0.003381725448767789
+        ],
+        "p": 0.059678269551558936,
+        "r2": 0.675191162091194
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.00949202535045116,
+        "se": 0.012640328844342524,
+        "interval": [
+          -0.034966934233645296,
+          0.01598288353274297
+        ],
+        "p": 0.4566911831765235,
+        "r2": 0.4553809033538131
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.00845100461686624,
+        "se": 0.013379034971580784,
+        "interval": [
+          -0.03541467787593929,
+          0.01851266864220681
+        ],
+        "p": 0.5308771809497697,
+        "r2": 0.4565732226661052
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": 0.013104974213329994,
+        "se": 0.03214357804086993,
+        "interval": [
+          -0.05167615069684185,
+          0.07788609912350185
+        ],
+        "p": 0.6854700903852984,
+        "r2": 0.4565732226661052
+      },
+      "accounting": {
+        "distance_without_bee": -0.009492025350451145,
+        "distance_with_bee": -0.00845100461686623,
+        "bee_coefficient": 0.013104974213329906,
+        "distance_bee_coefficient": -0.07943706844734005,
+        "difference_in_distance_slopes": -0.0010410207335849152,
+        "descriptive_product": -0.001041020733584914
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.12556305774143842,
+        "block_equal_mse_plus_bee": 0.12213506809038108,
+        "gain": 0.0034279896510573393
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.016920949194825046,
+          -0.003582720807337684
+        ],
+        "distance_with_bee": [
+          -0.017430021734707226,
+          -0.002369845025812462
+        ],
+        "bee_coefficient": [
+          -0.004514492076795102,
+          0.031758773625675155
+        ],
+        "distance_bee_coefficient": [
+          -0.11276407870973393,
+          -0.05827784464276144
+        ],
+        "difference_in_distance_slopes": [
+          -0.002797501817950172,
+          0.0005090725398821799
+        ],
+        "descriptive_product": [
+          -0.0027975018179501594,
+          0.000509072539882193
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "own_flora",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": true,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.07986861511650478,
+        "se": 0.03963000209257204,
+        "interval": [
+          -0.15973763630901297,
+          4.0607600340636374e-7
+        ],
+        "p": 0.05000111497118226,
+        "r2": 0.6821079596139863
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.00930883812679479,
+        "se": 0.012235838192375168,
+        "interval": [
+          -0.033968549665848294,
+          0.015350873412258718
+        ],
+        "p": 0.45084369510009603,
+        "r2": 0.48202078464977993
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.007501706428215972,
+        "se": 0.013084796501319149,
+        "interval": [
+          -0.03387238101516979,
+          0.018868968158737842
+        ],
+        "p": 0.5693504076390838,
+        "r2": 0.48549934348072277
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": 0.02262630566390481,
+        "se": 0.03106758734288738,
+        "interval": [
+          -0.039986302483149896,
+          0.08523891381095951
+        ],
+        "p": 0.4702926982656052,
+        "r2": 0.48549934348072277
+      },
+      "accounting": {
+        "distance_without_bee": -0.009308838126794809,
+        "distance_with_bee": -0.007501706428215975,
+        "bee_coefficient": 0.02262630566390475,
+        "distance_bee_coefficient": -0.07986861511650481,
+        "difference_in_distance_slopes": -0.0018071316985788337,
+        "descriptive_product": -0.0018071316985788014
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.12527438443755262,
+        "block_equal_mse_plus_bee": 0.1213401063673152,
+        "gain": 0.003934278070237426
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.017041528282607923,
+          -0.0033422891506404862
+        ],
+        "distance_with_bee": [
+          -0.016483967158560472,
+          -0.001373575138629516
+        ],
+        "bee_coefficient": [
+          0.004955683120537828,
+          0.040754825904440864
+        ],
+        "distance_bee_coefficient": [
+          -0.11250943825214615,
+          -0.061228712805860286
+        ],
+        "difference_in_distance_slopes": [
+          -0.0036184756792358034,
+          -0.000557561124047451
+        ],
+        "descriptive_product": [
+          -0.0036184756792359022,
+          -0.0005575611240473537
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "n30",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": false,
+      "n": 79,
+      "blocks": 23,
+      "distance_sd": 1.6356790588000425,
+      "upstream": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": -0.19930486992563434,
+        "se": 0.07617025782101802,
+        "interval": [
+          -0.35727231619594957,
+          -0.04133742365531912
+        ],
+        "p": 0.01575578636760674,
+        "r2": 0.4346912819940528
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": 0.0014088865588131883,
+        "se": 0.01138446496590898,
+        "interval": [
+          -0.022201048726482365,
+          0.02501882184410874
+        ],
+        "p": 0.9026328361435589,
+        "r2": 0.33403613748260086
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": -0.010698652006475424,
+        "se": 0.012125101308241296,
+        "interval": [
+          -0.03584457305524491,
+          0.014447269042294066
+        ],
+        "p": 0.3871241371990444,
+        "r2": 0.4417670771289396
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": -0.06074883453578534,
+        "se": 0.011305489393289948,
+        "interval": [
+          -0.08419498450800399,
+          -0.037302684563566696
+        ],
+        "p": 0.00002143588347006124,
+        "r2": 0.4417670771289396
+      },
+      "accounting": {
+        "distance_without_bee": 0.001408886558813213,
+        "distance_with_bee": -0.010698652006475379,
+        "bee_coefficient": -0.06074883453578536,
+        "distance_bee_coefficient": -0.19930486992563404,
+        "difference_in_distance_slopes": 0.012107538565288591,
+        "descriptive_product": 0.012107538565288567
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 23,
+        "block_equal_mse_baseline": 0.5982088189213429,
+        "block_equal_mse_plus_bee": 0.5526840656508171,
+        "gain": 0.04552475327052585
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.006856993685860237,
+          0.007983708023423707
+        ],
+        "distance_with_bee": [
+          -0.02578844427248722,
+          -0.004082710885129695
+        ],
+        "bee_coefficient": [
+          -0.07406610649676064,
+          -0.05273722296871804
+        ],
+        "distance_bee_coefficient": [
+          -0.25560207606505053,
+          -0.1584543607402211
+        ],
+        "difference_in_distance_slopes": [
+          0.008356442952722865,
+          0.018931450586626986
+        ],
+        "descriptive_product": [
+          0.008356442952722722,
+          0.018931450586627145
+        ]
+      },
+      "delete_block_valid": 23,
+      "status": "fit"
+    },
+    {
+      "spec": "n30",
+      "scope": "all_recorded",
+      "region": "northern_midlatitude",
+      "sc_conditioned": true,
+      "n": 79,
+      "blocks": 23,
+      "distance_sd": 1.6356790588000425,
+      "upstream": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": -0.23457036432515513,
+        "se": 0.07515779062281759,
+        "interval": [
+          -0.39043808214098624,
+          -0.07870264650932401
+        ],
+        "p": 0.004974142400292031,
+        "r2": 0.4544429311137661
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": 0.0017577443123117306,
+        "se": 0.011674212068879768,
+        "interval": [
+          -0.022453089686338152,
+          0.025968578310961613
+        ],
+        "p": 0.8816897323920345,
+        "r2": 0.3341359486262737
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": -0.012924031596280281,
+        "se": 0.012380610709027127,
+        "interval": [
+          -0.0385998467099358,
+          0.012751783517375239
+        ],
+        "p": 0.3078704678236331,
+        "r2": 0.44450058803160464
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 79,
+        "blocks": 23,
+        "beta": -0.06259007164366462,
+        "se": 0.013702293863323611,
+        "interval": [
+          -0.09100688985531806,
+          -0.03417325343201118
+        ],
+        "p": 0.00015071769971095243,
+        "r2": 0.44450058803160464
+      },
+      "accounting": {
+        "distance_without_bee": 0.0017577443123117287,
+        "distance_with_bee": -0.012924031596280226,
+        "bee_coefficient": -0.06259007164366462,
+        "distance_bee_coefficient": -0.23457036432515518,
+        "difference_in_distance_slopes": 0.014681775908591954,
+        "descriptive_product": 0.014681775908591974
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 23,
+        "block_equal_mse_baseline": 0.6159502596143087,
+        "block_equal_mse_plus_bee": 0.5574673526519462,
+        "gain": 0.05848290696236247
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.003859294313408819,
+          0.007641556862482697
+        ],
+        "distance_with_bee": [
+          -0.02354842857112594,
+          -0.007102980784688628
+        ],
+        "bee_coefficient": [
+          -0.07858182556708268,
+          -0.05458402045434888
+        ],
+        "distance_bee_coefficient": [
+          -0.2689117499892171,
+          -0.18715979499242297
+        ],
+        "difference_in_distance_slopes": [
+          0.010215934078098468,
+          0.019689134257717122
+        ],
+        "descriptive_product": [
+          0.01021593407809816,
+          0.019689134257716817
+        ]
+      },
+      "delete_block_valid": 23,
+      "status": "fit"
+    },
+    {
+      "spec": "n30",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": false,
+      "n": 93,
+      "blocks": 41,
+      "distance_sd": 1.3513130656648618,
+      "upstream": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": -0.1108334416735459,
+        "se": 0.042607860316779475,
+        "interval": [
+          -0.19694713959339613,
+          -0.024719743753695678
+        ],
+        "p": 0.012957890998073611,
+        "r2": 0.6515434604518298
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": -0.0024998015996390414,
+        "se": 0.01386562277364878,
+        "interval": [
+          -0.030523270558730796,
+          0.02552366735945271
+        ],
+        "p": 0.857836997290732,
+        "r2": 0.3850570767527123
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": -0.0006819332638867596,
+        "se": 0.014553673070032334,
+        "interval": [
+          -0.03009600374429225,
+          0.02873213721651873
+        ],
+        "p": 0.9628608122972412,
+        "r2": 0.3879669685027276
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": 0.01640180353784093,
+        "se": 0.02818597237197649,
+        "interval": [
+          -0.040564171575013276,
+          0.07336777865069513
+        ],
+        "p": 0.563890334019134,
+        "r2": 0.3879669685027276
+      },
+      "accounting": {
+        "distance_without_bee": -0.0024998015996390704,
+        "distance_with_bee": -0.0006819332638868351,
+        "bee_coefficient": 0.016401803537840955,
+        "distance_bee_coefficient": -0.11083344167354608,
+        "difference_in_distance_slopes": -0.0018178683357522353,
+        "descriptive_product": -0.0018178683357522574
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 41,
+        "block_equal_mse_baseline": 0.14072610313010425,
+        "block_equal_mse_plus_bee": 0.1333834292815705,
+        "gain": 0.007342673848533765
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.013094281832821898,
+          0.0061761623946602826
+        ],
+        "distance_with_bee": [
+          -0.012589332735902625,
+          0.008120583117351227
+        ],
+        "bee_coefficient": [
+          0.003385813070027613,
+          0.03075036710179866
+        ],
+        "distance_bee_coefficient": [
+          -0.1491367321453821,
+          -0.08105141347501747
+        ],
+        "difference_in_distance_slopes": [
+          -0.003308739806186324,
+          -0.0005049490969192723
+        ],
+        "descriptive_product": [
+          -0.0033087398061862863,
+          -0.000504949096919042
+        ]
+      },
+      "delete_block_valid": 41,
+      "status": "fit"
+    },
+    {
+      "spec": "n30",
+      "scope": "all_recorded",
+      "region": "tropical",
+      "sc_conditioned": true,
+      "n": 93,
+      "blocks": 41,
+      "distance_sd": 1.3513130656648618,
+      "upstream": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": -0.10681030836819544,
+        "se": 0.04214029886336518,
+        "interval": [
+          -0.1919790293410942,
+          -0.021641587395296674
+        ],
+        "p": 0.015272714610171373,
+        "r2": 0.6545639858163357
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": -0.00763990265255539,
+        "se": 0.01384232891144877,
+        "interval": [
+          -0.03561629296000952,
+          0.02033648765489874
+        ],
+        "p": 0.5840716462930495,
+        "r2": 0.5381101159911956
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": -0.004679441806927426,
+        "se": 0.01422031451267806,
+        "interval": [
+          -0.033419769510916186,
+          0.024060885897061336
+        ],
+        "p": 0.7438215671342134,
+        "r2": 0.5463477960770159
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 93,
+        "blocks": 41,
+        "beta": 0.027716995586443846,
+        "se": 0.023127615582718933,
+        "interval": [
+          -0.01902565910425326,
+          0.07445965027714095
+        ],
+        "p": 0.23779931149440764,
+        "r2": 0.5463477960770159
+      },
+      "accounting": {
+        "distance_without_bee": -0.0076399026525554165,
+        "distance_with_bee": -0.004679441806927399,
+        "bee_coefficient": 0.02771699558644396,
+        "distance_bee_coefficient": -0.10681030836819536,
+        "difference_in_distance_slopes": -0.002960460845628017,
+        "descriptive_product": -0.002960460845627989
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 41,
+        "block_equal_mse_baseline": 0.14305850532210873,
+        "block_equal_mse_plus_bee": 0.13620059407020352,
+        "gain": 0.006857911251905213
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.017656710503197115,
+          0.0019278499507760366
+        ],
+        "distance_with_bee": [
+          -0.015451023828181573,
+          0.0048579478213299845
+        ],
+        "bee_coefficient": [
+          0.015176438555982549,
+          0.03770001022525754
+        ],
+        "distance_bee_coefficient": [
+          -0.14533625045686255,
+          -0.07987296161787888
+        ],
+        "difference_in_distance_slopes": [
+          -0.00405849431672041,
+          -0.0016525189616617073
+        ],
+        "descriptive_product": [
+          -0.004058494316720249,
+          -0.001652518961661669
+        ]
+      },
+      "delete_block_valid": 41,
+      "status": "fit"
+    },
+    {
+      "spec": "high_only",
+      "scope": "high_only",
+      "region": "northern_midlatitude",
+      "sc_conditioned": false,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.19973154365771476,
+        "se": 0.0828980191215179,
+        "interval": [
+          -0.370824646084428,
+          -0.028638441231001482
+        ],
+        "p": 0.024012114350908473,
+        "r2": 0.44482197220197917
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.0013835463965186992,
+        "se": 0.011916154847436636,
+        "interval": [
+          -0.023210188453242585,
+          0.025977281246279984
+        ],
+        "p": 0.9085339868465873,
+        "r2": 0.293112315349784
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.008231377972606889,
+        "se": 0.013785465927877265,
+        "interval": [
+          -0.036683181272524915,
+          0.02022042532731114
+        ],
+        "p": 0.5560287926249272,
+        "r2": 0.35434100906356336
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.04813923826475288,
+        "se": 0.014452926482208934,
+        "interval": [
+          -0.07796861244269948,
+          -0.018309864086806276
+        ],
+        "p": 0.0027938416815764065,
+        "r2": 0.35434100906356336
+      },
+      "accounting": {
+        "distance_without_bee": 0.001383546396518701,
+        "distance_with_bee": -0.008231377972606885,
+        "bee_coefficient": -0.048139238264752804,
+        "distance_bee_coefficient": -0.19973154365771495,
+        "difference_in_distance_slopes": 0.009614924369125586,
+        "descriptive_product": 0.009614924369125616
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.5423147054064991,
+        "block_equal_mse_plus_bee": 0.49729079390435876,
+        "gain": 0.0450239115021403
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.009217426466328848,
+          0.0082765755008649
+        ],
+        "distance_with_bee": [
+          -0.026804874564857875,
+          -0.0016500293196493876
+        ],
+        "bee_coefficient": [
+          -0.06481016467926727,
+          -0.03627476399804597
+        ],
+        "distance_bee_coefficient": [
+          -0.27136866856558306,
+          -0.15919183949474972
+        ],
+        "difference_in_distance_slopes": [
+          0.005799179664984657,
+          0.017587448098529027
+        ],
+        "descriptive_product": [
+          0.005799179664983677,
+          0.017587448098528937
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "high_only",
+      "scope": "high_only",
+      "region": "northern_midlatitude",
+      "sc_conditioned": true,
+      "n": 88,
+      "blocks": 25,
+      "distance_sd": 1.6238471130257146,
+      "upstream": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.23005082158220502,
+        "se": 0.07709017886719913,
+        "interval": [
+          -0.38915713086186443,
+          -0.07094451230254561
+        ],
+        "p": 0.006443266645590571,
+        "r2": 0.4832047841542325
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": 0.00331545126737446,
+        "se": 0.012874206858302657,
+        "interval": [
+          -0.023255605749578044,
+          0.029886508284326964
+        ],
+        "p": 0.7989674964361548,
+        "r2": 0.3005287444894291
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.007492828384835625,
+        "se": 0.014863050756899435,
+        "interval": [
+          -0.03816865746340469,
+          0.02318300069373344
+        ],
+        "p": 0.6187706567381032,
+        "r2": 0.35481730796247346
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 88,
+        "blocks": 25,
+        "beta": -0.04698213889380919,
+        "se": 0.01570970021047847,
+        "interval": [
+          -0.07940536656182318,
+          -0.014558911225795203
+        ],
+        "p": 0.006345146277573665,
+        "r2": 0.35481730796247346
+      },
+      "accounting": {
+        "distance_without_bee": 0.0033154512673744183,
+        "distance_with_bee": -0.007492828384835608,
+        "bee_coefficient": -0.0469821388938092,
+        "distance_bee_coefficient": -0.23005082158220455,
+        "difference_in_distance_slopes": 0.010808279652210026,
+        "descriptive_product": 0.010808279652210054
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 25,
+        "block_equal_mse_baseline": 0.529868218759665,
+        "block_equal_mse_plus_bee": 0.4682326621482551,
+        "gain": 0.06163555661140996
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.0083529250814563,
+          0.013420950601364681
+        ],
+        "distance_with_bee": [
+          -0.02791133823258975,
+          0.0018486276729663825
+        ],
+        "bee_coefficient": [
+          -0.0670874977154049,
+          -0.034787810043388295
+        ],
+        "distance_bee_coefficient": [
+          -0.2915358869711153,
+          -0.187471436578891
+        ],
+        "difference_in_distance_slopes": [
+          0.006521720724267646,
+          0.01955841315113345
+        ],
+        "descriptive_product": [
+          0.006521720724267576,
+          0.019558413151133238
+        ]
+      },
+      "delete_block_valid": 25,
+      "status": "fit"
+    },
+    {
+      "spec": "high_only",
+      "scope": "high_only",
+      "region": "tropical",
+      "sc_conditioned": false,
+      "n": 115,
+      "blocks": 45,
+      "distance_sd": 1.3178009305083622,
+      "upstream": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.10621023169201918,
+        "se": 0.03618286655980471,
+        "interval": [
+          -0.17913200770707516,
+          -0.0332884556769632
+        ],
+        "p": 0.005278911682445249,
+        "r2": 0.6284644697419423
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.0035883465059151163,
+        "se": 0.01318754923939317,
+        "interval": [
+          -0.030166105629368625,
+          0.022989412617538396
+        ],
+        "p": 0.7868170941979568,
+        "r2": 0.4034593583676842
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.0050866081313067964,
+        "se": 0.014519902486843967,
+        "interval": [
+          -0.0343495487873775,
+          0.0241763325247639
+        ],
+        "p": 0.7277703287009349,
+        "r2": 0.405074104964416
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 115,
+        "blocks": 45,
+        "beta": -0.014106565831964547,
+        "se": 0.029370761090709692,
+        "interval": [
+          -0.0732994453709154,
+          0.04508631370698631
+        ],
+        "p": 0.6333985254640093,
+        "r2": 0.405074104964416
+      },
+      "accounting": {
+        "distance_without_bee": -0.0035883465059151423,
+        "distance_with_bee": -0.005086608131306829,
+        "bee_coefficient": -0.014106565831964433,
+        "distance_bee_coefficient": -0.10621023169201954,
+        "difference_in_distance_slopes": 0.001498261625391687,
+        "descriptive_product": 0.0014982616253916689
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.13470344419105687,
+        "block_equal_mse_plus_bee": 0.12548936109922987,
+        "gain": 0.009214083091827002
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.0128682504017609,
+          0.003235507072217269
+        ],
+        "distance_with_bee": [
+          -0.01665470369344047,
+          0.0020446854790652676
+        ],
+        "bee_coefficient": [
+          -0.028002478570815597,
+          -0.004098881523274713
+        ],
+        "distance_bee_coefficient": [
+          -0.13521850510853767,
+          -0.08547310294003113
+        ],
+        "difference_in_distance_slopes": [
+          0.00044737005906678173,
+          0.0037864532916795715
+        ],
+        "descriptive_product": [
+          0.00044737005906677366,
+          0.0037864532916795455
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "high_only",
+      "scope": "high_only",
+      "region": "tropical",
+      "sc_conditioned": true,
+      "n": 112,
+      "blocks": 45,
+      "distance_sd": 1.3321361689218347,
+      "upstream": {
+        "status": "fit",
+        "n": 112,
+        "blocks": 45,
+        "beta": -0.10836925227858818,
+        "se": 0.03496331098836093,
+        "interval": [
+          -0.17883317553972414,
+          -0.03790532901745222
+        ],
+        "p": 0.0033745878138239345,
+        "r2": 0.6542058491312652
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 112,
+        "blocks": 45,
+        "beta": -0.005212847424785633,
+        "se": 0.013972986039636063,
+        "interval": [
+          -0.033373550407223534,
+          0.02294785555765227
+        ],
+        "p": 0.7108905503840485,
+        "r2": 0.4455404968657425
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 112,
+        "blocks": 45,
+        "beta": -0.0045354736666571305,
+        "se": 0.015325554070555025,
+        "interval": [
+          -0.03542209840083836,
+          0.026351151067524097
+        ],
+        "p": 0.7686667181507838,
+        "r2": 0.445857459922552
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 112,
+        "blocks": 45,
+        "beta": 0.0062506083957021424,
+        "se": 0.03079748219209933,
+        "interval": [
+          -0.05581763858876409,
+          0.06831885538016838
+        ],
+        "p": 0.8401031812736222,
+        "r2": 0.445857459922552
+      },
+      "accounting": {
+        "distance_without_bee": -0.0052128474247856195,
+        "distance_with_bee": -0.004535473666657151,
+        "bee_coefficient": 0.006250608395702146,
+        "distance_bee_coefficient": -0.10836925227858833,
+        "difference_in_distance_slopes": -0.0006773737581284682,
+        "descriptive_product": -0.0006773737581285081
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 45,
+        "block_equal_mse_baseline": 0.13417763306794706,
+        "block_equal_mse_plus_bee": 0.12331864849720477,
+        "gain": 0.010858984570742289
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.015419679867417664,
+          0.0020518748785253033
+        ],
+        "distance_with_bee": [
+          -0.016672770585072588,
+          0.00305176399334061
+        ],
+        "bee_coefficient": [
+          -0.009178502202544412,
+          0.01660195993867233
+        ],
+        "distance_bee_coefficient": [
+          -0.13652453199908943,
+          -0.09163937177982559
+        ],
+        "difference_in_distance_slopes": [
+          -0.0016458044385367007,
+          0.0012530907176549234
+        ],
+        "descriptive_product": [
+          -0.0016458044385368996,
+          0.0012530907176549874
+        ]
+      },
+      "delete_block_valid": 45,
+      "status": "fit"
+    },
+    {
+      "spec": "literal_native",
+      "scope": "literal_native",
+      "region": "northern_midlatitude",
+      "sc_conditioned": false,
+      "n": 58,
+      "blocks": 17,
+      "distance_sd": 1.57716604220211,
+      "upstream": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": -0.1855623177745882,
+        "se": 0.07455839169494351,
+        "interval": [
+          -0.34361904743011296,
+          -0.02750558811906348
+        ],
+        "p": 0.024212506965381686,
+        "r2": 0.5876881696307326
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": 0.006907877765985275,
+        "se": 0.01600112284582576,
+        "interval": [
+          -0.027012987348371036,
+          0.040828742880341586
+        ],
+        "p": 0.6717117469528432,
+        "r2": 0.38264508222547533
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": -0.004870402195282536,
+        "se": 0.016406891490519004,
+        "interval": [
+          -0.03965145840978188,
+          0.02991065401921681
+        ],
+        "p": 0.7703992779248043,
+        "r2": 0.4607829807935139
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": -0.0634734471013424,
+        "se": 0.014534067455162081,
+        "interval": [
+          -0.09428429371877967,
+          -0.032662600483905124
+        ],
+        "p": 0.00047876267006829006,
+        "r2": 0.4607829807935139
+      },
+      "accounting": {
+        "distance_without_bee": 0.006907877765985296,
+        "distance_with_bee": -0.004870402195282531,
+        "bee_coefficient": -0.0634734471013423,
+        "distance_bee_coefficient": -0.18556231777458845,
+        "difference_in_distance_slopes": 0.011778279961267827,
+        "descriptive_product": 0.01177827996126781
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 17,
+        "block_equal_mse_baseline": 0.5014504521227279,
+        "block_equal_mse_plus_bee": 0.4555598432732942,
+        "gain": 0.04589060884943369
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.008744688434247066,
+          0.020070272822638666
+        ],
+        "distance_with_bee": [
+          -0.019350644442280514,
+          0.009137135919343176
+        ],
+        "bee_coefficient": [
+          -0.07537892336825605,
+          -0.02203481153687476
+        ],
+        "distance_bee_coefficient": [
+          -0.22276692507683776,
+          -0.11636460274341599
+        ],
+        "difference_in_distance_slopes": [
+          0.004908627210716965,
+          0.014604175789119461
+        ],
+        "descriptive_product": [
+          0.00490862721071722,
+          0.014604175789119267
+        ]
+      },
+      "delete_block_valid": 17,
+      "status": "fit"
+    },
+    {
+      "spec": "literal_native",
+      "scope": "literal_native",
+      "region": "northern_midlatitude",
+      "sc_conditioned": true,
+      "n": 58,
+      "blocks": 17,
+      "distance_sd": 1.57716604220211,
+      "upstream": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": -0.18876116241956167,
+        "se": 0.06182080896862808,
+        "interval": [
+          -0.3198154229543012,
+          -0.05770690188482214
+        ],
+        "p": 0.0075852867388356325,
+        "r2": 0.6508961197813918
+      },
+      "distance_without_bee": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": 0.007409538058932536,
+        "se": 0.0164814293493075,
+        "interval": [
+          -0.027529531357405147,
+          0.04234860747527022
+        ],
+        "p": 0.6590518329988976,
+        "r2": 0.45576852421518166
+      },
+      "distance_with_bee": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": -0.0013813230783960018,
+        "se": 0.016797119736298747,
+        "interval": [
+          -0.03698962621902964,
+          0.034226980062237636
+        ],
+        "p": 0.9354792693134638,
+        "r2": 0.4913844298095591
+      },
+      "bee_given_distance": {
+        "status": "fit",
+        "n": 58,
+        "blocks": 17,
+        "beta": -0.046571344574520675,
+        "se": 0.01419474109137847,
+        "interval": [
+          -0.07666285143520758,
+          -0.016479837713833764
+        ],
+        "p": 0.004704940007998412,
+        "r2": 0.4913844298095591
+      },
+      "accounting": {
+        "distance_without_bee": 0.00740953805893254,
+        "distance_with_bee": -0.0013813230783959844,
+        "bee_coefficient": -0.04657134457452059,
+        "distance_bee_coefficient": -0.1887611624195617,
+        "difference_in_distance_slopes": 0.008790861137328524,
+        "descriptive_product": 0.008790861137328455
+      },
+      "upstream_block_cv": {
+        "status": "complete",
+        "blocks": 17,
+        "block_equal_mse_baseline": 0.4210602153019855,
+        "block_equal_mse_plus_bee": 0.3648045736288972,
+        "gain": 0.05625564167308833
+      },
+      "delete_block_ranges": {
+        "distance_without_bee": [
+          -0.008563096170567639,
+          0.019809566680720384
+        ],
+        "distance_with_bee": [
+          -0.016285458174576512,
+          0.011732773243045537
+        ],
+        "bee_coefficient": [
+          -0.05773803561685063,
+          -0.015502736947555138
+        ],
+        "distance_bee_coefficient": [
+          -0.21442104696801184,
+          -0.1261643245433663
+        ],
+        "difference_in_distance_slopes": [
+          0.0032566102286568453,
+          0.011729143213055007
+        ],
+        "descriptive_product": [
+          0.0032566102286566414,
+          0.01172914321305503
+        ]
+      },
+      "delete_block_valid": 17,
+      "status": "fit"
+    },
+    {
+      "spec": "literal_native",
+      "scope": "literal_native",
+      "region": "tropical",
+      "sc_conditioned": false,
+      "n": 48,
+      "blocks": 22,
+      "distance_sd": 1.3127487368716502,
+      "status": "insufficient_support"
+    },
+    {
+      "spec": "literal_native",
+      "scope": "literal_native",
+      "region": "tropical",
+      "sc_conditioned": true,
+      "n": 48,
+      "blocks": 22,
+      "distance_sd": 1.3127487368716502,
+      "status": "insufficient_support"
+    }
+  ],
+  "matched_geography_without_plant_filter": [
+    {
+      "region": "northern_midlatitude",
+      "effort": "published",
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "beta": -0.23633250672984232,
+      "se": 0.08924795527816662,
+      "interval": [
+        -0.41978430614279644,
+        -0.05288070731688821
+      ],
+      "p": 0.013576464037388701,
+      "r2": 0.43925115876614085
+    },
+    {
+      "region": "northern_midlatitude",
+      "effort": "raw",
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "beta": -0.1197962761207564,
+      "se": 0.0694380814545753,
+      "interval": [
+        -0.2625282967135177,
+        0.0229357444720049
+      ],
+      "p": 0.09635625590901249,
+      "r2": 0.6724321715070791
+    },
+    {
+      "region": "northern_midlatitude",
+      "effort": "none",
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "beta": -0.24659438031527758,
+      "se": 0.0891136564674735,
+      "interval": [
+        -0.42977012456927727,
+        -0.0634186360612779
+      ],
+      "p": 0.010275689690208506,
+      "r2": 0.3745994101110073
+    },
+    {
+      "region": "tropical",
+      "effort": "published",
+      "n": 127,
+      "blocks": 47,
+      "status": "fit",
+      "beta": -0.09369730879084454,
+      "se": 0.03284244479871429,
+      "interval": [
+        -0.15980572138393082,
+        -0.027588896197758256
+      ],
+      "p": 0.006470727846630953,
+      "r2": 0.6359083227921569
+    },
+    {
+      "region": "tropical",
+      "effort": "raw",
+      "n": 127,
+      "blocks": 47,
+      "status": "fit",
+      "beta": -0.07752802236712614,
+      "se": 0.022948448705886946,
+      "interval": [
+        -0.12372085376923424,
+        -0.03133519096501804
+      ],
+      "p": 0.001493176133432982,
+      "r2": 0.7471133114930713
+    },
+    {
+      "region": "tropical",
+      "effort": "none",
+      "n": 127,
+      "blocks": 47,
+      "status": "fit",
+      "beta": -0.10400590526518735,
+      "se": 0.04214526021798044,
+      "interval": [
+        -0.18883991407327427,
+        -0.01917189645710042
+      ],
+      "p": 0.017375055842507592,
+      "r2": 0.6033429119485985
+    }
+  ]
+}
