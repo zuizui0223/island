@@ -1,0 +1,1842 @@
+{
+  "status": "Frozen 12 remaining CSV schemas verified; author-side semantic dictionary for top-level columns, with explicit unresolved vector order. Does not grant rights or document underlying raw data.",
+  "archive": {
+    "artifact_id": 15980324772,
+    "run_id": 47634366155,
+    "outer_sha256": "69373f981aa4d6f3739b1518ddf083d140ee1ef4aac4a04f866eebce161df34c",
+    "inner_sha256": "ef4b6459321e73ed9487dbd01bccb2255ce255216cb510a9d8b96058668902e2",
+    "schema_readback_run": 47635484096
+  },
+  "legacy_names": "S11c–e were S13c–e in plant-assembly parent; S8e is former H4 (now H3b) support, NOT new animal H4.",
+  "tables": {
+    "Table_S11c_matched_recurrence_all_panels.csv": {
+      "row_count": 60,
+      "sha256": "4370b30d636806790c59479bb0032c645851756adbfb0abd4b318bbe4c99e282",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "reproduction": {
+          "definition": "Selected reproductive endpoint of the matched reproductive–floral pair.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "flower": {
+          "definition": "Selected floral endpoint of the matched reproductive–floral pair.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pair_species": {
+          "definition": "Number of distinct species documented for the selected trait pair before the panel-specific island fit.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "before_common_support": {
+          "definition": "Counts by region before intersection of regional 5th–95th percentile log-distance windows.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "p_separation": {
+          "definition": "Original combined one-sided separation test for recurrent positive reproductive slopes and at least one opposing floral slope with positive paired difference.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "regions": {
+          "definition": "Per-region matched-carrier slope, SE, interval, effective blocks and directional P vectors; original vector ordering must be checked against the exact generator before programmatic extraction.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "distance_window": {
+          "definition": "Two endpoints of the intersected regional 5th–95th percentile log-isolation ranges.",
+          "unit": "raw log-distance units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "p_all_reproductive_positive": {
+          "definition": "Intersection–union requirement for positive reproductive slope in every region.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "p_any_opposite_flower_paired": {
+          "definition": "Multiplicity-adjusted requirement for at least one opposing floral response together with positive reproductive-minus-floral slope.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "positive_regions": {
+          "definition": "Vector summarising numbers of positive regional slopes; exact component order requires original generator.",
+          "unit": "region counts",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "minimum_slope": {
+          "definition": "Vector of minimum slopes across regions; component order requires original generator.",
+          "unit": "raw slope units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "mean_slope": {
+          "definition": "Vector of mean regional slopes; component order requires original generator.",
+          "unit": "raw slope units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "between_region_sd": {
+          "definition": "Vector of between-region slope SDs; component order requires original generator.",
+          "unit": "raw slope units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "sd_flower_minus_reproductive": {
+          "definition": "Difference in between-region slope standard deviations, floral minus reproductive.",
+          "unit": "raw slope units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coherent_weight_sensitivity": {
+          "definition": "Joint coherent genus/geography reweighting range diagnostics, not calibrated inferential intervals.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "holm_p": {
+          "definition": "Holm P across twelve planned pair slots within scope; unavailable slots are retained.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {
+        "before_common_support": {
+          "observed_paths": [
+            "$",
+            ".northern_high_latitude",
+            ".northern_midlatitude",
+            ".southern_extratropical",
+            ".tropical"
+          ],
+          "definition": "Counts by region before intersection of regional 5th–95th percentile log-distance windows.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "regions": {
+          "observed_paths": [
+            "[]",
+            "[].beta[]",
+            "[].blocks",
+            "[].design_columns",
+            "[].distinct_species",
+            "[].effective_clusters[]",
+            "[].interval[]",
+            "[].interval[][]",
+            "[].median_coverage",
+            "[].n",
+            "[].negative_p[]",
+            "[].positive_p[]",
+            "[].region",
+            "[].se[]",
+            "[].status"
+          ],
+          "definition": "Per-region matched-carrier slope, SE, interval, effective blocks and directional P vectors; original vector ordering must be checked against the exact generator before programmatic extraction.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "distance_window": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Two endpoints of the intersected regional 5th–95th percentile log-isolation ranges.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "positive_regions": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Vector summarising numbers of positive regional slopes; exact component order requires original generator.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "minimum_slope": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Vector of minimum slopes across regions; component order requires original generator.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "mean_slope": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Vector of mean regional slopes; component order requires original generator.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "between_region_sd": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Vector of between-region slope SDs; component order requires original generator.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "coherent_weight_sensitivity": {
+          "observed_paths": [
+            "$",
+            ".not_calibrated_ci",
+            ".range_metrics[]",
+            ".ranges[]",
+            ".ranges[][]",
+            ".requested_draws",
+            ".sign_separation_fraction",
+            ".valid_draws"
+          ],
+          "definition": "Joint coherent genus/geography reweighting range diagnostics, not calibrated inferential intervals.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        }
+      }
+    },
+    "Table_S11d_joint_prediction_all_panels.csv": {
+      "row_count": 120,
+      "sha256": "d555269f572e065eeb51a5e87550da310dfb3b484d5090cb5bba015937694516",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pair": {
+          "definition": "The two binary floral trait endpoints, encoded as a JSON array where applicable.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pair_species": {
+          "definition": "Number of distinct species documented for the selected trait pair before the panel-specific island fit.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "region": {
+          "definition": "Fitted geographic context; cross-region rows explicitly encode a contrast.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands": {
+          "definition": "Distinct eligible island units on the recorded analysis mask.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "scored_islands": {
+          "definition": "Eligible islands successfully scored by held-out prediction.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "gains": {
+          "definition": "Original paired gain (independence loss minus joint-profile loss) for fixed-fold predictions. Block-equal mean vector indices 0 and 1 are profile squared error and log loss as checked by the figure builder; association squared error also recorded.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "model_means": {
+          "definition": "Original mean loss for each model, including profile squared error, log loss and association squared error where applicable. Smaller loss is better.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "taxon_equal_gain": {
+          "definition": "Species- and genus-equal weighting sensitivity for paired loss gains, with counts.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "unknown_genus_mass_mean": {
+          "definition": "Mean target carrier mass belonging to genera not represented by eligible donors, requiring fallback prediction.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_species_min_median_max": {
+          "definition": "Minimum, median and maximum count of eligible unique donor species across held-out folds, in that order.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_blocks_min": {
+          "definition": "Minimum number of eligible donor spatial blocks across held-out folds.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slope_audit": {
+          "definition": "Observed and predicted slopes for association and joint-positive prevalence and absolute slope-error gain. Positive error gain means joint improves recovery; not evidence of recovered process.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "common_or_comparison": {
+          "definition": "Pooled common-OR comparator using unchanged genus marginals. Contains paired gain, means and slope diagnostics; pooled OR includes between-genus composition.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "stratified_or": {
+          "definition": "Within-genus Mantel–Haenszel OR comparator, original fold support, and comparison using identical unseen-genus joint fallback; details in SI S11.3.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {
+        "pair": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "The two binary floral trait endpoints, encoded as a JSON array where applicable.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "gains": {
+          "observed_paths": [
+            "$",
+            ".block_equal_mean[]",
+            ".block_positive_fraction[]",
+            ".fixed_fold_range_025_975[]",
+            ".fixed_fold_range_025_975[][]",
+            ".island_equal_mean[]",
+            ".not_calibrated_ci"
+          ],
+          "definition": "Original paired gain (independence loss minus joint-profile loss) for fixed-fold predictions. Block-equal mean vector indices 0 and 1 are profile squared error and log loss as checked by the figure builder; association squared error also recorded.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "model_means": {
+          "observed_paths": [
+            "$",
+            ".association_squared_error[]",
+            ".log_loss[]",
+            ".profile_squared_error[]"
+          ],
+          "definition": "Original mean loss for each model, including profile squared error, log loss and association squared error where applicable. Smaller loss is better.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "taxon_equal_gain": {
+          "observed_paths": [
+            "$",
+            ".genera",
+            ".genus_equal[]",
+            ".species",
+            ".species_equal[]"
+          ],
+          "definition": "Species- and genus-equal weighting sensitivity for paired loss gains, with counts.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "donor_species_min_median_max": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Minimum, median and maximum count of eligible unique donor species across held-out folds, in that order.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "slope_audit": {
+          "observed_paths": [
+            "$",
+            ".association",
+            ".association.absolute_slope_error[]",
+            ".association.absolute_slope_error_gain",
+            ".association.independent",
+            ".association.joint",
+            ".association.observed",
+            ".joint_positive",
+            ".joint_positive.absolute_slope_error[]",
+            ".joint_positive.absolute_slope_error_gain",
+            ".joint_positive.independent",
+            ".joint_positive.joint",
+            ".joint_positive.observed"
+          ],
+          "definition": "Observed and predicted slopes for association and joint-positive prevalence and absolute slope-error gain. Positive error gain means joint improves recovery; not evidence of recovered process.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "common_or_comparison": {
+          "observed_paths": [
+            "$",
+            ".genus_equal_proper_score_gains[]",
+            ".genus_equal_proper_score_gains[][]",
+            ".metrics",
+            ".metrics.association_squared_error",
+            ".metrics.association_squared_error.block_equal_mean[]",
+            ".metrics.association_squared_error.block_positive_fraction[]",
+            ".metrics.association_squared_error.fixed_fold_range_025_975[]",
+            ".metrics.association_squared_error.fixed_fold_range_025_975[][]",
+            ".metrics.association_squared_error.island_equal_mean[]",
+            ".metrics.association_squared_error.not_calibrated_ci",
+            ".metrics.log_loss",
+            ".metrics.log_loss.block_equal_mean[]",
+            ".metrics.log_loss.block_positive_fraction[]",
+            ".metrics.log_loss.fixed_fold_range_025_975[]",
+            ".metrics.log_loss.fixed_fold_range_025_975[][]",
+            ".metrics.log_loss.island_equal_mean[]",
+            ".metrics.log_loss.not_calibrated_ci",
+            ".metrics.profile_squared_error",
+            ".metrics.profile_squared_error.block_equal_mean[]",
+            ".metrics.profile_squared_error.block_positive_fraction[]",
+            ".metrics.profile_squared_error.fixed_fold_range_025_975[]",
+            ".metrics.profile_squared_error.fixed_fold_range_025_975[][]",
+            ".metrics.profile_squared_error.island_equal_mean[]",
+            ".metrics.profile_squared_error.not_calibrated_ci",
+            ".model_means",
+            ".model_means.association_squared_error[]",
+            ".model_means.log_loss[]",
+            ".model_means.profile_squared_error[]",
+            ".slope_audit",
+            ".slope_audit.association",
+            ".slope_audit.association.absolute_error[]",
+            ".slope_audit.association.error_gain[]",
+            ".slope_audit.association.observed",
+            ".slope_audit.association.predicted[]",
+            ".slope_audit.joint_positive",
+            ".slope_audit.joint_positive.absolute_error[]",
+            ".slope_audit.joint_positive.error_gain[]",
+            ".slope_audit.joint_positive.observed",
+            ".slope_audit.joint_positive.predicted[]",
+            ".species_equal_proper_score_gains[]",
+            ".species_equal_proper_score_gains[][]"
+          ],
+          "definition": "Pooled common-OR comparator using unchanged genus marginals. Contains paired gain, means and slope diagnostics; pooled OR includes between-genus composition.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "stratified_or": {
+          "observed_paths": [
+            "$",
+            ".fold_support",
+            ".fold_support.denominator[]",
+            ".fold_support.informative_genera[]",
+            ".fold_support.known_genera[]",
+            ".fold_support.log_odds_ratio[]",
+            ".fold_support.numerator[]",
+            ".matched_independence",
+            ".matched_independence.genus_equal_proper_score_gains[]",
+            ".matched_independence.genus_equal_proper_score_gains[][]",
+            ".matched_independence.metrics",
+            ".matched_independence.metrics.association_squared_error",
+            ".matched_independence.metrics.association_squared_error.block_equal_mean[]",
+            ".matched_independence.metrics.association_squared_error.block_positive_fraction[]",
+            ".matched_independence.metrics.association_squared_error.fixed_fold_range_025_975[]",
+            ".matched_independence.metrics.association_squared_error.fixed_fold_range_025_975[][]",
+            ".matched_independence.metrics.association_squared_error.island_equal_mean[]",
+            ".matched_independence.metrics.association_squared_error.not_calibrated_ci",
+            ".matched_independence.metrics.log_loss",
+            ".matched_independence.metrics.log_loss.block_equal_mean[]",
+            ".matched_independence.metrics.log_loss.block_positive_fraction[]",
+            ".matched_independence.metrics.log_loss.fixed_fold_range_025_975[]",
+            ".matched_independence.metrics.log_loss.fixed_fold_range_025_975[][]",
+            ".matched_independence.metrics.log_loss.island_equal_mean[]",
+            ".matched_independence.metrics.log_loss.not_calibrated_ci",
+            ".matched_independence.metrics.profile_squared_error",
+            ".matched_independence.metrics.profile_squared_error.block_equal_mean[]",
+            ".matched_independence.metrics.profile_squared_error.block_positive_fraction[]",
+            ".matched_independence.metrics.profile_squared_error.fixed_fold_range_025_975[]",
+            ".matched_independence.metrics.profile_squared_error.fixed_fold_range_025_975[][]",
+            ".matched_independence.metrics.profile_squared_error.island_equal_mean[]",
+            ".matched_independence.metrics.profile_squared_error.not_calibrated_ci",
+            ".matched_independence.model_means",
+            ".matched_independence.model_means.association_squared_error[]",
+            ".matched_independence.model_means.log_loss[]",
+            ".matched_independence.model_means.profile_squared_error[]",
+            ".matched_independence.slope_audit",
+            ".matched_independence.slope_audit.association",
+            ".matched_independence.slope_audit.association.absolute_error[]",
+            ".matched_independence.slope_audit.association.error_gain[]",
+            ".matched_independence.slope_audit.association.observed",
+            ".matched_independence.slope_audit.association.predicted[]",
+            ".matched_independence.slope_audit.joint_positive",
+            ".matched_independence.slope_audit.joint_positive.absolute_error[]",
+            ".matched_independence.slope_audit.joint_positive.error_gain[]",
+            ".matched_independence.slope_audit.joint_positive.observed",
+            ".matched_independence.slope_audit.joint_positive.predicted[]",
+            ".matched_independence.species_equal_proper_score_gains[]",
+            ".matched_independence.species_equal_proper_score_gains[][]",
+            ".pooled_OR",
+            ".pooled_OR.genus_equal_proper_score_gains[]",
+            ".pooled_OR.genus_equal_proper_score_gains[][]",
+            ".pooled_OR.metrics",
+            ".pooled_OR.metrics.association_squared_error",
+            ".pooled_OR.metrics.association_squared_error.block_equal_mean[]",
+            ".pooled_OR.metrics.association_squared_error.block_positive_fraction[]",
+            ".pooled_OR.metrics.association_squared_error.fixed_fold_range_025_975[]",
+            ".pooled_OR.metrics.association_squared_error.fixed_fold_range_025_975[][]",
+            ".pooled_OR.metrics.association_squared_error.island_equal_mean[]",
+            ".pooled_OR.metrics.association_squared_error.not_calibrated_ci",
+            ".pooled_OR.metrics.log_loss",
+            ".pooled_OR.metrics.log_loss.block_equal_mean[]",
+            ".pooled_OR.metrics.log_loss.block_positive_fraction[]",
+            ".pooled_OR.metrics.log_loss.fixed_fold_range_025_975[]",
+            ".pooled_OR.metrics.log_loss.fixed_fold_range_025_975[][]",
+            ".pooled_OR.metrics.log_loss.island_equal_mean[]",
+            ".pooled_OR.metrics.log_loss.not_calibrated_ci",
+            ".pooled_OR.metrics.profile_squared_error",
+            ".pooled_OR.metrics.profile_squared_error.block_equal_mean[]",
+            ".pooled_OR.metrics.profile_squared_error.block_positive_fraction[]",
+            ".pooled_OR.metrics.profile_squared_error.fixed_fold_range_025_975[]",
+            ".pooled_OR.metrics.profile_squared_error.fixed_fold_range_025_975[][]",
+            ".pooled_OR.metrics.profile_squared_error.island_equal_mean[]",
+            ".pooled_OR.metrics.profile_squared_error.not_calibrated_ci",
+            ".pooled_OR.model_means",
+            ".pooled_OR.model_means.association_squared_error[]",
+            ".pooled_OR.model_means.log_loss[]",
+            ".pooled_OR.model_means.profile_squared_error[]",
+            ".pooled_OR.slope_audit",
+            ".pooled_OR.slope_audit.association",
+            ".pooled_OR.slope_audit.association.absolute_error[]",
+            ".pooled_OR.slope_audit.association.error_gain[]",
+            ".pooled_OR.slope_audit.association.observed",
+            ".pooled_OR.slope_audit.association.predicted[]",
+            ".pooled_OR.slope_audit.joint_positive",
+            ".pooled_OR.slope_audit.joint_positive.absolute_error[]",
+            ".pooled_OR.slope_audit.joint_positive.error_gain[]",
+            ".pooled_OR.slope_audit.joint_positive.observed",
+            ".pooled_OR.slope_audit.joint_positive.predicted[]",
+            ".pooled_OR.species_equal_proper_score_gains[]",
+            ".pooled_OR.species_equal_proper_score_gains[][]"
+          ],
+          "definition": "Within-genus Mantel–Haenszel OR comparator, original fold support, and comparison using identical unseen-genus joint fallback; details in SI S11.3.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        }
+      }
+    },
+    "Table_S11e_external_prediction_all_panels.csv": {
+      "row_count": 30,
+      "sha256": "ecf7e8cb2e11e7e65d02d03ed80a35326bf8d188a04c55616efff5eb5492781b",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "symmetry_scope": {
+          "definition": "Published symmetry coding eligibility scope; primary conservative subset excludes annotated records and disputed families.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "native_scope": {
+          "definition": "Published GIFT checklist native-status filter; primary permits missing question flags.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "minimum_carriers": {
+          "definition": "Minimum documented pair carriers required per target checklist entity.",
+          "unit": "species per entity",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pair": {
+          "definition": "The two binary floral trait endpoints, encoded as a JSON array where applicable.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "global_pair_carriers": {
+          "definition": "Count of globally available carriers for the named trait pair.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "region": {
+          "definition": "Fitted geographic context; cross-region rows explicitly encode a contrast.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "eligible_targets": {
+          "definition": "Eligible target checklist entities, not necessarily individual islands.",
+          "unit": "entities",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "scored_targets": {
+          "definition": "Target checklist entities with complete held-out prediction.",
+          "unit": "entities",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gain": {
+          "definition": "Paired independence-minus-joint losses averaged equally across spatial blocks.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "target_equal_gain": {
+          "definition": "Paired loss gains weighted equally across target checklist entities.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "fixed_fold_range_025_975": {
+          "definition": "2.5–97.5% fixed-fold block-reweighting range, not a calibrated confidence interval.",
+          "unit": "loss gain units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_positive_fraction": {
+          "definition": "Fraction of scored blocks with positive paired prediction gain; arrays preserve original comparison order.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "model_means": {
+          "definition": "Original mean loss for each model, including profile squared error, log loss and association squared error where applicable. Smaller loss is better.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "species_equal_gain": {
+          "definition": "Paired loss gains after averaging species losses with equal species weights; preserve original metric/comparison vector order.",
+          "unit": "loss gain units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "genus_equal_gain": {
+          "definition": "Paired loss gains under genus-equal weighting; preserve original metric/comparison vector order.",
+          "unit": "loss gain units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "distinct_scored_species": {
+          "definition": "Distinct species represented among scored targets.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "distinct_scored_genera": {
+          "definition": "Distinct genera represented among scored targets.",
+          "unit": "genera",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "unknown_genus_mass_mean": {
+          "definition": "Mean target carrier mass belonging to genera not represented by eligible donors, requiring fallback prediction.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_species_min_median_max": {
+          "definition": "Minimum, median and maximum count of eligible unique donor species across held-out folds, in that order.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_blocks_min": {
+          "definition": "Minimum number of eligible donor spatial blocks across held-out folds.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {
+        "block_equal_gain": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Paired independence-minus-joint losses averaged equally across spatial blocks.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "target_equal_gain": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Paired loss gains weighted equally across target checklist entities.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "fixed_fold_range_025_975": {
+          "observed_paths": [
+            "[]",
+            "[][]"
+          ],
+          "definition": "2.5–97.5% fixed-fold block-reweighting range, not a calibrated confidence interval.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "block_positive_fraction": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Fraction of scored blocks with positive paired prediction gain; arrays preserve original comparison order.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "model_means": {
+          "observed_paths": [
+            "[]",
+            "[][]"
+          ],
+          "definition": "Original mean loss for each model, including profile squared error, log loss and association squared error where applicable. Smaller loss is better.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "species_equal_gain": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Paired loss gains after averaging species losses with equal species weights; preserve original metric/comparison vector order.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "genus_equal_gain": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Paired loss gains under genus-equal weighting; preserve original metric/comparison vector order.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        },
+        "donor_species_min_median_max": {
+          "observed_paths": [
+            "[]"
+          ],
+          "definition": "Minimum, median and maximum count of eligible unique donor species across held-out folds, in that order.",
+          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+        }
+      }
+    },
+    "Table_S8a_flower_pair_isolation.csv": {
+      "row_count": 60,
+      "sha256": "72f5f917d3f81774eeee6372fcb3a810738af43ac6cc469a493c1dea6d653521",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "endpoint": {
+          "definition": "axis_difference = radial share minus shallow/open share on pair carriers; conditional_difference = radial share among deep minus among shallow/open carriers (retain original labels).",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "region": {
+          "definition": "Fitted geographic context; cross-region rows explicitly encode a contrast.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "min_pair_carriers": {
+          "definition": "Minimum documented paired carriers; conditional endpoint also requires at least five per depth class.",
+          "unit": "species per island",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands": {
+          "definition": "Distinct eligible island units on the recorded analysis mask.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "beta": {
+          "definition": "Equal-island OLS slope of selected paired response, adjusted area, climate and documentation covariates; cross-region rows are tropical-minus-north-mid contrast.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "se": {
+          "definition": "Cluster-robust standard error of the corresponding slope.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_low": {
+          "definition": "Lower endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_high": {
+          "definition": "Upper endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pointwise_p": {
+          "definition": "Nominal two-sided spatial-cluster t P value.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "holm_family_p": {
+          "definition": "Holm P within the original planned family for the specified scope; unsupported slots retained for adjustment as 1, not tested null effects.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_sensitivity_low": {
+          "definition": "Lower 2.5% joint geographic/coherent genus weighting sensitivity endpoint; not calibrated CI.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_sensitivity_high": {
+          "definition": "Upper 97.5% joint geographic/coherent genus weighting sensitivity endpoint; not calibrated CI.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_draws": {
+          "definition": "Number of retained joint reweighting draws.",
+          "unit": "draws",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_S8b_reproductive_conditioning.csv": {
+      "row_count": 24,
+      "sha256": "4af896544d3147046a69968b805ef2f3c5c51cc664c0be420a11611b8d1097f6",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "roster": {
+          "definition": "Whole-flora versus paired morphology carrier set used for the reproductive score; none for unconditioned model.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "score": {
+          "definition": "min2: at least two informative H2 reproductive components; complete3: all three; SC: self-compatibility; autonomy: autonomous/delayed selfing; none: unconditioned.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands": {
+          "definition": "Distinct eligible island units on the recorded analysis mask.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "same_mask_unadjusted_beta": {
+          "definition": "Unconditioned paired deep-minus-shallow radial contrast slope on exactly the same islands as adjusted model.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "adjusted_beta": {
+          "definition": "Same paired contrast slope additionally conditioned on specified reproductive score.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "adjusted_se": {
+          "definition": "Spatial-block clustered SE of adjusted_beta.",
+          "unit": "same scale as adjusted_beta",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_low": {
+          "definition": "Lower endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_high": {
+          "definition": "Upper endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pointwise_p": {
+          "definition": "Nominal two-sided spatial-cluster t P value.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "holm_family_p": {
+          "definition": "Holm P within the original planned family for the specified scope; unsupported slots retained for adjustment as 1, not tested null effects.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_sensitivity_low": {
+          "definition": "Lower 2.5% joint geographic/coherent genus weighting sensitivity endpoint; not calibrated CI.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_sensitivity_high": {
+          "definition": "Upper 97.5% joint geographic/coherent genus weighting sensitivity endpoint; not calibrated CI.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_draws": {
+          "definition": "Number of retained joint reweighting draws.",
+          "unit": "draws",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "passes_parent_and_joint_range": {
+          "definition": "Original positive-support decision combining adjusted Holm P and positive joint sensitivity range. Not causal independence.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_S8c_depth_specific_components.csv": {
+      "row_count": 12,
+      "sha256": "6e99014198556efafbb60b73863521a664e6033f49f0191e9ec335d72d455b05",
+      "columns": {
+        "roster": {
+          "definition": "Whole-flora versus paired morphology carrier set used for the reproductive score; none for unconditioned model.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "score": {
+          "definition": "min2: at least two informative H2 reproductive components; complete3: all three; SC: self-compatibility; autonomy: autonomous/delayed selfing; none: unconditioned.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands": {
+          "definition": "Distinct eligible island units on the recorded analysis mask.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "species": {
+          "definition": "Distinct documented species in the analysis carrier set.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metric": {
+          "definition": "radial_given_deep, radial_given_shallow_open, or deep_minus_shallow. Difference reproduces original contrast on identical mask/design.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "beta": {
+          "definition": "Focal linear share/contrast slope on the original raw H1 log-isolation scale, not the H1 standardized beta-binomial coefficient.",
+          "unit": "proportion per unit raw log distance",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "se": {
+          "definition": "Cluster-robust standard error of the corresponding slope.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_low": {
+          "definition": "Lower endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_high": {
+          "definition": "Upper endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pointwise_p": {
+          "definition": "Nominal two-sided spatial-cluster t P value.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "holm_component_p_if_applicable": {
+          "definition": "Holm2 P for two additional unconditioned depth-specific component tests; other rows descriptive/blank.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_sensitivity_low": {
+          "definition": "Lower 2.5% joint geographic/coherent genus weighting sensitivity endpoint; not calibrated CI.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_sensitivity_high": {
+          "definition": "Upper 97.5% joint geographic/coherent genus weighting sensitivity endpoint; not calibrated CI.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_draws": {
+          "definition": "Number of retained joint reweighting draws.",
+          "unit": "draws",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_S8d_grade_matched_diagnostic.csv": {
+      "row_count": 5,
+      "sha256": "8f3426fd04e3db11f683aad47eee531d7541437b0ed2b3c7281a5357e3865b53",
+      "columns": {
+        "comparison": {
+          "definition": "all_full, all_common_islands, high_common_islands_all_covariates, high_minus_all_matched_paired, or high_original_covariates; changes isolate roster/carrier/covariate differences descriptively.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "beta": {
+          "definition": "Paired radial-by-depth isolation slope or matched High-minus-All slope difference.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "se": {
+          "definition": "Cluster-robust standard error of the corresponding slope.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_low": {
+          "definition": "Lower endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "ci_high": {
+          "definition": "Upper endpoint of pointwise spatial-cluster confidence interval.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "pointwise_p": {
+          "definition": "Nominal two-sided spatial-cluster t P value.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_S8e_GloPL_joint_support.csv": {
+      "row_count": 16,
+      "sha256": "db624048967f92296403360d0d2897c53e01458f5ddc9627fe11451b03292593",
+      "columns": {
+        "region": {
+          "definition": "Global or tropical joint morphology support cohort.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "conditioned": {
+          "definition": "Whether the original min2 reproductive-score intersection was required.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "overall_species": {
+          "definition": "Distinct exact-matched species across four morphology cells.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "overall_publications": {
+          "definition": "Distinct source publications across panel.",
+          "unit": "publications",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "overall_effect_rows": {
+          "definition": "Original matched experimental effect rows before fitting.",
+          "unit": "effect rows",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "radial": {
+          "definition": "1 radial/actinomorphic, 0 bilateral/zygomorphic.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "deep": {
+          "definition": "1 deep, 0 shallow/open.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "cell_species": {
+          "definition": "Distinct exact-matched species in the specified morphology cell.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "cell_publications": {
+          "definition": "Distinct publications in the cell.",
+          "unit": "publications",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "cell_sites": {
+          "definition": "Distinct sites in the cell.",
+          "unit": "sites",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "cell_effect_rows": {
+          "definition": "Experimental effect rows in the cell.",
+          "unit": "effect rows",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "support_pass": {
+          "definition": "Whether original pre-outcome panel gate passed: at least 50 total species, 30 publications and at least ten species and five publications per cell. All panels fail.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_S8f_local_genus_margins.csv": {
+      "row_count": 4,
+      "sha256": "349de946af6edecfc6d1aee7b8b29cd2f0da4804c8e3066abc887daa63ca1040",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "nmin": {
+          "definition": "Minimum number of documented paired-trait carriers per island, with any additional endpoint-specific gates.",
+          "unit": "species per island",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands": {
+          "definition": "Distinct eligible island units on the recorded analysis mask.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "parent_status": {
+          "definition": "Original paired morphology model fit/support status.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "species": {
+          "definition": "Distinct documented species in the analysis carrier set.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "genus_strata": {
+          "definition": "Count of within-island genus strata in local paired-carrier accounting.",
+          "unit": "strata",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "joint_grade_strata": {
+          "definition": "Count of within-island genus × joint trait-evidence-grade strata.",
+          "unit": "strata",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands_with_mixed_depth_stratum": {
+          "definition": "Islands with at least one genus–grade stratum containing both depth classes.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__observed__beta": {
+          "definition": "Observed paired conditional contrast isolation slope or additive slope component on identical design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__observed__se": {
+          "definition": "Observed paired conditional contrast slope clustered SE.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__observed__interval__0": {
+          "definition": "Observed paired conditional contrast pointwise interval lower endpoint.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__observed__interval__1": {
+          "definition": "Observed paired conditional contrast pointwise interval upper endpoint.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__observed__p": {
+          "definition": "Observed paired conditional contrast pointwise P if estimable.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__observed__status": {
+          "definition": "Observed paired conditional contrast original fit/degeneracy/support status.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_expected__beta": {
+          "definition": "Expected contrast from observed local within-genus margins isolation slope or additive slope component on identical design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_expected__se": {
+          "definition": "Expected contrast from observed local within-genus margins slope clustered SE.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_expected__interval__0": {
+          "definition": "Expected contrast from observed local within-genus margins pointwise interval lower endpoint.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_expected__interval__1": {
+          "definition": "Expected contrast from observed local within-genus margins pointwise interval upper endpoint.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_expected__p": {
+          "definition": "Expected contrast from observed local within-genus margins pointwise P if estimable.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_expected__status": {
+          "definition": "Expected contrast from observed local within-genus margins original fit/degeneracy/support status.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__grade_increment__beta": {
+          "definition": "Increment from additionally conditioning margins on joint evidence grade isolation slope or additive slope component on identical design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__grade_increment__status": {
+          "definition": "Increment from additionally conditioning margins on joint evidence grade original fit/degeneracy/support status.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__grade_increment__p": {
+          "definition": "Increment from additionally conditioning margins on joint evidence grade pointwise P if estimable.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_grade_expected__beta": {
+          "definition": "Expected contrast from local genus × joint-grade margins isolation slope or additive slope component on identical design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_grade_expected__se": {
+          "definition": "Expected contrast from local genus × joint-grade margins slope clustered SE.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_grade_expected__interval__0": {
+          "definition": "Expected contrast from local genus × joint-grade margins pointwise interval lower endpoint.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_grade_expected__interval__1": {
+          "definition": "Expected contrast from local genus × joint-grade margins pointwise interval upper endpoint.",
+          "unit": "same scale as coefficient",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_grade_expected__p": {
+          "definition": "Expected contrast from local genus × joint-grade margins pointwise P if estimable.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__genus_grade_expected__status": {
+          "definition": "Expected contrast from local genus × joint-grade margins original fit/degeneracy/support status.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__within_genus_grade__beta": {
+          "definition": "Observed minus genus–grade expected contrast isolation slope or additive slope component on identical design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__within_genus_grade__status": {
+          "definition": "Observed minus genus–grade expected contrast original fit/degeneracy/support status.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "metrics__within_genus_grade__p": {
+          "definition": "Observed minus genus–grade expected contrast pointwise P if estimable.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "species_coherent_null__status": {
+          "definition": "Status of coherent within-genus/joint-grade permutation test. Zero informative strata means not estimable, not a null effect.",
+          "unit": "categorical",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "species_coherent_null__informative_strata": {
+          "definition": "Exchangeable strata with relevant joint trait variation for the species-coherent null.",
+          "unit": "strata",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "species_coherent_null__informative_species": {
+          "definition": "Distinct species in informative permutation strata.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "species_coherent_null__p": {
+          "definition": "Permutation P only if null is estimable; absent if no informative strata.",
+          "unit": "probability",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_S8g_genus_transport.csv": {
+      "row_count": 8,
+      "sha256": "e3cae2025d31dc777aa70248cbef6d369971ff46ccfa6be6c594745705fd4878",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "nmin": {
+          "definition": "Minimum number of documented paired-trait carriers per island, with any additional endpoint-specific gates.",
+          "unit": "species per island",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands": {
+          "definition": "Distinct eligible island units on the recorded analysis mask.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "mode": {
+          "definition": "Donor roster: eligible non-tropical species or species in other tropical blocks; target block species embargo.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "scored_islands": {
+          "definition": "Eligible islands successfully scored by held-out prediction.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "failed_folds": {
+          "definition": "Number of folds not scored because donor/fit requirements were unmet.",
+          "unit": "folds",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_species_min_median_max__0": {
+          "definition": "Minimum eligible unique donor species per fold.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_species_min_median_max__1": {
+          "definition": "Median eligible unique donor species per fold.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_species_min_median_max__2": {
+          "definition": "Maximum eligible unique donor species per fold.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "donor_blocks_min": {
+          "definition": "Minimum number of eligible donor spatial blocks across held-out folds.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "unknown_genus_weight_mean__loading": {
+          "definition": "Mean unseen-genus mass in carrier-count-weighted genus mixture.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "unknown_genus_weight_mean__entry": {
+          "definition": "Mean unseen-genus mass in equal-represented-genus mixture.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slopes__observed": {
+          "definition": "Observed conditional contrast slope on fixed design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slopes__blind": {
+          "definition": "Donor-only blind prior predicted slope on fixed design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slopes__entry": {
+          "definition": "Equal-weight represented-genus predicted slope on fixed design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slopes__loading": {
+          "definition": "Carrier-count-weighted genus predicted slope on fixed design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slopes__entry_increment": {
+          "definition": "Equal-genus minus blind slope on fixed design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slopes__loading_increment": {
+          "definition": "Weighted minus equal-genus slope on fixed design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "slopes__residual": {
+          "definition": "Observed minus weighted-prediction slope on fixed design.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__mean__0": {
+          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, equal-genus versus blind; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__mean__1": {
+          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus equal-genus; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__mean__2": {
+          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus blind; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__range_025_975__0__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, equal-genus versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__range_025_975__0__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, equal-genus versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__range_025_975__1__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus equal-genus; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__range_025_975__1__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus equal-genus; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__range_025_975__2__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__range_025_975__2__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__blocks": {
+          "definition": "Blocks contributing paired four-category squared error (paired Brier-equivalent) gains.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__category_squared_error__not_calibrated_ci": {
+          "definition": "Flag that fixed-fold ranges are not calibrated CIs.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__mean__0": {
+          "definition": "Block-equal mean paired log loss gain, equal-genus versus blind; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__mean__1": {
+          "definition": "Block-equal mean paired log loss gain, carrier-weighted versus equal-genus; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__mean__2": {
+          "definition": "Block-equal mean paired log loss gain, carrier-weighted versus blind; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__range_025_975__0__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for log loss gain, equal-genus versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__range_025_975__0__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for log loss gain, equal-genus versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__range_025_975__1__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus equal-genus; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__range_025_975__1__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus equal-genus; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__range_025_975__2__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__range_025_975__2__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__blocks": {
+          "definition": "Blocks contributing paired log loss gains.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__log_loss__not_calibrated_ci": {
+          "definition": "Flag that fixed-fold ranges are not calibrated CIs.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__mean__0": {
+          "definition": "Block-equal mean paired conditional-contrast squared error gain, equal-genus versus blind; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__mean__1": {
+          "definition": "Block-equal mean paired conditional-contrast squared error gain, carrier-weighted versus equal-genus; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__mean__2": {
+          "definition": "Block-equal mean paired conditional-contrast squared error gain, carrier-weighted versus blind; baseline minus added loss.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__range_025_975__0__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, equal-genus versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__range_025_975__0__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, equal-genus versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__range_025_975__1__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus equal-genus; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__range_025_975__1__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus equal-genus; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__range_025_975__2__0": {
+          "definition": "Lower fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__range_025_975__2__1": {
+          "definition": "Upper fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus blind; not CI.",
+          "unit": "loss units",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__blocks": {
+          "definition": "Blocks contributing paired conditional-contrast squared error gains.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "block_equal_gains__conditional_squared_error__not_calibrated_ci": {
+          "definition": "Flag that fixed-fold ranges are not calibrated CIs.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "target_taxon_equal_gain__species": {
+          "definition": "Distinct scored species.",
+          "unit": "species",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "target_taxon_equal_gain__genera": {
+          "definition": "Distinct scored genera.",
+          "unit": "genera",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "target_taxon_equal_gain__species_equal__0": {
+          "definition": "Per-species equal-weight gain vector element 0. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__species_equal__1": {
+          "definition": "Per-species equal-weight gain vector element 1. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__species_equal__2": {
+          "definition": "Per-species equal-weight gain vector element 2. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__species_equal__3": {
+          "definition": "Per-species equal-weight gain vector element 3. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__species_equal__4": {
+          "definition": "Per-species equal-weight gain vector element 4. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__species_equal__5": {
+          "definition": "Per-species equal-weight gain vector element 5. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__genus_equal__0": {
+          "definition": "Per-genus equal-weight gain vector element 0. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__genus_equal__1": {
+          "definition": "Per-genus equal-weight gain vector element 1. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__genus_equal__2": {
+          "definition": "Per-genus equal-weight gain vector element 2. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__genus_equal__3": {
+          "definition": "Per-genus equal-weight gain vector element 3. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__genus_equal__4": {
+          "definition": "Per-genus equal-weight gain vector element 4. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "target_taxon_equal_gain__genus_equal__5": {
+          "definition": "Per-genus equal-weight gain vector element 5. Exact comparison/metric order needs generator verification.",
+          "unit": "loss units",
+          "status": "source_order_or_exact_semantics_requires_review"
+        },
+        "conditional_rmse_by_model__blind": {
+          "definition": "RMSE of conditional contrast for blind donor prior prediction.",
+          "unit": "proportion error or squared proportion error as named",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "conditional_rmse_by_model__entry": {
+          "definition": "RMSE of conditional contrast for equal represented genera prediction.",
+          "unit": "proportion error or squared proportion error as named",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "conditional_rmse_by_model__loading": {
+          "definition": "RMSE of conditional contrast for carrier-weighted genera prediction.",
+          "unit": "proportion error or squared proportion error as named",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "category_mse_by_model__blind": {
+          "definition": "Mean four-category squared error for blind donor prior prediction.",
+          "unit": "proportion error or squared proportion error as named",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "category_mse_by_model__entry": {
+          "definition": "Mean four-category squared error for equal represented genera prediction.",
+          "unit": "proportion error or squared proportion error as named",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "category_mse_by_model__loading": {
+          "definition": "Mean four-category squared error for carrier-weighted genera prediction.",
+          "unit": "proportion error or squared proportion error as named",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_S8h_genus_transport_coverage.csv": {
+      "row_count": 8,
+      "sha256": "c39806360f6386424c37ccc5b182a08883f89014db7b67068653e6778e543457",
+      "columns": {
+        "scope": {
+          "definition": "Original evidence and support scope; labels are retained verbatim. Scope is not necessarily identical across tables.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "nmin": {
+          "definition": "Minimum number of documented paired-trait carriers per island, with any additional endpoint-specific gates.",
+          "unit": "species per island",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "mode": {
+          "definition": "Donor roster: eligible non-tropical species or species in other tropical blocks; target block species embargo.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "islands": {
+          "definition": "Distinct eligible island units on the recorded analysis mask.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "blocks": {
+          "definition": "Spatial blocks in the eligible analysis mask.",
+          "unit": "blocks",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "status": {
+          "definition": "Original fit or support status. Missing, failed or non-estimable rows are not zero-valued effects.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "scored_islands": {
+          "definition": "Eligible islands successfully scored by held-out prediction.",
+          "unit": "islands",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "failed_folds": {
+          "definition": "Number of folds not scored because donor/fit requirements were unmet.",
+          "unit": "folds",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__conditional_residual_slopes__total_residual": {
+          "definition": "Total observed-minus-predicted conditional contrast residual slope on fixed design; not causal.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__conditional_residual_slopes__supported_genus": {
+          "definition": "Shapley-averaged residual slope component from genera with donor congeners on fixed design; not causal.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__conditional_residual_slopes__unsupported_genus": {
+          "definition": "Shapley-averaged residual slope component from genera without donor congeners on fixed design; not causal.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__conditional_residual_slopes__supported_first": {
+          "definition": "Supported-genus replacement-first path component on fixed design; not causal.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__conditional_residual_slopes__supported_last": {
+          "definition": "Supported-genus replacement-last path component on fixed design; not causal.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__conditional_residual_slopes__unsupported_first": {
+          "definition": "Unsupported-genus replacement-first path component on fixed design; not causal.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__conditional_residual_slopes__unsupported_last": {
+          "definition": "Unsupported-genus replacement-last path component on fixed design; not causal.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_mean__zero_donor_species": {
+          "definition": "Mean mass of target carriers whose genus has zero eligible donor species.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_mean__one_donor_species": {
+          "definition": "Mean mass of target carriers whose genus has one eligible donor species.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_mean__two_to_four": {
+          "definition": "Mean mass of target carriers whose genus has two to four eligible donor species.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_mean__five_or_more": {
+          "definition": "Mean mass of target carriers whose genus has at least five eligible donor species.",
+          "unit": "fraction",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_slopes__zero_donor_species": {
+          "definition": "Isolation slope of mass of target carriers whose genus has zero eligible donor species.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_slopes__one_donor_species": {
+          "definition": "Isolation slope of mass of target carriers whose genus has one eligible donor species.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_slopes__two_to_four": {
+          "definition": "Isolation slope of mass of target carriers whose genus has two to four eligible donor species.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__donor_support_mass_slopes__five_or_more": {
+          "definition": "Isolation slope of mass of target carriers whose genus has at least five eligible donor species.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__category_squared_error_signed_projections__supported_genus": {
+          "definition": "Signed projection of supported_genus contribution to category-vector error onto total category-vector error; contributions sum to total squared error.",
+          "unit": "squared proportion error",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__category_squared_error_signed_projections__unsupported_genus": {
+          "definition": "Signed projection of unsupported_genus contribution to category-vector error onto total category-vector error; contributions sum to total squared error.",
+          "unit": "squared proportion error",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "coverage_audit__category_squared_error_total": {
+          "definition": "Total four-category squared error, equal to sum of signed projections.",
+          "unit": "squared proportion error",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    },
+    "Table_GBIF_download_citations.csv": {
+      "row_count": 103,
+      "sha256": "1ad1ee6dcd46bf612c95817420826a5e797e402b6143edaa8fabd5ee127eee71",
+      "columns": {
+        "block_id": {
+          "definition": "Original spatial collection block identifier; not an independent biological replicate.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "download_key": {
+          "definition": "GBIF occurrence download identifier.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "doi": {
+          "definition": "Persistent DOI of original acquisition download.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "doi_url": {
+          "definition": "DOI resolver URL.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "submitted_at_utc": {
+          "definition": "Original occurrence download request timestamp.",
+          "unit": "UTC timestamp",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "collection_status": {
+          "definition": "Original collection/download status.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "archive_sha256": {
+          "definition": "Recorded SHA-256 of original occurrence archive.",
+          "unit": "categorical or dimensionless",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "n_source_rows": {
+          "definition": "Number of source occurrence rows in download.",
+          "unit": "occurrence records",
+          "status": "supported_by_frozen_SI_or_code"
+        },
+        "n_rows_retained_after_global_dedup": {
+          "definition": "Rows retained from download after global cross-download deduplication.",
+          "unit": "occurrence records",
+          "status": "supported_by_frozen_SI_or_code"
+        }
+      },
+      "nested_json": {}
+    }
+  },
+  "extra_column_occurrences": 272,
+  "pending_index_semantics": [
+    "Table_S11c_matched_recurrence_all_panels.csv:positive_regions",
+    "Table_S11c_matched_recurrence_all_panels.csv:minimum_slope",
+    "Table_S11c_matched_recurrence_all_panels.csv:mean_slope",
+    "Table_S11c_matched_recurrence_all_panels.csv:between_region_sd",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__0",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__1",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__2",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__3",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__4",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__5",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__0",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__1",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__2",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__3",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__4",
+    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__5"
+  ],
+  "source_review": [
+    "submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_AUTHOR_REVIEW.md (S8,S11,S12)",
+    "scripts/submission/build_chapter1_prsb_plant_assembly.py",
+    "research/chapter1_fd_integration_20261125/FLORAL_AXIS_DECOUPLING_DESIGN.md",
+    "research/chapter1_fd_integration_20261125/FLORAL_AXIS_COMPONENT_DESIGN.md",
+    "research/chapter1_fd_integration_20261125/FLORAL_AXIS_H2_DESIGN.md",
+    "research/chapter1_fd_integration_20261125/FLORAL_AXIS_H4_DESIGN.md",
+    "research/chapter1_fd_integration_20261125/review_qa/verify_plant_assembly_archive.py"
+  ],
+  "full_raw_input_dictionary_complete": false,
+  "full_nested_semantic_review_complete": false,
+  "ready_to_submit": false
+}
