@@ -80,7 +80,7 @@ def carv(root,tab):
     assert sha(p)==CARV_SHA
     with p.open(encoding="utf-8-sig",newline="") as f:
         rows=list(csv.reader(f,delimiter="\t"))
-    # Four REBIPP header rows + role and term metadata (publisher exact).
+    # Six REBIPP header rows (role, namespace, class, term, section, label).
     role=rows[0];terms=rows[3]
     assert len(role)==len(terms)
     def col(r,t):
@@ -91,7 +91,8 @@ def carv(root,tab):
     vc={t:col("animal",t) for t in ("scientificName","taxonRank","genus","identificationQualifier")}
     ic={t:col("interaction",t) for t in ("interactionType","decimalLatitude","decimalLongitude","eventDate","year","samplingProtocol","sampleSizeValue")}
     counts=collections.Counter();st=collections.defaultdict(set);rec=set()
-    for r in rows[5:]:
+    assert rows[5][pc["scientificName"]]=="Scientific Name" and rows[5][vc["scientificName"]]=="Scientific Name"
+    for r in rows[6:]:
         if not any(x.strip() for x in r):continue
         if len(r)!=len(role):counts["ragged_rows"]+=1;continue
         counts["raw_rows"]+=1
