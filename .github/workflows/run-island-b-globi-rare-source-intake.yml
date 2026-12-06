@@ -1,0 +1,79 @@
+name: Island-B pinned global GloBI rare floral source intake
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-globi-rare-source-intake.yml'
+      - 'scripts/run_island_b_globi_rare_source_intake.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  protected-post-primary-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE: /tmp/island-b-globi-rare-source-intake
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Match historical WCVP numerical dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.1.1 scipy==1.17.1 python-dateutil==4.0.0 tzdata==2026.6 pytest==9.2.0
+      - name: Require successful previous bridge and frozen source archives
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/47002316812 --jq '.conclusion')" = success
+          for id in 10058653212; do
+            test "$(gh api "repos/zuizui0223/island/actions/artifacts/$id" --jq '.expired')" = false
+          done
+      - name: Recover and authenticate both frozen source archives inside source custody
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/original" "$STAGE/v1"
+          gh api repos/zuizui0223/island/actions/artifacts/10058653212/zip > "$STAGE/original.zip"
+          echo 'b7d7f357d9d4d93062abc4671f27434725f6e0da07c48c1c574c2b601c64f999  '"$STAGE/original.zip" | sha256sum --check --strict
+          unzip -q "$STAGE/original.zip" -d "$STAGE/original"
+          gh api repos/zuizui0223/island/actions/artifacts/10042377593/zip > "$STAGE/v1.zip"
+          echo '5e9c887e093c42eb720f3abd2dc85701ce123fb7fe888c916dc4098ac898ccdd  '"$STAGE/v1.zip" | sha256sum --check --strict
+          unzip -q "$STAGE/v1.zip" -d "$STAGE/v1"
+          test -s "$STAGE/original/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz"
+          test -s "$STAGE/v1/direct_species_trait_ledger.csv.gz"
+      - name: Verify exact-name and candidate-only matching fixtures
+        run: PYTHONPATH=src python scripts/run_island_b_globi_rare_source_intake.py --test-only
+      - name: Download complete public GloBI v0.9 SUPPORTS archive and authenticate
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/provider"
+          curl --fail --location --connect-timeout 20 --max-time 600 --retry 1 --retry-delay 2 \
+            'https://zenodo.org/records/20546682/files/interactions.tsv.gz?download=1' \
+            -o "$STAGE/provider/interactions.tsv.gz"
+          printf '%s  %s\n' '095e57398420d1e0746e61233c796beedcfb8e03bd0c6a732aa17ae62043bd17' "$STAGE/provider/interactions.tsv.gz" | sha256sum --check --strict
+      - name: Audit cited species coverage and candidate reference-locality support
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src python -u scripts/run_island_b_globi_rare_source_intake.py --root "$STAGE/original" --v1 "$STAGE/v1" --source "$STAGE/provider/interactions.tsv.gz" --output "$STAGE/public/anonymous_globi_rare_source.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["STAGE"])/"public/anonymous_globi_rare_source.json").read_text())
+          assert r["raw_accounting"]["raw_rows"]==24577183
+          assert r["trait_reference"]["original_species"]==2234 and r["trait_reference"]["concordant_species"]==2029
+          assert len(r["coverage"])==18 and len(r["candidate_groups"])==36
+          assert not r["protected_identifiers_exported"] and not r["complete_local_web_validated"]
+          assert r["biological_effects_estimated"]==0
+          PY
+      - name: Upload anonymous support and source coverage only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-globi-rare-source-intake
+          path: /tmp/island-b-globi-rare-source-intake/public/anonymous_globi_rare_source.json
+          if-no-files-found: error
+          retention-days: 90
