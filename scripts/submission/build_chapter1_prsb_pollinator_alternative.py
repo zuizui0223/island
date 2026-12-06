@@ -43,7 +43,7 @@ def build(archive, renderer, out):
             p = bundle / n
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(b)
-    for n in ("README.md", "EDITORIAL_SOURCE_VERIFICATION_20261206.md"):
+    for n in ("README.md", "EDITORIAL_SOURCE_VERIFICATION_20261206.md", "THEORY_AND_PRIOR_ART_AUDIT_20261206.md"):
         shutil.copy2(SOURCE / n, author / n)
     (author / "PARENT_VERIFICATION.json").write_text(json.dumps(parent, indent=2, ensure_ascii=False) + "\n")
     main = SOURCE / "MANUSCRIPT_AUTHOR_REVIEW.md"
@@ -58,7 +58,7 @@ def build(archive, renderer, out):
     abstract = text.split("## Abstract\n",1)[1].split("**Keywords:**",1)[0]
     body = text.split("## Introduction",1)[1].split("## References",1)[0]
     refs = list(dict.fromkeys(int(v) for m in re.finditer(r"\[(\d+(?:\s*,\s*\d+)*)\]",body) for v in m[1].split(",")))
-    require(refs == list(range(1,37)), "reference order")
+    require(refs == list(range(1,39)), "reference order")
     require(len(abstract.split()) <= 200, "abstract limit")
     require(re.findall(r"^# Appendix S(\d+)\.",si.read_text(),re.M) == [str(i) for i in range(1,16)], "appendix roster")
     require("H3a" in text and "H3b" in text and "H4: matched pollinator-side" in text, "hypothesis map")
@@ -84,6 +84,12 @@ def build(archive, renderer, out):
             require((bundle/n).read_bytes()==b,"retained aggregate/figure bytes "+n)
     require(len(list(mf.glob("*.pdf")))==6 and len(list(sf.glob("*.pdf")))==11,"figure roster")
     captions = f["BLINDED_WORKING/FIGURE_CAPTIONS_REVIEW.md"].decode()
+    # Map pinned PR377 citation groups to the alternate bibliography.
+    def parent_cites(match):
+        ns = [int(v.strip()) for v in match[1].split(",")]
+        require(all(1 <= n <= 34 for n in ns), "parent caption citation")
+        return "[" + ",".join(str(n if n <= 8 else n + 2 if n <= 25 else n + 4) for n in ns) + "]"
+    captions = re.sub(r"\[(\d+(?:\s*,\s*\d+)*)\]", parent_cites, captions)
     groups = {}
     for part in re.split(r"(?=^## (?:Supplementary )?Figure (?:[1-6]|S(?:10|[1-9])) \|)",captions,flags=re.M):
         match=re.match(r"^## (?:Supplementary )?Figure ([1-6]|S(?:10|[1-9])) \|",part)
@@ -139,7 +145,7 @@ def build(archive, renderer, out):
         for val in ("0.09191","0.22031","0.02463","0.02089","0.047819","0.044626","0.163814"):
             require(val in t,"main number "+val)
     flags=[{"doc":k,"page":p["page"],"flags":p["flags"]} for k,v in pages.items() for p in v if p["flags"]]
-    audit={"main_words":len(body.split()),"abstract_words":len(abstract.split()),"references":36,"appendices":15,
+    audit={"main_words":len(body.split()),"abstract_words":len(abstract.split()),"references":38,"appendices":15,
            "original_empirical_tables":17,"original_empirical_rows":505,"matched_link_slots":28,"prefilter_slots":6,
            "main_figure_pdfs":6,"supplementary_figure_pdfs":11,"parent_aggregate_bytes_preserved":True,
            "pages":{k:len(v) for k,v in pages.items()},"page_flags":flags,"new_fit":False,

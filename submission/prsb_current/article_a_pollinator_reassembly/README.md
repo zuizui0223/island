@@ -28,7 +28,7 @@ Matched island associations between published native bee richness and floral dep
 
 ## Author / production gates
 
-This is an alternative Markdown draft and vector-figure source, not the previous verified 17+30-page submission package. The original H1 pointwise specification, H2 BH family, H3 estimands and existing scientific/editorial selectors are unchanged. Existing Article B estimands (rare profile coverage/repertoire) remain in island-B; no protected or B-specific inputs copied. Original rights limitation (46,274/222,688 cleared, 1,382/48,497 reproductive), unavailable WCVP replay inputs, editor-approved reviewer access, coauthor review and AI declaration remain unresolved. New references 26–27 are transcribed from the pinned Marshall author note and still need independent bibliographic/rights review; former 26–34 become 28–36. Figure caption and layout are not author-proofed; build/renumbering and archive checks remain necessary. No changes to PR377's active build route. No duplicate review or submission.
+This is an alternative Markdown draft and vector-figure source, not the previous verified 17+30-page submission package. The original H1 pointwise specification, H2 BH family, H3 estimands and existing scientific/editorial selectors are unchanged. Existing Article B estimands (rare profile coverage/repertoire) remain in island-B; no protected or B-specific inputs copied. Original rights limitation (46,274/222,688 cleared, 1,382/48,497 reproductive), unavailable WCVP replay inputs, editor-approved reviewer access, coauthor review and AI declaration remain unresolved. References 28–29 cite the Marshall paper and deposit; exact deposit metadata and reuse terms remain open. The theory revision adds Ciarle et al. (2025) and Zhang et al. (2026) as references 9–10, shifts former 9–36 by two and retains all evidence links. Figure caption and layout are not author-proofed; build/renumbering and archive checks remain necessary. No changes to PR377's active build route. No duplicate review or submission.
 
 ## Sources
 
@@ -42,3 +42,7 @@ This is an alternative Markdown draft and vector-figure source, not the previous
 ## Editorial checkpoint
 
 See `EDITORIAL_SOURCE_VERIFICATION_20261206.md` (author only) for compression, references and exact source mapping. `H4_MATCHED_LINK_PANELS.json` preserves the anonymous complete aggregate objects. The alternative build uses only the exact verified PR377 archive and this branch's anonymous sources; no protected inputs or refit.
+
+## Theory revision — 6 December
+
+See `THEORY_AND_PRIOR_ART_AUDIT_20261206.md` (author only) for the four-step argument, close prior studies, alternatives and citation crosswalk. Introduction, Discussion and Conclusion were revised; the numerical Methods/Results and SI are retained except for reference numbering. New references 9–10 were checked against publisher and PubMed metadata. Figure 6 no longer displays the source run ID. The original build remains archived; this revision has its own build and author review gate.
