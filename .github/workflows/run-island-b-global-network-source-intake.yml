@@ -1,0 +1,39 @@
+name: Island-B global network source schema receipt
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths: ['.github/workflows/run-island-b-global-network-source-intake.yml']
+permissions:
+  contents: read
+jobs:
+  public-source-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Authenticate published version 2 data and documentation
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/network-source
+          cd /tmp/network-source
+          curl -fsSL --retry 2 --connect-timeout 15 --max-time 120 --max-filesize 15000000 'https://zenodo.org/records/6630184/files/network%20interaction%20data.txt?download=1' -o interactions.txt
+          curl -fsSL --retry 2 --connect-timeout 15 --max-time 60 --max-filesize 20000 'https://zenodo.org/records/6630184/files/Readme.txt?download=1' -o README.txt
+          printf '%s\n' 'fa1ca0afb17a4d3d32af7283d738e0ae  interactions.txt' 'c9ed142bf22b743a2531307350c55d28  README.txt' | md5sum --check --strict
+          sha256sum interactions.txt README.txt
+          python - <<'PY'
+          from pathlib import Path
+          import csv
+          def decode(p):
+              b=Path(p).read_bytes()
+              for enc in ('utf-8-sig','cp1252'):
+                  try:return b.decode(enc),enc
+                  except UnicodeDecodeError:pass
+              raise ValueError("source encoding unresolved")
+          doc,enc=decode("README.txt")
+          print("PUBLIC DOCUMENTATION:",enc,doc)
+          txt,enc=decode("interactions.txt")
+          sn=csv.Sniffer().sniff(txt[:20000],delimiters=",;\t")
+          rows=csv.reader(txt.splitlines(),sn)
+          header=next(rows)
+          print("PUBLIC SCHEMA",repr(sn.delimiter),enc,repr(header))
+          print("ROWS",sum(1 for r in rows if r))
+          PY
