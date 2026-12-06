@@ -1,0 +1,107 @@
+name: Frozen Article A aggregate dictionary audit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/audit-chapter1-prsb-pollinator-dictionary.yml'
+      - 'research/chapter1_fd_integration_20261125/review_qa/ARTICLE_A_POLLINATOR_EXTENDED_DICTIONARY_20261206.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/article-a-pollinator-reassembly-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read exact verified alternative archive (no rebuild or fit)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15980324772/zip" -o "$RUNNER_TEMP/frozen-outer.zip"
+          printf '%s  %s\n' 69373f981aa4d6f3739b1518ddf083d140ee1ef4aac4a04f866eebce161df34c "$RUNNER_TEMP/frozen-outer.zip" | sha256sum --check
+          python - "$RUNNER_TEMP/frozen-outer.zip" "$RUNNER_TEMP/dictionary-schema.json" <<'PY'
+          import csv, hashlib, io, json, sys, zipfile
+          from pathlib import Path
+          def sha(b):
+              return hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              members = [n for n in z.namelist() if not n.endswith("/")]
+              assert members == ["Chapter1_PRSB_ARTICLE_A_POLLINATOR_AUTHOR_REVIEW_ONLY.zip"]
+              raw = z.read(members[0])
+          assert sha(raw) == "ef4b6459321e73ed9487dbd01bccb2255ce255216cb510a9d8b96058668902e2"
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              members = [n for n in z.namelist() if not n.endswith("/")]
+              assert len(members) == len(set(members))
+              files = {n.split("/", 1)[1]: z.read(n) for n in members}
+          manifest = json.loads(files["REVIEW_MANIFEST.json"])
+          assert len(manifest["files"]) == 62
+          assert set(manifest["files"]) == set(files) - {"REVIEW_MANIFEST.json"}
+          for n, spec in manifest["files"].items():
+              assert sha(files[n]) == spec["sha256"] and len(files[n]) == spec["bytes"], n
+          base = Path("research/chapter1_fd_integration_20261125/review_qa")
+          core = json.loads((base/"ARTICLE_A_POLLINATOR_CORE_DICTIONARY_20261206.json").read_text())["core_csv_tables"]
+          result = {}
+          def object_paths(value, prefix=""):
+              if isinstance(value, dict):
+                  yield prefix or "$"
+                  for k, v in value.items():
+                      yield from object_paths(v, prefix+"."+str(k))
+              elif isinstance(value, list):
+                  yield prefix+"[]"
+                  for v in value:
+                      yield from object_paths(v, prefix+"[]")
+              else:
+                  yield prefix
+          for n, b in sorted(files.items()):
+              if not n.startswith("BLINDED_WORKING/") or not n.endswith(".csv"):
+                  continue
+              r = list(csv.reader(io.StringIO(b.decode("utf-8-sig"))))
+              assert len(set(r[0])) == len(r[0]) and all(len(row)==len(r[0]) for row in r[1:]), n
+              name = Path(n).name
+              nested = {}
+              for k, col in enumerate(r[0]):
+                  paths=set()
+                  for row in r[1:]:
+                      if row[k].strip().startswith(("{","[")):
+                          try:
+                              v=json.loads(row[k])
+                          except (ValueError, TypeError):
+                              continue
+                          paths.update(object_paths(v))
+                  if paths:
+                      nested[col]=sorted(paths)
+              info={"rows":len(r)-1,"columns":r[0],"sha256":sha(b),"nested_json_paths":nested}
+              result[name]=info
+              if name in core:
+                  assert list(core[name]["columns"])==r[0] and core[name]["sha256"]==sha(b)
+              else:
+                  # Only aggregate schema, no observation rows or provider records.
+                  print("EXTRA_TABLE_SCHEMA "+json.dumps({"name":name,**info},ensure_ascii=False),flush=True)
+          assert len(result)==18 and sum(v["rows"] for k,v in result.items() if k.startswith("Table_S"))==505
+          assert result["Table_GBIF_download_citations.csv"]["rows"]==103
+          ext=base/"ARTICLE_A_POLLINATOR_EXTENDED_DICTIONARY_20261206.json"
+          if ext.exists():
+              dd=json.loads(ext.read_text())["tables"]
+              assert set(dd)==set(result)-set(core), "extra table roster"
+              for name,v in dd.items():
+                  assert v["sha256"]==result[name]["sha256"] and v["row_count"]==result[name]["rows"],name
+                  assert list(v["columns"])==result[name]["columns"],name
+              print("EXTENDED_DICTIONARY_SCHEMA_MATCH "+str(len(dd)),flush=True)
+          Path(sys.argv[2]).write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
+          print("DICTIONARY_SCHEMA_AUDIT "+json.dumps({"csvs":len(result),"core_csvs":len(core),"additional_csvs":len(result)-len(core),"extra_columns":sum(len(v["columns"]) for k,v in result.items() if k not in core),"total_columns":sum(len(v["columns"]) for v in result.values())}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-pollinator-dictionary-schema
+          path: ${{ runner.temp }}/dictionary-schema.json
+          if-no-files-found: error
