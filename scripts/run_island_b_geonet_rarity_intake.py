@@ -118,9 +118,9 @@ def selftest():
     fixture()
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as t:
-        p=Path(t)/"toy.csv";p.write_text('"","D a","E b","E b","F sp.1"\n"A a",1,1,1,1\n"B b",0,1,0,1\n"C c",2,0,0,1\n')
+        p=Path(t)/"toy.csv";p.write_text('"","Dona alba","Eona beta","Eona beta","Fona sp.1"\n"Aona alba",1,1,1,1\n"Bona beta",0,1,0,1\n"Cona gamma",2,0,0,1\n')
         r,reason=read_matrix(p);assert reason is None
-        a,di=r;assert a=={"a a":{"d a"},"c c":{"d a"}}
+        a,di=r;assert a=={"aona alba":{"dona alba"},"cona gamma":{"dona alba"}}
         assert di["raw_positive_links"]==8 and di["strict_positive_links"]==2
     print("Pinned-matrix orientation, exact names, ambiguity exclusion and original endpoint fixtures passed")
 
