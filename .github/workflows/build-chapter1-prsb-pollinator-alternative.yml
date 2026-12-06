@@ -16,6 +16,10 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/article-a-pollinator-reassembly-20261206'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      inner_sha: ${{ steps.inner.outputs.sha }}
+      artifact_id: ${{ steps.review.outputs.artifact-id }}
+      outer_sha: ${{ steps.review.outputs.artifact-digest }}
     env:
       MPLBACKEND: Agg
       OPENBLAS_NUM_THREADS: "1"
@@ -68,14 +72,47 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Download uploaded review bundle for verification
+  readback:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore pinned parent archive
         uses: actions/download-artifact@v4
         with:
-          name: prsb-article-a-pollinator-author-review-only
-          path: ${{ runner.temp }}/readback-review
+          name: prsb-article-a-separated-author-editing-only
+          run-id: 47579752353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Download exact uploaded artifact by ID and verify outer ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.render.outputs.artifact_id }}
+          OUTER_SHA: ${{ needs.render.outputs.outer_sha }}
+        run: |
+          test -n "$ARTIFACT_ID"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" -o "$RUNNER_TEMP/alternative-outer.zip"
+          printf '%s  %s\n' "${OUTER_SHA#sha256:}" "$RUNNER_TEMP/alternative-outer.zip" | sha256sum --check
+          python - "$RUNNER_TEMP/alternative-outer.zip" "$RUNNER_TEMP/alternative-inner.zip" <<'PY'
+          import sys, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              names = [n for n in z.namelist() if not n.endswith("/")]
+              assert names == ["Chapter1_PRSB_ARTICLE_A_POLLINATOR_AUTHOR_REVIEW_ONLY.zip"], names
+              Path(sys.argv[2]).write_bytes(z.read(names[0]))
+          print("outer digest, CRC and member roster verified")
+          PY
       - name: Verify downloaded inner archive and parent preservation
         run: |
-          python scripts/submission/verify_chapter1_prsb_pollinator_alternative.py --archive "$RUNNER_TEMP/readback-review/Chapter1_PRSB_ARTICLE_A_POLLINATOR_AUTHOR_REVIEW_ONLY.zip" --parent "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_SEPARATED_AUTHOR_EDITING_ONLY.zip" --expected-sha "${{ steps.inner.outputs.sha }}" --out "$RUNNER_TEMP/alternative-readback.json"
+          python scripts/submission/verify_chapter1_prsb_pollinator_alternative.py --archive "$RUNNER_TEMP/alternative-inner.zip" --parent "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_SEPARATED_AUTHOR_EDITING_ONLY.zip" --expected-sha "${{ needs.render.outputs.inner_sha }}" --out "$RUNNER_TEMP/alternative-readback.json"
       - uses: actions/upload-artifact@v4
         with:
           name: prsb-article-a-pollinator-readback
