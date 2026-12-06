@@ -149,22 +149,31 @@ def read_meyer(p,targets):
         binary_pointer_species=len({r["species"] for r in rows}),
         limits="Literal raw SC/SI and source-block citation only; source-specific methods not adjudicated."),nonbinary
 
-def read_review(p,targets):
-    assert audit.digest(p)==REVIEW_SHA
-    f=pd.read_csv(p,dtype=str).fillna("")
+def read_review_frame(f,targets):
     required={"candidate_id","accepted_species","trait_name","normalized_value","review_decision","pmcid","doi","content_sha256","source_url"}
     assert required<=set(f)
     assert not f.candidate_id.duplicated().any()
-    z=f[f.accepted_species.isin(targets)&f.trait_name.eq("self_incompatibility")]
-    accepted=z[z.review_decision.isin(["accepted","corrected_and_accepted","corroborating_not_counted"]) &
-               z.normalized_value.isin(["SC","SI"]) & z.content_sha256.str.fullmatch(r"[a-f0-9]{64}") &
-               (audit.nonempty(z.doi)|audit.nonempty(z.pmcid))]
-    rows=[pointer(r.accepted_species,"historical_fulltext_review",r.normalized_value,
-                  r.candidate_id+" | "+r.content_sha256,("https://doi.org/"+r.doi) if r.doi else r.source_url)
-          for r in accepted.itertuples(index=False)]
-    return rows,dict(source_rows=len(f),target_rows=len(z),retained_reviewed_rows=len(rows),
-        retained_reviewed_species=len({r["species"] for r in rows}),
-        other_target_rows=len(z)-len(rows),limits="Previously recorded review decisions, not new human or experimental verification.")
+    rows=[];target_rows=0
+    # Explicit row predicates: an empty exact-target match is a valid result,
+    # not a dtype-dependent bitwise boolean operation on an empty Series.
+    import re
+    for r in f.to_dict("records"):
+        if r["accepted_species"] not in targets or r["trait_name"]!="self_incompatibility":continue
+        target_rows+=1
+        if r["review_decision"] not in {"accepted","corrected_and_accepted","corroborating_not_counted"}:continue
+        if r["normalized_value"] not in {"SC","SI"}:continue
+        if re.fullmatch(r"[a-f0-9]{64}",str(r["content_sha256"])) is None:continue
+        if audit.absent(r["doi"]) and audit.absent(r["pmcid"]):continue
+        ref=("https://doi.org/"+r["doi"]) if not audit.absent(r["doi"]) else r["source_url"]
+        rows.append(pointer(r["accepted_species"],"historical_fulltext_review",r["normalized_value"],
+                    r["candidate_id"]+" | "+r["content_sha256"],ref))
+    return rows,dict(source_rows=len(f),target_rows=target_rows,retained_reviewed_rows=len(rows),
+        retained_reviewed_species=len({r["species"] for r in rows}),other_target_rows=target_rows-len(rows),
+        limits="Previously recorded review decisions, not new human or experimental verification.")
+
+def read_review(p,targets):
+    assert audit.digest(p)==REVIEW_SHA
+    return read_review_frame(pd.read_csv(p,dtype=str).fillna(""),targets)
 
 def archived_pointers(a,targets):
     # Reuse the exact screened source-side records. For traceability we include
@@ -347,6 +356,11 @@ def fixture():
     p=pointer("A a","test","SC","row","ref")
     stable,add,held=merge_review_opportunity({"A a","B a"},{"B a":{"SC","SI"}},{},[p,pointer("B a","test","SC","row","ref")],[],set(),set())
     assert stable==set() and add=={"A a"} and held=={"B a"}
+    f=pd.DataFrame([dict(candidate_id="toy",accepted_species="A a",trait_name="self_incompatibility",normalized_value="SC",review_decision="accepted",pmcid="PMC1",doi="",content_sha256="a"*64,source_url="https://example.org")])
+    x,z=read_review_frame(f,{"B a"});assert not x and z["target_rows"]==0
+    x,z=read_review_frame(f,{"A a"});assert len(x)==1 and z["retained_reviewed_species"]==1
+    f.loc[0,"review_decision"]="rejected"
+    x,z=read_review_frame(f,{"A a"});assert not x and z["other_target_rows"]==1
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
@@ -359,5 +373,7 @@ if __name__=="__main__":
             if a.private_dir is not None and (os.environ.get("CI") or os.environ.get("GITHUB_ACTIONS")):raise ValueError("private output forbidden in CI")
             run(a)
     except Exception as e:
-        last=traceback.extract_tb(e.__traceback__)[-1]
-        raise SystemExit("Target source audit stopped: "+type(e).__name__+" at "+Path(last.filename).name+":"+str(last.lineno)) from None
+        frames=traceback.extract_tb(e.__traceback__)
+        # File/function/line diagnostics only; never include exception data or rows.
+        where=" -> ".join(Path(f.filename).name+":"+str(f.lineno)+":"+f.name for f in frames[-8:])
+        raise SystemExit("Target source audit stopped: "+type(e).__name__+" at "+where) from None
