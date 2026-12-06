@@ -1,0 +1,94 @@
+name: Island-B authorized bibliography-only source review
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-dopi-bibliography-review.yml'
+      - 'scripts/export_island_b_dopi_bibliography.py'
+      - 'config/dopi_bibliography_recipient_20261206.pem'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  protected-post-primary-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE: /tmp/island-b-dopi-bibliography-review
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Match historical WCVP numerical dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.1.1 scipy==1.17.1 python-dateutil==4.0.0 tzdata==2026.6 pytest==9.2.0 cryptography==50.0.0
+      - name: Require successful previous bridge and frozen source archives
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/47002316812 --jq '.conclusion')" = success
+          test "$(gh api repos/zuizui0223/island/actions/runs/47633999795 --jq '.conclusion')" = success
+          for id in 10058653212 10042377593; do
+            test "$(gh api "repos/zuizui0223/island/actions/artifacts/$id" --jq '.expired')" = false
+          done
+      - name: Recover and authenticate both frozen source archives inside source custody
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/original" "$STAGE/v1"
+          gh api repos/zuizui0223/island/actions/artifacts/10058653212/zip > "$STAGE/original.zip"
+          echo 'b7d7f357d9d4d93062abc4671f27434725f6e0da07c48c1c574c2b601c64f999  '"$STAGE/original.zip" | sha256sum --check --strict
+          unzip -q "$STAGE/original.zip" -d "$STAGE/original"
+          gh api repos/zuizui0223/island/actions/artifacts/10042377593/zip > "$STAGE/v1.zip"
+          echo '5e9c887e093c42eb720f3abd2dc85701ce123fb7fe888c916dc4098ac898ccdd  '"$STAGE/v1.zip" | sha256sum --check --strict
+          unzip -q "$STAGE/v1.zip" -d "$STAGE/v1"
+          test -s "$STAGE/original/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz"
+          test -s "$STAGE/v1/direct_species_trait_ledger.csv.gz"
+      - name: Verify narrow bibliography schema and encryption
+        run: PYTHONPATH=src python scripts/export_island_b_dopi_bibliography.py --test-only
+      - name: Reuse the authenticated public publisher cache
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/47644471035 --jq '.conclusion')" = success
+          test "$(gh api repos/zuizui0223/island/actions/artifacts/15985138669 --jq '.expired')" = false
+          mkdir -p "$STAGE/provider" "$STAGE/public_transport"
+          gh api repos/zuizui0223/island/actions/artifacts/15985138669/zip > "$STAGE/public-provider-cache.zip"
+          printf '%s  %s\n' 'fa047b8e0d6a36bdcf7c04fe9d1ad6511aac4b2b3b76604dd9c5c35117d51e64' "$STAGE/public-provider-cache.zip" | sha256sum --check --strict
+          python - <<'PY'
+          import json,os,shutil,sys,zipfile
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from fetch_island_b_dopi_public import authenticate
+          stage=Path(os.environ["STAGE"])
+          archive=stage/"public-provider-cache.zip"
+          assert archive.stat().st_size==14346712
+          with zipfile.ZipFile(archive) as z:
+              assert set(z.namelist())=={"DoPI_dataset_2.0.csv","SOURCE_ATTRIBUTION.txt"}
+              for name in z.namelist():
+                  with z.open(name) as source,(stage/"provider"/name).open("wb") as dest:
+                      shutil.copyfileobj(source,dest,1<<20)
+          actual=authenticate(stage/"provider/DoPI_dataset_2.0.csv")
+          receipt={"transport":"authenticated_previous_public_cache","source_run":47644471035,
+              "source_artifact":15985138669,"zip_sha256":"fa047b8e0d6a36bdcf7c04fe9d1ad6511aac4b2b3b76604dd9c5c35117d51e64",
+              "actual":actual,"authenticated":True,"protected_inputs_accessed":False}
+          (stage/"public_transport/acquisition.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print("Previous public publisher cache authenticated; no upstream download requested")
+          PY
+      - name: Extract only the authorized citation and DOI fields
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/47645519680 --jq '.conclusion')" = success
+          PYTHONPATH=src python -u scripts/export_island_b_dopi_bibliography.py --authorized-bibliography-only --root "$STAGE/original" --v1 "$STAGE/v1" --source "$STAGE/provider/DoPI_dataset_2.0.csv" --recipient-public-key config/dopi_bibliography_recipient_20261206.pem --output-dir "$STAGE/encrypted"
+      - name: Upload encrypted bibliography and anonymous receipt only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-dopi-bibliography-review-encrypted
+          path: |
+            /tmp/island-b-dopi-bibliography-review/encrypted/envelope.json
+            /tmp/island-b-dopi-bibliography-review/encrypted/receipt.json
+          if-no-files-found: error
+          retention-days: 7
