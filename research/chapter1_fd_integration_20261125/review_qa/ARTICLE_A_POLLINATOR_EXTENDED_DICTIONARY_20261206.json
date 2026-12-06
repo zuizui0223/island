@@ -1,5 +1,5 @@
 {
-  "status": "Frozen 12 remaining CSV schemas verified; author-side semantic dictionary for top-level columns, with explicit unresolved vector order. Does not grant rights or document underlying raw data.",
+  "status": "All 18 CSV schemas were previously verified; this extension covers 12 remaining tables. All 16 previously unresolved top-level vector-index definitions now have exact source-code order; 18 mislabelled first/second mean/range fields in the earlier genus-transport dictionary corrected (only dictionary labels, not data). Original nested JSON paths retained; external-prediction generator-level nested semantics remain incomplete. No raw-input dictionary, rights or submission approval.",
   "archive": {
     "artifact_id": 15980324772,
     "run_id": 47634366155,
@@ -49,9 +49,15 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "regions": {
-          "definition": "Per-region matched-carrier slope, SE, interval, effective blocks and directional P vectors; original vector ordering must be checked against the exact generator before programmatic extraction.",
-          "unit": "categorical or dimensionless",
-          "status": "supported_by_frozen_SI_or_code"
+          "definition": "Array of region fits; slope, SE, effective_clusters, directional P and interval arrays ordered [reproductive, floral, reproductive minus floral]. Each interval is [lower, upper].",
+          "unit": "mixed: proportions per raw log-distance unit, probabilities and counts",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+            "path": "research/chapter1_el_20261129/matched_recurrence.py",
+            "blob": "bc5e3c3897fd6f93383396dce9d68f7e53750275",
+            "lines": "89–130, 133–167"
+          }
         },
         "distance_window": {
           "definition": "Two endpoints of the intersected regional 5th–95th percentile log-isolation ranges.",
@@ -69,24 +75,48 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "positive_regions": {
-          "definition": "Vector summarising numbers of positive regional slopes; exact component order requires original generator.",
+          "definition": "Counts of positive slope regions, ordered [reproductive, floral].",
           "unit": "region counts",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+            "path": "research/chapter1_el_20261129/matched_recurrence.py",
+            "blob": "bc5e3c3897fd6f93383396dce9d68f7e53750275",
+            "lines": "89–130, 133–167"
+          }
         },
         "minimum_slope": {
-          "definition": "Vector of minimum slopes across regions; component order requires original generator.",
-          "unit": "raw slope units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "definition": "Minimum regional slope, ordered [reproductive, floral].",
+          "unit": "proportion per unit raw H1 log distance",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+            "path": "research/chapter1_el_20261129/matched_recurrence.py",
+            "blob": "bc5e3c3897fd6f93383396dce9d68f7e53750275",
+            "lines": "89–130, 133–167"
+          }
         },
         "mean_slope": {
-          "definition": "Vector of mean regional slopes; component order requires original generator.",
-          "unit": "raw slope units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "definition": "Mean regional slope, ordered [reproductive, floral].",
+          "unit": "proportion per unit raw H1 log distance",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+            "path": "research/chapter1_el_20261129/matched_recurrence.py",
+            "blob": "bc5e3c3897fd6f93383396dce9d68f7e53750275",
+            "lines": "89–130, 133–167"
+          }
         },
         "between_region_sd": {
-          "definition": "Vector of between-region slope SDs; component order requires original generator.",
-          "unit": "raw slope units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "definition": "Population SD (ddof=0) of four regional slopes, ordered [reproductive, floral].",
+          "unit": "proportion per unit raw H1 log distance",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+            "path": "research/chapter1_el_20261129/matched_recurrence.py",
+            "blob": "bc5e3c3897fd6f93383396dce9d68f7e53750275",
+            "lines": "89–130, 133–167"
+          }
         },
         "sd_flower_minus_reproductive": {
           "definition": "Difference in between-region slope standard deviations, floral minus reproductive.",
@@ -94,9 +124,15 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "coherent_weight_sensitivity": {
-          "definition": "Joint coherent genus/geography reweighting range diagnostics, not calibrated inferential intervals.",
-          "unit": "categorical or dimensionless",
-          "status": "supported_by_frozen_SI_or_code"
+          "definition": "Coherent genus/spatial-weight diagnostic: range_metrics and ranges ordered [minimum reproductive slope, minimum floral slope, SD(floral)−SD(reproductive)]. Range endpoints are [2.5%,97.5%]; not calibrated intervals.",
+          "unit": "mixed",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+            "path": "research/chapter1_el_20261129/matched_recurrence.py",
+            "blob": "bc5e3c3897fd6f93383396dce9d68f7e53750275",
+            "lines": "89–130, 133–167"
+          }
         },
         "holm_p": {
           "definition": "Holm P across twelve planned pair slots within scope; unavailable slots are retained.",
@@ -134,8 +170,49 @@
             "[].se[]",
             "[].status"
           ],
-          "definition": "Per-region matched-carrier slope, SE, interval, effective blocks and directional P vectors; original vector ordering must be checked against the exact generator before programmatic extraction.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Array of region fits; slope, SE, effective_clusters, directional P and interval arrays ordered [reproductive, floral, reproductive minus floral]. Each interval is [lower, upper].",
+          "status": "original_generator_index_order_verified",
+          "index_orders": {
+            "beta": [
+              "reproductive",
+              "floral",
+              "reproductive_minus_floral"
+            ],
+            "se": [
+              "reproductive",
+              "floral",
+              "reproductive_minus_floral"
+            ],
+            "interval": [
+              [
+                "lower",
+                "upper"
+              ],
+              [
+                "lower",
+                "upper"
+              ],
+              [
+                "lower",
+                "upper"
+              ]
+            ],
+            "positive_p": [
+              "reproductive",
+              "floral",
+              "reproductive_minus_floral"
+            ],
+            "negative_p": [
+              "reproductive",
+              "floral",
+              "reproductive_minus_floral"
+            ],
+            "effective_clusters": [
+              "reproductive",
+              "floral",
+              "reproductive_minus_floral"
+            ]
+          }
         },
         "distance_window": {
           "observed_paths": [
@@ -148,29 +225,45 @@
           "observed_paths": [
             "[]"
           ],
-          "definition": "Vector summarising numbers of positive regional slopes; exact component order requires original generator.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Counts of positive slope regions, ordered [reproductive, floral].",
+          "status": "original_generator_index_order_verified",
+          "index_order": [
+            "reproductive",
+            "floral"
+          ]
         },
         "minimum_slope": {
           "observed_paths": [
             "[]"
           ],
-          "definition": "Vector of minimum slopes across regions; component order requires original generator.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Minimum regional slope, ordered [reproductive, floral].",
+          "status": "original_generator_index_order_verified",
+          "index_order": [
+            "reproductive",
+            "floral"
+          ]
         },
         "mean_slope": {
           "observed_paths": [
             "[]"
           ],
-          "definition": "Vector of mean regional slopes; component order requires original generator.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Mean regional slope, ordered [reproductive, floral].",
+          "status": "original_generator_index_order_verified",
+          "index_order": [
+            "reproductive",
+            "floral"
+          ]
         },
         "between_region_sd": {
           "observed_paths": [
             "[]"
           ],
-          "definition": "Vector of between-region slope SDs; component order requires original generator.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Population SD (ddof=0) of four regional slopes, ordered [reproductive, floral].",
+          "status": "original_generator_index_order_verified",
+          "index_order": [
+            "reproductive",
+            "floral"
+          ]
         },
         "coherent_weight_sensitivity": {
           "observed_paths": [
@@ -183,8 +276,13 @@
             ".sign_separation_fraction",
             ".valid_draws"
           ],
-          "definition": "Joint coherent genus/geography reweighting range diagnostics, not calibrated inferential intervals.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Coherent genus/spatial-weight diagnostic: range_metrics and ranges ordered [minimum reproductive slope, minimum floral slope, SD(floral)−SD(reproductive)]. Range endpoints are [2.5%,97.5%]; not calibrated intervals.",
+          "status": "original_generator_index_order_verified",
+          "range_order": [
+            "minimum_reproductive",
+            "minimum_floral",
+            "sd_difference"
+          ]
         }
       }
     },
@@ -233,19 +331,37 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "gains": {
-          "definition": "Original paired gain (independence loss minus joint-profile loss) for fixed-fold predictions. Block-equal mean vector indices 0 and 1 are profile squared error and log loss as checked by the figure builder; association squared error also recorded.",
+          "definition": "Independent-minus-joint loss gain. Metric order [profile_squared_error, log_loss, association_squared_error]. Block-positive fraction and fixed-fold ranges follow this same order.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+            "path": "research/chapter1_el_20261129/joint_profile_transport.py",
+            "blob": "700789d916aea2025ad721f7e3fda1399af39007",
+            "lines": "25–26, 40–41, 69–95, 155–186"
+          }
         },
         "model_means": {
-          "definition": "Original mean loss for each model, including profile squared error, log loss and association squared error where applicable. Smaller loss is better.",
-          "unit": "categorical or dimensionless",
-          "status": "supported_by_frozen_SI_or_code"
+          "definition": "For each named loss metric, model order [independent,joint]. Smaller is better.",
+          "unit": "loss units",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+            "path": "research/chapter1_el_20261129/joint_profile_transport.py",
+            "blob": "700789d916aea2025ad721f7e3fda1399af39007",
+            "lines": "25–26, 40–41, 69–95, 155–186"
+          }
         },
         "taxon_equal_gain": {
-          "definition": "Species- and genus-equal weighting sensitivity for paired loss gains, with counts.",
-          "unit": "categorical or dimensionless",
-          "status": "supported_by_frozen_SI_or_code"
+          "definition": "Species- and genus-equal independent-minus-joint gains ordered [Brier, log_loss]. Counts of unique scored species and genera are stored separately.",
+          "unit": "loss units and taxon counts",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+            "path": "research/chapter1_el_20261129/joint_profile_transport.py",
+            "blob": "700789d916aea2025ad721f7e3fda1399af39007",
+            "lines": "25–26, 40–41, 69–95, 155–186"
+          }
         },
         "unknown_genus_mass_mean": {
           "definition": "Mean target carrier mass belonging to genera not represented by eligible donors, requiring fallback prediction.",
@@ -263,9 +379,15 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "slope_audit": {
-          "definition": "Observed and predicted slopes for association and joint-positive prevalence and absolute slope-error gain. Positive error gain means joint improves recovery; not evidence of recovered process.",
-          "unit": "categorical or dimensionless",
-          "status": "supported_by_frozen_SI_or_code"
+          "definition": "Association = joint-positive prevalence minus product of marginals; joint_positive = both positive states. Observed and independent/joint slopes on same raw log-distance design; absolute_slope_error ordered [independent,joint]. Gain = independent error minus joint error.",
+          "unit": "proportion per raw log-distance unit",
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+            "path": "research/chapter1_el_20261129/joint_profile_transport.py",
+            "blob": "700789d916aea2025ad721f7e3fda1399af39007",
+            "lines": "25–26, 40–41, 69–95, 155–186"
+          }
         },
         "common_or_comparison": {
           "definition": "Pooled common-OR comparator using unchanged genus marginals. Contains paired gain, means and slope diagnostics; pooled OR includes between-genus composition.",
@@ -296,8 +418,17 @@
             ".island_equal_mean[]",
             ".not_calibrated_ci"
           ],
-          "definition": "Original paired gain (independence loss minus joint-profile loss) for fixed-fold predictions. Block-equal mean vector indices 0 and 1 are profile squared error and log loss as checked by the figure builder; association squared error also recorded.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Independent-minus-joint loss gain. Metric order [profile_squared_error, log_loss, association_squared_error]. Block-positive fraction and fixed-fold ranges follow this same order.",
+          "status": "original_generator_index_order_verified",
+          "metric_order": [
+            "profile_squared_error",
+            "log_loss",
+            "association_squared_error"
+          ],
+          "model_order": [
+            "independent",
+            "joint"
+          ]
         },
         "model_means": {
           "observed_paths": [
@@ -306,8 +437,17 @@
             ".log_loss[]",
             ".profile_squared_error[]"
           ],
-          "definition": "Original mean loss for each model, including profile squared error, log loss and association squared error where applicable. Smaller loss is better.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "For each named loss metric, model order [independent,joint]. Smaller is better.",
+          "status": "original_generator_index_order_verified",
+          "metric_order": [
+            "profile_squared_error",
+            "log_loss",
+            "association_squared_error"
+          ],
+          "model_order": [
+            "independent",
+            "joint"
+          ]
         },
         "taxon_equal_gain": {
           "observed_paths": [
@@ -317,8 +457,16 @@
             ".species",
             ".species_equal[]"
           ],
-          "definition": "Species- and genus-equal weighting sensitivity for paired loss gains, with counts.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Species- and genus-equal independent-minus-joint gains ordered [Brier, log_loss]. Counts of unique scored species and genera are stored separately.",
+          "status": "original_generator_index_order_verified",
+          "metric_order": [
+            "Brier",
+            "log_loss"
+          ],
+          "model_order": [
+            "independent",
+            "joint"
+          ]
         },
         "donor_species_min_median_max": {
           "observed_paths": [
@@ -343,8 +491,17 @@
             ".joint_positive.joint",
             ".joint_positive.observed"
           ],
-          "definition": "Observed and predicted slopes for association and joint-positive prevalence and absolute slope-error gain. Positive error gain means joint improves recovery; not evidence of recovered process.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Association = joint-positive prevalence minus product of marginals; joint_positive = both positive states. Observed and independent/joint slopes on same raw log-distance design; absolute_slope_error ordered [independent,joint]. Gain = independent error minus joint error.",
+          "status": "original_generator_index_order_verified",
+          "metric_order": [
+            "profile_squared_error",
+            "log_loss",
+            "association_squared_error"
+          ],
+          "model_order": [
+            "independent",
+            "joint"
+          ]
         },
         "common_or_comparison": {
           "observed_paths": [
@@ -391,8 +548,53 @@
             ".species_equal_proper_score_gains[]",
             ".species_equal_proper_score_gains[][]"
           ],
-          "definition": "Pooled common-OR comparator using unchanged genus marginals. Contains paired gain, means and slope diagnostics; pooled OR includes between-genus composition.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Pooled donor common OR with original independence and genus-joint models; matched marginal probabilities.",
+          "status": "original_generator_index_order_verified",
+          "index_orders": {
+            "metric_order": [
+              "profile_squared_error",
+              "log_loss",
+              "association_squared_error"
+            ],
+            "model_order": [
+              "original_independence",
+              "pooled_common_OR",
+              "genus_joint"
+            ],
+            "gain_order": [
+              "common_vs_baseline",
+              "joint_vs_common",
+              "joint_vs_baseline"
+            ],
+            "proper_score_rows": [
+              "Brier",
+              "log_loss"
+            ],
+            "proper_score_columns": [
+              "common_vs_baseline",
+              "joint_vs_common",
+              "joint_vs_baseline"
+            ],
+            "absolute_error_model_order": [
+              "baseline",
+              "common_OR",
+              "genus_joint"
+            ],
+            "range_order": [
+              "lower",
+              "upper"
+            ],
+            "error_gain_order": [
+              "common_vs_baseline",
+              "joint_vs_common",
+              "joint_vs_baseline"
+            ]
+          },
+          "source": {
+            "ref": "d86dd87268d1cb88c6d8e266b1ee06bf5f83f8d3",
+            "path": "research/chapter1_el_20261129/common_or_transport.py",
+            "blob": "d35c0950aaa02a17f45ef28118c42356b8063919"
+          }
         },
         "stratified_or": {
           "observed_paths": [
@@ -488,8 +690,58 @@
             ".pooled_OR.species_equal_proper_score_gains[]",
             ".pooled_OR.species_equal_proper_score_gains[][]"
           ],
-          "definition": "Within-genus Mantel–Haenszel OR comparator, original fold support, and comparison using identical unseen-genus joint fallback; details in SI S11.3.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "definition": "Two three-model comparisons: matched-independence baseline or pooled-OR baseline, followed by stratified within-genus OR then genus-joint. All use matched marginal probabilities; matched independence shares joint unseen-genus fallback.",
+          "status": "original_generator_index_order_verified",
+          "index_orders": {
+            "metric_order": [
+              "profile_squared_error",
+              "log_loss",
+              "association_squared_error"
+            ],
+            "model_order": [
+              "baseline",
+              "stratified_common_OR",
+              "genus_joint"
+            ],
+            "gain_order": [
+              "stratified_vs_baseline",
+              "joint_vs_stratified",
+              "joint_vs_baseline"
+            ],
+            "proper_score_rows": [
+              "Brier",
+              "log_loss"
+            ],
+            "proper_score_columns": [
+              "stratified_vs_baseline",
+              "joint_vs_stratified",
+              "joint_vs_baseline"
+            ],
+            "absolute_error_model_order": [
+              "baseline",
+              "stratified_common_OR",
+              "genus_joint"
+            ],
+            "range_order": [
+              "lower",
+              "upper"
+            ],
+            "error_gain_order": [
+              "stratified_vs_baseline",
+              "joint_vs_stratified",
+              "joint_vs_baseline"
+            ],
+            "fold_support": [
+              "minimum",
+              "median",
+              "maximum"
+            ]
+          },
+          "source": {
+            "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+            "path": "research/chapter1_el_20261129/stratified_or_transport.py",
+            "blob": "c26ab7f08bf5e08cbad936b92b61104f68482dc0"
+          }
         }
       }
     },
@@ -619,7 +871,12 @@
             "[]"
           ],
           "definition": "Paired independence-minus-joint losses averaged equally across spatial blocks.",
-          "status": "observed_shape_checked; nested array order and exact index semantics not fully certified"
+          "status": "first_two_indices_verified_from_pinned_S13_check_and_SI; third_requires_original_generator",
+          "index_order": [
+            "profile_squared_error",
+            "log_loss",
+            "unresolved_third_metric"
+          ]
         },
         "target_equal_gain": {
           "observed_paths": [
@@ -1351,49 +1608,103 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "block_equal_gains__category_squared_error__mean__0": {
-          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, equal-genus versus blind; baseline minus added loss.",
+          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, carrier-count-weighted genera vs blind donor prior; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__mean__1": {
-          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus equal-genus; baseline minus added loss.",
+          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, equal-weight represented genera vs blind donor prior; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__mean__2": {
-          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus blind; baseline minus added loss.",
+          "definition": "Block-equal mean paired four-category squared error (paired Brier-equivalent) gain, carrier-count-weighted genera vs equal-weight represented genera; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__range_025_975__0__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, equal-genus versus blind; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-count-weighted genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__range_025_975__0__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, equal-genus versus blind; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-count-weighted genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__range_025_975__1__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus equal-genus; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, equal-weight represented genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__range_025_975__1__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus equal-genus; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, equal-weight represented genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__range_025_975__2__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus blind; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-count-weighted genera vs equal-weight represented genera; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__range_025_975__2__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-weighted versus blind; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for four-category squared error (paired Brier-equivalent) gain, carrier-count-weighted genera vs equal-weight represented genera; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__category_squared_error__blocks": {
           "definition": "Blocks contributing paired four-category squared error (paired Brier-equivalent) gains.",
@@ -1406,49 +1717,103 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "block_equal_gains__log_loss__mean__0": {
-          "definition": "Block-equal mean paired log loss gain, equal-genus versus blind; baseline minus added loss.",
+          "definition": "Block-equal mean paired log loss gain, carrier-count-weighted genera vs blind donor prior; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__mean__1": {
-          "definition": "Block-equal mean paired log loss gain, carrier-weighted versus equal-genus; baseline minus added loss.",
+          "definition": "Block-equal mean paired log loss gain, equal-weight represented genera vs blind donor prior; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__mean__2": {
-          "definition": "Block-equal mean paired log loss gain, carrier-weighted versus blind; baseline minus added loss.",
+          "definition": "Block-equal mean paired log loss gain, carrier-count-weighted genera vs equal-weight represented genera; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__range_025_975__0__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for log loss gain, equal-genus versus blind; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for log loss gain, carrier-count-weighted genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__range_025_975__0__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for log loss gain, equal-genus versus blind; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for log loss gain, carrier-count-weighted genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__range_025_975__1__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus equal-genus; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for log loss gain, equal-weight represented genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__range_025_975__1__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus equal-genus; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for log loss gain, equal-weight represented genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__range_025_975__2__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus blind; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for log loss gain, carrier-count-weighted genera vs equal-weight represented genera; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__range_025_975__2__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for log loss gain, carrier-weighted versus blind; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for log loss gain, carrier-count-weighted genera vs equal-weight represented genera; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__log_loss__blocks": {
           "definition": "Blocks contributing paired log loss gains.",
@@ -1461,49 +1826,103 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "block_equal_gains__conditional_squared_error__mean__0": {
-          "definition": "Block-equal mean paired conditional-contrast squared error gain, equal-genus versus blind; baseline minus added loss.",
+          "definition": "Block-equal mean paired conditional-contrast squared error gain, carrier-count-weighted genera vs blind donor prior; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__mean__1": {
-          "definition": "Block-equal mean paired conditional-contrast squared error gain, carrier-weighted versus equal-genus; baseline minus added loss.",
+          "definition": "Block-equal mean paired conditional-contrast squared error gain, equal-weight represented genera vs blind donor prior; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__mean__2": {
-          "definition": "Block-equal mean paired conditional-contrast squared error gain, carrier-weighted versus blind; baseline minus added loss.",
+          "definition": "Block-equal mean paired conditional-contrast squared error gain, carrier-count-weighted genera vs equal-weight represented genera; baseline minus added loss.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__range_025_975__0__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, equal-genus versus blind; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-count-weighted genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__range_025_975__0__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, equal-genus versus blind; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-count-weighted genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__range_025_975__1__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus equal-genus; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for conditional-contrast squared error gain, equal-weight represented genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__range_025_975__1__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus equal-genus; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for conditional-contrast squared error gain, equal-weight represented genera vs blind donor prior; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__range_025_975__2__0": {
-          "definition": "Lower fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus blind; not CI.",
+          "definition": "Lower fixed-fold 2.5–97.5% reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-count-weighted genera vs equal-weight represented genera; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__range_025_975__2__1": {
-          "definition": "Upper fixed-fold reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-weighted versus blind; not CI.",
+          "definition": "Upper fixed-fold 2.5–97.5% reweighting sensitivity endpoint for conditional-contrast squared error gain, carrier-count-weighted genera vs equal-weight represented genera; not a calibrated CI.",
           "unit": "loss units",
-          "status": "supported_by_frozen_SI_or_code"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "block_equal_gains__conditional_squared_error__blocks": {
           "definition": "Blocks contributing paired conditional-contrast squared error gains.",
@@ -1526,64 +1945,136 @@
           "status": "supported_by_frozen_SI_or_code"
         },
         "target_taxon_equal_gain__species_equal__0": {
-          "definition": "Per-species equal-weight gain vector element 0. Exact comparison/metric order needs generator verification.",
+          "definition": "Species-equal Brier paired gain, carrier-count-weighted genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__species_equal__1": {
-          "definition": "Per-species equal-weight gain vector element 1. Exact comparison/metric order needs generator verification.",
+          "definition": "Species-equal Brier paired gain, equal-weight represented genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__species_equal__2": {
-          "definition": "Per-species equal-weight gain vector element 2. Exact comparison/metric order needs generator verification.",
+          "definition": "Species-equal Brier paired gain, carrier-count-weighted genera vs equal-weight represented genera; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__species_equal__3": {
-          "definition": "Per-species equal-weight gain vector element 3. Exact comparison/metric order needs generator verification.",
+          "definition": "Species-equal log-loss paired gain, carrier-count-weighted genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__species_equal__4": {
-          "definition": "Per-species equal-weight gain vector element 4. Exact comparison/metric order needs generator verification.",
+          "definition": "Species-equal log-loss paired gain, equal-weight represented genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__species_equal__5": {
-          "definition": "Per-species equal-weight gain vector element 5. Exact comparison/metric order needs generator verification.",
+          "definition": "Species-equal log-loss paired gain, carrier-count-weighted genera vs equal-weight represented genera; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__genus_equal__0": {
-          "definition": "Per-genus equal-weight gain vector element 0. Exact comparison/metric order needs generator verification.",
+          "definition": "Genus-equal Brier paired gain, carrier-count-weighted genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__genus_equal__1": {
-          "definition": "Per-genus equal-weight gain vector element 1. Exact comparison/metric order needs generator verification.",
+          "definition": "Genus-equal Brier paired gain, equal-weight represented genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__genus_equal__2": {
-          "definition": "Per-genus equal-weight gain vector element 2. Exact comparison/metric order needs generator verification.",
+          "definition": "Genus-equal Brier paired gain, carrier-count-weighted genera vs equal-weight represented genera; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__genus_equal__3": {
-          "definition": "Per-genus equal-weight gain vector element 3. Exact comparison/metric order needs generator verification.",
+          "definition": "Genus-equal log-loss paired gain, carrier-count-weighted genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__genus_equal__4": {
-          "definition": "Per-genus equal-weight gain vector element 4. Exact comparison/metric order needs generator verification.",
+          "definition": "Genus-equal log-loss paired gain, equal-weight represented genera vs blind donor prior; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "target_taxon_equal_gain__genus_equal__5": {
-          "definition": "Per-genus equal-weight gain vector element 5. Exact comparison/metric order needs generator verification.",
+          "definition": "Genus-equal log-loss paired gain, carrier-count-weighted genera vs equal-weight represented genera; baseline minus added model loss.",
           "unit": "loss units",
-          "status": "source_order_or_exact_semantics_requires_review"
+          "status": "verified_from_original_generator",
+          "source": {
+            "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+            "path": "scripts/chapter1_flower_genus_transport.py",
+            "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d",
+            "lines": "12, 45–53, 166–207, 287–293"
+          }
         },
         "conditional_rmse_by_model__blind": {
           "definition": "RMSE of conditional contrast for blind donor prior prediction.",
@@ -1809,24 +2300,7 @@
     }
   },
   "extra_column_occurrences": 272,
-  "pending_index_semantics": [
-    "Table_S11c_matched_recurrence_all_panels.csv:positive_regions",
-    "Table_S11c_matched_recurrence_all_panels.csv:minimum_slope",
-    "Table_S11c_matched_recurrence_all_panels.csv:mean_slope",
-    "Table_S11c_matched_recurrence_all_panels.csv:between_region_sd",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__0",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__1",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__2",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__3",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__4",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__species_equal__5",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__0",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__1",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__2",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__3",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__4",
-    "Table_S8g_genus_transport.csv:target_taxon_equal_gain__genus_equal__5"
-  ],
+  "pending_index_semantics": [],
   "source_review": [
     "submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_AUTHOR_REVIEW.md (S8,S11,S12)",
     "scripts/submission/build_chapter1_prsb_plant_assembly.py",
@@ -1834,9 +2308,95 @@
     "research/chapter1_fd_integration_20261125/FLORAL_AXIS_COMPONENT_DESIGN.md",
     "research/chapter1_fd_integration_20261125/FLORAL_AXIS_H2_DESIGN.md",
     "research/chapter1_fd_integration_20261125/FLORAL_AXIS_H4_DESIGN.md",
-    "research/chapter1_fd_integration_20261125/review_qa/verify_plant_assembly_archive.py"
+    "research/chapter1_fd_integration_20261125/review_qa/verify_plant_assembly_archive.py",
+    "https://github.com/zuizui0223/island/blob/60b4805c307edf20db6602fda13aadc637ecad16/research/chapter1_el_20261129/matched_recurrence.py",
+    "https://github.com/zuizui0223/island/blob/60b4805c307edf20db6602fda13aadc637ecad16/research/chapter1_el_20261129/GATE1_RESULT_20261129.json",
+    "https://github.com/zuizui0223/island/blob/2560c21f4df4e2989108214ffd9e43140b24f781/scripts/chapter1_flower_genus_transport.py",
+    "https://github.com/zuizui0223/island/blob/2560c21f4df4e2989108214ffd9e43140b24f781/research/chapter1_fd_integration_20261125/FLORAL_GENUS_TRANSPORT_COVERAGE_RESULT_20261128.json",
+    "https://github.com/zuizui0223/island/blob/aba11fd8c19d0971f310116eff5989f81459163a/research/chapter1_el_20261129/joint_profile_transport.py",
+    "https://github.com/zuizui0223/island/blob/aba11fd8c19d0971f310116eff5989f81459163a/research/chapter1_el_20261129/STRATIFIED_OR_RESULT_20261129.json",
+    "https://github.com/zuizui0223/island/blob/d86dd87268d1cb88c6d8e266b1ee06bf5f83f8d3/research/chapter1_el_20261129/common_or_transport.py",
+    "https://github.com/zuizui0223/island/blob/aba11fd8c19d0971f310116eff5989f81459163a/research/chapter1_el_20261129/stratified_or_transport.py",
+    "https://github.com/zuizui0223/island/blob/b82e54d4dab7c89a4367e1b9c7c507ebe24773ff/research/chapter1_fd_integration_20261125/geb_review/Table_S13e_external_prediction_all_panels.csv"
   ],
   "full_raw_input_dictionary_complete": false,
   "full_nested_semantic_review_complete": false,
-  "ready_to_submit": false
+  "ready_to_submit": false,
+  "resolved_index_semantics": {
+    "previously_unresolved": 16,
+    "corrected_misordered_columns": 18,
+    "previous_version": "fa2f57e0fe6112cddc021117e83086d97cf5b13b",
+    "transport_gain_order": [
+      "carrier-count-weighted genera vs blind donor prior",
+      "equal-weight represented genera vs blind donor prior",
+      "carrier-count-weighted genera vs equal-weight represented genera"
+    ],
+    "taxon_equal_order": [
+      "Brier loading vs blind",
+      "Brier entry vs blind",
+      "Brier loading vs entry",
+      "log loss loading vs blind",
+      "log loss entry vs blind",
+      "log loss loading vs entry"
+    ]
+  },
+  "original_source_pins": {
+    "recurrence": {
+      "code": {
+        "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+        "path": "research/chapter1_el_20261129/matched_recurrence.py",
+        "blob": "bc5e3c3897fd6f93383396dce9d68f7e53750275"
+      },
+      "receipt": {
+        "ref": "60b4805c307edf20db6602fda13aadc637ecad16",
+        "path": "research/chapter1_el_20261129/GATE1_RESULT_20261129.json",
+        "blob": "a2890a97d5df74492e12f05988de7eb1a25b4594"
+      }
+    },
+    "transport": {
+      "code": {
+        "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+        "path": "scripts/chapter1_flower_genus_transport.py",
+        "blob": "e9e334a7d14ce477fabe05e2fd6189efc069311d"
+      },
+      "receipt": {
+        "ref": "2560c21f4df4e2989108214ffd9e43140b24f781",
+        "path": "research/chapter1_fd_integration_20261125/FLORAL_GENUS_TRANSPORT_COVERAGE_RESULT_20261128.json",
+        "blob": "8ae333af1a7a60c65163f79db3814f4e9f360997"
+      }
+    },
+    "joint": {
+      "code": {
+        "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+        "path": "research/chapter1_el_20261129/joint_profile_transport.py",
+        "blob": "700789d916aea2025ad721f7e3fda1399af39007"
+      },
+      "receipt": {
+        "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+        "path": "research/chapter1_el_20261129/STRATIFIED_OR_RESULT_20261129.json",
+        "blob": "92b57b51460659213f384c92c5e08a6ce608ca34"
+      },
+      "common": {
+        "ref": "d86dd87268d1cb88c6d8e266b1ee06bf5f83f8d3",
+        "path": "research/chapter1_el_20261129/common_or_transport.py",
+        "blob": "d35c0950aaa02a17f45ef28118c42356b8063919"
+      },
+      "stratified": {
+        "ref": "aba11fd8c19d0971f310116eff5989f81459163a",
+        "path": "research/chapter1_el_20261129/stratified_or_transport.py",
+        "blob": "c26ab7f08bf5e08cbad936b92b61104f68482dc0"
+      }
+    },
+    "external": {
+      "table": {
+        "ref": "b82e54d4dab7c89a4367e1b9c7c507ebe24773ff",
+        "path": "research/chapter1_fd_integration_20261125/geb_review/Table_S13e_external_prediction_all_panels.csv",
+        "blob": "ff03bacb1f6b756bfe7222cb15c365489283c248"
+      }
+    }
+  },
+  "remaining_nested_review": [
+    "External publisher-only prediction original generator identity and full array order not yet verified; first two proper-score gains checked against pinned aggregate validator.",
+    "Some support/count nomenclature and all raw-input column/unit/permission documentation remain subject to human proof."
+  ]
 }

@@ -100,6 +100,20 @@ jobs:
           Path(sys.argv[2]).write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
           print("DICTIONARY_SCHEMA_AUDIT "+json.dumps({"csvs":len(result),"core_csvs":len(core),"additional_csvs":len(result)-len(core),"extra_columns":sum(len(v["columns"]) for k,v in result.items() if k not in core),"total_columns":sum(len(v["columns"]) for v in result.values())}),flush=True)
           PY
+      - name: Verify original anonymous aggregate field positions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/semantic-sources"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/research/chapter1_el_20261129/GATE1_RESULT_20261129.json?ref=60b4805c307edf20db6602fda13aadc637ecad16" -o "$RUNNER_TEMP/semantic-sources/recurrence.json"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/research/chapter1_el_20261129/STRATIFIED_OR_RESULT_20261129.json?ref=aba11fd8c19d0971f310116eff5989f81459163a" -o "$RUNNER_TEMP/semantic-sources/joint.json"
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/research/chapter1_fd_integration_20261125/FLORAL_GENUS_TRANSPORT_COVERAGE_RESULT_20261128.json?ref=2560c21f4df4e2989108214ffd9e43140b24f781" -o "$RUNNER_TEMP/semantic-sources/transport.json"
+          python research/chapter1_fd_integration_20261125/review_qa/verify_article_a_aggregate_semantics.py "$RUNNER_TEMP/frozen-outer.zip" "$RUNNER_TEMP/semantic-sources" "research/chapter1_fd_integration_20261125/review_qa/ARTICLE_A_POLLINATOR_EXTENDED_DICTIONARY_20261206.json" "$RUNNER_TEMP/semantic-readback.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-pollinator-semantic-readback
+          path: ${{ runner.temp }}/semantic-readback.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: article-a-pollinator-dictionary-schema
