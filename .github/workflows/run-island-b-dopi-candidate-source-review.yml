@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/run-island-b-dopi-candidate-source-review.yml'
       - 'scripts/run_island_b_dopi_candidate_source_review.py'
+      - 'scripts/fetch_island_b_dopi_public.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,21 +50,19 @@ jobs:
           test -s "$STAGE/v1/direct_species_trait_ledger.csv.gz"
       - name: Verify native evidence and source scope fixtures
         run: PYTHONPATH=src python scripts/run_island_b_dopi_candidate_source_review.py --test-only
-      - name: Recover the exact public DoPI v2 CSV with bounded alternate-route fallback
+      - name: Diagnose HTTP ranges and recover authenticated public DoPI v2
         run: |
           set -euo pipefail
-          mkdir -p "$STAGE/provider"
-          DATA="$STAGE/provider/DoPI_dataset_2.0.csv"
-          if ! curl --fail --location --connect-timeout 15 --max-time 180 \
-            'https://zenodo.org/records/22876365/files/DoPI_dataset_2.0.csv?download=1' -o "$DATA"; then
-            rm -f "$DATA"
-            curl --fail --location --connect-timeout 15 --max-time 180 \
-              'https://zenodo.org/api/records/22876365/files/DoPI_dataset_2.0.csv/content' -o "$DATA"
-          fi
-          printf '%s  %s\n' 'd1c76fc0fd4df6a6828550c5866e4af1' "$DATA" | md5sum --check --strict
-          printf '%s  %s\n' 'b95d3084399ed2c0978af2485801108a27d14e843b9fed2611934ea582b745c8' "$DATA" | sha256sum --check --strict
-          test "$(wc -c < "$DATA")" = 384896230
-          printf '%s\n' 'Public unmodified DoPI v2 publisher file. Balfour, Edwards, Green & Castellanos (2026), https://doi.org/10.5281/zenodo.22876365. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. No project data, selected rows, or private cohort identifiers.' > "$STAGE/provider/SOURCE_ATTRIBUTION.txt"
+          python scripts/fetch_island_b_dopi_public.py --test-only
+          python -u scripts/fetch_island_b_dopi_public.py --output "$STAGE/provider/DoPI_dataset_2.0.csv" --receipt "$STAGE/public_transport/acquisition.json"
+      - name: Preserve public transport diagnosis
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dopi-v2-public-acquisition-receipt
+          path: /tmp/island-b-dopi-candidate-source-review/public_transport/acquisition.json
+          if-no-files-found: warn
+          retention-days: 90
       - name: Preserve only authenticated public source bytes for repeated source review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

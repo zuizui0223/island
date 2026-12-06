@@ -11,18 +11,21 @@ from run_island_b_dopi_rare_evidence_intake import (
 from run_island_b_globi_rare_source_intake import coordinate,year,window_summary
 from run_island_b_flower_visitor_overlap import traits,load_public,prepare,components,DOI
 
+# Official DoPI Datasheet Notes, Table 1 row G: DO = direct observation;
+# PA = pollen analysis. The v2 README still uses DO. Exact source codes only:
+# https://www.sussex.ac.uk/lifesci/ebe/dopi/example_data/dopi_example_dataset.zip
 # Only explicitly observational method labels qualify in this metadata screen.
 # Pollen-only or mixed methods are not silently treated as observations.
-OBS=frozenset(("observation","observations","observed","direct observation","direct observations",
+OBS=frozenset(("do","observation","observations","observed","direct observation","direct observations",
     "visual observation","visual observations","field observation","field observations",
     "flower visitation","flower visit","flower visits","visitation","observed visitation",
     "visitation observation","visitation observations","flower visitor observation",
     "flower visitor observations","timed observation","timed observations",
     "direct visitation observation","direct visitation observations","flower visiting",
     "flower visitor survey","flower visitor surveys","flower visitation survey","flower visitation surveys"))
-POLLEN=frozenset(("pollen","pollen analysis","pollen identification","pollen sampling",
+POLLEN=frozenset(("pa","pollen","pollen analysis","pollen identification","pollen sampling",
     "pollen load","pollen loads","pollen load analysis","pollen grain analysis",
-    "pollen microscopy","pollen DNA analysis","pollen metabarcoding","pollen dna metabarcoding"))
+    "pollen microscopy","pollen dna analysis","pollen metabarcoding","pollen dna metabarcoding"))
 def method_label(s):
     return clean(s).casefold()
 def method_class(s):
@@ -160,7 +163,15 @@ def crosswalk(work,fixed,edges,tab):
             refs["rare_degree_match_in_literal_network"].add(ref)
             comp.update(mp[s] for s,e,b in x if matches(e,tab))
     return {"source_pins":pins,"source_intake":flow,"source_literal_network_units":sum(len(v) for v in by.values()),
-        "candidate_groups":len(fixed),"counts":dict(n),"reference_counts":{k:len(v) for k,v in refs.items()},
+        "candidate_groups":len(fixed),"counts":{k:int(n[k]) for k in (
+            "exact_reference_doi_groups","doi_maps_to_multiple_studies_groups",
+            "exact_doi_coordinate_year_groups","multiple_literal_networks_at_exact_key_groups",
+            "groups_with_any_shared_link","groups_with_dopi_positive_links_subset_of_one_source_web",
+            "groups_with_identical_link_sets_to_one_source_web",
+            "groups_with_dopi_links_subset_of_one_broad_scope_web",
+            "groups_with_rare_degree_match_in_one_literal_network")},
+        "reference_counts":{k:len(refs[k]) for k in (
+            "exact_reference_doi","exact_doi_coordinate_year","rare_degree_match_in_literal_network")},
         "provenance_components_for_literal_network_degree_match":len(comp),
         "limits":"Same DOI and coordinates/year may still refer to different sampling units, or recompiled observations. Exact link readback is not primary-paper scope verification. This is not independent evidence or a fit."}
 def write_private_queue(dest,fixed,g,fr,tab,refmeta):
@@ -239,6 +250,10 @@ def run(root,v1,source,work,private_dir=None):
     return result
 def fixture():
     intake_fixture()
+    assert method_class("DO")=="explicit_observation"
+    assert method_class("PA")=="pollen_only_label"
+    assert method_class("DO/PA")=="other_unresolved_method"
+    assert method_class("Pollen DNA analysis")=="pollen_only_label"
     assert method_class("Direct observation")=="explicit_observation"
     assert method_class("Pollen analysis")=="pollen_only_label"
     assert method_class("Observation and pollen analysis")=="mixed_or_other_pollen_method"
