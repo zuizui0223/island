@@ -50,11 +50,34 @@ jobs:
           test -s "$STAGE/v1/direct_species_trait_ledger.csv.gz"
       - name: Verify native evidence and source scope fixtures
         run: PYTHONPATH=src python scripts/run_island_b_dopi_candidate_source_review.py --test-only
-      - name: Verify exact public source provenance and recover GloBI raw cache
+      - name: Reuse the authenticated public publisher cache
         run: |
           set -euo pipefail
-          python scripts/fetch_island_b_dopi_public.py --test-only
-          python -u scripts/fetch_island_b_dopi_public.py --route globi-cache --output "$STAGE/provider/DoPI_dataset_2.0.csv" --receipt "$STAGE/public_transport/acquisition.json"
+          test "$(gh api repos/zuizui0223/island/actions/runs/47644471035 --jq '.conclusion')" = success
+          test "$(gh api repos/zuizui0223/island/actions/artifacts/15985138669 --jq '.expired')" = false
+          mkdir -p "$STAGE/provider" "$STAGE/public_transport"
+          gh api repos/zuizui0223/island/actions/artifacts/15985138669/zip > "$STAGE/public-provider-cache.zip"
+          printf '%s  %s\n' 'fa047b8e0d6a36bdcf7c04fe9d1ad6511aac4b2b3b76604dd9c5c35117d51e64' "$STAGE/public-provider-cache.zip" | sha256sum --check --strict
+          python - <<'PY'
+          import json,os,shutil,sys,zipfile
+          from pathlib import Path
+          sys.path.insert(0,"scripts")
+          from fetch_island_b_dopi_public import authenticate
+          stage=Path(os.environ["STAGE"])
+          archive=stage/"public-provider-cache.zip"
+          assert archive.stat().st_size==14346712
+          with zipfile.ZipFile(archive) as z:
+              assert set(z.namelist())=={"DoPI_dataset_2.0.csv","SOURCE_ATTRIBUTION.txt"}
+              for name in z.namelist():
+                  with z.open(name) as source,(stage/"provider"/name).open("wb") as dest:
+                      shutil.copyfileobj(source,dest,1<<20)
+          actual=authenticate(stage/"provider/DoPI_dataset_2.0.csv")
+          receipt={"transport":"authenticated_previous_public_cache","source_run":47644471035,
+              "source_artifact":15985138669,"zip_sha256":"fa047b8e0d6a36bdcf7c04fe9d1ad6511aac4b2b3b76604dd9c5c35117d51e64",
+              "actual":actual,"authenticated":True,"protected_inputs_accessed":False}
+          (stage/"public_transport/acquisition.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print("Previous public publisher cache authenticated; no upstream download requested")
+          PY
       - name: Preserve public transport diagnosis
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -63,28 +86,30 @@ jobs:
           path: /tmp/island-b-dopi-candidate-source-review/public_transport/acquisition.json
           if-no-files-found: warn
           retention-days: 90
-      - name: Preserve only authenticated public source bytes for repeated source review
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: dopi-v2-public-publisher-cache
-          path: |
-            /tmp/island-b-dopi-candidate-source-review/provider/DoPI_dataset_2.0.csv
-            /tmp/island-b-dopi-candidate-source-review/provider/SOURCE_ATTRIBUTION.txt
-          if-no-files-found: error
-          compression-level: 3
-          retention-days: 90
       - name: Replay frozen DoPI groups, audit scope and crosswalk actual network source
         run: |
           set -euo pipefail
+          gh api repos/zuizui0223/island/actions/artifacts/15985343006/zip > "$STAGE/prior-review.zip"
+          printf '%s  %s\n' '3aa2f5e1ef88df1f71eba5aafdc71507c6971bfa49a59e1f658d3b0581f00d32' "$STAGE/prior-review.zip" | sha256sum --check --strict
           PYTHONPATH=src python -u scripts/run_island_b_dopi_candidate_source_review.py --root "$STAGE/original" --v1 "$STAGE/v1" --source "$STAGE/provider/DoPI_dataset_2.0.csv" --work "$STAGE/euppollnet" --output "$STAGE/public/anonymous_dopi_candidate_review.json"
           python - <<'PY'
-          import json,os
+          import copy,json,os,zipfile
           from pathlib import Path
           r=json.loads((Path(os.environ["STAGE"])/"public/anonymous_dopi_candidate_review.json").read_text())
           assert r["fixed_candidate_group_count"]==37 and r["fixed_candidate_reference_key_count"]==20
           assert r["all_all_intersection"]["all_all_groups"]==25 and len(r["panels"])==24
           assert r["biological_effects_estimated"]==0 and r["original_primary_papers_reviewed"]==0
           assert not r["protected_identifiers_exported"] and not r["complete_local_web_validated"]
+          diag=r["euppollnet_readback"]["exact_key_diagnostic"]
+          assert diag["candidate_groups"]==37 and diag["doi_matched_reference_keys"]==4
+          assert diag["counts"]["exact_reference_doi_groups"]==9
+          baseline=copy.deepcopy(r)
+          del baseline["euppollnet_readback"]["exact_key_diagnostic"]
+          with zipfile.ZipFile(Path(os.environ["STAGE"])/"prior-review.zip") as z:
+              assert z.namelist()==["anonymous_dopi_candidate_review.json"]
+              prior=json.loads(z.read("anonymous_dopi_candidate_review.json"))
+          assert baseline==prior, "Existing candidate/source results changed"
+          print("All prior candidate metadata, 24 panels and exact readback fields reproduced exactly")
           PY
       - name: Upload anonymous candidate source review only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

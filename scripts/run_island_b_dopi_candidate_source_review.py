@@ -4,7 +4,7 @@ No ecological outcome, source-ID export, selected-taxon query or new label.
 The full public EuPPollNet release is a second source for exact study/location
 readback, not independent replication or confirmation of sampling completeness.
 """
-import argparse,collections,hashlib,json,os,re,stat,traceback
+import argparse,collections,hashlib,json,math,os,re,stat,traceback
 from pathlib import Path
 from run_island_b_dopi_rare_evidence_intake import (
     stream,clean,colkey,normname,eclass,identity,evidence_count,survey_all,fixture as intake_fixture)
@@ -124,6 +124,103 @@ def review_metadata(g,fr,fixed,tab):
             "method_label_group_counts_nonexclusive":dict(label_counts),
             "survey_scope_pair_group_counts_nonexclusive":dict(scope_combo),
             "evidence_class_group_counts_nonexclusive":dict(ec),"event_month_counts":dict(month)}
+
+DIAGNOSTIC_DISTANCE_BINS=("exact_0_km","gt_0_le_0_01_km","gt_0_01_le_0_1_km",
+                          "gt_0_1_le_1_km","gt_1_le_10_km","gt_10_km")
+DIAGNOSTIC_COUNT_FIELDS=(
+    "exact_reference_doi_groups","raw_source_study_row_groups","raw_same_event_year_groups",
+    "raw_exact_coordinate_any_year_groups","raw_exact_coordinate_event_year_groups",
+    "raw_groups_with_valid_coordinates","raw_groups_with_invalid_or_sentinel_coordinates",
+    "raw_same_year_groups_with_valid_coordinates","raw_same_year_groups_with_invalid_or_sentinel_coordinates",
+    "raw_groups_with_unparsed_event_year","eligible_source_study_unit_groups",
+    "eligible_same_event_year_groups","eligible_exact_coordinate_any_year_groups",
+    "eligible_exact_coordinate_event_year_groups","raw_exact_key_lost_after_eligibility_groups",
+    "eligible_same_year_groups_with_valid_coordinates",
+    "eligible_same_year_groups_with_invalid_or_sentinel_coordinates",
+    "eligible_same_year_groups_without_valid_coordinates","eligible_no_same_year_unit_groups",
+    "same_doi_year_groups_with_any_shared_link",
+    "same_doi_year_groups_with_dopi_links_subset_of_one_eligible_unit")
+def diagnostic_coordinate(latitude,longitude):
+    try:a,b=float(latitude),float(longitude)
+    except (TypeError,ValueError):return None
+    if not (math.isfinite(a) and math.isfinite(b) and -90<=a<=90 and -180<=b<=180):return None
+    return None if (a,b)==(0.,0.) else (a,b)
+def haversine_km(a,b):
+    if a==b:return 0.
+    p,q=math.radians(a[0]),math.radians(b[0])
+    d=math.sin((q-p)/2)**2+math.cos(p)*math.cos(q)*math.sin(math.radians(b[1]-a[1])/2)**2
+    d=min(1.,max(0.,d))
+    return 6371.0088*2*math.atan2(math.sqrt(d),math.sqrt(1-d))
+def diagnostic_distance_bin(distance):
+    assert math.isfinite(distance) and distance>=0
+    if distance==0:return DIAGNOSTIC_DISTANCE_BINS[0]
+    for upper,label in zip((.01,.1,1.,10.),DIAGNOSTIC_DISTANCE_BINS[1:5]):
+        if distance<=upper:return label
+    return DIAGNOSTIC_DISTANCE_BINS[-1]
+def crosswalk_diagnostic(raw,ds,by,fixed,edges):
+    """Anonymous failure-stage counts for the fixed cohort; never admit nearby units."""
+    import pandas as pd
+    studies=set().union(*(ds.get(k[0],set()) for k in fixed))
+    q=raw.loc[raw.Study_id.isin(studies),["Study_id","Date","Latitude","Longitude"]].copy()
+    # Match prepare() exactly, including rejection of bare-year Date strings.
+    q["event_year"]=pd.to_numeric(q.Date.str.extract(r"^(\d{4})-",expand=False),errors="coerce")
+    for field in ("Latitude","Longitude"):q[field]=pd.to_numeric(q[field],errors="coerce")
+    raw_by=collections.defaultdict(set)
+    for study,_,a,b,y in q.itertuples(index=False,name=None):
+        raw_by[study].add((None if pd.isna(y) else int(y),diagnostic_coordinate(a,b)))
+    eligible_by=collections.defaultdict(list)
+    for (study,c,y),units in by.items():
+        if study in studies:
+            eligible_by[study].extend((y,c,e) for e,_ in units)
+    n=collections.Counter();bins=collections.Counter();refs=set()
+    for ref,c,y in fixed:
+        st=ds.get(ref,set())
+        if not st:continue
+        n["exact_reference_doi_groups"]+=1;refs.add(ref)
+        r=set().union(*(raw_by[s] for s in st))
+        ry={(yy,cc) for yy,cc in r if yy==y}
+        raw_exact=(y,c) in r
+        n["raw_source_study_row_groups"]+=bool(r)
+        n["raw_same_event_year_groups"]+=bool(ry)
+        n["raw_exact_coordinate_any_year_groups"]+=any(cc==c for _,cc in r)
+        n["raw_exact_coordinate_event_year_groups"]+=raw_exact
+        n["raw_groups_with_valid_coordinates"]+=any(cc is not None for _,cc in r)
+        n["raw_groups_with_invalid_or_sentinel_coordinates"]+=any(cc is None for _,cc in r)
+        n["raw_same_year_groups_with_valid_coordinates"]+=any(cc is not None for _,cc in ry)
+        n["raw_same_year_groups_with_invalid_or_sentinel_coordinates"]+=any(cc is None for _,cc in ry)
+        n["raw_groups_with_unparsed_event_year"]+=any(yy is None for yy,_ in r)
+        e=[unit for s in st for unit in eligible_by[s]]
+        ey=[(cc,links) for yy,cc,links in e if yy==y]
+        eligible_exact=any(cc==c for cc,_ in ey)
+        assert not eligible_exact or raw_exact
+        n["eligible_source_study_unit_groups"]+=bool(e)
+        n["eligible_same_event_year_groups"]+=bool(ey)
+        n["eligible_exact_coordinate_any_year_groups"]+=any(cc==c for _,cc,_ in e)
+        n["eligible_exact_coordinate_event_year_groups"]+=eligible_exact
+        n["raw_exact_key_lost_after_eligibility_groups"]+=raw_exact and not eligible_exact
+        coords={diagnostic_coordinate(*cc) for cc,_ in ey}
+        valid=coords-{None}
+        n["eligible_same_year_groups_with_valid_coordinates"]+=bool(valid)
+        n["eligible_same_year_groups_with_invalid_or_sentinel_coordinates"]+=None in coords
+        n["eligible_same_year_groups_without_valid_coordinates"]+=bool(ey) and not valid
+        n["eligible_no_same_year_unit_groups"]+=not ey
+        if valid:bins[diagnostic_distance_bin(min(haversine_km(c,cc) for cc in valid))]+=1
+        A=edges[(ref,c,y)]
+        n["same_doi_year_groups_with_any_shared_link"]+=any(A&links for _,links in ey)
+        n["same_doi_year_groups_with_dopi_links_subset_of_one_eligible_unit"]+=any(A<=links for _,links in ey)
+    assert sum(bins.values())==n["eligible_same_year_groups_with_valid_coordinates"]
+    assert (n["eligible_same_year_groups_with_valid_coordinates"]+
+            n["eligible_same_year_groups_without_valid_coordinates"]+
+            n["eligible_no_same_year_unit_groups"])==n["exact_reference_doi_groups"]
+    return {"candidate_groups":len(fixed),"doi_matched_reference_keys":len(refs),
+        "counts":{k:int(n[k]) for k in DIAGNOSTIC_COUNT_FIELDS},
+        "minimum_same_doi_year_eligible_unit_distance_group_counts":{k:int(bins[k]) for k in DIAGNOSTIC_DISTANCE_BINS},
+        "event_year_rule":"Same leading YYYY- extraction from Date as prepare(); no bare-year or publication-year substitution.",
+        "coordinate_rule":"Finite numeric latitude/longitude in range, excluding the (0,0) sentinel for this diagnostic only. Existing prepare() eligibility is unchanged. Valid/invalid group counts can overlap.",
+        "distance_rule":"Minimum haversine distance over eligible literal network units in the same DOI and parsed event year; mean Earth radius 6371.0088 km. Bin upper bounds are inclusive.",
+        "link_rule":"Shared-link and containment counts use one prepare()-eligible unit in the same DOI and event year, irrespective of location or distance; links are never pooled across units.",
+        "limits":"Fixed-cohort diagnostic only. No per-group identities or distances exported. Same-DOI/year link counts do not pool links across units, admit approximate matches, establish unit identity or independence, validate sampling completeness, or estimate an effect."}
+
 def crosswalk(work,fixed,edges,tab):
     import pandas as pd
     pins=load_public(work)
@@ -162,6 +259,9 @@ def crosswalk(work,fixed,edges,tab):
             n["groups_with_rare_degree_match_in_one_literal_network"]+=1
             refs["rare_degree_match_in_literal_network"].add(ref)
             comp.update(mp[s] for s,e,b in x if matches(e,tab))
+    diagnostic=crosswalk_diagnostic(raw,ds,by,fixed,edges)
+    assert diagnostic["counts"]["exact_reference_doi_groups"]==n["exact_reference_doi_groups"]
+    assert diagnostic["counts"]["eligible_exact_coordinate_event_year_groups"]==n["exact_doi_coordinate_year_groups"]
     return {"source_pins":pins,"source_intake":flow,"source_literal_network_units":sum(len(v) for v in by.values()),
         "candidate_groups":len(fixed),"counts":{k:int(n[k]) for k in (
             "exact_reference_doi_groups","doi_maps_to_multiple_studies_groups",
@@ -173,6 +273,7 @@ def crosswalk(work,fixed,edges,tab):
         "reference_counts":{k:len(refs[k]) for k in (
             "exact_reference_doi","exact_doi_coordinate_year","rare_degree_match_in_literal_network")},
         "provenance_components_for_literal_network_degree_match":len(comp),
+        "exact_key_diagnostic":diagnostic,
         "limits":"Same DOI and coordinates/year may still refer to different sampling units, or recompiled observations. Exact link readback is not primary-paper scope verification. This is not independent evidence or a fit."}
 def write_private_queue(dest,fixed,g,fr,tab,refmeta):
     # Optional OWNER-LOCAL mode only; never used by Actions. No data in git,
@@ -248,8 +349,63 @@ def run(root,v1,source,work,private_dir=None):
       "limits":"Metadata screen only. Explicit observed-method labels and all/all are insufficient to prove local sampling completeness. Missing/unrecognized or mixed methods are not promoted. Site-year keys may collapse survey units. Numerical support is not study independence. Same-source EuPPollNet matches do not establish independent observations. Owner-local review queue is optional; never uploaded."}
     if private_dir is not None:write_private_queue(private_dir,fixed,g,frames,tab,refmeta)
     return result
+def crosswalk_diagnostic_fixture():
+    import pandas as pd
+    assert diagnostic_coordinate("51.0000","1.000")== (51.,1.)
+    for c in (("NaN","1"),("inf","1"),("91","1"),("1","181"),("0","0")):
+        assert diagnostic_coordinate(*c) is None
+    assert haversine_km((51.,1.),(51.,1.))==0
+    assert math.isclose(haversine_km((0.,1.),(0.,2.)),111.1950802335329,abs_tol=1e-9)
+    assert math.isclose(haversine_km((0.,179.9),(0.,-179.9)),22.2390160467,abs_tol=1e-8)
+    for d,label in zip((0.,.01,.1,1.,10.,10.001),DIAGNOSTIC_DISTANCE_BINS):
+        assert diagnostic_distance_bin(d)==label
+    for d,label in zip((.010001,.100001,1.000001,10.000001),DIAGNOSTIC_DISTANCE_BINS[2:]):
+        assert diagnostic_distance_bin(d)==label
+    keys=[("doi:a",(51.,1.),2020),("doi:b",(52.,2.),2021),
+          ("doi:c",(53.,3.),2022),("doi:d",(54.,4.),2023),
+          ("doi:empty",(55.,5.),2024),("doi:unmapped",(56.,6.),2025)]
+    ds={r:{r+"-study"} for r,_,_ in keys[:-1]}
+    raw=pd.DataFrame([
+        ("doi:a-study","2020-06-01","51.0000","1.000"),
+        ("doi:a-study","2020-06-01","51","1.0001"),
+        ("doi:b-study","2021","52","2"),
+        ("doi:b-study","2020-06-01","52","2"),
+        ("doi:c-study","2022-06-01","NaN","3"),
+        ("doi:c-study","2022-06-01","53","3"),
+        ("doi:c-study","2022-06-01","0","0"),
+        ("doi:d-study","2023-06-01","54","4"),
+        ("doi:d-study","2023-06-01","54","4.1")],
+        columns=["Study_id","Date","Latitude","Longitude"])
+    link=("fixture plant","fixture visitor");other=("fixture plant","second visitor")
+    edges={k:{link} for k in keys};edges[keys[3]]={link,other}
+    by={
+        ("doi:a-study",(51.,1.0001),2020):[({link},True)],
+        ("doi:b-study",(52.,2.),2020):[({link},True)],
+        ("doi:c-study",(0.,0.),2022):[(set(),True)],
+        ("doi:d-study",(54.,4.),2023):[({link},True)],
+        ("doi:d-study",(54.,4.1),2023):[({other},True)]}
+    out=crosswalk_diagnostic(raw,ds,by,set(keys),edges);n=out["counts"]
+    expected={"exact_reference_doi_groups":5,"raw_source_study_row_groups":4,
+        "raw_same_event_year_groups":3,"raw_exact_coordinate_any_year_groups":4,
+        "raw_exact_coordinate_event_year_groups":3,"raw_groups_with_unparsed_event_year":1,
+        "raw_same_year_groups_with_invalid_or_sentinel_coordinates":1,
+        "eligible_same_event_year_groups":3,"eligible_exact_coordinate_event_year_groups":1,
+        "raw_exact_key_lost_after_eligibility_groups":2,
+        "eligible_same_year_groups_with_valid_coordinates":2,
+        "eligible_same_year_groups_without_valid_coordinates":1,"eligible_no_same_year_unit_groups":2,
+        "same_doi_year_groups_with_any_shared_link":2,
+        "same_doi_year_groups_with_dopi_links_subset_of_one_eligible_unit":1}
+    assert all(n[k]==v for k,v in expected.items())
+    bins=out["minimum_same_doi_year_eligible_unit_distance_group_counts"]
+    assert bins==dict(zip(DIAGNOSTIC_DISTANCE_BINS,(1,1,0,0,0,0)))
+    empty=crosswalk_diagnostic(raw,{},by,set(keys),edges)
+    assert set(empty["counts"])==set(DIAGNOSTIC_COUNT_FIELDS) and not any(empty["counts"].values())
+    assert not any(empty["minimum_same_doi_year_eligible_unit_distance_group_counts"].values())
+    assert "doi:a" not in json.dumps(out) and "fixture plant" not in json.dumps(out)
+    print("Anonymous raw/eligible key, year, coordinate and distance diagnostics passed")
 def fixture():
     intake_fixture()
+    crosswalk_diagnostic_fixture()
     assert method_class("DO")=="explicit_observation"
     assert method_class("PA")=="pollen_only_label"
     assert method_class("DO/PA")=="other_unresolved_method"
@@ -281,3 +437,4 @@ if __name__=="__main__":
     except Exception as e:
         fs=traceback.extract_tb(e.__traceback__);last=next((f for f in reversed(fs) if Path(f.filename).name==Path(__file__).name),fs[-1])
         raise SystemExit("DoPI candidate review stopped: "+type(e).__name__+" at "+Path(last.filename).name+":"+str(last.lineno)) from None
+
