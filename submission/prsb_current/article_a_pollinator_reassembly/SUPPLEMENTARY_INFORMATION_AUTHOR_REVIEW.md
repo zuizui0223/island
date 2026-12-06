@@ -2,7 +2,7 @@
 
 ## Reproductive assurance, floral reassembly and pollination constraints across the world's islands
 
-Appendices S1–S7 retain the frozen H1–H2 and H3a/b (former H3/H4) analyses and limits of inference. Appendix S14 adds the retrospective new H4 pollinator-side correspondence; Appendix S15 retains the denominator-specific tube-depth audit. Existing table and legacy supplementary figure identifiers are preserved; S11-P is the working label for former main Figure 5. Appendix S8 examines floral symmetry at different flower depths. Appendix S9 reports candidate-mainland reproductive and floral composition contrasts. Appendix S10.1 describes mixed-input animal-channel and functional-bridge limitations. Appendix S11 compares matched carriers and held-out joint-profile predictions. Appendix S12 records data-source citations and the plant occurrence acquisition roster. Appendix S13 provides additional methods and sensitivities for these analyses. Numbered literature citations refer to the main manuscript reference list.
+Appendices S1–S7 retain the frozen H1–H2 and H3a/b (former H3/H4) analyses and limits of inference. Appendix S14 adds the retrospective new H4 pollinator-side correspondence; Appendix S15 retains the denominator-specific tube-depth audit. Existing table identifiers and Supplementary Figures S1–S10 are preserved; Supplementary Figure S11 is former main Figure 5. Legacy Figure S10 labels H3/H4 refer to current H3a/b. Appendix S8 examines floral symmetry at different flower depths. Appendix S9 reports candidate-mainland reproductive and floral composition contrasts. Appendix S10.1 describes mixed-input animal-channel and functional-bridge limitations. Appendix S11 compares matched carriers and held-out joint-profile predictions. Appendix S12 records data-source citations and the plant occurrence acquisition roster. Appendix S13 provides additional methods and sensitivities for these analyses. Numbered literature citations refer to the main manuscript reference list.
 
 The geography correction is a post-hoc repair of a known exposure mismatch. H3b is post-hoc functional triangulation. Neither is reclassified here as prospective confirmation.
 
@@ -673,45 +673,77 @@ This extension changes the editorial allocation, not the original model families
 
 ## S14.1 Source, matching and original tests
 
-Original synthesis: https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/MARSHALL_EVIDENCE_SYNTHESIS_20261205.md. Original primary richness result (242 planned panels, 225 fitted, 17 insufficient): https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/MARSHALL_BEE_RICHNESS_RESULT_20261205.md. Final matched-link source: https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/marshall_matched_link_aggregate_20261205.json. The JSON contains structured log-derived aggregate panels, not original receipt bytes. Run 47505951148 SUCCESS; artifact 15926543288; original receipt SHA256 72790dbf3b986b15d2fa8a90b5898acc2a87c574b8afa3c3774f02f5b1409684. Exact original 22 primary fits and four matched-depth pairs were replayed in the original runner. Full numerical families and the ten verified artifact hashes remain in the pinned synthesis and https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/marshall_verified_artifact_manifest_20261205.json. This revision only reads aggregate evidence.
+The archived primary richness analysis contains 242 planned panels (225 fitted, 17 insufficient); the final matched-link analysis contains 28 slots and six pre-filter source panels. Anonymous aggregate objects are provided in `H4_MATCHED_LINK_PANELS.json`, derived from the completed run's structured logs rather than represented as original receipt bytes. The original 22 primary fits and four matched-depth pairs were replayed in the source runner. Full original families, code, artifact checksums and exact source references are retained in the author provenance ledger; lawful anonymous reviewer access remains pending. No biological refit was performed here.
 
 Mutual polygon overlap >=0.90, 225 matched units; single-state species-direct H/M endpoints. Primary 14 endpoint tests, separate eight SC-conditioned floral tests, both Holm-adjusted within original families. Equal-island linear models, log10(FinalRichNat+1), corrected log distance, log area, four climate PCs, published effort log10(coverage_adj+0.01), spatial-block CR1 finite-cluster t. Same depth rosters: north-mid 88/25, tropics 115/45. Original unconditioned upstream Holm2 .024012/.010558. North-mid bee–depth Holm14 .041489 and SC-conditioned Holm8 .048682; tropical both 1. All other endpoint tests in those families unsupported. Common-support regional contrasts both Holm=1. These families are not interchangeable.
 
 ## S14.2 Complete matched-link panel index (28 slots, including both unsupported native tropical slots)
 
-Table S14a is a readable index of the exact JSON. Reported p columns are nominal, NOT the original multiplicity-adjusted families. Full unrounded pointwise intervals, support statuses, CV, delete-block and accounting values remain in the linked exact JSON. Failed slots are not zero effects.
+Table S14a is a readable index of the exact JSON. Reported p columns are nominal, NOT the original multiplicity-adjusted families. Full unrounded pointwise intervals, support statuses, CV, delete-block and accounting values remain in the accompanying anonymous aggregate JSON. Failed slots are not zero effects.
 
-| Specification | Scope | Region | SC | Islands / blocks | Status | Isolation–bee beta | p (nominal) | Bee–depth beta | p (nominal) | Marginal isolation–depth beta | Adjusted isolation–depth beta |
-|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
-| primary | all_recorded | northern_midlatitude | no | 88 / 25 | fit | -0.199732 | 0.024012 | -0.047819 | 0.002964 | 0.001375 | -0.008176 |
-| primary | all_recorded | northern_midlatitude | yes | 88 / 25 | fit | -0.222020 | 0.017688 | -0.044626 | 0.006085 | 0.006541 | -0.003367 |
-| primary | all_recorded | tropical | no | 115 / 45 | fit | -0.106210 | 0.005279 | -0.016064 | 0.591765 | -0.003633 | -0.005340 |
-| primary | all_recorded | tropical | yes | 115 / 45 | fit | -0.103410 | 0.005249 | -0.000662 | 0.981251 | -0.004611 | -0.004679 |
-| raw_effort | all_recorded | northern_midlatitude | no | 88 / 25 | fit | -0.108213 | 0.134681 | -0.065605 | 0.015954 | -0.000465 | -0.007564 |
-| raw_effort | all_recorded | northern_midlatitude | yes | 88 / 25 | fit | -0.109416 | 0.176329 | -0.065361 | 0.020316 | 0.005368 | -0.001783 |
-| raw_effort | all_recorded | tropical | no | 115 / 45 | fit | -0.087588 | 0.001804 | 0.059134 | 0.089780 | -0.006373 | -0.001193 |
-| raw_effort | all_recorded | tropical | yes | 115 / 45 | fit | -0.087371 | 0.001733 | 0.063229 | 0.063810 | -0.006601 | -0.001076 |
-| no_effort | all_recorded | northern_midlatitude | no | 88 / 25 | fit | -0.199461 | 0.026747 | -0.045673 | 0.006924 | 0.001369 | -0.007741 |
-| no_effort | all_recorded | northern_midlatitude | yes | 88 / 25 | fit | -0.238029 | 0.010919 | -0.041092 | 0.017554 | 0.006048 | -0.003733 |
-| no_effort | all_recorded | tropical | no | 115 / 45 | fit | -0.113919 | 0.011618 | -0.055916 | 0.056953 | 0.000887 | -0.005483 |
-| no_effort | all_recorded | tropical | yes | 115 / 45 | fit | -0.108436 | 0.009365 | -0.029486 | 0.311788 | -0.001361 | -0.004558 |
-| own_flora | all_recorded | northern_midlatitude | no | 88 / 25 | fit | -0.092665 | 0.096366 | -0.052064 | 0.001858 | -0.002840 | -0.007665 |
-| own_flora | all_recorded | northern_midlatitude | yes | 88 / 25 | fit | -0.126384 | 0.019668 | -0.043013 | 0.005484 | 0.002025 | -0.003411 |
-| own_flora | all_recorded | tropical | no | 115 / 45 | fit | -0.079437 | 0.059678 | 0.013105 | 0.685470 | -0.009492 | -0.008451 |
-| own_flora | all_recorded | tropical | yes | 115 / 45 | fit | -0.079869 | 0.050001 | 0.022626 | 0.470293 | -0.009309 | -0.007502 |
-| n30 | all_recorded | northern_midlatitude | no | 79 / 23 | fit | -0.199305 | 0.015756 | -0.060749 | 0.000021 | 0.001409 | -0.010699 |
-| n30 | all_recorded | northern_midlatitude | yes | 79 / 23 | fit | -0.234570 | 0.004974 | -0.062590 | 0.000151 | 0.001758 | -0.012924 |
-| n30 | all_recorded | tropical | no | 93 / 41 | fit | -0.110833 | 0.012958 | 0.016402 | 0.563890 | -0.002500 | -0.000682 |
-| n30 | all_recorded | tropical | yes | 93 / 41 | fit | -0.106810 | 0.015273 | 0.027717 | 0.237799 | -0.007640 | -0.004679 |
-| high_only | high_only | northern_midlatitude | no | 88 / 25 | fit | -0.199732 | 0.024012 | -0.048139 | 0.002794 | 0.001384 | -0.008231 |
-| high_only | high_only | northern_midlatitude | yes | 88 / 25 | fit | -0.230051 | 0.006443 | -0.046982 | 0.006345 | 0.003315 | -0.007493 |
-| high_only | high_only | tropical | no | 115 / 45 | fit | -0.106210 | 0.005279 | -0.014107 | 0.633399 | -0.003588 | -0.005087 |
-| high_only | high_only | tropical | yes | 112 / 45 | fit | -0.108369 | 0.003375 | 0.006251 | 0.840103 | -0.005213 | -0.004535 |
-| literal_native | literal_native | northern_midlatitude | no | 58 / 17 | fit | -0.185562 | 0.024213 | -0.063473 | 0.000479 | 0.006908 | -0.004870 |
-| literal_native | literal_native | northern_midlatitude | yes | 58 / 17 | fit | -0.188761 | 0.007585 | -0.046571 | 0.004705 | 0.007410 | -0.001381 |
-| literal_native | literal_native | tropical | no | 48 / 22 | insufficient_support | — | — | — | — | — | — |
-| literal_native | literal_native | tropical | yes | 48 / 22 | insufficient_support | — | — | — | — | — | — |
+| Slot | Specification | Scope | Region | SC | n / blocks | Status | Isolation–bee beta / nominal p |
+|---|---|---|---|---|---|---|---|
+| 1 | primary | all_recorded | North-mid | No | 88 / 25 | fit | -0.199732 / 0.0240121 |
+| 2 | primary | all_recorded | North-mid | Yes | 88 / 25 | fit | -0.222020 / 0.0176882 |
+| 3 | primary | all_recorded | tropical | No | 115 / 45 | fit | -0.106210 / 0.00527891 |
+| 4 | primary | all_recorded | tropical | Yes | 115 / 45 | fit | -0.103410 / 0.00524949 |
+| 5 | raw_effort | all_recorded | North-mid | No | 88 / 25 | fit | -0.108213 / 0.134681 |
+| 6 | raw_effort | all_recorded | North-mid | Yes | 88 / 25 | fit | -0.109416 / 0.176329 |
+| 7 | raw_effort | all_recorded | tropical | No | 115 / 45 | fit | -0.0875876 / 0.00180397 |
+| 8 | raw_effort | all_recorded | tropical | Yes | 115 / 45 | fit | -0.0873710 / 0.00173344 |
+| 9 | no_effort | all_recorded | North-mid | No | 88 / 25 | fit | -0.199461 / 0.0267471 |
+| 10 | no_effort | all_recorded | North-mid | Yes | 88 / 25 | fit | -0.238029 / 0.0109189 |
+| 11 | no_effort | all_recorded | tropical | No | 115 / 45 | fit | -0.113919 / 0.0116183 |
+| 12 | no_effort | all_recorded | tropical | Yes | 115 / 45 | fit | -0.108436 / 0.00936455 |
+| 13 | own_flora | all_recorded | North-mid | No | 88 / 25 | fit | -0.0926653 / 0.0963656 |
+| 14 | own_flora | all_recorded | North-mid | Yes | 88 / 25 | fit | -0.126384 / 0.0196681 |
+| 15 | own_flora | all_recorded | tropical | No | 115 / 45 | fit | -0.0794371 / 0.0596783 |
+| 16 | own_flora | all_recorded | tropical | Yes | 115 / 45 | fit | -0.0798686 / 0.0500011 |
+| 17 | n30 | all_recorded | North-mid | No | 79 / 23 | fit | -0.199305 / 0.0157558 |
+| 18 | n30 | all_recorded | North-mid | Yes | 79 / 23 | fit | -0.234570 / 0.00497414 |
+| 19 | n30 | all_recorded | tropical | No | 93 / 41 | fit | -0.110833 / 0.0129579 |
+| 20 | n30 | all_recorded | tropical | Yes | 93 / 41 | fit | -0.106810 / 0.0152727 |
+| 21 | high_only | high_only | North-mid | No | 88 / 25 | fit | -0.199732 / 0.0240121 |
+| 22 | high_only | high_only | North-mid | Yes | 88 / 25 | fit | -0.230051 / 0.00644327 |
+| 23 | high_only | high_only | tropical | No | 115 / 45 | fit | -0.106210 / 0.00527891 |
+| 24 | high_only | high_only | tropical | Yes | 112 / 45 | fit | -0.108369 / 0.00337459 |
+| 25 | literal_native | literal_native | North-mid | No | 58 / 17 | fit | -0.185562 / 0.0242125 |
+| 26 | literal_native | literal_native | North-mid | Yes | 58 / 17 | fit | -0.188761 / 0.00758529 |
+| 27 | literal_native | literal_native | tropical | No | 48 / 22 | insufficient_support | — / — |
+| 28 | literal_native | literal_native | tropical | Yes | 48 / 22 | insufficient_support | — / — |
 
+Table S14b. Same slots, floral association and distance slopes. All p values nominal.
+
+| Slot | Bee–depth beta / nominal p | Marginal isolation–depth beta / nominal p | Adjusted isolation–depth beta / nominal p |
+|---|---|---|---|
+| 1 | -0.0478186 / 0.00296351 | 0.00137520 / 0.910610 | -0.00817568 / 0.568365 |
+| 2 | -0.0446262 / 0.00608526 | 0.00654102 / 0.622724 | -0.00336686 / 0.835668 |
+| 3 | -0.0160644 / 0.591765 | -0.00363331 / 0.785132 | -0.00533951 / 0.717305 |
+| 4 | -0.000661761 / 0.981251 | -0.00461085 / 0.722297 | -0.00467929 / 0.744794 |
+| 5 | -0.0656048 / 0.0159543 | -0.000464719 / 0.972696 | -0.00756403 / 0.604993 |
+| 6 | -0.0653608 / 0.0203162 | 0.00536804 / 0.691590 | -0.00178349 / 0.912067 |
+| 7 | 0.0591339 / 0.0897804 | -0.00637284 / 0.632297 | -0.00119345 / 0.929622 |
+| 8 | 0.0632286 / 0.0638097 | -0.00660068 / 0.611362 | -0.00107634 / 0.934763 |
+| 9 | -0.0456728 / 0.00692401 | 0.00136903 / 0.911262 | -0.00774091 / 0.590254 |
+| 10 | -0.0410920 / 0.0175543 | 0.00604796 / 0.634990 | -0.00373313 / 0.811089 |
+| 11 | -0.0559156 / 0.0569525 | 0.000886703 / 0.951175 | -0.00548312 / 0.717457 |
+| 12 | -0.0294862 / 0.311788 | -0.00136080 / 0.919088 | -0.00455816 / 0.751519 |
+| 13 | -0.0520637 / 0.00185750 | -0.00284026 / 0.846870 | -0.00766476 / 0.611745 |
+| 14 | -0.0430131 / 0.00548352 | 0.00202513 / 0.896407 | -0.00341104 / 0.836012 |
+| 15 | 0.0131050 / 0.685470 | -0.00949203 / 0.456691 | -0.00845100 / 0.530877 |
+| 16 | 0.0226263 / 0.470293 | -0.00930884 / 0.450844 | -0.00750171 / 0.569350 |
+| 17 | -0.0607488 / 0.0000214359 | 0.00140889 / 0.902633 | -0.0106987 / 0.387124 |
+| 18 | -0.0625901 / 0.000150718 | 0.00175774 / 0.881690 | -0.0129240 / 0.307870 |
+| 19 | 0.0164018 / 0.563890 | -0.00249980 / 0.857837 | -0.000681933 / 0.962861 |
+| 20 | 0.0277170 / 0.237799 | -0.00763990 / 0.584072 | -0.00467944 / 0.743822 |
+| 21 | -0.0481392 / 0.00279384 | 0.00138355 / 0.908534 | -0.00823138 / 0.556029 |
+| 22 | -0.0469821 / 0.00634515 | 0.00331545 / 0.798967 | -0.00749283 / 0.618771 |
+| 23 | -0.0141066 / 0.633399 | -0.00358835 / 0.786817 | -0.00508661 / 0.727770 |
+| 24 | 0.00625061 / 0.840103 | -0.00521285 / 0.710891 | -0.00453547 / 0.768667 |
+| 25 | -0.0634734 / 0.000478763 | 0.00690788 / 0.671712 | -0.00487040 / 0.770399 |
+| 26 | -0.0465713 / 0.00470494 | 0.00740954 / 0.659052 | -0.00138132 / 0.935479 |
+| 27 | — / — | — / — | — / — |
+| 28 | — / — | — / — | — / — |
 
 ## S14.3 Pre-plant-filter geographic check (six source panels)
 
@@ -742,7 +774,7 @@ The northern marginal isolation–depth beta +.0013752 (p=.91061) and richness-a
 
 # Appendix S15. Post-hoc tube-depth denominator audit
 
-Pinned verified readback: https://github.com/zuizui0223/island/blob/53fcec2c1d99c7c5a21869e26f71e36cb0ca0eef/research/evidence_inventory_20261206/REGIONAL_TUBE_DEPTH_VERIFIED_20261206.md. Run 46809694741 SUCCESS; ZIP and receipt hashes in that report. H1 original binary endpoints unchanged. The following is the recorded three-category common-denominator audit, one-vs-rest beta-binomial slopes per local SD log isolation, Holm6 per evidence scope.
+H1 original binary endpoints are unchanged. The source runner verified the original broad-input geography and retained all support and adverse outcomes; exact source hashes are in the author provenance ledger. The following is the recorded three-category common-denominator audit: one-vs-rest beta-binomial slopes per local SD log isolation, Holm6 per evidence scope.
 
 | Evidence | Region | Islands | Shallow/open beta / Holm p | Intermediate | Deep |
 |---|---|---:|---|---|---|
@@ -752,3 +784,8 @@ Pinned verified readback: https://github.com/zuizui0223/island/blob/53fcec2c1d99
 | Direct | southern extra | 203 | -.098199 / .162521 | +.026941 / .643523 | +.145557 / .205645 |
 
 The northern-high binary positive sign does not reproduce under the common denominator; Direct southern directions recur but lose adjusted support. No central latitude overlap or adequate literal-native support; exact historical WCVP source inputs unavailable. All taxonomy components fail the recorded Holm family. Full 24 composition, 171 delete-block, 32 taxonomy and other source rows are retained in the original artifact, not replaced by this selected summary. No hemisphere interaction or causal mechanism.
+
+
+## Appendix reference crosswalk
+
+Frozen table/file identifiers containing old H3 or H4 labels are retained for exact replay. Old H3 = H3a; old H4 = H3b. The new H4 is S14. The historical Figure S10 workflow diagram likewise uses the old numbering, not the new pollinator test. Supplementary Figure S11 contains the former main joint-profile prediction. The original manuscript and supplementary tables remain immutable.

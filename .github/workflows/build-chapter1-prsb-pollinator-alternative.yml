@@ -1,0 +1,60 @@
+name: PRSB Article A pollinator alternative (author review only)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'submission/prsb_current/article_a_pollinator_reassembly/**'
+      - 'scripts/submission/build_chapter1_prsb_pollinator_alternative.py'
+      - '.github/workflows/build-chapter1-prsb-pollinator-alternative.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/article-a-pollinator-reassembly-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7
+          path: _pinned_renderer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact verified Article A archive
+        uses: actions/download-artifact@v4
+        with:
+          name: prsb-article-a-separated-author-editing-only
+          run-id: 47579752353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Install review renderer
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libreoffice-writer libcairo2 fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
+          python -m pip install -e ".[figures]" python-docx "pymupdf==1.26.7" "matplotlib==3.10.8" cairosvg pillow
+      - name: Verify parent and render alternative package
+        run: |
+          python scripts/submission/build_chapter1_prsb_pollinator_alternative.py --archive "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_SEPARATED_AUTHOR_EDITING_ONLY.zip" --renderer "$GITHUB_WORKSPACE/_pinned_renderer" --out "$RUNNER_TEMP/article-a-pollinator"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prsb-article-a-pollinator-page-qa
+          path: ${{ runner.temp }}/article-a-pollinator/PAGE_QA
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-article-a-pollinator-author-review-only
+          path: ${{ runner.temp }}/article-a-pollinator/Chapter1_PRSB_ARTICLE_A_POLLINATOR_AUTHOR_REVIEW_ONLY.zip
+          if-no-files-found: error
+          retention-days: 30

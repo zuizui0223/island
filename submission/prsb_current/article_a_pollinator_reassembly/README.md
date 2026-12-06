@@ -17,9 +17,9 @@ H3a and H3b share GloPL and cannot be called independent replications. H4 compar
 ## Figure and manuscript map
 
 1. Figures 1–4: retain existing scientific figures from PR377, no new values.
-2. Figure 5: reuse former Figure 6A–C (H3a/b GloPL). No rerender yet.
+2. Figure 5: reuse former Figure 6A–C (H3a/b GloPL). See independent alternative-package build workflow; not verified until completion.
 3. Figure 6: new `FIGURE_6_POLLINATOR.svg` generated from frozen aggregate coefficients; four panels A upstream, B conditional floral response, C marginal versus conditional distance, D descriptive genus accounting. Pointwise intervals; Holm labels use original families. No invented raw points.
-4. Former Figure 5 → supplementary prediction figure (temporary S11-P); retain all original SI and original data identifiers. Verify final supplementary figure numbering and legacy Figure S10 label before rendering.
+4. Former Figure 5 → supplementary prediction figure (S11); retain all original SI and original data identifiers. Verify final supplementary figure numbering and legacy Figure S10 label before rendering.
 5. SI S14 includes all 28 matched-link and six pre-filter panel slots plus adverse evidence and exact original source links. S15 includes denominator audit. Full original 242 endpoint slots and 384 direct-coverage slots remain in pinned aggregate receipts, not silently omitted.
 
 ### Figure 6 caption (author review)
@@ -37,3 +37,8 @@ This is an alternative Markdown draft and vector-figure source, not the previous
 - https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/MARSHALL_EVIDENCE_SYNTHESIS_20261205.md
 - https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/marshall_matched_link_aggregate_20261205.json
 - https://github.com/zuizui0223/island/blob/53fcec2c1d99c7c5a21869e26f71e36cb0ca0eef/research/evidence_inventory_20261206/REGIONAL_TUBE_DEPTH_VERIFIED_20261206.md
+
+
+## Editorial checkpoint
+
+See `EDITORIAL_SOURCE_VERIFICATION_20261206.md` (author only) for compression, references and exact source mapping. `H4_MATCHED_LINK_PANELS.json` preserves the anonymous complete aggregate objects. The alternative build uses only the exact verified PR377 archive and this branch's anonymous sources; no protected inputs or refit.
