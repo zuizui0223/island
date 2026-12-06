@@ -99,7 +99,8 @@ def review_metadata(g,fr,fixed,tab):
     for key in fixed:
         meta=set().union(*g[key].values())
         m.update({x[0] for x in meta})
-        scope_combo.update({x[5]+" / "+x[6] for x in meta})
+        def public_scope(s):return s if s in ("all","group","single species","") else "[unrecognized]"
+        scope_combo.update({public_scope(x[5])+" / "+public_scope(x[6]) for x in meta})
         sc["any_all_all_metadata"]+=any(x[1] and x[2] for x in meta)
         sc["all_records_all_all"]+=all(x[1] and x[2] for x in meta)
         sc["mixed_scope_metadata"]+=len({(x[5],x[6]) for x in meta})>1
@@ -111,7 +112,7 @@ def review_metadata(g,fr,fixed,tab):
         sc["doi_reference"]+=key[0].startswith("doi:")
         sc["citation_or_url_reference"]+=not key[0].startswith("doi:")
         ec.update({x[3] for x in meta})
-        label_counts.update({x[4] for x in meta})
+        label_counts.update({x[4] if x[4] in OBS|POLLEN or not x[4] else "[other literal label withheld]" for x in meta})
         vals={x[7] for x in meta if x[7]}
         month["any_event_month"]+=bool(vals)
         month["multiple_event_months"]+=len(vals)>1
