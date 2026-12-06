@@ -1,0 +1,87 @@
+name: Island-B matched atomic concordance sensitivity
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-atomic-concordance-sensitivity.yml'
+      - 'scripts/run_island_b_atomic_concordance_sensitivity.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  protected-post-primary-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE: /tmp/island-b-atomic-concordance-sensitivity
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Match historical WCVP numerical dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.1.1 scipy==1.17.1 python-dateutil==4.0.0 tzdata==2026.6 pytest==9.2.0
+      - name: Require successful previous bridge and frozen source archives
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/47002316812 --jq '.conclusion')" = success
+          for id in 10058653212; do
+            test "$(gh api "repos/zuizui0223/island/actions/artifacts/$id" --jq '.expired')" = false
+          done
+      - name: Recover and authenticate both frozen source archives inside source custody
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/original" "$STAGE/v1"
+          gh api repos/zuizui0223/island/actions/artifacts/10058653212/zip > "$STAGE/original.zip"
+          echo 'b7d7f357d9d4d93062abc4671f27434725f6e0da07c48c1c574c2b601c64f999  '"$STAGE/original.zip" | sha256sum --check --strict
+          unzip -q "$STAGE/original.zip" -d "$STAGE/original"
+          gh api repos/zuizui0223/island/actions/artifacts/10042377593/zip > "$STAGE/v1.zip"
+          echo '5e9c887e093c42eb720f3abd2dc85701ce123fb7fe888c916dc4098ac898ccdd  '"$STAGE/v1.zip" | sha256sum --check --strict
+          unzip -q "$STAGE/v1.zip" -d "$STAGE/v1"
+          test -s "$STAGE/original/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz"
+          test -s "$STAGE/v1/direct_species_trait_ledger.csv.gz"
+      - name: Restore authenticated original geometry and native-frame receipts
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/prior"
+          gh run download 46818813057 --repo zuizui0223/island --name island-b-rarity-geometry-aggregate --dir "$STAGE/prior"
+          gh run download 46842429800 --repo zuizui0223/island --name island-b-native-status-frame-aggregate --dir "$STAGE/prior"
+          echo "9cc4ef3bb751f4f8b6c918e8840602fa13f80aa019dd280e443174196aed163e  $STAGE/prior/anonymous_rarity_geometry.json" | sha256sum --check --strict
+          echo "7da029efde3ec5e10d29a89279c4d98090f5646930c639bd867508b1d0b65a90  $STAGE/prior/anonymous_status_frame.json" | sha256sum --check --strict
+      - name: Synthetic coverage and shared-group contrast checks
+        run: python scripts/run_island_b_atomic_concordance_sensitivity.py --test-only
+      - name: Compare original and concordant carriers on fixed common island support
+        run: |
+          set -euo pipefail
+          python scripts/run_island_b_atomic_concordance_sensitivity.py --root "$STAGE/original" --v1 "$STAGE/v1" --geometry "$STAGE/prior/anonymous_rarity_geometry.json" --native "$STAGE/prior/anonymous_status_frame.json" --output "$STAGE/public/anonymous_atomic_concordance.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["STAGE"])/"public/anonymous_atomic_concordance.json").read_text())
+          assert r["retained_species"]==2029 and len(r["panels"])==8 and len(r["regional"])==4
+          assert r["primary_gate_unchanged"] and not r["protected_ids_exported"] and not r["rights_clearance"]
+          print(json.dumps({k:v for k,v in r.items() if k not in ("panels","regional")},indent=2))
+          for p in r["panels"]:
+              print("PANEL",p["n"],p["scope"],p["region"],json.dumps({k:p[k]["support"] for k in ("original","matched")}))
+              for weight in ("block","source"):
+                  if p["matched"]["estimable"]:
+                      e=p["matched"]["estimates"][weight]
+                      print(weight,json.dumps({k:v for k,v in e.items() if k.endswith("neighbor_increment") and ("rare_B_" in k or "rare_N_" in k)}))
+          for p in r["regional"]:
+              print("REGIONAL",p["n"],p["scope"])
+              for weight,z in p["matched"].items():
+                  print(weight,json.dumps({k:v for k,v in z.get("estimates",{}).items() if k.endswith("neighbor_increment")}))
+          PY
+      - name: Upload anonymous concordance sensitivity only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-atomic-concordance-sensitivity
+          path: /tmp/island-b-atomic-concordance-sensitivity/public/anonymous_atomic_concordance.json
+          if-no-files-found: error
+          retention-days: 90
