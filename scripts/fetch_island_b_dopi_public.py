@@ -3,7 +3,7 @@
 This helper reads no island-project input. It diagnoses transport first and
 admits a file only after the original byte count, MD5 and SHA256 all match.
 """
-import argparse, concurrent.futures, hashlib, json, re, subprocess
+import argparse, concurrent.futures, hashlib, json, re, shutil, subprocess, zipfile
 from pathlib import Path
 
 URL = "https://zenodo.org/records/22876365/files/DoPI_dataset_2.0.csv"
@@ -123,6 +123,92 @@ def run(output, receipt):
     finally:
         receipt.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
 
+CACHE = "https://depot.globalbioticinteractions.org/reviews/globalbioticinteractions/dopi/"
+
+def cached_public_source(output, receipt):
+    """Require provenance for the exact v2 hash before opening a public archive."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    receipt.parent.mkdir(parents=True, exist_ok=True)
+    audit = {"public_source_url": URL, "protected_inputs_accessed": False,
+             "expected": {"bytes": SIZE, "md5": MD5, "sha256": SHA256},
+             "transport": "globi_unmodified_public_source_archive",
+             "authenticated": False, "public_metadata": {}}
+    try:
+        texts = {}
+        for name in ("README.txt", "HEAD", "prov.nq"):
+            dest = receipt.parent / name
+            r = subprocess.run(
+                ["curl", "--silent", "--show-error", "--fail", "--location",
+                 "--connect-timeout", "15", "--max-time", "45",
+                 "--max-filesize", str(8 << 20), "--output", str(dest),
+                 "--write-out", "%{http_code}", CACHE + name],
+                capture_output=True, text=True, timeout=55)
+            raw = dest.read_bytes() if dest.exists() else b""
+            audit["public_metadata"][name] = {
+                "http_status": int(r.stdout) if r.stdout.isdigit() else 0,
+                "curl_exit": r.returncode, "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest() if raw else None}
+            if r.returncode == 0:
+                texts[name] = raw.decode("utf-8")
+        prov = texts.get("prov.nq", "")
+        source_lines = [line for line in prov.splitlines()
+                        if "zenodo.org" in line or "DoPI_dataset" in line]
+        audit["public_source_version_lines"] = source_lines
+        exact = [line for line in source_lines
+                 if ("22876365/files/DoPI_dataset_2.0.csv" in line
+                     and (SHA256 in line or MD5 in line))]
+        audit["exact_source_hash_provenance_lines"] = exact
+        print(json.dumps({"public_cache_metadata": audit["public_metadata"],
+                          "source_version_lines": source_lines}), flush=True)
+        if not exact:
+            raise RuntimeError("public cache has no verified provenance for the fixed v2 hash")
+        archive = output.parent / "globi_public_source_data.zip"
+        r = subprocess.run(
+            ["curl", "--silent", "--show-error", "--fail", "--location",
+             "--connect-timeout", "15", "--max-time", "180",
+             "--max-filesize", str(512 << 20), "--output", str(archive), CACHE + "data.zip"],
+            capture_output=True, text=True, timeout=195)
+        if r.returncode:
+            audit["archive_curl_exit"] = r.returncode
+            raise RuntimeError("verified public cache archive could not be retrieved")
+        audit["archive_bytes"] = archive.stat().st_size
+        h = hashlib.sha256()
+        with archive.open("rb") as f:
+            for b in iter(lambda: f.read(1 << 20), b""):
+                h.update(b)
+        audit["archive_sha256"] = h.hexdigest()
+        with zipfile.ZipFile(archive) as z:
+            candidates = [i for i in z.infolist() if not i.is_dir() and i.file_size == SIZE]
+            audit["members_with_original_byte_length"] = len(candidates)
+            if not 1 <= len(candidates) <= 8:
+                raise RuntimeError("public cache has no bounded candidate raw file")
+            for item in candidates:
+                with z.open(item) as source, output.open("wb") as dest:
+                    shutil.copyfileobj(source, dest, 1 << 20)
+                try:
+                    actual = authenticate(output)
+                except ValueError:
+                    output.unlink()
+                    continue
+                audit["actual"] = actual
+                audit["archive_member"] = item.filename
+                audit["authenticated"] = True
+                break
+        if not audit["authenticated"]:
+            raise RuntimeError("no archived raw file matches the immutable v2 pins")
+        (output.parent / "SOURCE_ATTRIBUTION.txt").write_text(
+            "Unmodified DoPI v2 publisher CSV, recovered from GloBI's complete public source archive. "
+            "Balfour, Edwards, Green & Castellanos (2026), https://doi.org/10.5281/zenodo.22876365. "
+            "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. "
+            "https://depot.globalbioticinteractions.org/reviews/globalbioticinteractions/dopi/data.zip . "
+            "Verified original byte count, MD5 and SHA256; no project data or selected rows.\n")
+        print("Cached public DoPI v2 file authenticated: bytes, MD5, SHA256", flush=True)
+    except Exception as e:
+        audit["failure_type"] = type(e).__name__
+        raise
+    finally:
+        receipt.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
+
 def fixture():
     headers = response_headers("HTTP/1.1 200 Connection established\r\n\r\n"
                                "HTTP/2 206\r\nContent-Range: bytes 7-10/384896230\r\n\r\n")
@@ -141,7 +227,8 @@ if __name__ == "__main__":
     p.add_argument("--output", type=Path)
     p.add_argument("--receipt", type=Path)
     p.add_argument("--test-only", action="store_true")
+    p.add_argument("--route", choices=("ranges", "globi-cache"), default="ranges")
     a = p.parse_args()
     fixture()
     if not a.test_only:
-        run(a.output, a.receipt)
+        (cached_public_source if a.route == "globi-cache" else run)(a.output, a.receipt)

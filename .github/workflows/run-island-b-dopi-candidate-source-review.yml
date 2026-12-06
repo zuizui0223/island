@@ -50,11 +50,11 @@ jobs:
           test -s "$STAGE/v1/direct_species_trait_ledger.csv.gz"
       - name: Verify native evidence and source scope fixtures
         run: PYTHONPATH=src python scripts/run_island_b_dopi_candidate_source_review.py --test-only
-      - name: Diagnose HTTP ranges and recover authenticated public DoPI v2
+      - name: Verify exact public source provenance and recover GloBI raw cache
         run: |
           set -euo pipefail
           python scripts/fetch_island_b_dopi_public.py --test-only
-          python -u scripts/fetch_island_b_dopi_public.py --output "$STAGE/provider/DoPI_dataset_2.0.csv" --receipt "$STAGE/public_transport/acquisition.json"
+          python -u scripts/fetch_island_b_dopi_public.py --route globi-cache --output "$STAGE/provider/DoPI_dataset_2.0.csv" --receipt "$STAGE/public_transport/acquisition.json"
       - name: Preserve public transport diagnosis
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
