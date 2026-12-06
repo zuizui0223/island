@@ -1,5 +1,6 @@
 """Build the alternative Article A author-review package; no biological fits."""
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json
@@ -13,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "submission/prsb_current/article_a_pollinator_reassembly"
 QA = ROOT / "research/chapter1_fd_integration_20261125/review_qa"
 sys.path.insert(0, str(QA))
-from verify_article_a_review_archive import verify, members, OUTER, INNER
+from verify_article_a_review_archive import INNER, OUTER, members, verify
+
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
@@ -43,7 +45,7 @@ def build(archive, renderer, out):
             p = bundle / n
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(b)
-    for n in ("README.md", "EDITORIAL_SOURCE_VERIFICATION_20261206.md", "THEORY_AND_PRIOR_ART_AUDIT_20261206.md"):
+    for n in ("README.md", "EDITORIAL_SOURCE_VERIFICATION_20261206.md", "THEORY_AND_PRIOR_ART_AUDIT_20261206.md", "EVIDENCE_CHAIN_AND_STOP_RULE_20261206.md"):
         shutil.copy2(SOURCE / n, author / n)
     (author / "PARENT_VERIFICATION.json").write_text(json.dumps(parent, indent=2, ensure_ascii=False) + "\n")
     main = SOURCE / "MANUSCRIPT_AUTHOR_REVIEW.md"
@@ -60,7 +62,7 @@ def build(archive, renderer, out):
     refs = list(dict.fromkeys(int(v) for m in re.finditer(r"\[(\d+(?:\s*,\s*\d+)*)\]",body) for v in m[1].split(",")))
     require(refs == list(range(1,39)), "reference order")
     require(len(abstract.split()) <= 200, "abstract limit")
-    require(re.findall(r"^# Appendix S(\d+)\.",si.read_text(),re.M) == [str(i) for i in range(1,16)], "appendix roster")
+    require(re.findall(r"^# Appendix S(\d+)\.",si.read_text(),re.MULTILINE) == [str(i) for i in range(1,16)], "appendix roster")
     require("H3a" in text and "H3b" in text and "H4: matched pollinator-side" in text, "hypothesis map")
     mf = blind / "MAIN_FIGURES"
     sf = blind / "SUPPLEMENTARY_FIGURES"
@@ -80,7 +82,7 @@ def build(archive, renderer, out):
         outfig.save(mf/"Figure_6.pdf",garbage=4,deflate=True)
     # Preserve every original empirical table and figure, remapping only figure destinations.
     for n,b in f.items():
-        if n.startswith("BLINDED_WORKING/AGGREGATE_RESULTS/") or n.startswith("BLINDED_WORKING/SUPPLEMENTARY_FIGURES/") or n == "BLINDED_WORKING/Table_GBIF_download_citations.csv":
+        if n.startswith(("BLINDED_WORKING/AGGREGATE_RESULTS/", "BLINDED_WORKING/SUPPLEMENTARY_FIGURES/")) or n == "BLINDED_WORKING/Table_GBIF_download_citations.csv":
             require((bundle/n).read_bytes()==b,"retained aggregate/figure bytes "+n)
     require(len(list(mf.glob("*.pdf")))==6 and len(list(sf.glob("*.pdf")))==11,"figure roster")
     captions = f["BLINDED_WORKING/FIGURE_CAPTIONS_REVIEW.md"].decode()
@@ -91,7 +93,7 @@ def build(archive, renderer, out):
         return "[" + ",".join(str(n if n <= 8 else n + 2 if n <= 25 else n + 4) for n in ns) + "]"
     captions = re.sub(r"\[(\d+(?:\s*,\s*\d+)*)\]", parent_cites, captions)
     groups = {}
-    for part in re.split(r"(?=^## (?:Supplementary )?Figure (?:[1-6]|S(?:10|[1-9])) \|)",captions,flags=re.M):
+    for part in re.split(r"(?=^## (?:Supplementary )?Figure (?:[1-6]|S(?:10|[1-9])) \|)",captions,flags=re.MULTILINE):
         match=re.match(r"^## (?:Supplementary )?Figure ([1-6]|S(?:10|[1-9])) \|",part)
         if match:
             groups[match[1]]=part.strip()
@@ -118,7 +120,13 @@ def build(archive, renderer, out):
     # Original plot JSON is provenance; preserve its original identifiers rather than pretending re-rendering.
     (author/"PARENT_FIGURE_SOURCE_DATA.json").write_bytes(f["BLINDED_WORKING/FIGURE_SOURCE_DATA.json"])
     sys.path.insert(0,str(renderer/"scripts/submission"))
-    from build_chapter1_geb_integrated_candidate import BANNED, check_docx, convert_review_pdfs, raster_qa, save_blind_doc
+    from build_chapter1_geb_integrated_candidate import (
+        BANNED,
+        check_docx,
+        convert_review_pdfs,
+        raster_qa,
+        save_blind_doc,
+    )
     from present_chapter1_geb_comprehensive import restart_si_lists
     for p in blind.rglob("*"):
         if p.suffix in {".md",".csv",".json",".svg"}:

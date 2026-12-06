@@ -286,18 +286,19 @@ H3b is explicitly post-hoc functional triangulation. It does not identify histor
 
 # Appendix S7. Inferential boundaries, reproducibility and data availability
 
-The submission distinguishes four inferential levels.
+The four hypotheses contain five evidentiary comparisons with distinct observational units.
 
-1. Assemblage pattern (H1): contemporary island-flora composition changes with isolation.
-2. Conditional decomposition (H2): measured reproductive assurance does not statistically absorb all floral-accessibility response. This is not mediation.
-3. Independent ecological pressure (H3a): experimental pollen limitation increases with isolation. This is not a direct measure of pollinator abundance or visitation.
-4. Functional compatibility (H3b): reproductive-assurance and accessibility states associated with isolation are associated with lower current pollen limitation in exact-species overlap. This is post-hoc functional triangulation.
+1. Assemblage pattern (H1): seven trait-specific associations between current recorded island-flora composition and isolation. The matched-carrier test does not establish differential recurrence of reproductive versus floral families (S11.1).
+2. Conditional and joint composition (H2): in supported scopes, measured reproductive assurance does not statistically absorb all floral-accessibility association. Taxonomic accounting and conditional comparisons are not causal mediation.
+3. Contemporary reproductive constraint (H3a): pollen-addition responses are associated with site-to-coast distance. This is not a measure of pollinator abundance, visitation or historical pressure.
+4. Functional correspondence (H3b): exact-species trait scores are associated with lower average current pollen limitation. This is post-hoc triangulation using the same GloPL source as H3a, not independent confirmation or demonstrated attenuation of the isolation gradient.
+5. Animal-side correspondence (H4): published native bee richness is negatively associated with isolation on two matched cohorts, and with shallow/open-tube prevalence in the northern-midlatitude cohort. The tropical and direct regional contrasts are unsupported; marginal isolation–depth slopes and specific pollinator mechanisms remain unresolved (S14). This is not evidence that bee richness mediates an isolation effect or accounts for the H2 tropical response.
 
-The unobserved historical edge is:
+The unobserved historical edges are:
 
-past isolation-associated pollen limitation → selection / sorting / persistence → present trait composition
+past isolation-associated pollination environment and mate availability → selection / sorting / persistence → present trait composition
 
-The current analysis does not distinguish species sorting, differential colonization/persistence and within-lineage evolutionary change.
+Current trait composition may also influence observed pollen limitation and pollinator richness. The current analysis does not distinguish species sorting, differential colonization/persistence and within-lineage evolutionary change, or establish direction of causation between plant and animal assemblages.
 
 A separate prospective H3b validation effort stopped at the support gate before outcome unblinding because the prespecified minimum sample/publication requirements were not met. It is a design/support result, not a biological null.
 

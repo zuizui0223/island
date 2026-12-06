@@ -46,3 +46,7 @@ See `EDITORIAL_SOURCE_VERIFICATION_20261206.md` (author only) for compression, r
 ## Theory revision — 6 December
 
 See `THEORY_AND_PRIOR_ART_AUDIT_20261206.md` (author only) for the four-step argument, close prior studies, alternatives and citation crosswalk. Introduction, Discussion and Conclusion were revised; the numerical Methods/Results and SI are retained except for reference numbering. New references 9–10 were checked against publisher and PubMed metadata. Figure 6 no longer displays the source run ID. The original build remains archived; this revision has its own build and author review gate.
+
+## Evidence-chain checkpoint — 6 December
+
+See `EVIDENCE_CHAIN_AND_STOP_RULE_20261206.md` for an explicit comparison of H1–H4 and competing explanations. The revised abstract and discussion distinguish association, moderation, historical mediation and taxonomic accounting. S7 now includes H4. No new fit. The alternative builder lint corrections, exact SVG replay and separate downloaded-archive checks are technical verification only; author-led proof, rights and review-access gates remain open.

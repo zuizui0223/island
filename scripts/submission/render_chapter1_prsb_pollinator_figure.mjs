@@ -34,7 +34,7 @@ function render(data) {
  svg+=`<line x1="${sc(0)}" y1="419" x2="${sc(0)}" y2="642" class="zero"/><line x1="${l}" y1="642" x2="${r}" y2="642" class="axis"/>`;
  comps.forEach(([name,v],i)=>{let y=440+i*49;svg+=textAt(gx+10,y+5,name)+`<rect x="${Math.min(sc(v),sc(0))}" y="${y-9}" width="${Math.abs(sc(v)-sc(0))}" height="18" rx="2" fill="${i===0?"#17232e":v<0?"#126c78":"#b66637"}"/>`+textAt(gx+10,y+20,v.toFixed(5),"note")});
  for(const t of [-.05,-.025,0])svg+=textAt(sc(t),661,t,"note","middle");
- svg+=textAt(26,722,"Direct northern–tropical bee–depth contrast: Holm P=1 for both variants. Neither marginal northern depth slope is supported.","note");
+ svg+=textAt(26,722,"Direct northern–tropical bee–depth contrast: Holm P=1 for both variants. Northern marginal and bee-adjusted depth slopes are unsupported.","note");
  svg+=textAt(26,746,"Richness is not measured pollen transfer; source gradient is previously published. All panels are retrospective.","note");
  svg+=textAt(26,770,"Source: matched-link aggregate and genus accounting (Appendix S14). No new fit.","note")+"</svg>";
  return svg;
