@@ -1,0 +1,39 @@
+# Article A alternative author-review: reproductive constraints + pollinator evidence
+
+**Status: alternative draft; not active selector, not approved for submission.** Parent: PR #377 `0d3ee7ea108d7c5da2726228e5d030780df25544`. PR #377 and its verified package are deliberately unchanged. Author request: merge former H3/H4 and add animal-side results. This revision is retrospective and source-based; no refits, raw input transfer, new tests, release, merge or submission.
+
+## Hypothesis mapping
+
+| Current | Frozen predecessor | Evidence |
+|---|---|---|
+| H1 | H1 unchanged | Seven traits, 4 regional slopes; source-relative reproductive contrasts; denominator-sensitive tube audit S15 |
+| H2 | H2 unchanged | Reproductive conditioning, joint depth–symmetry, source/genus decomposition; prediction now supplementary |
+| H3a | Former H3 | GloPL isolation–limitation |
+| H3b | Former H4 | Exact-species trait–limitation, post-hoc |
+| H4 | New editorial slot, not a new preregistration | Marshall matched bee richness and depth, original primary/adverse families, genus and mechanism limits |
+
+H3a and H3b share GloPL and cannot be called independent replications. H4 compares different rosters, traits and covariates from H2. Published richness gradient is source context; the manuscript contribution is conditional floral association and its limits. No proof of mediation, historical loss, functional mouthpart matching, regional interaction, or specific Bombus effect.
+
+## Figure and manuscript map
+
+1. Figures 1–4: retain existing scientific figures from PR377, no new values.
+2. Figure 5: reuse former Figure 6A–C (H3a/b GloPL). No rerender yet.
+3. Figure 6: new `FIGURE_6_POLLINATOR.svg` generated from frozen aggregate coefficients; four panels A upstream, B conditional floral response, C marginal versus conditional distance, D descriptive genus accounting. Pointwise intervals; Holm labels use original families. No invented raw points.
+4. Former Figure 5 → supplementary prediction figure (temporary S11-P); retain all original SI and original data identifiers. Verify final supplementary figure numbering and legacy Figure S10 label before rendering.
+5. SI S14 includes all 28 matched-link and six pre-filter panel slots plus adverse evidence and exact original source links. S15 includes denominator audit. Full original 242 endpoint slots and 384 direct-coverage slots remain in pinned aggregate receipts, not silently omitted.
+
+### Figure 6 caption (author review)
+
+Matched island associations between published native bee richness and floral depth. (A) Corrected isolation versus log10(native bee richness + 1), standardized separately in northern-midlatitude and tropical cohorts. (B) Shallow/open-tube prevalence versus log10(native bee richness + 1), conditional on distance, area, climate and published sampling coverage, without and with assemblage self-compatibility. The northern 88-island (25-block) association is Holm-supported in the original primary 14-test and SC-conditioned eight-test families; the tropical 115-island (45-block) association is not. (C) Same-roster marginal and bee-conditioned isolation–depth slopes, retaining unsupported estimates. (D) Additive genus-reference composition, within-genus species loading and residual for the unconditioned northern association. Intervals are pointwise spatial-cluster 95% intervals; no confidence intervals are assigned to the descriptive accounting components. Regional comparison was unsupported; no causal mediation, pollinator abundance or historical loss is inferred. Source: [PR380](https://github.com/zuizui0223/island/pull/380), run 47505951148, original richness and genus accounting receipts.
+
+## Author / production gates
+
+This is an alternative Markdown draft and vector-figure source, not the previous verified 17+30-page submission package. The original H1 pointwise specification, H2 BH family, H3 estimands and existing scientific/editorial selectors are unchanged. Existing Article B estimands (rare profile coverage/repertoire) remain in island-B; no protected or B-specific inputs copied. Original rights limitation (46,274/222,688 cleared, 1,382/48,497 reproductive), unavailable WCVP replay inputs, editor-approved reviewer access, coauthor review and AI declaration remain unresolved. New references 26–27 are transcribed from the pinned Marshall author note and still need independent bibliographic/rights review; former 26–34 become 28–36. Figure caption and layout are not author-proofed; build/renumbering and archive checks remain necessary. No changes to PR377's active build route. No duplicate review or submission.
+
+## Sources
+
+- https://github.com/zuizui0223/island/blob/0d3ee7ea108d7c5da2726228e5d030780df25544/submission/prsb_current/article_a_separated/MANUSCRIPT_ARTICLE_A_AUTHOR_EDITING.md
+- https://github.com/zuizui0223/island/blob/0d3ee7ea108d7c5da2726228e5d030780df25544/submission/prsb_current/article_a_separated/SUPPLEMENTARY_INFORMATION_ARTICLE_A_AUTHOR_EDITING.md
+- https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/MARSHALL_EVIDENCE_SYNTHESIS_20261205.md
+- https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/marshall_matched_link_aggregate_20261205.json
+- https://github.com/zuizui0223/island/blob/53fcec2c1d99c7c5a21869e26f71e36cb0ca0eef/research/evidence_inventory_20261206/REGIONAL_TUBE_DEPTH_VERIFIED_20261206.md
