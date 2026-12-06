@@ -1,0 +1,100 @@
+name: Island B target-led original-source pointer recovery
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-target-sc-original-pointers.yml'
+      - 'scripts/run_island_b_target_sc_original_pointers.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  protected-post-primary-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE: /tmp/island-b-target-sc-original-pointers
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Match historical WCVP numerical dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.1.1 scipy==1.17.1 python-dateutil==4.0.0 tzdata==2026.6 pytest==9.2.0
+      - name: Require successful previous bridge and frozen source archives
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/47002316812 --jq '.conclusion')" = success
+          for id in 10058653212; do
+            test "$(gh api "repos/zuizui0223/island/actions/artifacts/$id" --jq '.expired')" = false
+          done
+      - name: Restore original source checkpoint only inside source job
+        run: |
+          set -euo pipefail
+          ARTIFACT_ID=10058653212
+          SOURCE_RUN="$(gh api "repos/zuizui0223/island/actions/artifacts/$ARTIFACT_ID" --jq '.workflow_run.id')"
+          SOURCE_NAME="$(gh api "repos/zuizui0223/island/actions/artifacts/$ARTIFACT_ID" --jq '.name')"
+          test -n "$SOURCE_RUN" && test -n "$SOURCE_NAME"
+          gh run download "$SOURCE_RUN" --repo zuizui0223/island --name "$SOURCE_NAME" --dir "$STAGE/original"
+          LEDGER="$(find "$STAGE/original" -path '*/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz' -type f -print -quit)"
+          if [ -z "$LEDGER" ]; then
+            NESTED="$(find "$STAGE/original" -name '*.zip' -type f -print -quit)"
+            if [ -n "$NESTED" ]; then
+              mkdir -p "$STAGE/unpacked"
+              unzip -q "$NESTED" -d "$STAGE/unpacked"
+              LEDGER="$(find "$STAGE/unpacked" -path '*/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz' -type f -print -quit)"
+            fi
+          fi
+          test -n "$LEDGER" && test -s "$LEDGER"
+          ORIGINAL_ROOT="$(dirname "$(dirname "$(dirname "$(dirname "$(dirname "$LEDGER")")")")")"
+          for p in fixed/canonical/input/chapter1_status_flora.csv.gz fixed/isolation/results/purpose_shortest_island_data.csv fixed/source/result/island_source_assignments.csv.gz fixed/source/source/gift_native_mainland_flora.csv.gz; do
+            test -s "$ORIGINAL_ROOT/$p"
+          done
+          echo "ORIGINAL_ROOT=$ORIGINAL_ROOT" >> "$GITHUB_ENV"
+      - name: Verify previous aggregate receipts and geography
+        run: |
+          set -euo pipefail
+          mkdir -p "$STAGE/prior"
+          gh run download 47499753936 --repo zuizui0223/island --name island-ab-common-carrier-bridge --dir "$STAGE/prior"
+          gh run download 47571124839 --repo zuizui0223/island --name island-b-atomic-sc-recovery --dir "$STAGE/prior"
+          echo "fd6c51384836f3a4aad0705c48767571a7c36d98c5ed3a31a16cbe2681959cc8  $STAGE/prior/anonymous_ab_common_carrier.json" | sha256sum --check --strict
+          echo "045efb250ac8f542c4dd191514a489ab5f7e12615aa7dfa444cdface4a006fe1  $STAGE/prior/anonymous_atomic_sc_recovery.json" | sha256sum --check --strict
+          echo "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7  results/geography_20260924/corrected_geography_covariates.csv" | sha256sum --check --strict
+      - name: Verify completed original-source screen
+        run: |
+          set -euo pipefail
+          gh run download 47574293893 --repo zuizui0223/island --name island-b-primary-sc-screen --dir "$STAGE/prior"
+          echo "c9a688421dd897feaa831167273e1e9084c85bdec625126f7f243c09cb98d2ca  $STAGE/prior/anonymous_primary_sc_screen.json" | sha256sum --check --strict
+      - name: Authenticate target minima and restore pinned workbook only for source intersection
+        run: |
+          set -euo pipefail
+          gh run download 47579656855 --repo zuizui0223/island --name island-b-target-sc-acquisition --dir "$STAGE/prior"
+          echo "3421ce7b80d96af0a3af2bb64b8b12e042910beb208527356c3e14e5e9acfeb8  $STAGE/prior/anonymous_target_sc_acquisition.json" | sha256sum --check --strict
+          python -m pip install openpyxl==3.1.5 requests typer pyyaml beautifulsoup4==4.14.3
+          curl --fail --location --connect-timeout 15 --max-time 75 --max-filesize 5000000 'https://zenodo.org/api/records/18208949/files/Pollination%20List%20Thru%202025.xlsx/content' -o "$STAGE/orchid.xlsx"
+          echo "2d2baaf32eb9e2332117e67fbcc5f9d20a60f202b8bda7935b75df237b2d11a8  $STAGE/orchid.xlsx" | sha256sum --check --strict
+      - name: Retrieve fixed public input workbook and authenticate previous source-plan result
+        run: |
+          set -euo pipefail
+          gh run download 47580109302 --repo zuizui0223/island --name island-b-target-sc-source-feasibility --dir "$STAGE/prior"
+          echo "928052df19d6d88b1962b2d62889482a3deadb4e4324cb7fc36490fd6dd21912  $STAGE/prior/anonymous_target_sc_source_feasibility.json" | sha256sum --check --strict
+          curl --fail --location --connect-timeout 15 --max-time 75 --max-filesize 20000000 'https://raw.githubusercontent.com/elenacicada/interesting_flowers/3d57315fe77097fe582025b884917550139801e8/Input_Data_MS.xlsx' -o "$STAGE/meyer.xlsx"
+          echo "d6f30a8ad728a3b1b3c8ac5a5143fb935ffc64a38ce06708f6f2df4331737647  $STAGE/meyer.xlsx" | sha256sum --check --strict
+      - name: Recover original-source pointers within the fixed useful-species set
+        run: |
+          set -euo pipefail
+          PYTHONPATH=src python scripts/run_island_b_target_sc_original_pointers.py --test-only
+          PYTHONPATH=src python scripts/run_island_b_target_sc_original_pointers.py --root "$ORIGINAL_ROOT" --geo results/geography_20260924/corrected_geography_covariates.csv --prior-bridge "$STAGE/prior/anonymous_ab_common_carrier.json" --prior-atomic "$STAGE/prior/anonymous_atomic_sc_recovery.json" --prior-primary "$STAGE/prior/anonymous_primary_sc_screen.json" --prior-target "$STAGE/prior/anonymous_target_sc_acquisition.json" --prior-source "$STAGE/prior/anonymous_target_sc_source_feasibility.json" --meyer "$STAGE/meyer.xlsx" --orchid "$STAGE/orchid.xlsx" --ferrer "$STAGE/ferrer.xlsx" --output "$STAGE/public/anonymous_target_sc_original_pointers.json"
+      - name: Upload only anonymous feasibility counts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-target-sc-original-pointers
+          path: /tmp/island-b-target-sc-original-pointers/public/anonymous_target_sc_original_pointers.json
+          if-no-files-found: error
+          retention-days: 90
