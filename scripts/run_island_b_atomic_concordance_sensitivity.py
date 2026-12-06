@@ -121,7 +121,7 @@ def run(root,v1,geo_receipt,native_receipt):
     u=read(vp);u=u[u.trait_name.isin(TRAITS)].copy()
     assert not u.duplicated(["accepted_species","trait_name"]).any()
     u["singleton"]=u.state_set.map(single_state)
-    z=l[l.accepted_species.isin(tr.index)].merge(u[["accepted_species","trait_name","singleton","quality","resolution_status","source_lineages"]],on=["accepted_species","trait_name"],how="left",validate="one_to_one")
+    z=l.loc[l.accepted_species.isin(tr.index),["accepted_species","trait_name","normalized_value","evidence_quality"]].merge(u[["accepted_species","trait_name","singleton","quality","resolution_status","source_lineages"]],on=["accepted_species","trait_name"],how="left",validate="one_to_one")
     assert len(z)==6702
     match=z.normalized_value.eq(z.singleton)&z.resolution_status.eq("resolved")&z.source_lineages.map(lambda s:nonempty(s) and any(nonempty(t) for t in s.split("|")))
     assert int(match.sum())==6463
@@ -229,5 +229,6 @@ if __name__=="__main__":
             a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(s+"\n")
             print("Original endpoint replay and matched-roster sensitivity complete.")
     except Exception as e:
-        last=traceback.extract_tb(e.__traceback__)[-1]
+        frames=traceback.extract_tb(e.__traceback__)
+        last=next((f for f in reversed(frames) if Path(f.filename).name==Path(__file__).name),frames[-1])
         raise SystemExit("Concordance sensitivity stopped: "+type(e).__name__+" at "+Path(last.filename).name+":"+str(last.lineno)) from None
