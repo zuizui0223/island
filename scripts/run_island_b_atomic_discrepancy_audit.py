@@ -83,9 +83,39 @@ def run(root,v1):
     # Count only fixed-name original precursor candidates; no arbitrary path names.
     ancestor_names={"direct_species_trait_ledger.csv.gz","resolved_direct_species_trait.csv.gz"}
     ancestor_count=sum(1 for q in root.rglob("*.csv.gz") if q.name in ancestor_names)
+    candidates=[q for q in root.rglob("*.csv.gz") if q.name in ancestor_names]
+    precursor={"candidates":len(candidates)}
+    if len(candidates)==1:
+        cp=candidates[0]
+        precursor["candidate_sha256"]=sha(cp)
+        precursor["equals_later_v1_atomic_ledger"]=sha(cp)==sha(vp)
+        # Fixed directory-role boolean; no arbitrary private paths or identities.
+        precursor["under_progressive_trait_source"]=cp.relative_to(root).parts[0]=="trait-source"
+        old=read(root/next(iter(INPUTS)))
+        raw=read(cp)
+        key=["accepted_species","trait_name"]
+        needed=set(key+["resolution_status","normalized_value"])
+        if needed<=set(raw):
+            x=raw[raw.resolution_status.str.casefold().eq("resolved")].copy()
+            for k in key+["normalized_value"]:
+                x[k]=x[k].str.strip()
+            x=x[x.accepted_species.ne("")&x.trait_name.ne("")&x.normalized_value.ne("")].drop_duplicates(key,keep="first")
+            x["evidence_quality"]=x["selected_quality"] if "selected_quality" in x else x["quality"]
+            x["evidence_quality"]=x.evidence_quality.replace("", "medium")
+            fields=key+["normalized_value","evidence_quality"]
+            m=old[fields].merge(x[fields],on=key,how="outer",indicator=True,suffixes=("_old","_candidate"),validate="one_to_one")
+            both=m._merge.eq("both")
+            eq=both&m.normalized_value_old.eq(m.normalized_value_candidate)&m.evidence_quality_old.eq(m.evidence_quality_candidate)
+            precursor.update(full_compact_rows=len(old),candidate_resolved_rows=len(x),shared_keys=int(both.sum()),
+                full_compact_exact_state_and_quality=int(eq.sum()),
+                exact_full_key_state_quality_reconstruction=bool(len(old)==len(x)==int(eq.sum())),
+                has_source_lineage_field="source_lineages" in raw)
+            # Same candidate on B scope; preserve the earlier comparison when identical.
+            precursor["b_scope"]=diagnostic(b,raw[raw.trait_name.isin(TRAITS)])["all"] if {"state_set","quality","source_lineages","resolution_status","normalized_value"}<=set(raw) else None
     return {"status":"atomic_discrepancy_accounting_not_historical_lineage_proof",
             "original_parent":928,"original_reference_species":2234,"five_original_hashes_verified":True,
             "original_archive_precursor_basename_candidates":ancestor_count,
+            "precursor_identity_check":precursor,
             "comparison":result,"no_new_trait_or_origin_labels":True,"new_biological_fits":0,
             "protected_identifiers_or_source_values_exported":False,"rights_clearance":False,
             "limits":"Later normalized states and quality fields were compared using the original normalization semantics. This does not establish original evidence lineage. Original precursor basename candidates are inventory counts, not verified precursor identity."}
