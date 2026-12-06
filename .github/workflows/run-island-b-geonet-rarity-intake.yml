@@ -63,7 +63,7 @@ jobs:
           import json,os
           from pathlib import Path
           r=json.loads((Path(os.environ["STAGE"])/"public/anonymous_geonet_rarity_intake.json").read_text())
-          assert r["trait_reference"]["original_species"]==2234 and r["trait_support"]["concordant_species"]==2029
+          assert r["trait_reference"]["original_species"]==2234 and r["trait_reference"]["concordant_species"]==2029
           assert len(r["panels"])==96 and not r["protected_identifiers_exported"]
           PY
       - name: Upload anonymous interaction overlap summaries only
