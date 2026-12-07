@@ -70,6 +70,7 @@ def run(root,hist):
     p=v.pivot(index="accepted_species",columns="trait_name",values="normalized_value").dropna(subset=list(TRAITS))
     B={(r.accepted_species,r.trait_name):(r.normalized_value,r.evidence_quality) for r in v[v.accepted_species.isin(p.index)].itertuples()}
     assert len(p)==2234 and len(B)==6702
+    reference_species=tuple(p.index)
     assert subprocess.check_output(["git","-C",str(hist),"rev-parse","HEAD"],text=True).strip()==HIST
     raw=subprocess.check_output(["git","-C",str(hist),"ls-tree","-r","-z","HEAD"])
     paths=[]
@@ -126,7 +127,7 @@ def run(root,hist):
             if integrity and token in accepted and token[0] not in conflict:stage["state_quality_individual_review"].add(k)
     # All reported counts refer to cells, not source-row duplication.
     def stats(keys):
-        keys=set(keys);return {"cells":len(keys),"species_with_all_three":sum(all((s,t) in keys for t in TRAITS) for s in p.index),
+        keys=set(keys);return {"cells":len(keys),"species_with_all_three":sum(all((s,t) in keys for t in TRAITS) for s in reference_species),
            "by_trait":{t:sum(k[1]==t for k in keys) for t in TRAITS}}
     out={"status":"historical_packet_evidence_leads_not_original_selection_or_rights",
          "historical_commit":HIST,"five_original_hashes_verified":True,"reference_species":2234,"reference_cells":6702,
