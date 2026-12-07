@@ -15,6 +15,9 @@ DIR="data/v2/staging/gbif/collected/"
 PINS={DIR+"collection_manifest.csv":"efa918fef76f47255d28ebb53737eff37769b90e",
       DIR+"collection_status.json":"9b186799a43f9108cf62f6a54eef074f8d42d3c3",
       DIR+"island_species_occurrences.csv.gz":"d311557334579a7efbef838cc01f927339d16f77",
+      DIR+"island_observation_effort.csv":"8abb8203dd60293eb3595a6a8daa0943cc373137",
+      DIR+"island_taxa.csv":"5ae92313517118f0dbb29d8863aa2e379ce88747",
+      "src/island_v2/gbif_collect_incremental.py":"67e3b9d40bd1ac334026906db56c204219967205",
       "src/island_v2/flora_status_support.py":"5bb35269a3daa88ff16918a5d585709cb9c028fd"}
 A_FILE="submission/prsb_current/Table_GBIF_download_citations.csv"
 A_BLOB="ba826ac312bfacc0160992cc0ca44cd9a43f6b65"
@@ -72,8 +75,27 @@ def run(root,hist,aroster):
     assert m.collection_status.eq("collected").all() and m.archive_sha256.str.fullmatch(r"[a-f0-9]{64}").all()
     j=m[COMMON].merge(a[COMMON],on="download_key",suffixes=("_historical","_article_a"),how="outer",indicator=True,validate="one_to_one")
     eq={c:int(j[c+"_historical"].eq(j[c+"_article_a"]).sum()) for c in COMMON if c!="download_key"}
-    assert int(s["n_island_species_pairs"])==len(parent) and int(s["n_islands_with_records"])==parent.island_id.nunique()
-    assert int(s["n_accepted_species"])==parent.accepted_species.nunique() and int(s["n_collected_succeeded_blocks"])==103
+    # Reproduce collection_status.json using the actual historical producer's
+    # denominators: effort islands and taxa-table ROWS, not incidence richness.
+    effort=pd.read_csv(hist/DIR/"island_observation_effort.csv",dtype=str)
+    taxa=pd.read_csv(hist/DIR/"island_taxa.csv",dtype=str)
+    ei=set(effort.island_id.dropna().str.strip())-{""}
+    pi=set(parent.island_id)
+    tt=set(taxa.accepted_species.dropna().str.strip())-{""}
+    pt=set(parent.accepted_species)
+    denominators={"manifest_reported_pairs":int(s["n_island_species_pairs"]),
+       "manifest_reported_effort_islands":int(s["n_islands_with_records"]),
+       "manifest_reported_taxa_rows":int(s["n_accepted_species"]),
+       "actual_effort_islands":int(effort.island_id.nunique()),
+       "actual_taxa_rows":len(taxa),"actual_taxa_distinct_names":len(tt),
+       "incidence_islands":len(pi),"incidence_species":len(pt),
+       "effort_only_islands":len(ei-pi),"incidence_only_islands":len(pi-ei),
+       "taxa_only_species":len(tt-pt),"incidence_only_species":len(pt-tt)}
+    print("Historical denominator accounting "+json.dumps(denominators,sort_keys=True))
+    assert int(s["n_island_species_pairs"])==len(parent)
+    assert int(s["n_islands_with_records"])==effort.island_id.nunique()
+    assert int(s["n_accepted_species"])==len(taxa)
+    assert int(s["n_collected_succeeded_blocks"])==103
     assert int(s["n_succeeded_blocks_remaining"])==int(s["n_failed_blocks"])==0
     out={"status":"historical_gbif_campaign_and_pair_ancestry_not_record_level_attribution",
        "historical_canonical_run":32845980788,"historical_canonical_commit":HIST,
@@ -82,6 +104,7 @@ def run(root,hist,aroster):
        "article_a_roster_sha256":sha(aroster),"five_frozen_input_hashes_verified":True,
        "historical_parent":{"pairs":len(parent),"islands":int(parent.island_id.nunique()),
            "species":int(parent.accepted_species.nunique()),"duplicate_or_blank_source_rows":len(occurrence)-len(parent)},
+       "historical_collection_denominators":denominators,
        "full_status_parent_pair_comparison":pair,"article_b_pair_readback":subset,
        "article_b":{"pairs":len(f),"islands":len(d),"species":int(f.accepted_species.nunique()),
           "sum_reported_retained_occurrence_counts":n,"sum_pair_reported_distinct_gbif_id_counts":ids},
