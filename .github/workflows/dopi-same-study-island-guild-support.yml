@@ -1,0 +1,36 @@
+name: DoPI same-study island mainland guild support
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/dopi_same_study_island_guild_support.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely statsmodels
+      - run: python scripts/dopi_same_study_island_guild_support.py --self-test
+      - name: Verify original DoPI and audit same-study comparison support
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/dopi-island"
+          mkdir -p "$p/output"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv' -o "$p/geography.csv"
+          python -u scripts/dopi_same_study_island_guild_support.py --geography "$p/geography.csv" --work "$p/work" --out "$p/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dopi-same-study-guild-support-${{ github.run_id }}
+          path: ${{ runner.temp }}/dopi-island/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/dopi-island"

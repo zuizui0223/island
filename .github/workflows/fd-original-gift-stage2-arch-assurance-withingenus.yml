@@ -1,14 +1,6 @@
 name: fd_original_GIFT4505_genus_conditioned_architecture_assurance_joint
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [analysis/fd-stage2-architecture-assurance-joint-20261119]
-  push:
-    branches: [analysis/fd-arch-assurance-withingenus-null-20261119]
-    paths:
-      - ".github/workflows/fd-original-gift-stage2-arch-assurance-withingenus.yml"
-      - "scripts/fd_original_stage2_name_disjoint_flower_forecast.py"
-      - "tests/test_fd_original_stage2_name_disjoint_flower_forecast.py"
 permissions:
   actions: read
   contents: read
@@ -41,11 +33,11 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -m pytest -q \
-            tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
-            tests/test_fd_original_stage2_architecture_assurance_joint.py \
+            research/fd_stage2_replay/pr339/tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
+            research/fd_stage2_replay/pr339/tests/test_fd_original_stage2_architecture_assurance_joint.py \
             work/fd-reference/tests/test_two_stage_floral_forecast.py
           PYTHONPATH="scripts:work/fd-reference/src" python -m compileall -q \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr339.py
       - name: Restore SHA-locked original GIFT botanical flora and flower observations
         run: |
           set -euo pipefail
@@ -72,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -u \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py \
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr339.py \
             --original-root "$ORIGINAL_ROOT" \
             --geography "$STAGE/geography/island_origin_crosswalk.csv" \
             --endpoints floral_form__self_incompatibility floral_form__autonomous_selfing_capacity floral_symmetry__self_incompatibility floral_symmetry__autonomous_selfing_capacity tube_depth_class__self_incompatibility tube_depth_class__autonomous_selfing_capacity \
