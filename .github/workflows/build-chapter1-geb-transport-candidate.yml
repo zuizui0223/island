@@ -1,13 +1,5 @@
 name: GEB polished author-review document render
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - 'scripts/submission/build_chapter1_geb_transport_candidate.py'
-      - '.github/workflows/build-chapter1-geb-transport-candidate.yml'
-      - 'research/chapter1_fd_integration_20261125/geb_review/*TRANSPORT*'
-      - 'research/chapter1_fd_integration_20261125/geb_review/*POLISHED*'
-      - 'research/chapter1_fd_integration_20261125/geb_review/check_transport_candidate.py'
   workflow_dispatch:
 permissions:
   contents: read

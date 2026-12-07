@@ -1,10 +1,5 @@
 name: Own DB tropical genus profile transport
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - 'scripts/chapter1_flower_genus_transport.py'
-      - '.github/workflows/chapter1-flower-genus-transport.yml'
   workflow_dispatch:
 permissions:
   contents: read
