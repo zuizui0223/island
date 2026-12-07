@@ -1,0 +1,54 @@
+name: Verify existing Article A pollinator review ZIP (fixed artifact)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/verify-chapter1-prsb-pollinator-readback.yml'
+      - 'scripts/submission/verify_chapter1_prsb_pollinator_alternative.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/article-a-pollinator-reassembly-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact parent
+        uses: actions/download-artifact@v4
+        with:
+          name: prsb-article-a-separated-author-editing-only
+          run-id: 47579752353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Download and check pinned completed artifact (no re-render)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15981047763/zip" -o "$RUNNER_TEMP/alternative-outer.zip"
+          printf '%s  %s\n' b686559c8274ecc6ddd260ce868ae76c8123cbca8b8cd42dbe706fe2dcb5b679 "$RUNNER_TEMP/alternative-outer.zip" | sha256sum --check
+          python - "$RUNNER_TEMP/alternative-outer.zip" "$RUNNER_TEMP/alternative-inner.zip" <<'PY'
+          import sys, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              names = [n for n in z.namelist() if not n.endswith("/")]
+              assert names == ["Chapter1_PRSB_ARTICLE_A_POLLINATOR_AUTHOR_REVIEW_ONLY.zip"], names
+              Path(sys.argv[2]).write_bytes(z.read(names[0]))
+          print("pinned outer digest, CRC and member roster verified")
+          PY
+      - name: Verify inner archive against exact source and parent
+        run: |
+          python scripts/submission/verify_chapter1_prsb_pollinator_alternative.py --archive "$RUNNER_TEMP/alternative-inner.zip" --parent "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_SEPARATED_AUTHOR_EDITING_ONLY.zip" --expected-sha "$(sha256sum "$RUNNER_TEMP/alternative-inner.zip" | cut -d' ' -f1)" --out "$RUNNER_TEMP/pinned-alternative-readback.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-article-a-pollinator-pinned-readback
+          path: ${{ runner.temp }}/pinned-alternative-readback.json
+          if-no-files-found: error

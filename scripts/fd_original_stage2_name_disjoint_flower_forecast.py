@@ -42,7 +42,7 @@ from fd_original_environmental_genus_composition import (
 )
 from fd.two_stage_floral_forecast import (
     REQUIRED_MODELS, UNKNOWN_GENUS, score_focal_flora,
-    paired_cluster_summary, dual_loss_dual_group_positive, proper_losses,
+    paired_cluster_summary, dual_loss_dual_group_positive,
 )
 
 PILOT_ENDPOINTS = ("floral_form", "flower_primary_color__floral_form")
@@ -59,64 +59,6 @@ SOURCE_PINS = {
     "assign": "8a9d79c698afa20e611663adb884c8caf648e1a3836853fad94e6a0cd6facb44",
     "traits": "9ddac1cedf2bf6235f3b426f37688550391ee8d96586e8d6a095ea3150bbe745",
 }
-BALANCED_SOURCE_REPLICATE_SEEDS = (0, 1, 2)
-BALANCED_SOURCE_MAX_DIRECT_NAMES = 2000
-BALANCED_SOURCE_MIN_DIRECT_NAMES = 20
-BALANCED_SOURCE_GAIN_COLUMNS = tuple(
-    f"{comparison}_gain_vs_{baseline}_{loss}"
-    for replicate in BALANCED_SOURCE_REPLICATE_SEEDS
-    for comparison, baseline in (
-        (f"balanced_external_seed{replicate}",f"balanced_local_seed{replicate}"),
-        (f"balanced_local_seed{replicate}",f"balanced_external_seed{replicate}"),
-    )
-    for loss in ("Brier", "logloss")
-)
-
-
-def balanced_source_prior(
-        allowed_source_names: set[str], source_states: dict, categories: dict,
-        *, n_names: int, seed: int) -> np.ndarray:
-    """Jeffreys prior on deterministic, outcome-BLIND name-hash source sample.
-
-    Sample exactly n distinct accepted names from an original disjoint source,
-    not n floral-category outcomes. Never use the target island's trait labels.
-    """
-    if (n_names < BALANCED_SOURCE_MIN_DIRECT_NAMES
-            or n_names > BALANCED_SOURCE_MAX_DIRECT_NAMES
-            or len(allowed_source_names) < n_names
-            or not allowed_source_names <= set(source_states)):
-        raise ValueError("Matched direct source sample requires >=20 permitted species")
-    ordered = sorted(allowed_source_names, key=lambda name: hashlib.sha256(
-        f"fd:balanced:20261120:seed{seed}:{name}".encode()).hexdigest())
-    counts = np.full(len(categories), .5, dtype=float)
-    for name in ordered[:n_names]:
-        counts[categories[source_states[name]]] += 1.0
-    counts /= counts.sum()
-    if not np.isclose(counts.sum(), 1.0) or not np.all(counts > 0):
-        raise AssertionError("Matched Jeffreys category simplex invalid")
-    return counts
-
-
-def paired_balanced_source_priors(
-        local: set[str], external: set[str], forbidden: set[str],
-        source_states: dict, categories: dict) -> tuple[dict, int]:
-    """N=min(local,external,2000), repeat 3 outcome-blind hash choices."""
-    if local & external or not forbidden:
-        raise ValueError("Source labels must be region exclusive with full embargo")
-    a,b=local-forbidden,external-forbidden
-    if (a|b) & forbidden:
-        raise AssertionError("Original blocked botanical species returned to training")
-    n=min(len(a),len(b),BALANCED_SOURCE_MAX_DIRECT_NAMES)
-    if n < BALANCED_SOURCE_MIN_DIRECT_NAMES:
-        raise ValueError("Too few matched original Direct source names")
-    res={}
-    for seed in BALANCED_SOURCE_REPLICATE_SEEDS:
-        res[seed] = (
-            balanced_source_prior(a,source_states,categories,n_names=n,seed=seed),
-            balanced_source_prior(b,source_states,categories,n_names=n,seed=seed))
-    return res,n
-
-
 SUMMARY_GAIN_COLUMNS = tuple(
     f"{m}_gain_vs_{base}_{loss}"
     for m in REQUIRED_MODELS
@@ -127,14 +69,64 @@ SUMMARY_GAIN_COLUMNS = tuple(
     f"{name}_{loss}" for name in
     ("source_increment", "source_over_geo", "source_over_environment")
     for loss in ("Brier", "logloss")
-) + tuple(
-    f"{model}_gain_vs_{base}_{loss}"
-    for model, base in (
-        ("external_blind", "local_blind"),
-        ("local_blind", "external_blind"),
-    )
+)
+
+
+EXPANDED_GAIN_COLUMNS = tuple(
+    f"expanded_{m}_gain_vs_{base}_{loss}"
+    for m in REQUIRED_MODELS
+    for base in ("regional_blind", "external_blind", "regional_genus_prior",
+                 "constrained")
+    if m != base
     for loss in ("Brier", "logloss")
-) + BALANCED_SOURCE_GAIN_COLUMNS
+)
+
+
+def extend_external_only_congener_profiles(
+    constrained_profiles: dict[str, np.ndarray],
+    exclusive_external_source: set[str],
+    forbidden_full_flora_names: set[str],
+    states: dict[str, str],
+    indices: dict[str, int],
+    blind: np.ndarray,
+    *, alpha: float = 5.0, max_donors: int = 20,
+) -> tuple[dict[str, np.ndarray], int]:
+    """Add external trait genera NOT represented by local Direct donor genera.
+
+    Keep every existing local-congener-supported genus profile exactly
+    unchanged, including its original equal-local/external-name sample cap.
+    Hence the paired sensitivity isolates the EFFECT OF THE PREVIOUS
+    LOCAL-GENUS-SUPPORT GATE rather than changing the learned profiles of
+    genera already permitted. Candidate species names are original
+    source-private; return only anonymous counts/profile probabilities.
+    """
+    if alpha <= 0 or max_donors < 1:
+        raise ValueError("External genus shrinkage settings invalid")
+    if (not np.isclose(np.sum(blind), 1)
+            or any(not np.isclose(np.sum(p), 1)
+                   for p in constrained_profiles.values())):
+        raise ValueError("External genus blind/profile simplex invalid")
+    accepted = (set(exclusive_external_source) - forbidden_full_flora_names) & set(states)
+    if accepted & forbidden_full_flora_names:
+        raise AssertionError("Forbidden accepted plant in external congener model")
+    extra = defaultdict(list)
+    for name in accepted:
+        g = genus(name)
+        if g not in constrained_profiles:
+            extra[g].append(name)
+    out = dict(constrained_profiles)
+    for g, names in extra.items():
+        names = sorted(names, key=lambda sp: hashlib.sha256(
+            ("fd:20261119:expanded-external:" + sp).encode()).hexdigest())
+        counts = np.zeros(len(blind), dtype=float)
+        for name in names[:max_donors]:
+            counts[indices[states[name]]] += 1.0
+        n = min(len(names), max_donors)
+        p = (counts + alpha * blind) / (n + alpha)
+        if not np.isclose(p.sum(), 1):
+            raise AssertionError("Expanded source genus conditional not normalized")
+        out[g] = p
+    return out, len(extra)
 
 
 def filtered_genus_matrix(
@@ -334,59 +326,49 @@ def run_analysis(floras: pd.DataFrame, geography: pd.DataFrame,
                     if ((local | external) - forbidden) & forbidden:
                         raise AssertionError("External Direct species leaked")
                     genus_profiles = source_model["external_conditional_genus_profiles"]
-                    balanced_refs, balanced_n = paired_balanced_source_priors(
-                        local, external, forbidden, original[ep], indices)
+                    expanded_profiles, n_extra_genera = extend_external_only_congener_profiles(
+                        genus_profiles, external, forbidden, original[ep], indices,
+                        source_model["external_genus_blind_prior"])
+                    if n_extra_genera:
+                        support[ep]["external_only_genus_sources_available_groups"] += 1
                     for focal in focals:
                         direct = sorted(membership.get(ids[focal], set()) & set(original[ep]))
                         if len(direct) < MIN_DIRECT:
                             support[ep]["fewer_than_five_Direct_carriers"] += 1
                             continue
                         preds = _distance_predictions(focal, donor_ids, Q, geo)
-                        scores = score_focal_flora(
-                            observed_codes=[indices[original[ep][name]] for name in direct],
-                            weights_by_model={
-                                m: weights_for_flower(preds[m], vocab_names) for m in REQUIRED_MODELS},
-                            external_genus_profiles=genus_profiles,
+                        observed_codes = [indices[original[ep][name]] for name in direct]
+                        weights = {m: weights_for_flower(preds[m], vocab_names)
+                                   for m in REQUIRED_MODELS}
+                        score_args = dict(
+                            observed_codes=observed_codes,
+                            weights_by_model=weights,
                             external_blind=source_model["external_genus_blind_prior"],
                             regional_blind=source_model["regional_local_genus_blind_prior"],
                             observed_focal_genera_for_ORACLE_only=[genus(name) for name in direct],
                             min_direct=MIN_DIRECT,
                         )
-                        # Paired blind-reference loss on the EXACT same real Direct
-                        # plant carriers and predeclared original source holdout.
-                        for loss in ("Brier", "logloss"):
-                            local_minus_external = (
-                                scores[f"regional_blind_{loss}"]
-                                - scores[f"external_blind_{loss}"])
-                            scores[f"external_blind_gain_vs_local_blind_{loss}"] = local_minus_external
-                            scores[f"local_blind_gain_vs_external_blind_{loss}"] = -local_minus_external
-                            for model in REQUIRED_MODELS:
-                                difference = (
-                                    scores[f"{model}_gain_vs_regional_blind_{loss}"]
-                                    - scores[f"{model}_gain_vs_external_blind_{loss}"])
-                                if not np.isclose(difference, local_minus_external, atol=1e-12):
-                                    raise AssertionError("Blind reference difference does not cancel predicted model")
-                        # A direct PAIR on identical GIFT focal Direct target
-                        # plant records: the only difference is outcome-blind
-                        # equal-N locally/external Direct training source names.
-                        direct_codes = [indices[original[ep][name]] for name in direct]
-                        scores["balanced_source_number_of_direct_names_per_side"] = balanced_n
-                        scores["original_external_over_local_direct_source_n_ratio"] = (
-                            source_model["n_distinct_external_direct_source_species"]
-                            / source_model["n_distinct_local_direct_source_species"])
-                        for sample_seed, (p_local_bal, p_ext_bal) in balanced_refs.items():
-                            bl,ll=proper_losses(p_local_bal,direct_codes)
-                            be,le=proper_losses(p_ext_bal,direct_codes)
-                            for loss, local_loss, external_loss in (
-                                ("Brier",bl,be),("logloss",ll,le)):
-                                forward = (
-                                    f"balanced_external_seed{sample_seed}"
-                                    f"_gain_vs_balanced_local_seed{sample_seed}_{loss}")
-                                reverse = (
-                                    f"balanced_local_seed{sample_seed}"
-                                    f"_gain_vs_balanced_external_seed{sample_seed}_{loss}")
-                                scores[forward] = local_loss-external_loss
-                                scores[reverse] = external_loss-local_loss
+                        scores = score_focal_flora(
+                            external_genus_profiles=genus_profiles, **score_args)
+                        expanded_scores = score_focal_flora(
+                            external_genus_profiles=expanded_profiles, **score_args)
+                        for model in REQUIRED_MODELS:
+                            for loss in ("Brier", "logloss"):
+                                scores[f"expanded_{model}_gain_vs_constrained_{loss}"] = (
+                                    scores[f"{model}_{loss}"] - expanded_scores[f"{model}_{loss}"])
+                                for baseline in ("regional_blind", "external_blind",
+                                                 "regional_genus_prior"):
+                                    if model == baseline:
+                                        continue
+                                    scores[f"expanded_{model}_gain_vs_{baseline}_{loss}"] = (
+                                        expanded_scores[f"{model}_gain_vs_{baseline}_{loss}"])
+                        scores["n_additional_external_only_genus_source_profiles"] = n_extra_genera
+                        added_genera = set(expanded_profiles) - set(genus_profiles)
+                        scores["predicted_extra_external_genus_weight_mass"] = float(
+                            sum(weights["environment_source_nearest"].get(g, 0.)
+                                for g in added_genera))
+                        scores["observed_Direct_carrier_extra_external_genus_fraction"] = float(
+                            sum(genus(name) in added_genera for name in direct) / len(direct))
                         scores["source_increment_Brier"] = (
                             scores["environment_nearest_Brier"]-
                             scores["environment_source_nearest_Brier"])
@@ -425,14 +407,17 @@ def run_analysis(floras: pd.DataFrame, geography: pd.DataFrame,
                     rec["mean_target_Direct_carriers"] = float(scored.n_original_direct_plant_carriers.mean())
                     rec["unknown_genus_target_fraction_mean"] = float(
                         scored.true_focal_genus_species_fraction_outside_source_support.mean())
-                    rec["balanced_direct_source_names_per_side_mean"] = float(
-                        scored.balanced_source_number_of_direct_names_per_side.mean())
-                    rec["external_local_original_source_n_ratio_mean"] = float(
-                        scored.original_external_over_local_direct_source_n_ratio.mean())
+                    rec["mean_added_external_only_genus_profiles"] = float(
+                        scored.n_additional_external_only_genus_source_profiles.mean())
+                    rec["mean_predicted_extra_external_genus_weight_mass"] = float(
+                        scored.predicted_extra_external_genus_weight_mass.mean())
+                    rec["mean_actual_Direct_carriers_in_extra_external_genera"] = float(
+                        scored.observed_Direct_carrier_extra_external_genus_fraction.mean())
                     for k, grp in (("physical_block", "spatial_block"),
                                    ("first_source_group", "first_source")):
                         rec[k] = paired_cluster_summary(
-                            scored, group=grp, columns=SUMMARY_GAIN_COLUMNS,
+                            scored, group=grp,
+                            columns=SUMMARY_GAIN_COLUMNS + EXPANDED_GAIN_COLUMNS,
                             nboot=nboot, seed=int.from_bytes(hashlib.sha256(
                                 (scope+reg+ep+grp).encode()).digest()[:8], "big"))
                     rec["support_both_independent_source_groups"] = bool(
@@ -446,44 +431,29 @@ def run_analysis(floras: pd.DataFrame, geography: pd.DataFrame,
                         dual_loss_dual_group_positive(
                             rec["physical_block"], rec["first_source_group"],
                             "environment_source_nearest", "external_blind"))
-                    rec["external_blind_better_than_local_blind_both_scores_and_groups"] = bool(
+                    rec["expanded_positive_vs_local_blind_both_scores_and_groups"] = bool(
                         dual_loss_dual_group_positive(
                             rec["physical_block"], rec["first_source_group"],
-                            "external_blind", "local_blind"))
-                    rec["local_blind_better_than_external_blind_both_scores_and_groups"] = bool(
+                            "expanded_environment_source_nearest", "regional_blind"))
+                    rec["expanded_positive_over_constrained_both_scores_and_groups"] = bool(
                         dual_loss_dual_group_positive(
                             rec["physical_block"], rec["first_source_group"],
-                            "local_blind", "external_blind"))
-                    rec["balanced_external_better_all_three_source_samples_both_losses_groups"] = bool(
-                        all(dual_loss_dual_group_positive(
-                                rec["physical_block"], rec["first_source_group"],
-                                f"balanced_external_seed{seed}",f"balanced_local_seed{seed}")
-                            for seed in BALANCED_SOURCE_REPLICATE_SEEDS))
-                    rec["balanced_local_better_all_three_source_samples_both_losses_groups"] = bool(
-                        all(dual_loss_dual_group_positive(
-                                rec["physical_block"], rec["first_source_group"],
-                                f"balanced_local_seed{seed}",f"balanced_external_seed{seed}")
-                            for seed in BALANCED_SOURCE_REPLICATE_SEEDS))
+                            "expanded_environment_source_nearest", "constrained"))
                 else:
                     rec["support_both_independent_source_groups"] = False
                     rec["positive_vs_local_blind_both_scores_and_groups"] = False
                     rec["positive_vs_external_blind_both_scores_and_groups"] = False
-                    rec["external_blind_better_than_local_blind_both_scores_and_groups"] = False
-                    rec["local_blind_better_than_external_blind_both_scores_and_groups"] = False
-                    rec["balanced_external_better_all_three_source_samples_both_losses_groups"] = False
-                    rec["balanced_local_better_all_three_source_samples_both_losses_groups"] = False
+                    rec["expanded_positive_vs_local_blind_both_scores_and_groups"] = False
+                    rec["expanded_positive_over_constrained_both_scores_and_groups"] = False
                 all_rows.append(rec)
     return {
-        "status": "ORIGINAL_GIFT_STAGE2_BALANCED_SOURCE_LOCAL_EXTERNAL_BLIND_SENSITIVITY",
-        "matched_source_direct_name_sample_seeds": list(BALANCED_SOURCE_REPLICATE_SEEDS),
-        "matched_source_direct_name_per_side_cap": BALANCED_SOURCE_MAX_DIRECT_NAMES,
-        "original_focal_trait_cohorts_and_nonoracle_predictions_unchanged": True,
+        "status": "ORIGINAL_GIFT_STAGE2_ALL_EXTERNAL_ONLY_CONGENER_ADDITION_SENSITIVITY",
+        "existing_congener_direct_profiles_preserved_exactly": True,
+        "external_only_genus_profiles_added_without_target_genus_input": True,
         "original_parent_GIFT_botanical_floras": 4505,
         "original_distinct_Direct_endpoints_total": 13,
         "frozen_pilot_endpoints": list(endpoints),
         "original_group_training_ban": "whole_full_flora_same_10degree_block_and_first_source_NAMES",
-        "direct_local_vs_external_blind_losses_bootstrapped_on_identical_source_carriers": True,
-        "blind_baseline_differences_not_causal_lineage_or_pollinator_selection": True,
         "training_uses_other_GIFT_islands_not_independent_mainland_ancestors": True,
         "focal_full_flora_species_names_used_for_CV_EXCLUSION_only_not_predictor_weight": True,
         "animal_pollinator_transition_not_inferred": True,

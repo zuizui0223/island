@@ -1,0 +1,43 @@
+name: Hawkmoth historical DOI global support fallback
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/hawkmoth_historical_doi_support.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely
+      - name: Restore verified preflight and original protected parent
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/hawk-doi"
+          mkdir -p "$p/source" "$p/original" "$p/output"
+          gh run download 46830048478 --repo zuizui0223/island --name hawkmoth-global-gbif-source-46830048478 --dir "$p/source"
+          gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$p/original"
+          FLORA="$(find "$p/original" -path '*/fixed/canonical/input/chapter1_status_flora.csv.gz' -type f -print -quit)"
+          test -s "$FLORA"
+          ROOT="${FLORA%/fixed/canonical/input/chapter1_status_flora.csv.gz}"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv' -o "$p/geography.csv"
+          python -u scripts/hawkmoth_historical_doi_support.py --preflight "$p/source" --flora "$FLORA" --ledger "$ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" --geography "$p/geography.csv" --work "$p/work" --out "$p/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hawkmoth-historical-doi-support-${{ github.run_id }}
+          path: ${{ runner.temp }}/hawk-doi/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/hawk-doi"
