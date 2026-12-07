@@ -1,0 +1,26 @@
+# Article A: exact aggregate source semantics and author handoff — 6 December 2026
+
+Scientific package remains frozen at `9bc6cdfd9b37b3ba88eeade1bbc14d07d44ded46`; [verified ZIP](https://github.com/zuizui0223/island/actions/runs/47634366155/artifacts/15980324772). No change to PR377, manuscript, SI, figure or H4 values. No biological refit.
+
+## Resolved and corrected dictionary fields
+
+- Four matched-recurrence vector columns have exact [reproductive, floral] order; per-region coefficient, SE, directional P, effective cluster and interval arrays have [reproductive, floral, reproductive minus floral] order. Source: [PR365 generator](https://github.com/zuizui0223/island/blob/60b4805c307edf20db6602fda13aadc637ecad16/research/chapter1_el_20261129/matched_recurrence.py), lines 89–130.
+- Twelve species-/genus-equal gain vector columns of S8g now have exact order: Brier loading/blind, entry/blind, loading/entry; then log loss loading/blind, entry/blind, loading/entry. Loading = species-count weighting of represented genera; entry = equal weighting of represented genera; blind = donor-only prior. Source: [PR363 generator](https://github.com/zuizui0223/island/blob/2560c21f4df4e2989108214ffd9e43140b24f781/scripts/chapter1_flower_genus_transport.py), lines 45–53, 187–207, 289–291.
+- **Correction:** the previous dictionary swapped indices 0 and 1 in the three S8g block-equal gain arrays. This mislabelled 18 scalar columns (three metrics × [two means + four interval bounds]); index 2 was already correct. Correct order is loading vs blind, entry vs blind, loading vs entry. No value, fit, figure or manuscript changed. Original paper figure builder and SI were not generated from this later dictionary.
+- Internal joint-profile arrays and pooled/stratified OR comparison orders checked against PR366–368 code. Preserve original independent/joint, pooled common and within-genus common comparators as distinct. Do not interpret fixed-fold sensitivity ranges as CIs.
+- External-publisher diagnostic: exact S13e original CSV pinned (now S11e); first two proper score index meanings verified, original generator and complete nested ordering remain open. No claim of complete nested or raw-input semantic documentation.
+
+Readback: 60 recurrence and 120 prediction panel objects compared against original pre-separation S13c/d CSVs by exact key/status and selected JSON fields (582 populated field matches; 438 blank slots checked), and 35 transport loss-gain identities on five fitted original receipt panels. CI additionally compares those fields directly against the exact frozen PR382 archive, including S8g and S8h flattened columns. See workflow receipt rather than assuming success.
+
+## Single author-side handoff (not an external packet)
+
+| Purpose | Pinned location | State |
+|---|---|---|
+| Author proof | [Word/PDF ZIP](https://github.com/zuizui0223/island/actions/runs/47634366155/artifacts/15980324772), [page QA](https://github.com/zuizui0223/island/actions/runs/47634366155/artifacts/15980857315) | Archive and automatic checks passed; human scientific/prose/visual proof still open. |
+| Frozen analysis source | [9bc6cdfd manuscript and SI](https://github.com/zuizui0223/island/tree/9bc6cdfd9b37b3ba88eeade1bbc14d07d44ded46/submission/prsb_current/article_a_pollinator_reassembly) | Do not refit or substitute open-only data. |
+| Aggregate documentation | [Core dictionary](https://github.com/zuizui0223/island/blob/01b77e17043d22dd1bb1526ee4de9140341949d9/research/chapter1_fd_integration_20261125/review_qa/ARTICLE_A_POLLINATOR_CORE_DICTIONARY_20261206.json), extended dictionary in this directory | 18 CSV schemas, 362 columns, 28+6 H4 aggregate slots; 16 index definitions resolved, 18 labels corrected. External-publisher nested semantics/raw-input dictionary not fully verified. |
+| Editor inquiry | [Current Article A submission gate and UNSENT text](https://github.com/zuizui0223/island/blob/01b77e17043d22dd1bb1526ee4de9140341949d9/research/chapter1_fd_integration_20261125/review_qa/ARTICLE_A_POLLINATOR_SUBMISSION_GATE_20261206.md) | Author identity, approval, journal length rule and lawful review-access accommodation required. |
+| Provider inquiries | [Targeted UNSENT requests](https://github.com/zuizui0223/island/blob/9bc6cdfd9b37b3ba88eeade1bbc14d07d44ded46/research/chapter1_fd_integration_20261125/rights_review/TARGETED_PERMISSION_REQUESTS_UNSENT.md) | FloraWeb/BiolFlor and Pladias first; no attachments or protected rows authorized. |
+| Author accountability | [AI use/author verification](https://github.com/zuizui0223/island/blob/9bc6cdfd9b37b3ba88eeade1bbc14d07d44ded46/submission/prsb_current/AI_USE_AND_AUTHOR_VERIFICATION.md) | Substantive human scientific decisions and revision plus actual approvals/declarations required. |
+
+No new cell clearance, no email sent, no review grant or external submission. 46,274/222,688 cells (reproductive 1,382/48,497) remain previously authorized. The missing historical WCVP/TDWG input, source-specific permissions and journal-approved access route cannot be cured by output documentation. Do not keep producing new manuscript packages solely to count progress. Next action requires the corresponding author's approval of the existing editor/provider inquiry texts, not another speculative analysis.

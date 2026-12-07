@@ -1,9 +1,11 @@
 # Current submission pipeline — corrected geography
 
+> **Journal routing:** PRSB first-shot as of 30 November 2026. See [PRSB author workspace](../submission/prsb_current/README.md) and [editorial selector](../config/chapter1_editorial_target.json). The locked scientific H1–H4 selector below is unchanged; EL and GEB files are historical editorial provenance.
+
 The **only active Chapter 1 submission selector** is
 `config/chapter1_submission_current.json`.
 
-Submission-facing prose lives in `submission/chapter1_current/`.
+The frozen scientific manuscript lives in `submission/chapter1_current/`; current editorial preparation is in `submission/prsb_current/`.
 Corrected H2-H4 tables live in `results/geography_20260924/`; final H1 inference lives in `results/h1_final_traitwise_t_20261004/`.
 The H1 replay entry point is `docs/REPLAY_H1_FINAL_TRAITWISE_T_20261004.md`; geography/H2–H4 replay remains documented in `scripts/geography_correction/README.md`.
 
@@ -124,9 +126,9 @@ Corrected primary estimates:
 
 H4 is explicitly post-hoc functional triangulation.
 
-## Submission package
+## Frozen scientific and historical editorial package
 
-Use:
+For scientific provenance only, use:
 - `submission/chapter1_current/MANUSCRIPT.md`;
 - `submission/chapter1_current/FIGURE_CAPTIONS.md`;
 - `submission/chapter1_current/COVER_LETTER_DRAFT.md`;
