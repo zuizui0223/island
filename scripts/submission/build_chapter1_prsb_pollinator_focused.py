@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import argparse
 import csv
-import io
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -200,11 +200,11 @@ def build(archive, renderer, out):
         companion_files[name] = raw
     companion_files["Former_A_Figure_5.pdf"] = f["BLINDED_WORKING/MAIN_FIGURES/Figure_5.pdf"]
     companion_files["README.txt"] = (
-        "Existing aggregate-only evidence, Article B publication allocation. "
-        "Source island parent run 47579752353, artifact 15957901264. "
-        "Stored within island; no cross-repository permissions, raw-input release, "
-        "new fit or submission approval. External nested semantics incomplete.\n"
-    ).encode()
+        b"Existing aggregate-only evidence, Article B publication allocation. "
+        b"Source island parent run 47579752353, artifact 15957901264. "
+        b"Stored within island; no cross-repository permissions, raw-input release, "
+        b"new fit or submission approval. External nested semantics incomplete.\n"
+    )
     companion_files["MANIFEST.json"] = (json.dumps({
         "parent_inner_sha256": INNER, "moved_panel_rows": 150,
         "files": {k: {"bytes": len(v), "sha256": sha(v)} for k,v in sorted(companion_files.items())},
