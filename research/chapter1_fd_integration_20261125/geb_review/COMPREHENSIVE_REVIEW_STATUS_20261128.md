@@ -1,0 +1,11 @@
+# Comprehensive FD integration — author-review candidate
+
+Separate from the 4,929-word polished transport review. The original H1–H4 Results paragraphs and scientific content of S1–S8 are preserved. The 29 November revision corrects the rights inventory in S2.2 and the manuscript availability statement, and extends the SI overview through S12. The active GEB submission/science selectors are unchanged. The new manuscript integrates the main source-relative reproductive, paired morphology, functional diversity, rare profile, corrected-isolation, repertoire and scale/reference findings in H1–H2. Appendix S9–S12 adds historical evidence and its limits; 53 registry entries (three excluded: two ancestry holds and one external-only readiness record), and 13 later families are represented at report/inventory level. Three pinned recent repertoire receipts provide all aggregate panel exports, not independent biological replication. This is not a full verification of every historical FD archive or a release of raw source rows.
+
+The review renderer preserves six main and eight supplementary figures. The cover letter is unapproved. Rights, anonymous access, source-specific attribution/permissions, author approval and full visual proof remain pending. No external submission or public data deposit is authorized.
+
+Use the versioned comprehensive source and manifest for author review, not the inherited historical checklist. Prior review versions and their verification receipts are retained unchanged.
+
+The [comprehensive pre-submission inquiry](EDITORIAL_ACCESS_INQUIRY_COMPREHENSIVE_UNSENT.md) is the author-only draft for this version. It describes the 19 CSVs, the scope of aggregate checks, and the status of the WCVP inputs and anonymous reviewer access.
+
+The candidate Figure 2 shows the three data inputs for the plant analysis (H1–H2), experimental isolation gradient (H3), and exact-species trait comparison (H4). The figure captions identify the heatmap significance thresholds and the numbered lists restart at each section.

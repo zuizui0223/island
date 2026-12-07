@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 405" width="800" height="405" role="img" aria-labelledby="title description">
+  <title id="title">Figure 2. Data sources and analytical workflow</title>
+  <desc id="description">Three rows link each analysis to its inputs. H1 and H2 use observed island floras and plant traits. H3 uses published GloPL experiments and geographic isolation. H4 links species-level H2 scores to experimental pollen limitation by exact species match.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#334a59"/>
+    </marker>
+  </defs>
+  <rect width="800" height="405" fill="white"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#152a36">
+    <text x="16" y="29" font-size="20" font-weight="bold">Figure 2 | Data sources and analytical workflow</text>
+    <g font-size="15" font-weight="bold" fill="#435965">
+      <text x="16" y="61">Analysis inputs</text>
+      <text x="451" y="61">Hypotheses and estimates</text>
+    </g>
+    <g id="plant-analysis">
+      <rect x="16" y="74" width="378" height="94" rx="8" stroke="#71828c" fill="white"/>
+      <text x="30" y="99" font-size="17" font-weight="bold">Island floras and plant traits</text>
+      <g font-size="15">
+        <text x="30" y="125">GBIF occurrences, compiled trait evidence</text>
+        <text x="30" y="148">and corrected coastline isolation</text>
+      </g>
+      <line id="plant-inputs-to-h1-h2" x1="399" x2="445" y1="121" y2="121" stroke="#334a59" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="451" y="74" width="333" height="94" rx="8" stroke="#71828c" fill="#f2f6f8"/>
+      <text x="465" y="99" font-size="17" font-weight="bold">H1–H2 | Plant responses</text>
+      <g font-size="15">
+        <text x="465" y="125">Regional trait–isolation associations</text>
+        <text x="465" y="148">and selfing-adjusted floral responses</text>
+      </g>
+    </g>
+    <g id="experimental-analysis">
+      <rect x="16" y="184" width="378" height="94" rx="8" stroke="#71828c" fill="white"/>
+      <text x="30" y="209" font-size="17" font-weight="bold">Independent pollen-addition data</text>
+      <g font-size="15">
+        <text x="30" y="235">GloPL experiments and corrected coastline</text>
+        <text x="30" y="258">isolation at the experimental sites</text>
+      </g>
+      <line id="glopl-geography-to-h3" x1="399" x2="445" y1="231" y2="231" stroke="#334a59" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="451" y="184" width="333" height="94" rx="8" stroke="#71828c" fill="#f2f6f8"/>
+      <text x="465" y="209" font-size="17" font-weight="bold">H3 | Pollen limitation</text>
+      <g font-size="15">
+        <text x="465" y="235">Association between site isolation</text>
+        <text x="465" y="258">and contemporary pollen limitation</text>
+      </g>
+    </g>
+    <g id="species-bridge-analysis">
+      <rect x="16" y="294" width="378" height="94" rx="8" stroke="#71828c" fill="white"/>
+      <text x="30" y="319" font-size="17" font-weight="bold">Exact species matches</text>
+      <g font-size="15">
+        <text x="30" y="345">Species-level H2 trait scores matched</text>
+        <text x="30" y="368">to GloPL experimental measurements</text>
+      </g>
+      <line id="h2-scores-and-glopl-to-h4" x1="399" x2="445" y1="341" y2="341" stroke="#334a59" stroke-width="2" marker-end="url(#arrow)"/>
+      <rect x="451" y="294" width="333" height="94" rx="8" stroke="#71828c" fill="#f2f6f8"/>
+      <text x="465" y="319" font-size="17" font-weight="bold">H4 | Post-hoc trait comparison</text>
+      <g font-size="15">
+        <text x="465" y="345">Association of trait scores with</text>
+        <text x="465" y="368">contemporary pollen limitation</text>
+      </g>
+    </g>
+  </g>
+</svg>
