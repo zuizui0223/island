@@ -11,3 +11,7 @@ The [comprehensive pre-submission inquiry](EDITORIAL_ACCESS_INQUIRY_COMPREHENSIV
 The candidate Figure 2 shows the three data inputs for the plant analysis (H1–H2), experimental isolation gradient (H3), and exact-species trait comparison (H4). The figure captions identify the heatmap significance thresholds and the numbered lists restart at each section.
 
 The S13 addendum preserves the active GEB selector and the 4,994-word review text. Three additional CSVs retain all 210 planned panel slots and are checked for pinned contents, support counts and predictive-gain identities. No aggregate audit grants rights to source observations. The earlier 19-table package remains archived; a new render and final author proof are required.
+
+## Positive ecological narrative — 29 November 2026
+
+The separate positive-narrative review revises Abstract, Introduction, Discussion, Conclusion and the unapproved cover letter, not Methods, Results, References, the data availability statement or SI. The revised manuscript is 4,840 body words and has a 268-word structured abstract by repository counting. The narrative emphasizes recurrent self-compatibility, geographically contingent floral composition, joint-profile information and contemporary reproductive function. Support limits remain explicit in Results, the consolidated limitations discussion and all 22 aggregate tables. No new empirical fit or change to the active GEB selector. Rendering and author approval remain pending.

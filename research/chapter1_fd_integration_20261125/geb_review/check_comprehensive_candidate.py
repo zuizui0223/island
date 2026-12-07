@@ -86,13 +86,15 @@ def check(out):
  assert all(p in result(m) for p in result(old).strip().split("\n\n") if p.strip())
  a=m.split("## Abstract",1)[1].split("**Keywords:**",1)[0]
  b="## Introduction"+m.split("## Introduction",1)[1].split("## References",1)[0]
- assert len(a.split())==268 and len(b.split())==4994
+ assert len(a.split())==268 and len(b.split())==4840
  for h in ("Aim","Location","Time period","Major taxa studied","Methods","Results","Main conclusions"):
   assert a.count("**"+h+":**")==1
  assert not BANNED.search(m+s)
  assert "PENDING" in m and "176,414" in m
  assert all(f"# Appendix S{i}." in s for i in range(1,14))
  assert "13/19 estimable panels but association-slope error in only 9/19" in m
+ assert "Recurrent reproductive traits provide a common dimension of island assembly" in m
+ assert "Matched-carrier comparisons did not establish such a difference" in m
  assert "| Exact atomic Direct | 19/24 | 10 (8) | 16 (13) | 13 (10) | 10 |" in s
  assert "10–18 genera per donor fold" in s and "all six Holm-adjusted P values equal 1" in s
  for n in ("0.06981","0.06057","10.99","0.02571","0.03669","0.02003","0.01108","0.13458","0.12907","0.01296"):

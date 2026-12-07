@@ -1,0 +1,9 @@
+# Positive ecological narrative — verified author-review package
+
+Source commit 3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7, render 46272755995 SUCCESS, artifact 15314384434. The active GEB scientific selector remains unchanged. Author-review only, NOT submission-ready.
+
+Downloaded archive verified SHA256 15bf8edc08f045faf82f6d18ff19f6d8835168b3e45c8a8475f9998a134f116b; inner archive SHA256 14895f8a05b8bc66f435223d115855f1f9248606795ed0e664afa3381454993b. Both CRC checks passed; all 57 manifest-listed file sizes and hashes matched. Independently downloaded prior PR369 artifact 15312630234 with its reported digest, and verified its manifest. Exact text equality for Methods through Results, References and availability, and entire SI Markdown. All 22 CSVs byte-identical (2,291 data rows). All 14 standalone figure pages and 31 SI PDF pages raster-identical at 72 dpi using the same renderer. New 17-page manuscript and separate cover letter inspected at contact-sheet scale; no obvious clipping or overlaps. Not final author proof or journal-size figure readability certification. Anonymous PDF author metadata preserved.
+
+The revised abstract (268 words) and body (4,840 words) foreground recurring self-compatibility, regionally contingent floral associations, joint-profile conditional prediction and contemporary pollen limitation. Results and support ceilings retained. No new empirical fit, selection of positive-only tests, or claim of historical causal pathways. S13 checks and rendering passed with zero automated page flags.
+
+Remaining gates: author scientific/visual approval, identifying metadata, editorial guidance on anonymous reviewer access, source-specific permissions and the one semantic cell, WCVP replay limitations, authorized code/results deposit. No inquiry sent, submission or external release. The revised review package may be circulated to coauthors only with appropriate authorization. Keep immutable prior versions.
