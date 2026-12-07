@@ -20,8 +20,9 @@ V11_MANUSCRIPT = "docs/chapter1_manuscript_full_v11_island_first_p1_p2_p3_defend
 LEGACY_DIR = "legacy/chapter1-pre-v13/"
 
 
-def test_readme_is_v13_only_and_points_pre_v13_to_legacy() -> None:
+def test_readme_preserves_v13_provenance_beneath_current_selector() -> None:
     text = README.read_text(encoding="utf-8")
+    assert "config/chapter1_submission_current.json" in text
     assert V13_MANUSCRIPT in text
     assert V13_LOCK in text
     assert V13_FIGURES in text
@@ -40,8 +41,9 @@ def test_readme_is_v13_only_and_points_pre_v13_to_legacy() -> None:
         assert phrase not in text
 
 
-def test_pipeline_is_v13_only_and_points_pre_v13_to_legacy() -> None:
+def test_pipeline_preserves_v13_provenance_beneath_current_selector() -> None:
     text = PIPELINE.read_text(encoding="utf-8")
+    assert "config/chapter1_submission_current.json" in text
     assert V13_MANUSCRIPT in text
     assert V13_LOCK in text
     assert V13_FIGURES in text
@@ -60,7 +62,7 @@ def test_pipeline_is_v13_only_and_points_pre_v13_to_legacy() -> None:
         assert phrase not in text
 
 
-def test_current_handoff_is_global_only() -> None:
+def test_current_handoff_preserves_reproductive_and_floral_scope() -> None:
     readme = README.read_text(encoding="utf-8").casefold()
     pipeline = PIPELINE.read_text(encoding="utf-8").casefold()
     for text in (readme, pipeline):

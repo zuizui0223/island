@@ -1,8 +1,5 @@
 name: Marshall Bombus recorded composition specificity
 on:
-  push:
-    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
-    paths: ['scripts/marshall_bombus_specificity.py', '.github/workflows/marshall-bombus-specificity.yml']
   workflow_dispatch:
 permissions:
   contents: read

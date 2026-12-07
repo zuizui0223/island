@@ -2,7 +2,7 @@ name: Post-consolidation synthetic verification
 on:
   workflow_dispatch:
   push:
-    branches: [audit/post-consolidation-20261207]
+    branches: [audit/post-consolidation-repair-20261207]
     paths:
       - '.github/workflows/verify-post-consolidation.yml'
 permissions:
@@ -54,9 +54,18 @@ jobs:
           sparse-checkout: |
             src
             tests
+      - uses: actions/checkout@v4
+        with:
+          repository: zuizui0223/fd
+          ref: 819b8138a8c577754c81ee40a618d058b23aabd2
+          path: work/fd-discrete
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tests
       - name: Install test-only dependencies
         id: install
-        run: pip install -e '.[dev,figures]' 'httpx[socks]' python-docx pymupdf cairosvg scikit-learn statsmodels tabulate
+        run: pip install -e '.[dev,figures]' 'httpx[socks]' python-docx pymupdf cairosvg scikit-learn statsmodels tabulate networkx
       - name: Validate workflow contracts
         if: always() && steps.install.outcome == 'success'
         run: python scripts/validate_workflows.py
@@ -67,7 +76,22 @@ jobs:
         if: always() && steps.install.outcome == 'success'
         env:
           PYTHONPATH: scripts:src:work/fd-828/src
-        run: python -m pytest -q tests --continue-on-collection-errors
+        run: |
+          python -m pytest -q tests --continue-on-collection-errors \
+            --ignore=tests/test_fd_independent_nhm_numeric_tube_length.py \
+            --ignore=tests/test_fd_independent_nhm_radial_depth_support.py \
+            --ignore=tests/test_fd_original_paired_congener_gain.py \
+            --ignore=tests/test_fd_source_genus_exact_modes.py
+      - name: Run the four FD-dependent tests with their original dependency family
+        if: always() && steps.install.outcome == 'success'
+        env:
+          PYTHONPATH: scripts:src:work/fd-discrete/src
+        run: |
+          python -m pytest -q \
+            tests/test_fd_independent_nhm_numeric_tube_length.py \
+            tests/test_fd_independent_nhm_radial_depth_support.py \
+            tests/test_fd_original_paired_congener_gain.py \
+            tests/test_fd_source_genus_exact_modes.py
       - name: Run archived replay unit tests separately with original FD pins
         if: always() && steps.install.outcome == 'success'
         run: |

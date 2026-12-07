@@ -9,6 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+from click import unstyle
 from typer.testing import CliRunner
 
 from island_v2.openai_batch_llm import (
@@ -312,15 +313,15 @@ def test_cli_requires_max_usd_and_never_reads_an_api_key(tmp_path: Path) -> None
         env={"OPENAI_API_KEY": "must-not-be-read-or-rendered"},
     )
     assert missing.exit_code == 2
-    assert "--max-usd" in missing.output
+    assert "--max-usd" in unstyle(missing.output)
     help_result = runner.invoke(
         app,
         ["prepare", "--help"],
         env={"OPENAI_API_KEY": "must-not-be-read-or-rendered"},
     )
     assert help_result.exit_code == 0
-    assert "must-not-be-read-or-rendered" not in help_result.output
-    assert "OPENAI_API_KEY" not in help_result.output
+    assert "must-not-be-read-or-rendered" not in unstyle(help_result.output)
+    assert "OPENAI_API_KEY" not in unstyle(help_result.output)
 
     success = runner.invoke(
         app,

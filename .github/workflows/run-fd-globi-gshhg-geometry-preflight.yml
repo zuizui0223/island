@@ -5,7 +5,6 @@ on:
     branches: [analysis/fd-globi-provider-v09-20261111]
     paths:
       - scripts/fd_globi_gshhg_geometry_preflight.py
-      - tests/test_fd_globi_gshhg_geometry_preflight.py
       - .github/workflows/run-fd-globi-gshhg-geometry-preflight.yml
   workflow_dispatch:
 

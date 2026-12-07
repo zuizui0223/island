@@ -144,7 +144,9 @@ The following are preserved only for provenance and exact replay:
 - `.github/workflows/run-chapter1-v14-reordered-hypotheses.yml`.
 
 ### Frozen v13 parent paper pipeline
-v13 remains parent provenance. It is not the current submission surface.
+v13 remains parent provenance. It is not the current submission surface. Pre-v13 publication branches are archived under `legacy/chapter1-pre-v13/`.
+
+The historical v13 manuscript (`docs/chapter1_manuscript_full_v13_global_pollination_constraint_20260917.md`), result lock (`config/chapter1_v13_unified_island_syndrome_result_lock.json`) and figure synchronization (`docs/chapter1_v13_submission_figure_sync_20260917.md`) remain inspectable provenance, not current submission instructions. The active H1–H4 evidence includes reproductive assurance and floral accessibility as distinct response dimensions.
 
 ### Historical alpha1 database
 The alpha1 bundle retains its original 8,265-unit contract for exact database replay. This does not restore the excluded continental component to the corrected analysis.
