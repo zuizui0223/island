@@ -1,0 +1,34 @@
+name: Island-B historical packet schema census
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths: ['.github/workflows/run-island-b-historical-packet-schema-census.yml', 'scripts/run_island_b_historical_packet_schema_census.py']
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 82ea5608a70d9b76ff9619f66dc5cbaaa4f2573b
+          path: work/historical
+          persist-credentials: false
+          sparse-checkout: |
+            data/v2/staging/traits/direct_llm_pilot
+            data/v2/staging/traits/open_web_pilot
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.4.6 pandas==3.1.1 scipy==1.17.1 python-dateutil==4.0.0 tzdata==2026.6
+      - run: python scripts/run_island_b_historical_packet_schema_census.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-packet-schema-census
+          path: /tmp/historical_packet_schemas.json
+          if-no-files-found: error
+          retention-days: 90
