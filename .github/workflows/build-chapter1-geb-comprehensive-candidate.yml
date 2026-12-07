@@ -1,15 +1,5 @@
 name: GEB comprehensive FD author-review document render
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - 'scripts/submission/build_chapter1_geb_comprehensive_candidate.py'
-      - 'scripts/submission/present_chapter1_geb_comprehensive.py'
-      - 'research/chapter1_fd_integration_20261125/geb_review/Figure_2_comprehensive_workflow.svg'
-      - '.github/workflows/build-chapter1-geb-comprehensive-candidate.yml'
-      - 'research/chapter1_fd_integration_20261125/geb_review/*COMPREHENSIVE*'
-      - 'research/chapter1_fd_integration_20261125/geb_review/check_comprehensive_candidate.py'
-      - 'research/chapter1_fd_integration_20261125/geb_review/Table_S12*.csv'
   workflow_dispatch:
 permissions:
   contents: read
