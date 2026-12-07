@@ -1,0 +1,25 @@
+name: Global network inventory and Ogasawara direct interaction intake
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/pollinator_network_public_inventory_intake.py']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy requests openpyxl
+      - run: python -u scripts/pollinator_network_public_inventory_intake.py --out "$RUNNER_TEMP/network-intake"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: network-inventory-intake-${{ github.run_id }}
+          path: ${{ runner.temp }}/network-intake/receipt.json
+          if-no-files-found: error

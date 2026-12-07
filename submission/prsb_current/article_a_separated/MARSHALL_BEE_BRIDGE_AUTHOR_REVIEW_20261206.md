@@ -1,0 +1,55 @@
+# Article A author decision note: matched island bee richness and floral depth (2026-12-06)
+
+**Recommendation: do not reopen the frozen submission analysis.** Preserve the verified Article A main text, figures, SI, bibliography and archive at `8bcd252cf8fca5524e5ebc58f3e5fa302b73eb17`. The newly completed Marshall bridge is developmental ancillary evidence, not a replacement H2, H3 or H4 analysis, and not Article B repertoire evidence. This is an internal author-review note, not an additional publication appendix or approval to submit. No new fits were performed for this note. Authors must independently verify and write/approve any final text.
+
+## 1. What is new relative to the published source?
+
+Marshall L, Ascher JS, Whittaker RJ, Orr MC, Hughes AC, Schrader J, Weigelt P, Kreft H, Vereecken NJ. 2026. Global patterns and drivers of bee richness and endemism on islands. Nature. Published 18 November 2026. https://doi.org/10.1038/s41586-026-11325-6. Dataset https://doi.org/10.5281/zenodo.23222636.
+
+The source already reports that native bee richness increases with area and decreases with isolation, on a 305-island dataset (4,147 listed species, 4,128 native species in its final native summary). The new upstream test is a same-roster consistency check under our geographic and covariate definitions, not discovery of this general species–isolation relationship. The contribution potentially relevant to Article A is coupling the published richness values to our atomic shallow/open tube prevalence on matched island units and the descriptive genus-representation accounting. The source's geographic and sampling model is not our model; our plant occurrence data and the source may share GBIF inputs. Do not describe the association as independent replication, as the source's experimental result, or as a novel general island bee biogeography finding. The source article and dataset are separately citable; verify reuse/attribution and anonymous reviewer access before submission.
+
+## 2. Exact placement relative to the existing article
+
+| Existing claim or section | New bridge | Editorial decision |
+|---|---|---|
+| H1 seven traits, four regions; broad north-high/southern shallow-open contrast | North-midlatitude and tropical matched cohort, one atomic depth endpoint | Different roster/estimand. Do not overwrite H1 or use this bridge to validate a hemispheric contrast. Preserve the denominator and support cautions in the 2 Dec review. |
+| H2 generalized_accessible ~ isolation + selfing_core; primary BH support north-high and tropical | Shallow/open prevalence ~ bee richness + SC (north-midlatitude) | Ancillary statistical association with a different outcome, predictor and reproductive covariate. SC alone is not selfing_core, autofertility, autonomous selfing or realized mating rate. Do not claim replication of H2 or independence from all reproductive assurance. |
+| H3 pollen supplementation and isolation, publication-weighted | Cross-sectional native bee richness | Ecological context only; richness is not pollen limitation, abundance, realized service, or historic loss. No H3 substitution. |
+| H4 exact-species GloPL functional associations | Island-level trait composition | Different biological level; no new reproductive success outcome or causal link. |
+| S8/S9 tropical depth-conditioned radial symmetry, candidate-source composition; S11 held-out joint profiles | Atomic depth share and genus-reference accounting, mostly north-midlatitude | No evidence of tropical radial–deep mechanism or direct test of floral joint profiles. |
+| S10.1 mixed-input animal-channel limitations | Bombus and functional-morphology tests unresolved or adverse | Closest appropriate home if authors elect a new appendix; must preserve all negative/insufficient support, not add a positive-only narrative. |
+
+## 3. Audit-ready numerical evidence for author consideration
+
+Pinned synthesis: https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/MARSHALL_EVIDENCE_SYNTHESIS_20261205.md. Aggregate log-derived panels: https://github.com/zuizui0223/island/blob/3a1fafb2d53b78d37bd35090bcf71948aac955ee/research/hawkmoth_bridge/marshall_matched_link_aggregate_20261205.json (Git blob `93f79c94976b25f1c1977f557c956a37632a84bc`). Original receipt hashes and Actions IDs: see the artifact manifest at the same commit. Original source runner completed and replayed 22 parent fits; log-derived panels are not identical receipt bytes. This editorial note re-read those panels, not raw protected records.
+
+Matched geography/table crosswalk: mutual polygon overlap >=.90, 225 island units; actual depth cohorts 88 northern-midlatitude / 115 tropical, 25 / 45 spatial blocks. Species-direct single-state high/medium evidence for the plant endpoint. Equal-island linear share models, corrected log distance, log area, four climate PCs, published effort proxy log10(coverage_adj+.01), with or without assemblage SC. Bee predictor log10(FinalRichNat+1); distance standardized within each cohort. Spatial-block CR1 t inference. Original primary 14-test Holm family across seven endpoints and two regions, separate eight-test SC-conditioned floral family; only north-midlatitude shallow/open passes both (Holm .041489/.048682). Post-hoc upstream two-test family p=.024012/.010558 for north-mid/tropical, unconditioned. All other p values in the table are nominal; intervals are pointwise.
+
+| Region | SC adjusted | Islands/blocks | Distance–bee beta [95% CI] | Upstream p | Bee–depth beta [95% CI] | Bee p | Marginal distance–depth beta | Conditional distance–depth beta | Descriptive product |
+|---|---|---|---|---|---|---|---|---|---|
+| North-midlatitude | No | 88/25 | -0.19973 [-0.37082, -0.02864] | 0.02401 | -0.04782 [-0.07767, -0.01797] | 0.00296 | 0.00138 | -0.00818 | 0.00955 |
+| North-midlatitude | Yes | 88/25 | -0.22202 [-0.40192, -0.04212] | 0.01769 | -0.04463 [-0.07524, -0.01401] | 0.00609 | 0.00654 | -0.00337 | 0.00991 |
+| Tropical | No | 115/45 | -0.10621 [-0.17913, -0.03329] | 0.00528 | -0.01606 [-0.07599, 0.04387] | 0.59176 | -0.00363 | -0.00534 | 0.00171 |
+| Tropical | Yes | 115/45 | -0.10341 [-0.17436, -0.03246] | 0.00525 | -0.00066 [-0.05709, 0.05577] | 0.98125 | -0.00461 | -0.00468 | 0.00007 |
+
+The nominal primary northern marginal and conditional distance-depth p values are .911 and .568. The difference of the fitted distance coefficients equals the product of the two fitted associations by algebra, not an independently estimated indirect effect. All 26 estimable upstream slopes negative; northern raw-effort and own-flora unconditioned sensitivities lose nominal significance (p=.135/.096). No generalization to north-high or southern extratropical strata, and direct north-mid/tropical comparison on common support fails Holm correction (p=1 both SC variants). More negative north-mid estimates do not demonstrate a region interaction.
+
+Genus decomposition north-mid broad slope -.047819 = -.041976 genus-equal reference composition + .003671 within-genus loading - .009514 residual; native slope -.063473 = -.066046 + .003878 - .001306. Genus reference is other blocks' species, not historical sources, not phylogenetic model. Same-roster/pooled-reference residual comparison Holm .156/.332 (without/with SC); all six genus-label permutation adjusted p=1. Genus representation accounts descriptively for much of the observed association, not evidence of colonization rather than evolution. Strict 95% polygon sensitivity CI includes zero; high-effort n47 not fitted.
+
+## 4. Retain adverse evidence and data limitations
+
+- No robust reproductive-assurance relationship with bee richness across the primary families. Conditional SC adjustment alone does not separate Baker's law from a direct pollinator selection pathway.
+- Strict recorded Bombus composition support only 17 islands; inclusive sensitivity 86 islands, no nominal p<.12 and all incremental blocked-CV gains negative. Non-detection is not absence; no causal Bombus mechanism.
+- EuPollTrait has 1,623 common valid female-labelled ITD/derived-tongue records; inclusive 52-island scalar family-residual association is positive (opposite to simple matching), weakens with full family proportions and loses support and prediction gain after plant/bee coverage adjustment. Strict source flag n9, tropical n0. Derived tongue not a second independent functional measurement.
+- Directly measured 111 verified names plus 78 provisional tropical names (paper/deposit discrepancy remains), 189-name optimistic union: no island meets >=5 carriers AND >=50% richness coverage; all 384 panels fail regional support. No direct measured effect estimate.
+- Prior tropical hawkmoth/DoPI work did not identify a strict island-scale channel mechanism; retain the Article A S10.1 boundary. An association with total bee richness cannot establish long-reach visitor retention, deep-flower niche expansion or effective pollen transfer.
+
+## 5. Decision options for authors
+
+**Default (recommended):** cite Marshall et al. as recent ecological context after author review; preserve the current verified submission package for now. Keep the matched analysis in the internal archive rather than making a new main result, new H5, new abstract claim or separate redundant paper. This avoids widening a coherent paper for a single post-hoc atomic endpoint and does not delay submission on a mechanism test.
+
+**Optional supplement only after explicit author decision:** retain the original manuscript architecture; append a concise separately labeled post-hoc subsection to S10.1 (or separate appendix with renumbering) including the above full primary family and adverse coverage/contrast results, methodological provenance, source citations, and all original sensitivity tables. A short discussion statement may then refer to it. No claim that all four regions show the same response, that the tropical effect differs, or that isolation drove historical pollinator loss.
+
+Author review outline, not submission prose: Marshall reports island bee species–isolation patterns; the matched northern cohort has a lower published native bee richness–higher shallow/open prevalence association conditional on distance, area, climate, effort and SC; genus reference representation is the largest descriptive component; the tropical contrast, marginal distance–depth association, and functional mechanisms remain unresolved. If authors elect the supplement, prepare a fresh numbered reference/data citation audit, confirm current word limits, review all primary/adverse results, render/reverify the package and obtain authors' approval.
+
+No new protected data copied across repositories; no new empirical estimates, source access permissions, authorship declaration, publication, manuscript or archive modification. The user/author decision on including the analysis remains open. Original data rights, reviewer access, actual DOCX submission and substantive human scientific/prose review gates remain open.

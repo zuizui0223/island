@@ -1,0 +1,35 @@
+name: Hawkmoth global GBIF single source request
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['research/hawkmoth_bridge/feeding_proboscis_cc0.csv']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hawkmoth-single-gbif-request
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests==2.32.5
+      - name: Verify taxonomy and submit one bounded GBIF request
+        env:
+          GBIF_USERNAME: ${{ secrets.GBIF_USERNAME }}
+          GBIF_PASSWORD: ${{ secrets.GBIF_PASSWORD }}
+        run: python scripts/hawkmoth_global_gbif_request.py --traits research/hawkmoth_bridge/feeding_proboscis_cc0.csv --out "$RUNNER_TEMP/hawkmoth-gbif"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hawkmoth-global-gbif-source-${{ github.run_id }}
+          path: ${{ runner.temp }}/hawkmoth-gbif/
+          if-no-files-found: error
+          retention-days: 90

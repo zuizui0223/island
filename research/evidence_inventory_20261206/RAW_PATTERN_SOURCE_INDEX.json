@@ -1,0 +1,235 @@
+{
+  "source_commit": "ecb9ec4444d81cbad2f5e0ef421bdd8aa94a2194",
+  "scope": "All eight corrected raw-colour and colour×architecture tables. All rows preserved; source-level q and nominal historical omnibus are separated. This is not a new test family or proof of pollinator identity.",
+  "n_records": 864,
+  "adjusted_supported": 170,
+  "nominal_omnibus_only": 24,
+  "sources": [
+    {
+      "scope": "all",
+      "kind": "colour",
+      "path": "results/geography_20260924/all/raw_patterns/raw_colour_model_results.csv",
+      "n": 80,
+      "git_blob": "9a41d753cbe19e3977618eb31f8b111907095f71",
+      "rows": 80,
+      "screened_in": 18,
+      "nominal_p_lt_05": 20,
+      "unavailable": 0,
+      "rule": "source distance_q<.05"
+    },
+    {
+      "scope": "all",
+      "kind": "joint_colour_architecture",
+      "path": "results/geography_20260924/all/raw_patterns/raw_colour_architecture_model_results.csv",
+      "n": 112,
+      "git_blob": "364f1018ced83adba5e8f99a9ecef533016c6104",
+      "rows": 112,
+      "screened_in": 28,
+      "nominal_p_lt_05": 32,
+      "unavailable": 0,
+      "rule": "source distance_q<.05"
+    },
+    {
+      "scope": "all",
+      "kind": "architecture_given_colour",
+      "path": "results/geography_20260924/all/raw_patterns/raw_colour_conditioned_architecture_model_results.csv",
+      "n": 224,
+      "git_blob": "16edd254c06a1abf0de17c306e4c53733e65190b",
+      "rows": 224,
+      "screened_in": 48,
+      "nominal_p_lt_05": 74,
+      "unavailable": 0,
+      "rule": "source distance_q<.05"
+    },
+    {
+      "scope": "all",
+      "kind": "colour_omnibus",
+      "path": "results/geography_20260924/all/raw_patterns/raw_colour_joint_omnibus.csv",
+      "n": 16,
+      "git_blob": "f6e6dd27e384aef6fab279d730b347c027d75fc0",
+      "rows": 16,
+      "screened_in": 12,
+      "nominal_p_lt_05": 12,
+      "unavailable": 0,
+      "rule": "nominal historical omnibus descriptive"
+    },
+    {
+      "scope": "direct",
+      "kind": "colour",
+      "path": "results/geography_20260924/direct/raw_patterns/raw_colour_model_results.csv",
+      "n": 80,
+      "git_blob": "61e06736766812d2e530228fda2408878f3d1376",
+      "rows": 80,
+      "screened_in": 12,
+      "nominal_p_lt_05": 22,
+      "unavailable": 0,
+      "rule": "source distance_q<.05"
+    },
+    {
+      "scope": "direct",
+      "kind": "joint_colour_architecture",
+      "path": "results/geography_20260924/direct/raw_patterns/raw_colour_architecture_model_results.csv",
+      "n": 112,
+      "git_blob": "2de0cf9884e836212c07070fead0262bc80cad87",
+      "rows": 112,
+      "screened_in": 28,
+      "nominal_p_lt_05": 34,
+      "unavailable": 0,
+      "rule": "source distance_q<.05"
+    },
+    {
+      "scope": "direct",
+      "kind": "architecture_given_colour",
+      "path": "results/geography_20260924/direct/raw_patterns/raw_colour_conditioned_architecture_model_results.csv",
+      "n": 224,
+      "git_blob": "18221df6bbda5aba0cacaf885b1c7e0454181ca4",
+      "rows": 224,
+      "screened_in": 36,
+      "nominal_p_lt_05": 58,
+      "unavailable": 0,
+      "rule": "source distance_q<.05"
+    },
+    {
+      "scope": "direct",
+      "kind": "colour_omnibus",
+      "path": "results/geography_20260924/direct/raw_patterns/raw_colour_joint_omnibus.csv",
+      "n": 16,
+      "git_blob": "ff609077d0fbcac8be606d1eade29c22dc050d3b",
+      "rows": 16,
+      "screened_in": 12,
+      "nominal_p_lt_05": 12,
+      "unavailable": 0,
+      "rule": "nominal historical omnibus descriptive"
+    }
+  ],
+  "groups": {
+    "all|colour|confirmatory|unconditional": {
+      "rows": 20,
+      "screened_in": 4
+    },
+    "all|colour|confirmatory|conditional_selfing": {
+      "rows": 20,
+      "screened_in": 5
+    },
+    "all|colour|pilot|unconditional": {
+      "rows": 20,
+      "screened_in": 4
+    },
+    "all|colour|pilot|conditional_selfing": {
+      "rows": 20,
+      "screened_in": 5
+    },
+    "all|joint_colour_architecture|confirmatory|unconditional": {
+      "rows": 28,
+      "screened_in": 7
+    },
+    "all|joint_colour_architecture|confirmatory|conditional_selfing": {
+      "rows": 28,
+      "screened_in": 7
+    },
+    "all|joint_colour_architecture|pilot|unconditional": {
+      "rows": 28,
+      "screened_in": 7
+    },
+    "all|joint_colour_architecture|pilot|conditional_selfing": {
+      "rows": 28,
+      "screened_in": 7
+    },
+    "all|architecture_given_colour|confirmatory|unconditional": {
+      "rows": 56,
+      "screened_in": 11
+    },
+    "all|architecture_given_colour|confirmatory|conditional_selfing": {
+      "rows": 56,
+      "screened_in": 13
+    },
+    "all|architecture_given_colour|pilot|unconditional": {
+      "rows": 56,
+      "screened_in": 11
+    },
+    "all|architecture_given_colour|pilot|conditional_selfing": {
+      "rows": 56,
+      "screened_in": 13
+    },
+    "all|colour_omnibus|confirmatory|unconditional": {
+      "rows": 4,
+      "screened_in": 3
+    },
+    "all|colour_omnibus|confirmatory|conditional_selfing": {
+      "rows": 4,
+      "screened_in": 3
+    },
+    "all|colour_omnibus|pilot|unconditional": {
+      "rows": 4,
+      "screened_in": 3
+    },
+    "all|colour_omnibus|pilot|conditional_selfing": {
+      "rows": 4,
+      "screened_in": 3
+    },
+    "direct|colour|confirmatory|unconditional": {
+      "rows": 20,
+      "screened_in": 3
+    },
+    "direct|colour|confirmatory|conditional_selfing": {
+      "rows": 20,
+      "screened_in": 3
+    },
+    "direct|colour|pilot|unconditional": {
+      "rows": 20,
+      "screened_in": 3
+    },
+    "direct|colour|pilot|conditional_selfing": {
+      "rows": 20,
+      "screened_in": 3
+    },
+    "direct|joint_colour_architecture|confirmatory|unconditional": {
+      "rows": 28,
+      "screened_in": 8
+    },
+    "direct|joint_colour_architecture|confirmatory|conditional_selfing": {
+      "rows": 28,
+      "screened_in": 6
+    },
+    "direct|joint_colour_architecture|pilot|unconditional": {
+      "rows": 28,
+      "screened_in": 8
+    },
+    "direct|joint_colour_architecture|pilot|conditional_selfing": {
+      "rows": 28,
+      "screened_in": 6
+    },
+    "direct|architecture_given_colour|confirmatory|unconditional": {
+      "rows": 56,
+      "screened_in": 10
+    },
+    "direct|architecture_given_colour|confirmatory|conditional_selfing": {
+      "rows": 56,
+      "screened_in": 8
+    },
+    "direct|architecture_given_colour|pilot|unconditional": {
+      "rows": 56,
+      "screened_in": 10
+    },
+    "direct|architecture_given_colour|pilot|conditional_selfing": {
+      "rows": 56,
+      "screened_in": 8
+    },
+    "direct|colour_omnibus|confirmatory|unconditional": {
+      "rows": 4,
+      "screened_in": 3
+    },
+    "direct|colour_omnibus|confirmatory|conditional_selfing": {
+      "rows": 4,
+      "screened_in": 3
+    },
+    "direct|colour_omnibus|pilot|unconditional": {
+      "rows": 4,
+      "screened_in": 3
+    },
+    "direct|colour_omnibus|pilot|conditional_selfing": {
+      "rows": 4,
+      "screened_in": 3
+    }
+  }
+}
