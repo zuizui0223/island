@@ -1,14 +1,6 @@
 name: fd_original_GIFT4505_all13_nominal_RaoQ_functional_diversity
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [analysis/fd-stage2-categorical-raoq-20261119]
-  push:
-    branches: [analysis/fd-stage2-all13-categorical-raoq-20261119]
-    paths:
-      - ".github/workflows/fd-original-gift-stage2-all13-raoq.yml"
-      - "scripts/fd_original_stage2_name_disjoint_flower_forecast.py"
-      - "tests/test_fd_original_stage2_name_disjoint_flower_forecast.py"
 permissions:
   actions: read
   contents: read
@@ -41,10 +33,10 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -m pytest -q \
-            tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
+            research/fd_stage2_replay/pr337/tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
             work/fd-reference/tests/test_two_stage_floral_forecast.py
           PYTHONPATH="scripts:work/fd-reference/src" python -m compileall -q \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr337.py
       - name: Restore SHA-locked original GIFT botanical flora and flower observations
         run: |
           set -euo pipefail
@@ -71,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -u \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py \
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr337.py \
             --original-root "$ORIGINAL_ROOT" \
             --geography "$STAGE/geography/island_origin_crosswalk.csv" \
             --endpoints flower_primary_color floral_form floral_symmetry flower_size_class tube_depth_class inflorescence_display self_incompatibility autonomous_selfing_capacity mating_system cleistogamy flower_primary_color__floral_form flower_primary_color__floral_symmetry floral_form__floral_symmetry \

@@ -1,0 +1,4515 @@
+{
+  "source_commit": "ecb9ec4444d81cbad2f5e0ef421bdd8aa94a2194",
+  "screen": "Exploratory top-level endpoints only. Both reported spatial-block and first-source-group intervals strictly on same side of zero, nondegenerate and no explicit insufficient-support/not-estimable status. No new test or multiplicity correction. Endpoint_index is zero-based and maps to original label arrays in panel_index. Do not interpret as independent discoveries. Nested regional, phi, reweighting and component analyses not exhaustively extracted. Primary interim_directional_candidate preserved separately.",
+  "counts": {
+    "panels": 188,
+    "slots": 2504,
+    "dual": 921,
+    "positive": 379,
+    "negative": 542
+  },
+  "sources": [
+    {
+      "path": "research/fd_own_db/current/plant_syndrome/results/20261125_plant_syndrome_q2/q1_q4_verified_job_log_summary.json",
+      "sha": "facccc9f02e3654e811662a8e39007c5073a9804",
+      "panel_count": 64,
+      "endpoint_slots": 504
+    },
+    {
+      "path": "research/fd_own_db/current/plant_syndrome/results/20261125_plant_syndrome_q2/q3_size_decomposition_verified_job_log_summary.json",
+      "sha": "946bb269eeea5281105628f141fbe26df5b60cef",
+      "panel_count": 28,
+      "endpoint_slots": 160
+    },
+    {
+      "path": "research/fd_own_db/current/plant_syndrome/results/20261125_plant_syndrome_q2/pair_atlas_verified_job_log_summary.json",
+      "sha": "d6730e04db0020889ed3847d622eac58a7bfbeba",
+      "panel_count": 80,
+      "endpoint_slots": 1280
+    },
+    {
+      "path": "research/fd_own_db/current/plant_syndrome/results/20261125_plant_syndrome_q2/origin_size_verified_job_log_summary.json",
+      "sha": "ff8a765a42d661a33d3cec7d02a2eed098959f7c",
+      "panel_count": 16,
+      "endpoint_slots": 560
+    }
+  ],
+  "panel_index": [
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "all_recorded_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "all_recorded_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "all_recorded_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "all_recorded_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "original_native_geo_k5_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 72,
+      "spatial_groups": 22,
+      "source_groups": 28,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "original_native_geo_k5_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 72,
+      "spatial_groups": 22,
+      "source_groups": 28,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "original_native_geo50_climate10_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 79,
+      "spatial_groups": 25,
+      "source_groups": 39,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "original_native_geo50_climate10_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 79,
+      "spatial_groups": 25,
+      "source_groups": 39,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "high_quality_only_geo_k5_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 399,
+      "spatial_groups": 26,
+      "source_groups": 35,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "high_quality_only_geo_k5_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 399,
+      "spatial_groups": 26,
+      "source_groups": 35,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "high_quality_only_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 419,
+      "spatial_groups": 31,
+      "source_groups": 52,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "high_quality_only_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 419,
+      "spatial_groups": 31,
+      "source_groups": 52,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "strict_red_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "strict_red_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "strict_red_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "strict_red_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_core_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_core_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_core_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_core_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_expanded_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_expanded_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_expanded_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q1",
+      "key": "size_expanded_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "specialist_minus_generalist",
+          "soft_specialist_bee",
+          "soft_bird",
+          "soft_hawkmoth",
+          "soft_bat",
+          "soft_open_generalist",
+          "strict_specialist_bee",
+          "strict_bird",
+          "strict_hawkmoth",
+          "strict_bat",
+          "strict_open_generalist",
+          "unclassified"
+        ]
+      },
+      "top_level_endpoint_slots": 12
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "all_recorded_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "all_recorded_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "all_recorded_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "all_recorded_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "original_native_geo_k5_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 72,
+      "spatial_groups": 22,
+      "source_groups": 28,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "original_native_geo_k5_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 72,
+      "spatial_groups": 22,
+      "source_groups": 28,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "original_native_geo50_climate10_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 79,
+      "spatial_groups": 25,
+      "source_groups": 39,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "original_native_geo50_climate10_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 79,
+      "spatial_groups": 25,
+      "source_groups": 39,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "high_quality_only_geo_k5_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 399,
+      "spatial_groups": 26,
+      "source_groups": 35,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "high_quality_only_geo_k5_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 399,
+      "spatial_groups": 26,
+      "source_groups": 35,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "high_quality_only_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 419,
+      "spatial_groups": 31,
+      "source_groups": 52,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "high_quality_only_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 419,
+      "spatial_groups": 31,
+      "source_groups": 52,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "strict_red_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "strict_red_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 724,
+      "spatial_groups": 111,
+      "source_groups": 103,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "strict_red_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "strict_red_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 750,
+      "spatial_groups": 110,
+      "source_groups": 120,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_core_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_core_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_core_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_core_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_expanded_geo_k5_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_expanded_geo_k5_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_expanded_geo50_climate10_inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q2",
+      "key": "size_expanded_geo50_climate10_disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_geo_k5_genus_grade",
+      "status": "insufficient_support",
+      "eligible_islands": 12,
+      "spatial_groups": 8,
+      "source_groups": 9,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_geo_k5_genus",
+      "status": "insufficient_support",
+      "eligible_islands": 12,
+      "spatial_groups": 8,
+      "source_groups": 9,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_geo50_climate10_genus_grade",
+      "status": "insufficient_support",
+      "eligible_islands": 16,
+      "spatial_groups": 10,
+      "source_groups": 13,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_geo50_climate10_genus",
+      "status": "insufficient_support",
+      "eligible_islands": 26,
+      "spatial_groups": 17,
+      "source_groups": 20,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "all_recorded_geo_k5_genus_grade",
+      "status": "exploratory_estimable",
+      "eligible_islands": 400,
+      "spatial_groups": 33,
+      "source_groups": 34,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "all_recorded_geo_k5_genus",
+      "status": "exploratory_estimable",
+      "eligible_islands": 422,
+      "spatial_groups": 44,
+      "source_groups": 44,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "all_recorded_geo50_climate10_genus_grade",
+      "status": "exploratory_estimable",
+      "eligible_islands": 471,
+      "spatial_groups": 37,
+      "source_groups": 53,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "all_recorded_geo50_climate10_genus",
+      "status": "exploratory_estimable",
+      "eligible_islands": 513,
+      "spatial_groups": 54,
+      "source_groups": 68,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_high_quality_geo_k5_genus_grade",
+      "status": "insufficient_support",
+      "eligible_islands": 6,
+      "spatial_groups": 5,
+      "source_groups": 6,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_high_quality_geo_k5_genus",
+      "status": "insufficient_support",
+      "eligible_islands": 6,
+      "spatial_groups": 5,
+      "source_groups": 6,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_high_quality_geo50_climate10_genus_grade",
+      "status": "insufficient_support",
+      "eligible_islands": 9,
+      "spatial_groups": 6,
+      "source_groups": 8,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_high_quality_geo50_climate10_genus",
+      "status": "insufficient_support",
+      "eligible_islands": 9,
+      "spatial_groups": 6,
+      "source_groups": 8,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_strict_red_geo_k5_genus_grade",
+      "status": "insufficient_support",
+      "eligible_islands": 12,
+      "spatial_groups": 8,
+      "source_groups": 9,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_strict_red_geo_k5_genus",
+      "status": "insufficient_support",
+      "eligible_islands": 12,
+      "spatial_groups": 8,
+      "source_groups": 9,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_strict_red_geo50_climate10_genus_grade",
+      "status": "insufficient_support",
+      "eligible_islands": 16,
+      "spatial_groups": 10,
+      "source_groups": 13,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q1_q4_verified_job_log_summary.json",
+      "group": "q4",
+      "key": "native_strict_red_geo50_climate10_genus",
+      "status": "insufficient_support",
+      "eligible_islands": 26,
+      "spatial_groups": 17,
+      "source_groups": 20,
+      "interim_directional_candidate": false,
+      "labels": {
+        "endpoint_order": [
+          "H",
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 6
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_all_recorded_geo_k5_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_all_recorded_geo_k5_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_all_recorded_geo50_climate10_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_all_recorded_geo50_climate10_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_original_native_geo_k5_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_original_native_geo_k5_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_original_native_geo50_climate10_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_original_native_geo50_climate10_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_high_quality_only_geo_k5_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_high_quality_only_geo_k5_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_high_quality_only_geo50_climate10_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "autonomous_high_quality_only_geo50_climate10_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_all_recorded_geo_k5_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 432,
+      "spatial_groups": 50,
+      "source_groups": 64,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_all_recorded_geo_k5_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 432,
+      "spatial_groups": 50,
+      "source_groups": 64,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_all_recorded_geo50_climate10_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 479,
+      "spatial_groups": 63,
+      "source_groups": 78,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_all_recorded_geo50_climate10_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 479,
+      "spatial_groups": 63,
+      "source_groups": 78,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_original_native_geo_k5_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 28,
+      "spatial_groups": 9,
+      "source_groups": 14,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_original_native_geo_k5_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 28,
+      "spatial_groups": 9,
+      "source_groups": 14,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_original_native_geo50_climate10_inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 34,
+      "spatial_groups": 13,
+      "source_groups": 20,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_original_native_geo50_climate10_disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 34,
+      "spatial_groups": 13,
+      "source_groups": 20,
+      "interim_directional_candidate": false,
+      "labels": {
+        "metric_order": [
+          "within_genus_grade",
+          "total",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 5
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_high_quality_only_geo_k5_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_high_quality_only_geo_k5_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_high_quality_only_geo50_climate10_inclusive",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "q3",
+      "key": "SC_high_quality_only_geo50_climate10_disjoint",
+      "status": "not_estimable",
+      "eligible_islands": 0,
+      "interim_directional_candidate": false,
+      "labels": {},
+      "top_level_endpoint_slots": 0
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "size",
+      "key": "size_expanded_geo_k5_inclusive",
+      "status": "not_reported",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "labels": {
+        "part_order": [
+          "core_original_weights",
+          "core_expanded_weights",
+          "size_pairs_expanded_weights",
+          "core_reweighting",
+          "expanded_minus_core"
+        ],
+        "component_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ],
+        "size_template_order": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 30
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "size",
+      "key": "size_expanded_geo_k5_disjoint",
+      "status": "not_reported",
+      "eligible_islands": 568,
+      "spatial_groups": 76,
+      "source_groups": 81,
+      "labels": {
+        "part_order": [
+          "core_original_weights",
+          "core_expanded_weights",
+          "size_pairs_expanded_weights",
+          "core_reweighting",
+          "expanded_minus_core"
+        ],
+        "component_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ],
+        "size_template_order": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 30
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "size",
+      "key": "size_expanded_geo50_climate10_inclusive",
+      "status": "not_reported",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "labels": {
+        "part_order": [
+          "core_original_weights",
+          "core_expanded_weights",
+          "size_pairs_expanded_weights",
+          "core_reweighting",
+          "expanded_minus_core"
+        ],
+        "component_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ],
+        "size_template_order": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 30
+    },
+    {
+      "file": "q3_size_decomposition_verified_job_log_summary.json",
+      "group": "size",
+      "key": "size_expanded_geo50_climate10_disjoint",
+      "status": "not_reported",
+      "eligible_islands": 605,
+      "spatial_groups": 88,
+      "source_groups": 109,
+      "labels": {
+        "part_order": [
+          "core_original_weights",
+          "core_expanded_weights",
+          "size_pairs_expanded_weights",
+          "core_reweighting",
+          "expanded_minus_core"
+        ],
+        "component_order": [
+          "total",
+          "within",
+          "between",
+          "within_genus",
+          "between_genus"
+        ],
+        "size_template_order": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ]
+      },
+      "top_level_endpoint_slots": 30
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1892,
+      "spatial_groups": 195,
+      "source_groups": 172,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1892,
+      "spatial_groups": 195,
+      "source_groups": 172,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1889,
+      "spatial_groups": 193,
+      "source_groups": 188,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1889,
+      "spatial_groups": 193,
+      "source_groups": 188,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 263,
+      "spatial_groups": 72,
+      "source_groups": 58,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 263,
+      "spatial_groups": 72,
+      "source_groups": 58,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 262,
+      "spatial_groups": 71,
+      "source_groups": 82,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_form__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 262,
+      "spatial_groups": 71,
+      "source_groups": 82,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 25
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2288,
+      "spatial_groups": 212,
+      "source_groups": 183,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2288,
+      "spatial_groups": 212,
+      "source_groups": 183,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2283,
+      "spatial_groups": 210,
+      "source_groups": 201,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2283,
+      "spatial_groups": 210,
+      "source_groups": 201,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 322,
+      "spatial_groups": 86,
+      "source_groups": 65,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 322,
+      "spatial_groups": 86,
+      "source_groups": 65,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 321,
+      "spatial_groups": 85,
+      "source_groups": 98,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__floral_symmetry__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 321,
+      "spatial_groups": 85,
+      "source_groups": 98,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1352,
+      "spatial_groups": 155,
+      "source_groups": 157,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1352,
+      "spatial_groups": 155,
+      "source_groups": 157,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1353,
+      "spatial_groups": 153,
+      "source_groups": 162,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1353,
+      "spatial_groups": 153,
+      "source_groups": 162,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__original_native__geo_k5__inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 173,
+      "spatial_groups": 50,
+      "source_groups": 50,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__original_native__geo_k5__disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 173,
+      "spatial_groups": 50,
+      "source_groups": 50,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__original_native__geo50_climate10__inclusive",
+      "status": "insufficient_support",
+      "eligible_islands": 174,
+      "spatial_groups": 50,
+      "source_groups": 68,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__tube_depth_class__original_native__geo50_climate10__disjoint",
+      "status": "insufficient_support",
+      "eligible_islands": 174,
+      "spatial_groups": 50,
+      "source_groups": 68,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1852,
+      "spatial_groups": 179,
+      "source_groups": 171,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1852,
+      "spatial_groups": 179,
+      "source_groups": 171,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1850,
+      "spatial_groups": 177,
+      "source_groups": 182,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1850,
+      "spatial_groups": 177,
+      "source_groups": 182,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2228,
+      "spatial_groups": 210,
+      "source_groups": 178,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2228,
+      "spatial_groups": 210,
+      "source_groups": 178,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2223,
+      "spatial_groups": 208,
+      "source_groups": 200,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2223,
+      "spatial_groups": 208,
+      "source_groups": 200,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 291,
+      "spatial_groups": 80,
+      "source_groups": 59,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 291,
+      "spatial_groups": 80,
+      "source_groups": 59,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 290,
+      "spatial_groups": 79,
+      "source_groups": 89,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__floral_symmetry__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 290,
+      "spatial_groups": 79,
+      "source_groups": 89,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1822,
+      "spatial_groups": 183,
+      "source_groups": 165,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1822,
+      "spatial_groups": 183,
+      "source_groups": 165,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1820,
+      "spatial_groups": 181,
+      "source_groups": 185,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1820,
+      "spatial_groups": 181,
+      "source_groups": 185,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 215,
+      "spatial_groups": 58,
+      "source_groups": 53,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 215,
+      "spatial_groups": 58,
+      "source_groups": 53,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 216,
+      "spatial_groups": 58,
+      "source_groups": 76,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__tube_depth_class__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 216,
+      "spatial_groups": 58,
+      "source_groups": 76,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "hawkmoth",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1969,
+      "spatial_groups": 197,
+      "source_groups": 173,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1969,
+      "spatial_groups": 197,
+      "source_groups": 173,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1966,
+      "spatial_groups": 195,
+      "source_groups": 190,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1966,
+      "spatial_groups": 195,
+      "source_groups": 190,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 70,
+      "source_groups": 56,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 70,
+      "source_groups": 56,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 69,
+      "source_groups": 78,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 69,
+      "source_groups": 78,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 20
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1904,
+      "spatial_groups": 189,
+      "source_groups": 174,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1904,
+      "spatial_groups": 189,
+      "source_groups": 174,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1902,
+      "spatial_groups": 187,
+      "source_groups": 187,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1902,
+      "spatial_groups": 187,
+      "source_groups": 187,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 224,
+      "spatial_groups": 63,
+      "source_groups": 55,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 224,
+      "spatial_groups": 63,
+      "source_groups": 55,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 224,
+      "spatial_groups": 62,
+      "source_groups": 79,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__tube_depth_class__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 224,
+      "spatial_groups": 62,
+      "source_groups": 79,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2169,
+      "spatial_groups": 194,
+      "source_groups": 177,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2169,
+      "spatial_groups": 194,
+      "source_groups": 177,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2166,
+      "spatial_groups": 192,
+      "source_groups": 192,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 2166,
+      "spatial_groups": 192,
+      "source_groups": 192,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 262,
+      "spatial_groups": 74,
+      "source_groups": 58,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 262,
+      "spatial_groups": 74,
+      "source_groups": 58,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 262,
+      "spatial_groups": 73,
+      "source_groups": 80,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_symmetry__flower_size_class__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 262,
+      "spatial_groups": 73,
+      "source_groups": 80,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 10
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__all_recorded__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1858,
+      "spatial_groups": 178,
+      "source_groups": 169,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__all_recorded__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1858,
+      "spatial_groups": 178,
+      "source_groups": 169,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__all_recorded__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1857,
+      "spatial_groups": 176,
+      "source_groups": 183,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__all_recorded__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 1857,
+      "spatial_groups": 176,
+      "source_groups": 183,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__original_native__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 221,
+      "spatial_groups": 61,
+      "source_groups": 54,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__original_native__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 221,
+      "spatial_groups": 61,
+      "source_groups": 54,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__original_native__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 222,
+      "spatial_groups": 61,
+      "source_groups": 75,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "pair_atlas_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "tube_depth_class__flower_size_class__original_native__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 222,
+      "spatial_groups": 61,
+      "source_groups": 75,
+      "labels": {
+        "templates": [
+          "specialist_bee",
+          "bird",
+          "open_generalist"
+        ],
+        "metric_order": [
+          "total",
+          "within_genus_grade",
+          "between_genus_grade",
+          "within_genus",
+          "between_genus"
+        ]
+      },
+      "top_level_endpoint_slots": 15
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__red_pink_only__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__red_pink_only__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__yellow_orange_only__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__yellow_orange_only__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 226,
+      "spatial_groups": 67,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__original__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__red_pink_only__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__red_pink_only__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__yellow_orange_only__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "flower_primary_color__flower_size_class__yellow_orange_only__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 227,
+      "spatial_groups": 67,
+      "source_groups": 77,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original__geo_k5__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 70,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original__geo_k5__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 70,
+      "source_groups": 56,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original__geo50_climate10__inclusive",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 69,
+      "source_groups": 78,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    },
+    {
+      "file": "origin_size_verified_job_log_summary.json",
+      "group": "panels",
+      "key": "floral_form__flower_size_class__original__geo50_climate10__disjoint",
+      "status": "exploratory_estimable",
+      "eligible_islands": 241,
+      "spatial_groups": 69,
+      "source_groups": 78,
+      "labels": {
+        "part_order": [
+          "all_minus_source",
+          "native_minus_source",
+          "all_minus_native",
+          "introduced_within_status_mixture",
+          "unresolved_within_status_mixture",
+          "between_status_covariance",
+          "finite_n_correction"
+        ],
+        "metric_order": [
+          "specialist_bee",
+          "bird",
+          "bat",
+          "open_generalist",
+          "bird_minus_others"
+        ],
+        "sensitivity_order": [
+          "all_species_equal_population",
+          "native_species_equal_population",
+          "all_genus_equal_population",
+          "native_genus_equal_population"
+        ],
+        "origin_status_order": [
+          "native",
+          "introduced",
+          "unresolved"
+        ]
+      },
+      "top_level_endpoint_slots": 35
+    }
+  ]
+}

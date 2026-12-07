@@ -1,0 +1,36 @@
+name: Web of Life matched plant network comparison
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/wol_same_plant_network_contrast.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely statsmodels
+      - run: python scripts/wol_same_plant_network_contrast.py --self-test
+      - name: Acquire public network archive and compare shared plants
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/wol-island"
+          mkdir -p "$p/output"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv' -o "$p/geography.csv"
+          python -u scripts/wol_same_plant_network_contrast.py --geography "$p/geography.csv" --work "$p/work" --out "$p/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wol-matched-plant-network-${{ github.run_id }}
+          path: ${{ runner.temp }}/wol-island/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/wol-island"

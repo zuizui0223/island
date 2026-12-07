@@ -1,0 +1,22 @@
+name: Afrotropical hawkmoth source intake
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests==2.32.5
+      - run: python scripts/afrotropical_hawkmoth_intake.py --self-test
+      - run: python scripts/afrotropical_hawkmoth_intake.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: afrotropical-hawkmoth-intake-${{ github.run_id }}
+          path: hawkmoth_intake/receipt.json
+          if-no-files-found: error

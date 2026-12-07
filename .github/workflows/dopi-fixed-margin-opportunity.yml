@@ -1,0 +1,42 @@
+name: DoPI fixed margin floral opportunity null
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/dopi_fixed_margin_opportunity.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely statsmodels
+      - run: python scripts/dopi_fixed_margin_opportunity.py --self-test
+      - name: Restore frozen ledger and simulate full observed local networks
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/dopi-margin-null"
+          mkdir -p "$p/original" "$p/output"
+          gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$p/original"
+          FLORA="$(find "$p/original" -path '*/fixed/canonical/input/chapter1_status_flora.csv.gz' -type f -print -quit)"
+          test -s "$FLORA"
+          ROOT="${FLORA%/fixed/canonical/input/chapter1_status_flora.csv.gz}"
+          python -u scripts/dopi_fixed_margin_opportunity.py --ledger "$ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" --work "$p/work" --out "$p/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dopi-fixed-margin-opportunity-${{ github.run_id }}
+          path: ${{ runner.temp }}/dopi-margin-null/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/dopi-margin-null"

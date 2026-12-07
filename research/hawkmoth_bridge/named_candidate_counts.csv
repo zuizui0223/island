@@ -1,0 +1,11 @@
+source_country,locality,gazetteer_country,aliases,recorded_species,measured_feeders,measured_genera
+CV,Brava,CV,Brava|Ilha Brava|Ilha da Brava,8,5,4
+CV,Fogo,CV,Fogo|Ilha do Fogo,7,6,6
+CV,Santiago,CV,Santiago|Ilha de Santiago|Sao Tiago|São Tiago,7,6,5
+CV,Santo Antão,CV,Santo Antão|Ilha de Santo Antão,7,6,5
+KM,Anjouan (Nzwani),KM,Anjouan|Nzwani|Île d'Anjouan|Ile d'Anjouan,19,9,8
+KM,Grande Comore (Ngazidja),KM,Grande Comore|Ngazidja|Île de la Grande Comore,29,10,9
+KM,Mayotte (Maore),YT,Mayotte|Maore|Grande-Terre|Grande Terre|Île de Mayotte,22,9,8
+KM,Mohéli (Mwali),KM,Mohéli|Mwali|Moheli|Île de Mohéli,17,6,5
+ST,Príncipe,ST,Príncipe|Principe|Ilha do Príncipe,9,6,6
+ST,São Tomé,ST,São Tomé|Sao Tome|Ilha de São Tomé,16,8,7
