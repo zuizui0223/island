@@ -1,0 +1,81 @@
+name: Post-consolidation synthetic verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/post-consolidation-20261207]
+    paths:
+      - '.github/workflows/verify-post-consolidation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact archived blobs and unchanged scientific surfaces
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          m = json.loads(Path('research/editorial_history/q1_20261015/MANIFEST.json').read_text())
+          def blob(path):
+              return subprocess.check_output(['git','rev-parse','HEAD:'+path], text=True).strip()
+          for path, expected in m['locks'].items():
+              assert blob(path) == expected, path
+          for row in m['files'] + m['fd_replay']:
+              assert blob(row['path']) == row['blob'], row['path']
+          assert not m['ready_to_submit'] and not m['rights_cleared']
+          print('Verified 86 historical files, 11 FD runner blobs, and 7 locked surfaces.')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: zuizui0223/fd
+          ref: 828f4b76760209d9276db2ffdc0cd9b1440c408f
+          path: work/fd-828
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tests
+      - uses: actions/checkout@v4
+        with:
+          repository: zuizui0223/fd
+          ref: bea064e030fff34275a6d891cd2e6a184e9425fd
+          path: work/fd-bea
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            tests
+      - name: Install test-only dependencies
+        id: install
+        run: pip install -e '.[dev,figures]' 'httpx[socks]' python-docx pymupdf cairosvg scikit-learn statsmodels tabulate
+      - name: Validate workflow contracts
+        if: always() && steps.install.outcome == 'success'
+        run: python scripts/validate_workflows.py
+      - name: Check syntax of all archived runners
+        if: always() && steps.install.outcome == 'success'
+        run: python -m compileall -q scripts/fd_original_stage2_name_disjoint_flower_forecast_pr*.py
+      - name: Run the full repository pytest suite
+        if: always() && steps.install.outcome == 'success'
+        env:
+          PYTHONPATH: scripts:src:work/fd-828/src
+        run: python -m pytest -q tests --continue-on-collection-errors
+      - name: Run archived replay unit tests separately with original FD pins
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          rc=0
+          for n in 334 335 336 337 338 339 340 341 342 343 345; do
+            dep=work/fd-828
+            if [ "$n" = 335 ] || [ "$n" = 337 ]; then dep=work/fd-bea; fi
+            echo "=== PR $n ==="
+            PYTHONPATH="scripts:src:$dep/src" python -m pytest -q "research/fd_stage2_replay/pr$n/tests" || rc=1
+          done
+          exit "$rc"
