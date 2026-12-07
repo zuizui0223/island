@@ -1,0 +1,685 @@
+{
+  "status": "Author-side partial semantic dictionary for exact frozen aggregate result files. Not a raw-input dictionary, data release, refit or complete reviewer access. Eleven other empirical CSVs, 103-DOI roster semantic fields and underlying model inputs still require documentation. Missing values and insufficient support are not zeros.",
+  "parent_head": "9bc6cdfd9b37b3ba88eeade1bbc14d07d44ded46",
+  "manifest_blob": "8ee2c23d49a2c8ab5dad6543ca8ec1f7f534aa62",
+  "h4_aggregate_blob": "a029666cd855ab938ac9aca5a4efea34cef435b6",
+  "core_csv_tables": {
+    "Table_S1_data_summary.csv": {
+      "row_count": 13,
+      "sha256": "ca1970e97598a5d0948d1bda2bca97589f18e74c200f7560e00f1f77b9ce6bdf",
+      "columns": {
+        "section": {
+          "definition": "Inventory category.",
+          "unit": "dimensionless or categorical"
+        },
+        "metric": {
+          "definition": "Named inventory measure.",
+          "unit": "dimensionless or categorical"
+        },
+        "value": {
+          "definition": "Reported numerical value; interpret with unit field.",
+          "unit": "see unit column"
+        },
+        "unit": {
+          "definition": "Unit of inventory value.",
+          "unit": "dimensionless or categorical"
+        },
+        "source": {
+          "definition": "Pinned origin/provenance description for the metric.",
+          "unit": "dimensionless or categorical"
+        }
+      }
+    },
+    "Table_S2_H1_traitwise.csv": {
+      "row_count": 112,
+      "sha256": "1968bb0f097ac98b3361819ccd7898a760d74a2094ee10f540f87246ae8034c6",
+      "columns": {
+        "evidence_scope": {
+          "definition": "Evidence-eligibility filter; all_analysis_eligible or direct_only.",
+          "unit": "dimensionless or categorical"
+        },
+        "flora_scope": {
+          "definition": "All observed flora or WCVP regional-native-compatible sensitivity; the latter is not exact focal-island native status.",
+          "unit": "dimensionless or categorical"
+        },
+        "context": {
+          "definition": "Geographical stratum (analysis_regime); one of northern_midlatitude, northern_high_latitude, tropical, southern_extratropical.",
+          "unit": "dimensionless or categorical"
+        },
+        "outcome": {
+          "definition": "Binary trait endpoint defined in config/chapter1_h1_final_traitwise_t_20261004.yml; ambiguous or unsupported states excluded.",
+          "unit": "dimensionless or categorical"
+        },
+        "domain": {
+          "definition": "Grouping label (reproductive_assurance, colour_dulling, accessibility_generalization); not an aggregate score.",
+          "unit": "dimensionless or categorical"
+        },
+        "n_islands": {
+          "definition": "Number of distinct islands retained for this outcome and fit.",
+          "unit": "islands"
+        },
+        "n_species_trials": {
+          "definition": "Sum of trait-known species trials across retained island rows; repeated species across islands contribute separately.",
+          "unit": "island-by-species trait trials"
+        },
+        "optimizer_success": {
+          "definition": "Boolean optimizer convergence flag; blank if not applicable.",
+          "unit": "dimensionless or categorical"
+        },
+        "retry_used": {
+          "definition": "Whether the second optimizer attempt with retry_max_iter was used.",
+          "unit": "dimensionless or categorical"
+        },
+        "optimizer_message": {
+          "definition": "Optimizer termination message.",
+          "unit": "dimensionless or categorical"
+        },
+        "status": {
+          "definition": "Model fit or support/diagnostic status; non-fit is not a zero effect.",
+          "unit": "dimensionless or categorical"
+        },
+        "estimate": {
+          "definition": "Beta-binomial logit isolation slope; corrected log_distance_to_continent_km standardized within the fitted outcome/cohort.",
+          "unit": "log odds per 1 within-fit SD of log distance"
+        },
+        "se": {
+          "definition": "Finite spatial-cluster CR1 standard error of estimate.",
+          "unit": "same scale as estimate"
+        },
+        "df": {
+          "definition": "Number of spatial clusters minus one.",
+          "unit": "degrees of freedom"
+        },
+        "ci_low": {
+          "definition": "Lower endpoint of pointwise 95% t(G−1) confidence interval.",
+          "unit": "same scale as estimate"
+        },
+        "ci_high": {
+          "definition": "Upper endpoint of pointwise 95% t(G−1) confidence interval.",
+          "unit": "same scale as estimate"
+        },
+        "p_two_sided": {
+          "definition": "Two-sided finite-cluster t P; nominal/unadjusted in the active H1 specification.",
+          "unit": "probability"
+        },
+        "n_clusters": {
+          "definition": "Number of spatial blocks contributing to model covariance.",
+          "unit": "blocks"
+        },
+        "effective_clusters": {
+          "definition": "Kish-type effective number of squared cluster influences: (sum influence²)² / sum influence⁴.",
+          "unit": "effective blocks"
+        },
+        "maximum_cluster_variance_share": {
+          "definition": "Maximum squared cluster influence divided by sum of squared influences.",
+          "unit": "fraction"
+        },
+        "interpretation": {
+          "definition": "classic_direction/opposite_direction for nominally supported positive/negative slope; otherwise uncertain_or_not_testable. Not multiplicity-controlled.",
+          "unit": "dimensionless or categorical"
+        }
+      }
+    },
+    "Table_S3a_H2_all_finite_cluster.csv": {
+      "row_count": 12,
+      "sha256": "9fa305e79dadd03c5a3de452d12e9603a6c311f852e3c37b89f5fe22436b9f37",
+      "columns": {
+        "evidence_scope": {
+          "definition": "Evidence-eligibility filter; all_analysis_eligible or direct_only.",
+          "unit": "dimensionless or categorical"
+        },
+        "context": {
+          "definition": "Geographical stratum (analysis_regime); one of northern_midlatitude, northern_high_latitude, tropical, southern_extratropical.",
+          "unit": "dimensionless or categorical"
+        },
+        "response": {
+          "definition": "selfing_core, generalized_accessible or plain_colour.",
+          "unit": "dimensionless or categorical"
+        },
+        "analysis_role": {
+          "definition": "Legacy H2a reproductive assurance or H2b floral response conditional on selfing.",
+          "unit": "dimensionless or categorical"
+        },
+        "model_family": {
+          "definition": "clustered_ols for the two scores; beta_binomial_logit for plain colour.",
+          "unit": "dimensionless or categorical"
+        },
+        "status": {
+          "definition": "Model fit or support/diagnostic status; non-fit is not a zero effect.",
+          "unit": "dimensionless or categorical"
+        },
+        "n_islands": {
+          "definition": "Number of distinct islands retained for this outcome and fit.",
+          "unit": "islands"
+        },
+        "n_clusters": {
+          "definition": "Number of spatial blocks contributing to model covariance.",
+          "unit": "blocks"
+        },
+        "distance_estimate": {
+          "definition": "Isolation coefficient with standardized corrected log distance and controls.",
+          "unit": "score units per 1 within-fit SD (OLS) or log odds per 1 SD (colour)"
+        },
+        "distance_se": {
+          "definition": "Clustered standard error of distance_estimate.",
+          "unit": "same scale as distance_estimate"
+        },
+        "distance_p": {
+          "definition": "Original asymptotic normal two-sided distance P retained for provenance.",
+          "unit": "probability"
+        },
+        "selfing_core_estimate": {
+          "definition": "Coefficient of standardized measured reproductive score when included; absent in H2a.",
+          "unit": "score units per 1 SD or log odds per 1 SD, according to model_family"
+        },
+        "selfing_core_se": {
+          "definition": "Clustered standard error of selfing_core_estimate.",
+          "unit": "same scale as selfing_core_estimate"
+        },
+        "selfing_core_p": {
+          "definition": "Original asymptotic two-sided P of selfing_core coefficient.",
+          "unit": "probability"
+        },
+        "kappa": {
+          "definition": "Fitted beta-binomial concentration/dispersion parameter; colour model only.",
+          "unit": "dimensionless or categorical"
+        },
+        "optimizer_success": {
+          "definition": "Boolean optimizer convergence flag; blank if not applicable.",
+          "unit": "dimensionless or categorical"
+        },
+        "primary_H2b_q": {
+          "definition": "Original BH-adjusted asymptotic distance P across the eight H2b tests; retained for provenance.",
+          "unit": "probability"
+        },
+        "distance_p_finite_cluster_t": {
+          "definition": "Active finite-cluster two-sided distance P using t(G−1).",
+          "unit": "probability"
+        },
+        "primary_H2b_q_finite_cluster_t": {
+          "definition": "Active BH q over eight H2b distance tests within evidence scope; not applicable to H2a.",
+          "unit": "probability"
+        },
+        "finite_cluster_H2b_supported": {
+          "definition": "Boolean active H2b significance decision; use analysis_role to distinguish a non-H2b row from failed H2b support.",
+          "unit": "dimensionless or categorical"
+        }
+      }
+    },
+    "Table_S3b_H2_direct_finite_cluster.csv": {
+      "row_count": 12,
+      "sha256": "a1367c130926a1ef64dd47a1bfd09d68d33a15b83f3675336be56e2419061116",
+      "columns": {
+        "evidence_scope": {
+          "definition": "Evidence-eligibility filter; all_analysis_eligible or direct_only.",
+          "unit": "dimensionless or categorical"
+        },
+        "context": {
+          "definition": "Geographical stratum (analysis_regime); one of northern_midlatitude, northern_high_latitude, tropical, southern_extratropical.",
+          "unit": "dimensionless or categorical"
+        },
+        "response": {
+          "definition": "selfing_core, generalized_accessible or plain_colour.",
+          "unit": "dimensionless or categorical"
+        },
+        "analysis_role": {
+          "definition": "Legacy H2a reproductive assurance or H2b floral response conditional on selfing.",
+          "unit": "dimensionless or categorical"
+        },
+        "model_family": {
+          "definition": "clustered_ols for the two scores; beta_binomial_logit for plain colour.",
+          "unit": "dimensionless or categorical"
+        },
+        "status": {
+          "definition": "Model fit or support/diagnostic status; non-fit is not a zero effect.",
+          "unit": "dimensionless or categorical"
+        },
+        "n_islands": {
+          "definition": "Number of distinct islands retained for this outcome and fit.",
+          "unit": "islands"
+        },
+        "n_clusters": {
+          "definition": "Number of spatial blocks contributing to model covariance.",
+          "unit": "blocks"
+        },
+        "distance_estimate": {
+          "definition": "Isolation coefficient with standardized corrected log distance and controls.",
+          "unit": "score units per 1 within-fit SD (OLS) or log odds per 1 SD (colour)"
+        },
+        "distance_se": {
+          "definition": "Clustered standard error of distance_estimate.",
+          "unit": "same scale as distance_estimate"
+        },
+        "distance_p": {
+          "definition": "Original asymptotic normal two-sided distance P retained for provenance.",
+          "unit": "probability"
+        },
+        "selfing_core_estimate": {
+          "definition": "Coefficient of standardized measured reproductive score when included; absent in H2a.",
+          "unit": "score units per 1 SD or log odds per 1 SD, according to model_family"
+        },
+        "selfing_core_se": {
+          "definition": "Clustered standard error of selfing_core_estimate.",
+          "unit": "same scale as selfing_core_estimate"
+        },
+        "selfing_core_p": {
+          "definition": "Original asymptotic two-sided P of selfing_core coefficient.",
+          "unit": "probability"
+        },
+        "kappa": {
+          "definition": "Fitted beta-binomial concentration/dispersion parameter; colour model only.",
+          "unit": "dimensionless or categorical"
+        },
+        "optimizer_success": {
+          "definition": "Boolean optimizer convergence flag; blank if not applicable.",
+          "unit": "dimensionless or categorical"
+        },
+        "primary_H2b_q": {
+          "definition": "Original BH-adjusted asymptotic distance P across the eight H2b tests; retained for provenance.",
+          "unit": "probability"
+        },
+        "distance_p_finite_cluster_t": {
+          "definition": "Active finite-cluster two-sided distance P using t(G−1).",
+          "unit": "probability"
+        },
+        "primary_H2b_q_finite_cluster_t": {
+          "definition": "Active BH q over eight H2b distance tests within evidence scope; not applicable to H2a.",
+          "unit": "probability"
+        },
+        "finite_cluster_H2b_supported": {
+          "definition": "Boolean active H2b significance decision; use analysis_role to distinguish a non-H2b row from failed H2b support.",
+          "unit": "dimensionless or categorical"
+        }
+      }
+    },
+    "Table_S5_H3_pollen_limitation.csv": {
+      "row_count": 3,
+      "sha256": "b8abf9a2802ddc86d41e29debfd65bd96c1bcdf0a34d1773317f23ba36b67cc5",
+      "columns": {
+        "analysis": {
+          "definition": "Primary, supplemental_only (GloPL supplemental measurement type), or no_zero_constant (exclude constant-added rows).",
+          "unit": "dimensionless or categorical"
+        },
+        "estimate": {
+          "definition": "Publication-weighted slope of current pollen limitation on standardized log1p corrected coastline distance, with context and measurement controls.",
+          "unit": "pollen-limitation log-response-ratio units per SD of log distance"
+        },
+        "se": {
+          "definition": "Publication-cluster robust standard error.",
+          "unit": "same scale as estimate"
+        },
+        "n_publications": {
+          "definition": "Distinct publication clusters.",
+          "unit": "publications"
+        },
+        "asymptotic_two_sided_p": {
+          "definition": "Original normal-reference two-sided P.",
+          "unit": "probability"
+        },
+        "finite_publication_t_two_sided_p": {
+          "definition": "Active two-sided finite-publication t P.",
+          "unit": "probability"
+        },
+        "finite_publication_t_one_sided_positive_p": {
+          "definition": "One-sided positive-direction finite-publication t P; diagnostic, not the manuscript's two-sided decision.",
+          "unit": "probability"
+        }
+      }
+    },
+    "Table_S6a_H4_scores.csv": {
+      "row_count": 6,
+      "sha256": "f8609febce6c57e4fc40c7b25ce3b732cfebbf56c00382ac68399395aed6b5e2",
+      "columns": {
+        "family": {
+          "definition": "Reproductive assurance or accessibility generalization.",
+          "unit": "dimensionless or categorical"
+        },
+        "H2_syndrome": {
+          "definition": "Literal H2 source score name: selfing_core or generalized_accessible.",
+          "unit": "dimensionless or categorical"
+        },
+        "score_name": {
+          "definition": "Column name used for exact species-level H2 soft-membership score in the regression.",
+          "unit": "dimensionless or categorical"
+        },
+        "analysis": {
+          "definition": "Primary, supplemental_only (GloPL supplemental measurement type), or no_zero_constant (exclude constant-added rows).",
+          "unit": "dimensionless or categorical"
+        },
+        "inferential_role": {
+          "definition": "Post-hoc exact H2-score functional triangulation; not prospective or mediation.",
+          "unit": "dimensionless or categorical"
+        },
+        "evaluable": {
+          "definition": "Boolean indicating estimable fit.",
+          "unit": "dimensionless or categorical"
+        },
+        "estimate": {
+          "definition": "Coefficient of unstandardized exact H2 species soft-membership score in publication-weighted PL regression; conditional on standardized distance, context and measurement.",
+          "unit": "pollen-limitation log-response-ratio units per one literal score unit"
+        },
+        "se": {
+          "definition": "Publication-cluster robust standard error of score coefficient.",
+          "unit": "same scale as estimate"
+        },
+        "z": {
+          "definition": "estimate/se; original asymptotic statistic.",
+          "unit": "standard-error units"
+        },
+        "two_sided_p": {
+          "definition": "Original normal-reference two-sided P.",
+          "unit": "probability"
+        },
+        "one_sided_negative_p": {
+          "definition": "Original normal-reference one-sided P for negative score coefficient.",
+          "unit": "probability"
+        },
+        "n_cells": {
+          "definition": "Number of aggregated measurement cells entering this fit.",
+          "unit": "cells"
+        },
+        "n_publications": {
+          "definition": "Distinct study/publication keys.",
+          "unit": "publications"
+        },
+        "n_sites": {
+          "definition": "Distinct site keys.",
+          "unit": "sites"
+        },
+        "n_species": {
+          "definition": "Distinct exact-matched species keys.",
+          "unit": "species"
+        },
+        "finite_publication_t_two_sided_p": {
+          "definition": "Active finite-publication two-sided t P.",
+          "unit": "probability"
+        },
+        "finite_publication_t_one_sided_negative_p": {
+          "definition": "Finite-publication one-sided negative-direction t P; diagnostic.",
+          "unit": "probability"
+        }
+      }
+    }
+  },
+  "core_column_occurrences": 90,
+  "h4_json": {
+    "file": "H4_MATCHED_LINK_PANELS.json",
+    "root": {
+      "description": {
+        "definition": "Aggregate provenance and inference-boundary note.",
+        "unit": "dimensionless or categorical"
+      },
+      "panels": {
+        "definition": "28 planned combinations (seven specifications × two regions × two SC settings); preserve 26 fits and two insufficient-support slots.",
+        "unit": "dimensionless or categorical"
+      },
+      "matched_geography_without_plant_filter": {
+        "definition": "Six source-only matched-geometry upstream fits, without selecting flora depth carrier roster.",
+        "unit": "dimensionless or categorical"
+      },
+      "original_family_adjusted": {
+        "definition": "Holm-adjusted values from distinct original testing families; see family definitions.",
+        "unit": "dimensionless or categorical"
+      },
+      "genus_accounting": {
+        "definition": "Northern all-recorded and literal-native additive point-slope accounting; no inferential intervals on components.",
+        "unit": "dimensionless or categorical"
+      }
+    },
+    "panel": {
+      "spec": {
+        "definition": "primary; raw_effort; no_effort; own_flora; n30; high_only; literal_native.",
+        "unit": "dimensionless or categorical"
+      },
+      "scope": {
+        "definition": "all_recorded, high_only or literal_native flora scope.",
+        "unit": "dimensionless or categorical"
+      },
+      "region": {
+        "definition": "northern_midlatitude or tropical; not all four H1 strata.",
+        "unit": "dimensionless or categorical"
+      },
+      "sc_conditioned": {
+        "definition": "Whether assemblage self-compatibility is included, not the full H2 selfing_core.",
+        "unit": "dimensionless or categorical"
+      },
+      "n": {
+        "definition": "Eligible islands after complete-case filtering.",
+        "unit": "islands"
+      },
+      "blocks": {
+        "definition": "Distinct spatial blocks.",
+        "unit": "blocks"
+      },
+      "distance_sd": {
+        "definition": "Within-roster population SD (ddof=0) of log_distance_to_continent_km before standardization.",
+        "unit": "log-distance units"
+      },
+      "upstream": {
+        "definition": "Focus slope of log10(native bee richness+1) on within-roster standardized log distance, other selected controls retained.",
+        "unit": "log10(richness+1) per SD distance"
+      },
+      "distance_without_bee": {
+        "definition": "Same-roster shallow/open prevalence slope against standardized log distance without bee richness.",
+        "unit": "proportion per SD distance"
+      },
+      "distance_with_bee": {
+        "definition": "Same-roster shallow/open prevalence slope after adding bee richness.",
+        "unit": "proportion per SD distance"
+      },
+      "bee_given_distance": {
+        "definition": "Shallow/open prevalence slope against raw-centred log10(native bee richness+1), controlling for standardized distance and other selected covariates.",
+        "unit": "proportion per log10(richness+1) unit"
+      },
+      "accounting": {
+        "definition": "Exact omitted-variable identity; use accounting field definitions.",
+        "unit": "dimensionless or categorical"
+      },
+      "upstream_block_cv": {
+        "definition": "Blocked CV upstream richness prediction; baseline controls versus controls plus distance; legacy plus_bee field name must not be read as addition of response variable.",
+        "unit": "dimensionless or categorical"
+      },
+      "delete_block_ranges": {
+        "definition": "Minimum/maximum corresponding accounting values over full-rank leave-one-spatial-block-out fits; not confidence intervals.",
+        "unit": "dimensionless or categorical"
+      },
+      "delete_block_valid": {
+        "definition": "Count of valid deleted-block refits for accounting ranges.",
+        "unit": "blocks"
+      },
+      "status": {
+        "definition": "Fit/support status; fewer than 50 islands or 10 blocks fails support in this analysis.",
+        "unit": "dimensionless or categorical"
+      },
+      "upstream_holm2": {
+        "definition": "Holm adjustment across the two unconditioned primary upstream region tests; absent when not part of this family.",
+        "unit": "probability"
+      }
+    },
+    "model_fields": {
+      "status": {
+        "definition": "Fit/support status; no estimate when not fitted.",
+        "unit": "dimensionless or categorical"
+      },
+      "n": {
+        "definition": "Number of islands in the fitted roster.",
+        "unit": "islands"
+      },
+      "blocks": {
+        "definition": "Number of spatial clusters.",
+        "unit": "blocks"
+      },
+      "beta": {
+        "definition": "OLS focus coefficient; scale depends on model path, as specified below.",
+        "unit": "dimensionless or categorical"
+      },
+      "se": {
+        "definition": "Spatial-block CR1 standard error.",
+        "unit": "same scale as beta"
+      },
+      "interval": {
+        "definition": "Two-element pointwise 95% finite-cluster t confidence interval.",
+        "unit": "same scale as beta"
+      },
+      "p": {
+        "definition": "Nominal two-sided finite-cluster t P, not Holm-adjusted unless separate family key.",
+        "unit": "probability"
+      },
+      "r2": {
+        "definition": "Ordinary in-sample coefficient of determination.",
+        "unit": "dimensionless or categorical"
+      }
+    },
+    "accounting": {
+      "distance_without_bee": {
+        "definition": "Marginal distance–tube coefficient without richness (conditional on baseline covariates).",
+        "unit": "proportion per SD distance"
+      },
+      "distance_with_bee": {
+        "definition": "Same-roster coefficient after adding richness.",
+        "unit": "proportion per SD distance"
+      },
+      "bee_coefficient": {
+        "definition": "Partial bee-richness–tube coefficient.",
+        "unit": "proportion per unit log10(richness+1)"
+      },
+      "distance_bee_coefficient": {
+        "definition": "Distance–bee richness coefficient on same roster.",
+        "unit": "log10(richness+1) per SD distance"
+      },
+      "difference_in_distance_slopes": {
+        "definition": "distance_without_bee minus distance_with_bee.",
+        "unit": "proportion per SD distance"
+      },
+      "descriptive_product": {
+        "definition": "distance_bee_coefficient times bee_coefficient. Exact algebra, not a causal or independently inferred indirect effect.",
+        "unit": "proportion per SD distance"
+      }
+    },
+    "upstream_block_cv": {
+      "status": {
+        "definition": "Cross-validation status.",
+        "unit": "dimensionless or categorical"
+      },
+      "blocks": {
+        "definition": "Number of held-out blocks contributing scores.",
+        "unit": "blocks"
+      },
+      "block_equal_mse_baseline": {
+        "definition": "Mean held-block MSE for upstream richness prediction without distance.",
+        "unit": "squared log10 richness units"
+      },
+      "block_equal_mse_plus_bee": {
+        "definition": "Legacy name: upstream richness prediction MSE with distance added to selected baseline controls, not bee richness added as a predictor.",
+        "unit": "squared log10 richness units"
+      },
+      "gain": {
+        "definition": "Baseline minus added-predictor MSE; positive indicates lower held-block MSE.",
+        "unit": "squared log10 richness units"
+      }
+    },
+    "delete_block_ranges": "Same keys as accounting; each value is a two-element min/max range on the matching scale, not an inferential interval.",
+    "prefilter": {
+      "region": {
+        "definition": "northern_midlatitude or tropical; not all four H1 strata.",
+        "unit": "dimensionless or categorical"
+      },
+      "effort": {
+        "definition": "published (log10 coverage_adj+0.01), raw (log10 n_records+1), or none.",
+        "unit": "dimensionless or categorical"
+      },
+      "status": {
+        "definition": "Fit/support status; no estimate when not fitted.",
+        "unit": "dimensionless or categorical"
+      },
+      "n": {
+        "definition": "Number of islands in the fitted roster.",
+        "unit": "islands"
+      },
+      "blocks": {
+        "definition": "Number of spatial clusters.",
+        "unit": "blocks"
+      },
+      "beta": {
+        "definition": "OLS focus coefficient; scale depends on model path, as specified below.",
+        "unit": "dimensionless or categorical"
+      },
+      "se": {
+        "definition": "Spatial-block CR1 standard error.",
+        "unit": "same scale as beta"
+      },
+      "interval": {
+        "definition": "Two-element pointwise 95% finite-cluster t confidence interval.",
+        "unit": "same scale as beta"
+      },
+      "p": {
+        "definition": "Nominal two-sided finite-cluster t P, not Holm-adjusted unless separate family key.",
+        "unit": "probability"
+      },
+      "r2": {
+        "definition": "Ordinary in-sample coefficient of determination.",
+        "unit": "dimensionless or categorical"
+      }
+    },
+    "family_adjusted": {
+      "upstream_holm2": {
+        "definition": "Two primary unconditioned upstream region slopes, Holm2.",
+        "unit": "dimensionless or categorical"
+      },
+      "bee_depth_holm14": {
+        "definition": "Original seven trait endpoints × two regions, Holm14; keys report the atomic depth endpoint.",
+        "unit": "dimensionless or categorical"
+      },
+      "bee_depth_sc_holm8": {
+        "definition": "Original four floral endpoints × two regions with SC conditioning, Holm8.",
+        "unit": "dimensionless or categorical"
+      },
+      "regional_common_support_holm2": {
+        "definition": "Two direct common-support region contrasts (unconditioned/SC-conditioned), Holm2.",
+        "unit": "dimensionless or categorical"
+      }
+    },
+    "genus_accounting": {
+      "observed": {
+        "definition": "Observed partial bee–depth slope.",
+        "unit": "proportion per log10 richness unit"
+      },
+      "genus_reference": {
+        "definition": "Genus-equal reference composition contribution using other-block species; not ancestral or causal.",
+        "unit": "same scale as observed"
+      },
+      "species_loading": {
+        "definition": "Within-genus species-loading contribution.",
+        "unit": "same scale as observed"
+      },
+      "residual": {
+        "definition": "Additive residual after the two preceding components.",
+        "unit": "same scale as observed"
+      }
+    },
+    "scope": "7 specifications × 2 regions × 2 SC settings; n>=50 islands and >=10 blocks; n30 refers to stricter plant carrier threshold (not 30 islands). Native tropical 48-island/22-block slots are insufficient.",
+    "checked_keys": {
+      "root": 5,
+      "panel": 17,
+      "prefilter": 10,
+      "model": 8,
+      "accounting": 6,
+      "cv": 5,
+      "delete_block_ranges": 6,
+      "families": 4,
+      "genus": 4
+    }
+  },
+  "sources": [
+    "submission/chapter1_current/supplement/SUPPLEMENT_TABLES_MANIFEST.json",
+    "config/chapter1_h1_final_traitwise_t_20261004.yml",
+    "src/island_v2/chapter1_h1_traitwise.py",
+    "src/island_v2/chapter1_v14_h2_decomposition.py",
+    "config/chapter1_v14_h4_exact_h2_score_bridge.yml",
+    "src/island_v2/chapter1_v14_h4_family_bridge.py",
+    "submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_AUTHOR_REVIEW.md",
+    "scripts/marshall_matched_link.py at 3a1fafb2d53b78d37bd35090bcf71948aac955ee",
+    "scripts/marshall_bee_richness_bridge.py at the same commit"
+  ],
+  "full_semantic_review_complete": false
+}

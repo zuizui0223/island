@@ -1,0 +1,46 @@
+name: Marshall tube-depth matched origin reference audit
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/marshall_tube_origin_audit.py', '.github/workflows/marshall-tube-origin-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely
+      - run: python scripts/marshall_tube_origin_audit.py --self-test
+      - name: Replay lineage result and test matched origin contrasts
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/marshall-origin"
+          mkdir -p "$p/original" "$p/output" "$p/parent"
+          gh run download 47473422533 --repo zuizui0223/island --name marshall-bee-richness-47473422533 --dir "$p/parent"
+          test -s "$p/parent/receipt.json"
+          gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$p/original"
+          FLORA="$(find "$p/original" -path '*/fixed/canonical/input/chapter1_status_flora.csv.gz' -type f -print -quit)"
+          test -s "$FLORA"
+          ROOT="${FLORA%/fixed/canonical/input/chapter1_status_flora.csv.gz}"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv' -o "$p/geography.csv"
+          python -u scripts/marshall_tube_origin_audit.py --flora "$FLORA" --ledger "$ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" --geography "$p/geography.csv" --work "$p/work" --parent "$p/parent/receipt.json" --out "$p/output/receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marshall-tube-origin-${{ github.run_id }}
+          path: ${{ runner.temp }}/marshall-origin/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/marshall-origin"

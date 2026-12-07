@@ -1,0 +1,74 @@
+name: Validate regional flower tube-depth audit
+
+on:
+  push:
+    branches:
+      - analysis/tube-depth-regional-audit-20261202
+    paths:
+      - ".github/workflows/validate-chapter1-tube-depth-regional-audit.yml"
+      - "src/island_v2/chapter1_tube_depth_regional_audit.py"
+      - "tests/test_chapter1_tube_depth_regional_audit.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy pandas scipy typer pyyaml pytest
+      - name: Verify code and frozen aggregate checks
+        run: |
+          python -m py_compile src/island_v2/chapter1_tube_depth_regional_audit.py
+          python -m pytest tests/test_chapter1_tube_depth_regional_audit.py -q
+      - name: Download exact original broad input inside the island runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/tube-audit/input" "${RUNNER_TEMP}/tube-audit/results"
+          gh run download 34232450884 --repo zuizui0223/island \
+            --name chapter1-progressive-analysis-34232450884 \
+            --dir "${RUNNER_TEMP}/tube-audit/input"
+      - name: Replay parent and run bounded aggregate-only audit
+        run: |
+          set -euo pipefail
+          p="${RUNNER_TEMP}/tube-audit/input"
+          python -m island_v2.chapter1_tube_depth_regional_audit \
+            --flora "$p/fixed/canonical/input/chapter1_status_flora.csv.gz" \
+            --all-audit "$p/snapshot/chapter1_trait_state_audit_all.csv.gz" \
+            --direct-audit "$p/snapshot/chapter1_trait_state_audit_direct.csv.gz" \
+            --covariates results/geography_20260924/corrected_geography_covariates.csv \
+            --output "${RUNNER_TEMP}/tube-audit/results"
+          test -s "${RUNNER_TEMP}/tube-audit/results/receipt.json"
+          cat "${RUNNER_TEMP}/tube-audit/results/receipt.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve aggregate tables only
+        uses: actions/upload-artifact@v4
+        with:
+          name: chapter1-regional-tube-depth-aggregate-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/tube-audit/results/frozen_tube_audit.csv
+            ${{ runner.temp }}/tube-audit/results/binary.csv
+            ${{ runner.temp }}/tube-audit/results/delete_block.csv
+            ${{ runner.temp }}/tube-audit/results/three_category.csv
+            ${{ runner.temp }}/tube-audit/results/taxonomy.csv
+            ${{ runner.temp }}/tube-audit/results/common_support.csv
+            ${{ runner.temp }}/tube-audit/results/origin_common_islands.csv
+            ${{ runner.temp }}/tube-audit/results/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove transient analysis inputs
+        if: always()
+        run: rm -rf "${RUNNER_TEMP}/tube-audit/input"

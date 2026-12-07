@@ -1,0 +1,43 @@
+name: Hawkmoth historical DOI isolation gradient
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths:
+      - 'scripts/hawkmoth_historical_doi_gradient.py'
+      - '.github/workflows/hawkmoth-historical-doi-gradient.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gradient:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely
+      - run: python scripts/hawkmoth_historical_doi_gradient.py --self-test
+      - name: Restore exact public source preflight and geography and fit
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/hawk-gradient"
+          mkdir -p "$p/source" "$p/output"
+          gh api repos/zuizui0223/island/actions/artifacts/15579975933/zip > "$p/preflight.zip"
+          echo 'a8d830c6919ad6d49252a08cb3c0f53915d589e4d8387fd9915a0f44bb332a51  '"$p/preflight.zip" | sha256sum -c
+          unzip -q "$p/preflight.zip" -d "$p/source"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv' -o "$p/geography.csv"
+          python -u scripts/hawkmoth_historical_doi_gradient.py --preflight "$p/source" --geography "$p/geography.csv" --work "$p/work" --out "$p/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hawkmoth-historical-doi-gradient-${{ github.run_id }}
+          path: ${{ runner.temp }}/hawk-gradient/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/hawk-gradient"

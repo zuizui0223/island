@@ -1,0 +1,47 @@
+name: EL common-OR coupling benchmark
+on:
+  pull_request:
+    paths:
+      - 'research/chapter1_el_20261129/common_or_transport.py'
+      - '.github/workflows/chapter1-el-common-or.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  coupling-comparator:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e ".[dev]"
+      - run: python research/chapter1_el_20261129/common_or_transport.py --self-test
+      - name: Restore exact historical inputs
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/el-private" "$RUNNER_TEMP/el-aggregate"
+          gh api repos/zuizui0223/island/actions/artifacts/10058653212/zip > "$RUNNER_TEMP/el-private/analysis.zip"
+          gh api repos/zuizui0223/island/actions/artifacts/10042377593/zip > "$RUNNER_TEMP/el-private/ledger.zip"
+      - name: Replay original folds and compare common coupling
+        run: |
+          python research/chapter1_el_20261129/common_or_transport.py --analysis "$RUNNER_TEMP/el-private/analysis.zip" --ledger "$RUNNER_TEMP/el-private/ledger.zip" --out "$RUNNER_TEMP/el-aggregate/common_or_transport.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: el-common-or-aggregate-only
+          path: ${{ runner.temp }}/el-aggregate/common_or_transport.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Remove private inputs
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/el-private"
