@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   render:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/island-comprehensive-fd-integration-20261128')
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/geb-coupling-addendum-20261129')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
