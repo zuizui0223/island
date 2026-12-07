@@ -1,14 +1,6 @@
 name: fd_original_GIFT4505_paired_local_external_blind_reference
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [analysis/fd-stage2-floral-forecast-20261119]
-  push:
-    branches: [analysis/fd-stage2-direct-blind-baseline-20261119]
-    paths:
-      - ".github/workflows/fd-original-gift-stage2-paired-blind.yml"
-      - "scripts/fd_original_stage2_name_disjoint_flower_forecast.py"
-      - "tests/test_fd_original_stage2_name_disjoint_flower_forecast.py"
 permissions:
   actions: read
   contents: read
@@ -41,10 +33,10 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -m pytest -q \
-            tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
+            research/fd_stage2_replay/pr334/tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
             work/fd-reference/tests/test_two_stage_floral_forecast.py
           PYTHONPATH="scripts:work/fd-reference/src" python -m compileall -q \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr334.py
       - name: Restore SHA-locked original GIFT botanical flora and flower observations
         run: |
           set -euo pipefail
@@ -71,7 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -u \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py \
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr334.py \
             --original-root "$ORIGINAL_ROOT" \
             --geography "$STAGE/geography/island_origin_crosswalk.csv" \
             --endpoints floral_form flower_primary_color__floral_form \

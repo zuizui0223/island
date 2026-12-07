@@ -1,0 +1,96 @@
+{
+  "status": "author_editing_only",
+  "parent_commit": "c3b67982346d3dffd385665d236ccc6cac82b52c",
+  "parent_archive_run": 46575776851,
+  "parent_archive_artifact": 15452528226,
+  "parent_inner_sha256": "b714e1fef620352a948a60294149506725098a2c9f663681d57657a75b2e28ef",
+  "parent_main_blob": "6bfc164be664d60d1f3eca6e08126550bf4d8fd4",
+  "parent_si_blob": "d4c1cc50e2814c9f2528825fb3dfc335bf6917c4",
+  "body_words": 4709,
+  "abstract_words": 185,
+  "main_edits": [
+    {
+      "original": "Tropical floras illustrated the importance of trait combinations, with greater radial symmetry among deep flowers along the isolation gradient (sensitive to evidence grade).",
+      "replacement": "Tropical floras illustrated the importance of trait combinations, with greater radial symmetry among deep flowers along the isolation gradient (sensitive to evidence grade). Between-genus structure dominated a tropical radial–deep covariance contrast, and joint colour–symmetry profiles improved held-out composition prediction in all four regions."
+    },
+    {
+      "original": "A geography audit identified one continental split component that had been retained as an island; excluding it yielded the corrected 8,264-unit universe and a broad H1 union of 4,379 islands.",
+      "replacement": "A geography audit identified one continental split component that had been retained as an island; excluding it yielded the corrected 8,264-unit universe and a broad H1 union of 4,379 islands (Figure 1). The integration of the plant and experimental data is illustrated in Figure S9."
+    },
+    {
+      "original": "A post-hoc paired-trait comparison estimated the difference in isolation slopes for radial symmetry among species with deep versus shallow/open tubes, using identical island masks and single-state species-Direct records. Cohort definitions, Holm correction, genus/geography reweighting and held-block predictions are detailed in Appendices S8 and S15.",
+      "replacement": "A post-hoc paired-trait comparison estimated the difference in isolation slopes for radial symmetry among species with deep versus shallow/open tubes, using single-state species-Direct records. Each island required at least five carriers in each depth class; equal-island regressions used raw H1 log distance, area, climate, carrier count and documented coverage. The eight planned regional contrast slots were Holm-adjusted. Joint genus/geography reweighting ranges describe sensitivity, not confidence intervals (Appendices S8 and S15)."
+    },
+    {
+      "original": "We compared species-Direct traits in recorded island floras with geographically and climatically defined candidate mainland native floras from GIFT [22], using matched carrier sets and reference pools. These pools are not inferred ancestors. Detailed sampling, contrast definitions and sensitivities are given in Appendices S9 and S15.",
+      "replacement": "We compared species-Direct traits in recorded island floras with geographically and climatically defined candidate mainland native floras from GIFT [22], using matched carrier sets and reference pools. These pools are not inferred ancestors. We decomposed joint symmetry–depth prevalence into marginal products and covariance, then partitioned the island-minus-source covariance into between- and within-genus components. In a separate climate-disjoint cohort with at least ten carriers in each depth group on both sides, joint radial–deep prevalence equals depth prevalence multiplied by conditional radial prevalence. Its island–source difference was partitioned using the two-factor midpoint identity. These are descriptive composition partitions on different eligible cohorts (Appendices S9 and S15)."
+    },
+    {
+      "original": "The tropical paired-trait contrast was also evaluated after conditioning on reproductive traits on identical island masks (Appendices S8 and S15).",
+      "replacement": "The tropical paired-trait contrast was also evaluated after conditioning on reproductive traits on identical island masks within each comparison. We used the whole-flora mean or the reproductive-known subset of the paired morphology carriers, with at least ten scored reproductive species. The original eight score-by-roster slots per scope were retained for Holm adjustment; joint reweighting used common genus multipliers for response and reproductive covariate (Appendices S8 and S15)."
+    },
+    {
+      "original": "Exploratory categorical diversity, repertoire, rare-profile and held-block prediction analyses distinguish marginal from joint trait composition and evaluate taxonomic and reference dependence. A separate publisher-data diagnostic uses GIFT native checklists, NHM floral trait data [23] and published floral symmetry data [24,25]. All original support gates, null models, weighting schemes and sensitivities are retained in Appendices S10–S13 and S15.",
+      "replacement": "Exploratory categorical diversity, repertoire and rare-profile analyses evaluate taxonomic and reference dependence. To test the information added by floral trait combinations, we held out geographic blocks and embargoed all paired-trait species recorded in the target block from donor training. Donor genera supplied smoothed probabilities for six binary trait pairs. Models with the same observed target genus counts and predicted marginal probabilities differed in whether they included joint profiles. We compared block-equal squared profile error (Brier) and log loss, and separately evaluated association-slope recovery. A common within-genus odds-ratio comparator and genus-specific joint profiles used identical unseen-genus fallback probabilities. Species- and genus-equal scores assess weighting sensitivity. A separate publisher-data diagnostic uses GIFT native checklists, NHM floral trait data [23] and published floral symmetry data [24,25]. All original support gates, null models, weighting schemes and sensitivities are retained in Appendices S10–S13 and S15."
+    },
+    {
+      "original": "All 112 fits converged (Figure 4).",
+      "replacement": "All 112 fits converged (Figure 2)."
+    },
+    {
+      "original": "Tropical floras illustrate how floral traits can be assembled in different combinations. Among 257 islands with paired species-Direct records, radial symmetry increased with isolation in deep flowers (+0.01988) but decreased in shallow/open flowers (−0.00774), with a positive paired slope (0.02762, 95% spatial-cluster interval 0.01539–0.03985; Holm p = 0.000221). The contrast was sensitive to evidence grade and did not establish a cross-region difference (Figure S8; Appendices S8 and S15).\n\n",
+      "replacement": ""
+    },
+    {
+      "original": "Candidate-mainland contrasts also distinguished compatibility from mating-system selfing: on 606 northern-midlatitude islands with identical carriers, the selfing contrast exceeded the compatibility contrast by 0.06981 (block interval 0.04827–0.09228), with the same direction in 45 strict recorded-native islands. Across 666 tropical islands, radial–deep joint prevalence exceeded candidate mainland pools by 10.99 percentage points, whereas bilateral–deep prevalence was 1.37 points lower. Native-subset directions were similar. Taxonomic nulls, source choice and origin sensitivity qualify these descriptive source comparisons, rather than supporting an additional isolation mechanism (Appendices S9 and S15).",
+      "replacement": "Candidate-mainland contrasts also distinguished compatibility from mating-system selfing: on 606 northern-midlatitude islands with identical carriers, the selfing contrast exceeded the compatibility contrast by 0.06981 (block interval 0.04827–0.09228), with the same direction in 45 strict recorded-native islands (+0.06057, interval 0.01080–0.10930). Absolute compatibility contrasts differed by origin scope (Table S9a)."
+    },
+    {
+      "original": "After conditioning on `selfing_core`, the isolation coefficient for `generalized_accessible` remained positive in all four primary strata (Figure 5).",
+      "replacement": "After conditioning on `selfing_core`, the isolation coefficient for `generalized_accessible` remained positive in all four primary strata (Figure 3)."
+    },
+    {
+      "original": "Additional joint-profile diagnostics improved both held-out composition prediction scores in 13/19 estimable strict Direct panels with matched marginal predictions. Association-slope error improved in 9/19 panels. The complete functional diversity, repertoire, reproductive-adjusted paired-trait, taxonomic and animal-channel comparisons, including adverse and insufficient-support results, are reported in Appendices S8–S13 and S15.",
+      "replacement": "### Floral combinations and taxonomic composition: post-hoc extensions of H1–H2\n\nTropical floras illustrate how floral traits can be assembled in different combinations. Among 257 islands with paired species-Direct records, radial symmetry increased with isolation in deep flowers (+0.01988) but decreased in shallow/open flowers (−0.00774), with a positive paired slope (0.02762, 95% spatial-cluster interval 0.01539–0.03985; Holm p = 0.000221). High-only evidence did not reproduce this contrast and literal-native support was insufficient; a robust cross-region difference was not established (Figure S8).\n\nThe paired contrast remained positive after whole-flora selfing_core adjustment (244 islands; 0.02796 to 0.01967, Holm p = 0.003613), although its joint reweighting range crossed zero. Four separate SC and autonomous-selfing adjustments retained positive joint ranges. Among morphology carriers with known reproductive states, the SC-adjusted slope was 0.02463 (188 islands; matched baseline 0.02889, Holm p = 0.00004177), and the autonomy-adjusted slope was 0.02089 (106 islands; matched baseline 0.02226, Holm p = 0.00005184). The complete-three-component carrier analysis lacked support. These comparisons show residual associations after measured reproductive conditioning, not causal separation of selective pathways (Figure 4A; Table S8b).\n\nAcross 666 tropical islands, radial–deep joint prevalence exceeded candidate mainland pools by 10.989 percentage points (block interval 8.958–13.313 pp), whereas bilateral–deep prevalence was 1.368 points lower; the corresponding native-subset contrasts were +12.63 and −6.58 pp. Of the broad radial–deep covariance difference (+4.018 pp), the between-genus component was +4.057 pp and the within-genus component was −0.039 pp (Figure 4B; Table S9b). The covariance contrast is not the total joint-prevalence contrast. In a separate climate-disjoint comparison (264 northern-midlatitude and 201 tropical islands), the radial–deep joint difference was +5.80 and +10.87 pp, respectively. The tropical-minus-northern difference of +5.07 pp partitions into +4.67 pp for depth prevalence and +0.40 pp for conditional symmetry (Figure 4C; Table S9c). The latter arithmetic does not establish a robust regional contrast: results depend on roster, reference and genus weighting, and the separate genus-grade residual tests did not survive multiplicity correction.\n\n### Information added by joint floral profiles\n\nJoint profiles improved both held-out composition prediction scores in 13/19 estimable strict Direct panels, including colour–symmetry in all four regions (1,440, 161, 610 and 135 islands; Figure 5A,B). Both fixed-fold lower resampling ranges were positive in 10/19 panels; association-slope error improved in only 9/19. With matched unseen-genus fallback, a common within-genus odds ratio improved composition scores over independence in 10/19 panels and genus-specific joint profiles improved both scores over the common comparator in 16/19 (Figure 5C,D shows the colour–symmetry components). Under genus-equal weighting, the latter count fell to 11/19; colour–symmetry joint increments in genus-equal Brier score were negative in three regions. The common comparator had sparse informative genera, and composition gains did not guarantee recovery of the geographical slope.\n\nThe separate publisher-data diagnostic supported improved colour–symmetry composition prediction in one of six primary panels (71 northern entities in 35 blocks; squared-error gain 0.00663 and log-loss gain 0.01910), with negative genus-equal Brier gain. It supports a limited cross-source comparison, not independence of underlying botanical measurements or replication of the isolation gradient. The complete functional diversity, repertoire, taxonomic and animal-channel comparisons, including adverse and insufficient-support results, are retained in Appendices S8–S13 and S15."
+    },
+    {
+      "original": "The functional comparison pertains to component traits and scores rather than the joint symmetry-by-depth response (Appendix S15; Table S8e).",
+      "replacement": "The functional comparison pertains to component traits and scores rather than the joint symmetry-by-depth response: the joint morphology fit lacked required support (Table S8e; Appendix S15)."
+    },
+    {
+      "original": "These patterns motivate separate measurements of marginal and joint functional diversity, trait combinations and source-relative representation [29].",
+      "replacement": "The descriptive factorisation and covariance partition distinguish prevalence, conditional combination and taxonomic composition, making a single floral simplification axis inadequate for these recorded assemblages. They motivate separate measurements of marginal and joint functional diversity, trait combinations and source-relative representation [29]."
+    },
+    {
+      "original": "Matched-marginal held-out prediction illustrates the additional information in joint profiles, while the weaker recovery of geographic slopes distinguishes assemblage description from inference about geographical response.",
+      "replacement": "Matched-marginal held-out prediction illustrates the additional information in joint profiles, while weaker recovery of geographic slopes distinguishes assemblage description from inference about geographical response. A common within-genus association and genus-specific profiles can each improve predictions without establishing a new evolutionary process; known target genera and uneven species representation constrain this interpretation."
+    },
+    {
+      "original": "H4 functional alignment (Figure 3).",
+      "replacement": "H4 functional alignment (Figure S10)."
+    }
+  ],
+  "si_edits": [
+    {
+      "original": "# Appendix S15. Detailed secondary comparisons retained from the comprehensive author-editing version",
+      "replacement": "# Appendix S15. Detailed secondary comparisons retained from the comprehensive author-editing version\n\nHistorical figure numbering in the verbatim passages below is retained for traceability: former main Figure 5 corresponds to current Figure 3. Figures S9 and S10 retain the former main data-workflow and inferential-boundary diagrams. The new main Figures 4 and 5 display archived plant-side aggregates from S8, S9 and S13; they do not introduce new model fits."
+    }
+  ],
+  "figure_mapping": {
+    "1": "old1",
+    "2": "old4",
+    "3": "old5",
+    "4": "new_S8b_S9b_S9c",
+    "5": "new_S13d",
+    "6": "old6",
+    "S9": "old2",
+    "S10": "old3"
+  },
+  "old_supplementary_figures_retained": 8,
+  "reference_count": 34,
+  "original_tables": 22,
+  "source_first_boundary": "island plant-side composition, breeding system and reproductive-function context; fd visitor morphology and network function with independently sourced data. Mixed own-flora animal-channel archive S12 unchanged; separate external evidence is not imported or duplicated.",
+  "new_empirical_fit": false,
+  "author_approval": false,
+  "ready_to_submit": false
+}

@@ -1,0 +1,107 @@
+{
+  "run": 46444702281,
+  "job": 141938859526,
+  "source_commit": "831b8e59bd0f55ba48f89d7467ed1803b1450cee",
+  "status": "partial_metadata_retrieval_completed_not_full_audit",
+  "aggregate_artifact": {
+    "id": 15393420895,
+    "zip_sha256": "783194180b82933f3eec3b5b6a629d83f7057fc868b81b92b7dc88fd07a006a3",
+    "json_sha256": "66317619c66ebd0b2a67f5560f882780d5facd6f51864d012883a46b33301a3d",
+    "downloaded_crc_and_digest_verified": true
+  },
+  "sealed_artifact": {
+    "id": 15393760462,
+    "zip_sha256": "71f59d7628b03f500900eb0d830cb482013049923221f4fd0480cbc4e740bc86",
+    "encrypted_json_sha256": "5cf26004ec93666468d00c912ba4b5ee6337a8c5062ea4ef4e4c6047d4adac5b",
+    "downloaded_crc_digest_and_recipient_public_key_hash_verified": true,
+    "decrypted": false,
+    "private_drive_backup": "not_completed_connector_file_reference_error"
+  },
+  "result": {
+    "all_required_article_statements_verified_cells": {
+      "by_axis": {
+        "floral_structural_complexity": 1,
+        "flower_colour": 1,
+        "reproductive_assurance": 16
+      },
+      "by_quality": {
+        "high": 18
+      },
+      "cells": 18,
+      "derived_cells": 0
+    },
+    "article_statement_retrieval": {
+      "REST_fullTextXML_permissions_only": 20,
+      "unavailable": 11
+    },
+    "eligible_sole_family_med_pmc": {
+      "by_axis": {
+        "floral_structural_complexity": 8,
+        "flower_colour": 43,
+        "reproductive_assurance": 400
+      },
+      "by_quality": {
+        "high": 351,
+        "low": 94,
+        "medium": 6
+      },
+      "cells": 451,
+      "derived_cells": 28
+    },
+    "metadata_candidate_cells": {
+      "by_axis": {
+        "floral_structural_complexity": 1,
+        "flower_colour": 2,
+        "reproductive_assurance": 29
+      },
+      "by_quality": {
+        "high": 32
+      },
+      "cells": 32,
+      "derived_cells": 0
+    },
+    "metadata_ids": 368,
+    "metadata_requests": {
+      "conflicting_matches": 0,
+      "failed_batches": 5,
+      "successful_batches": 7,
+      "unexpected_returned_records": 0
+    },
+    "metadata_statuses": {
+      "nc_or_nd_metadata": 3,
+      "no_explicit_license": 195,
+      "oa_license_missing": 1,
+      "permissive_label_scope_unverified": 1,
+      "permissive_metadata_candidate": 45,
+      "request_failed": 123
+    },
+    "new_cells_authorized": 0,
+    "policy_changed": false,
+    "previous_full_audit_candidate_cells": 87,
+    "scope": "Explicit article license URI/identity verification, not original evidence version/third-party-material clearance or attribution approval. No rights promotion.",
+    "statement_statuses": {
+      "explicit_permissive_article_license": 17,
+      "statement_unavailable": 11,
+      "version_uri_missing_or_multiple": 3
+    },
+    "target_article_ids": 31,
+    "timestamp_utc": "2026-11-30T15:16:43.629099+00:00",
+    "verified_article_cells_with_third_party_notice": {
+      "by_axis": {
+        "reproductive_assurance": 1
+      },
+      "by_quality": {
+        "high": 1
+      },
+      "cells": 1,
+      "derived_cells": 0
+    },
+    "verified_article_license_uri_counts": {
+      "https://creativecommons.org/licenses/by/2.0/": 1,
+      "https://creativecommons.org/licenses/by/3.0/": 2,
+      "https://creativecommons.org/licenses/by/4.0/": 14
+    }
+  },
+  "next_run": 46452423198,
+  "rights_policy_changed": false
+}
