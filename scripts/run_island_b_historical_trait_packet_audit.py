@@ -131,7 +131,7 @@ def run(root,hist):
     out={"status":"historical_packet_evidence_leads_not_original_selection_or_rights",
          "historical_commit":HIST,"five_original_hashes_verified":True,"reference_species":2234,"reference_cells":6702,
          "file_manifest_sha256":manifest.hexdigest(),"file_accounting":dict(n),"unique_accepted_audit_tokens":len(accepted),
-         "unique_exact_state_quality_lineage_records":len(seen),"coverage":{k:stats(stage[k]) for k in ("key_present","direct_locator_key","state_locator","state_quality_locator","state_quality_candidate_metadata","state_quality_individual_review")},
+         "unique_state_matched_quality_lineage_records":len(seen),"coverage":{k:stats(stage[k]) for k in ("key_present","direct_locator_key","state_locator","state_quality_locator","state_quality_candidate_metadata","state_quality_individual_review")},
          "state_match_with_alternative_single_state_lead":stats(stage["state_locator"]&other),
          "state_quality_multiple_lineage_leads":stats({k for k,s in qsrc.items() if len(s)>1}),
          "original_observation_identity_certified_cells":0,"actual_b_redistribution_permission_certified_cells":0,
