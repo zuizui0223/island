@@ -1,0 +1,126 @@
+name: PRSB Article A focused reallocation (author review only)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'submission/prsb_current/article_a_pollinator_reassembly/**'
+      - 'scripts/submission/build_chapter1_prsb_pollinator_focused.py'
+      - 'scripts/submission/render_chapter1_prsb_pollinator_figure.mjs'
+      - 'scripts/submission/verify_chapter1_prsb_pollinator_focused.py'
+      - '.github/workflows/build-chapter1-prsb-pollinator-focused.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/article-a-pollinator-reassembly-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      inner_sha: ${{ steps.inner.outputs.sha }}
+      artifact_id: ${{ steps.review.outputs.artifact-id }}
+      outer_sha: ${{ steps.review.outputs.artifact-digest }}
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7
+          path: _pinned_renderer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact verified Article A archive
+        uses: actions/download-artifact@v4
+        with:
+          name: prsb-article-a-separated-author-editing-only
+          run-id: 47579752353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Install review renderer
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libreoffice-writer libcairo2 fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
+          python -m pip install -e ".[figures]" python-docx "pymupdf==1.26.7" "matplotlib==3.10.8" cairosvg pillow
+      - name: Exact aggregate-to-SVG replay
+        run: |
+          node scripts/submission/render_chapter1_prsb_pollinator_figure.mjs submission/prsb_current/article_a_pollinator_reassembly/H4_MATCHED_LINK_PANELS.json submission/prsb_current/article_a_pollinator_reassembly/FIGURE_6_POLLINATOR.svg --check
+      - name: Verify parent and render alternative package
+        run: |
+          python scripts/submission/build_chapter1_prsb_pollinator_focused.py --archive "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_SEPARATED_AUTHOR_EDITING_ONLY.zip" --renderer "$GITHUB_WORKSPACE/_pinned_renderer" --out "$RUNNER_TEMP/article-a-focused"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prsb-article-a-focused-page-qa
+          path: ${{ runner.temp }}/article-a-focused/PAGE_QA
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: island-B-prediction-aggregates-author-only
+          path: ${{ runner.temp }}/article-a-focused/B_PREDICTION_AGGREGATES_AUTHOR_ONLY.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Record inner archive digest
+        id: inner
+        run: echo "sha=$(sha256sum "$RUNNER_TEMP/article-a-focused/Chapter1_PRSB_ARTICLE_A_FOCUSED_AUTHOR_REVIEW_ONLY.zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        id: review
+        with:
+          name: prsb-article-a-focused-author-review-only
+          path: ${{ runner.temp }}/article-a-focused/Chapter1_PRSB_ARTICLE_A_FOCUSED_AUTHOR_REVIEW_ONLY.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  readback:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore pinned parent archive
+        uses: actions/download-artifact@v4
+        with:
+          name: prsb-article-a-separated-author-editing-only
+          run-id: 47579752353
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Download exact uploaded artifact by ID and verify outer ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.render.outputs.artifact_id }}
+          OUTER_SHA: ${{ needs.render.outputs.outer_sha }}
+        run: |
+          test -n "$ARTIFACT_ID"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" -o "$RUNNER_TEMP/alternative-outer.zip"
+          printf '%s  %s\n' "${OUTER_SHA#sha256:}" "$RUNNER_TEMP/alternative-outer.zip" | sha256sum --check
+          python - "$RUNNER_TEMP/alternative-outer.zip" "$RUNNER_TEMP/alternative-inner.zip" <<'PY'
+          import sys, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              names = [n for n in z.namelist() if not n.endswith("/")]
+              assert names == ["Chapter1_PRSB_ARTICLE_A_FOCUSED_AUTHOR_REVIEW_ONLY.zip"], names
+              Path(sys.argv[2]).write_bytes(z.read(names[0]))
+          print("outer digest, CRC and member roster verified")
+          PY
+      - name: Verify downloaded inner archive and parent preservation
+        run: |
+          python scripts/submission/verify_chapter1_prsb_pollinator_focused.py --archive "$RUNNER_TEMP/alternative-inner.zip" --parent "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_SEPARATED_AUTHOR_EDITING_ONLY.zip" --expected-sha "${{ needs.render.outputs.inner_sha }}" --out "$RUNNER_TEMP/alternative-readback.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-article-a-focused-readback
+          path: ${{ runner.temp }}/alternative-readback.json
+          if-no-files-found: error
