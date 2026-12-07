@@ -1,0 +1,46 @@
+name: Marshall measured bee mouthpart source audit
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/marshall_measured_bee_intake.py', '.github/workflows/marshall-measured-bee-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely openpyxl
+      - run: python scripts/marshall_measured_bee_intake.py --self-test
+      - name: Verify direct mouthpart sources and coverage without fitting
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/marshall-measured"
+          mkdir -p "$p/original" "$p/output" "$p/parent"
+          gh run download 47472551194 --repo zuizui0223/island --name marshall-bee-richness-47472551194 --dir "$p/parent"
+          test -s "$p/parent/receipt.json"
+          gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$p/original"
+          FLORA="$(find "$p/original" -path '*/fixed/canonical/input/chapter1_status_flora.csv.gz' -type f -print -quit)"
+          test -s "$FLORA"
+          ROOT="${FLORA%/fixed/canonical/input/chapter1_status_flora.csv.gz}"
+          curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/zuizui0223/island/d4a5dafab5f0737ea6c1c1c0263fc20decf6035c/results/geography_20260924/corrected_geography_covariates.csv' -o "$p/geography.csv"
+          python -u scripts/marshall_measured_bee_intake.py --flora "$FLORA" --ledger "$ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" --geography "$p/geography.csv" --work "$p/work" --parent "$p/parent/receipt.json" --out "$p/output/receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marshall-measured-intake-${{ github.run_id }}
+          path: ${{ runner.temp }}/marshall-measured/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/marshall-measured"

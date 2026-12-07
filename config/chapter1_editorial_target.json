@@ -1,0 +1,58 @@
+{
+  "contract": "chapter1_editorial_target_20261130_v1",
+  "selected_on": "2026-11-30",
+  "target_journal": "Proceedings of the Royal Society B: Biological Sciences",
+  "short_name": "PRSB",
+  "article_type": "Research Article",
+  "status": "PRSB_FIRST_SHOT_AUTHOR_PREPARATION_NOT_SUBMISSION_READY",
+  "science_selector": "config/chapter1_submission_current.json",
+  "science_selector_blob": "8d284752eddcc01dfa2a979797d08388f98bef82",
+  "scientific_lock_unchanged": true,
+  "active_editorial_workspace": "submission/prsb_current/README.md",
+  "source_review": {
+    "commit": "3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7",
+    "pr": 370,
+    "manuscript": "research/chapter1_fd_integration_20261125/geb_review/MANUSCRIPT_BLINDED_REVIEW_COMPREHENSIVE_20261128.md",
+    "supplement": "research/chapter1_fd_integration_20261125/geb_review/SUPPLEMENTARY_INFORMATION_BLINDED_REVIEW_COMPREHENSIVE_20261128.md",
+    "artifact_run": 46272755995,
+    "artifact_id": 15314384434,
+    "artifact_sha256": "15bf8edc08f045faf82f6d18ff19f6d8835168b3e45c8a8475f9998a134f116b",
+    "aggregate_csvs": 22,
+    "aggregate_rows": 2291,
+    "body_words": 4840,
+    "abstract_words": 268,
+    "main_figures": 6,
+    "supplementary_figures": 8
+  },
+  "previous_editorial_package": {
+    "journal": "Global Ecology and Biogeography",
+    "config": "config/chapter1_geb_submission.json",
+    "status": "archived_not_active",
+    "fallback": "candidate_only_not_automatic"
+  },
+  "requirements": {
+    "abstract_max_words": 200,
+    "keyword_min": 3,
+    "keyword_max": 10,
+    "initial_word_file": true,
+    "british_english": true,
+    "reference_style": "Vancouver",
+    "double_anonymous": true,
+    "transparent_peer_review": true,
+    "article_length_limit_status": "confirm_current_journal_specific_author_information_before_submission",
+    "media_summary_max_words": 100,
+    "media_summary_stage": "final_files"
+  },
+  "submission_gates": {
+    "prsb_format_and_length": "pending",
+    "author_scientific_authorship_and_text_review": "pending",
+    "ai_use_provenance_and_disclosure": "pending",
+    "source_rights_and_editorial_access": "pending",
+    "reproducible_code_and_data": "pending",
+    "anonymous_review_access": "pending",
+    "author_metadata_and_approval": "pending",
+    "final_release_and_submission_authorization": "pending"
+  },
+  "ready_to_submit": false,
+  "external_submission_performed": false
+}
