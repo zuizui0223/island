@@ -1,0 +1,613 @@
+{
+  "status": "HISTORICAL_AUTHOR_REVIEW_NOT_SUBMISSION_READY",
+  "base_main": "deba5bdc78bd963f0954ca9f0ef2618104276229",
+  "source_pr": 319,
+  "source_head": "1146d2241690074293434b87b7887b4771b0e9c7",
+  "source_base": "2a1fd0591bf31a3aea2cd217cbe8e76886490eb0",
+  "source_changed_paths": 86,
+  "source_conflicts": 13,
+  "original_pr_remains_draft": true,
+  "protected_pr": {
+    "number": 379,
+    "head": "c38cec5701e4056d5bd7c5c0a29e36ecbe892bee",
+    "remains_unmerged": true
+  },
+  "locks": {
+    "config/chapter1_submission_current.json": "8d284752eddcc01dfa2a979797d08388f98bef82",
+    "config/chapter1_editorial_target.json": "896cd0fcf3ec9c9f4b17634693e0ef4f807f70f9",
+    "submission/chapter1_current": "c92cfc446748e8d2d6dcfe9a11492a5871281e06",
+    "submission/prsb_current": "19ccbda0db59d8cc80d83f7a318dcc87b14bc0b8",
+    "results/h1_final_traitwise_t_20261004": "288cf04708dc6cb1d5c3484fac1e6978844f1624",
+    "results/geography_20260924": "22e94b852a58868427837540490207507f967426",
+    "scripts/fd_original_stage2_name_disjoint_flower_forecast.py": "2582c31d112dfad823a2317146cc04dba58207d8"
+  },
+  "fd_replay": [
+    {
+      "pr": 334,
+      "source_commit": "4c6facba227aeb4a083527022fd8f5d221a9a037",
+      "blob": "51537ebd597ffbf16ef6da5bbffec24c60e39ca5",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr334.py"
+    },
+    {
+      "pr": 335,
+      "source_commit": "a6f9b3524970307065aa2c7aeca90350b209e7dd",
+      "blob": "2f993adf23905a7200067fb820e864a23f8bb830",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr335.py"
+    },
+    {
+      "pr": 336,
+      "source_commit": "4872823cb6057d753edcafa0b4c40518a24b42cf",
+      "blob": "66f38063abcb13db6395a1ecd0476a1b2df8fa8b",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr336.py"
+    },
+    {
+      "pr": 337,
+      "source_commit": "7d59578d4b3e95d96757c931865a468f35bde817",
+      "blob": "2f993adf23905a7200067fb820e864a23f8bb830",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr337.py"
+    },
+    {
+      "pr": 338,
+      "source_commit": "88842b2a745436c83d7f8a15a39ab9c5d5b84355",
+      "blob": "51537ebd597ffbf16ef6da5bbffec24c60e39ca5",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr338.py"
+    },
+    {
+      "pr": 339,
+      "source_commit": "e2dcd44cf16cabd033657010a37c43e8e237e5bc",
+      "blob": "63314c640ea46d7fcdaabce0cdce238836b37a23",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr339.py"
+    },
+    {
+      "pr": 340,
+      "source_commit": "9626fec5c54c32324c022156c16d4f2e508b1c2a",
+      "blob": "3dd6efc80ce4dfc930ceb078a069f8df7d75da2b",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr340.py"
+    },
+    {
+      "pr": 341,
+      "source_commit": "46e6d29876d57de479d2f4c0a463b6906b08ee25",
+      "blob": "44ac4f82810fae70c1bf62c763b637e615a65048",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr341.py"
+    },
+    {
+      "pr": 342,
+      "source_commit": "82ac2f67f0bfc70ba057935f75eb01885bddd19b",
+      "blob": "b0c37a24a9a5e84c6a33cde2d63fd3bfe2359c7c",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr342.py"
+    },
+    {
+      "pr": 343,
+      "source_commit": "fa13ba318f6f2fa86b73b6806171db18e91b0dab",
+      "blob": "2595c62a7399669e940fa652e41000b1828fa80d",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr343.py"
+    },
+    {
+      "pr": 345,
+      "source_commit": "fe1cd24ce862575c38deb41db186c0935806429d",
+      "blob": "4dd6e3f11d81f2a1470073514e8a11dc986d088f",
+      "path": "scripts/fd_original_stage2_name_disjoint_flower_forecast_pr345.py"
+    }
+  ],
+  "files": [
+    {
+      "source_path": ".github/workflows/corrected-submission-geography.yml",
+      "path": "research/editorial_history/q1_20261015/snapshot/.github/workflows/corrected-submission-geography.yml",
+      "blob": "1d82dc4bd264e36dc552caf6dd9f5cd45479931a",
+      "bytes": 5575
+    },
+    {
+      "source_path": ".github/workflows/q1-compose-editorial-proofs.yml",
+      "path": "research/editorial_history/q1_20261015/snapshot/.github/workflows/q1-compose-editorial-proofs.yml",
+      "blob": "a50aa8d90633d16d413bb5babdd4464d90abb3d6",
+      "bytes": 8908
+    },
+    {
+      "source_path": ".github/workflows/q1-five-main-figures.yml",
+      "path": "research/editorial_history/q1_20261015/snapshot/.github/workflows/q1-five-main-figures.yml",
+      "blob": "989a34988440f74e9969e70ce3f5ed5e3a67abd6",
+      "bytes": 5250
+    },
+    {
+      "source_path": "scripts/submission/audit_ch1_proof_pages.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/scripts/submission/audit_ch1_proof_pages.py",
+      "blob": "797a1d2126847ac121dd979ddf6a457d606ed9ae",
+      "bytes": 3830
+    },
+    {
+      "source_path": "scripts/submission/audit_q1_print_width.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/scripts/submission/audit_q1_print_width.py",
+      "blob": "a6d3fce54352172c023ef5e0e9296c0c1fa841e9",
+      "bytes": 2810
+    },
+    {
+      "source_path": "scripts/submission/build_q1_print_proof.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/scripts/submission/build_q1_print_proof.py",
+      "blob": "2cdba3f660d7b7bd948067494f75cbe70645897e",
+      "bytes": 3506
+    },
+    {
+      "source_path": "scripts/submission/compose_ch1_editorial_proofs.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/scripts/submission/compose_ch1_editorial_proofs.py",
+      "blob": "93df2335372ebd83cddf13a40d4a8598125c11a9",
+      "bytes": 16038
+    },
+    {
+      "source_path": "scripts/submission/render_chapter1_main_figures.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/scripts/submission/render_chapter1_main_figures.py",
+      "blob": "95d93e94186155b94035954e04556fff4d7904d8",
+      "bytes": 34163
+    },
+    {
+      "source_path": "submission/chapter1_current/CH1_MAIN_SUPP_FIGURE_PLAN_20261015.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/CH1_MAIN_SUPP_FIGURE_PLAN_20261015.md",
+      "blob": "43a8eb31c7e918d288d89ab31a7704f577057fd1",
+      "bytes": 8789
+    },
+    {
+      "source_path": "submission/chapter1_current/COVER_LETTER_DRAFT.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/COVER_LETTER_DRAFT.md",
+      "blob": "81d0e2ae716ba59be84949150d349511a6415b90",
+      "bytes": 4984
+    },
+    {
+      "source_path": "submission/chapter1_current/ECOLOGY_LETTERS_TARGET.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/ECOLOGY_LETTERS_TARGET.md",
+      "blob": "f3f18da2e9a4d69dd85c64222e83d99d981f8f91",
+      "bytes": 4850
+    },
+    {
+      "source_path": "submission/chapter1_current/EDITORIAL_PROOF_QA_20261015.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/EDITORIAL_PROOF_QA_20261015.md",
+      "blob": "a3b6b332b008d170eb543ac4c70b826b5ed0118b",
+      "bytes": 4685
+    },
+    {
+      "source_path": "submission/chapter1_current/FIGURE_CAPTIONS.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/FIGURE_CAPTIONS.md",
+      "blob": "0bac935096f1bf27273cc7c16e1b2b31550db053",
+      "bytes": 4678
+    },
+    {
+      "source_path": "submission/chapter1_current/FIGURE_VISUAL_QA_20261015.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/FIGURE_VISUAL_QA_20261015.md",
+      "blob": "580fa1fc933618b73e96ab22a80b4a083f4accda",
+      "bytes": 4339
+    },
+    {
+      "source_path": "submission/chapter1_current/H1_H4_EVIDENCE_MAP.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/H1_H4_EVIDENCE_MAP.md",
+      "blob": "d64623461386731e973e2a907bd95d79fa1cd357",
+      "bytes": 14866
+    },
+    {
+      "source_path": "submission/chapter1_current/MANUSCRIPT.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/MANUSCRIPT.md",
+      "blob": "4357440e34935593aba50d394233004f4636502b",
+      "bytes": 42230
+    },
+    {
+      "source_path": "submission/chapter1_current/NOVELTY_STATEMENT.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/NOVELTY_STATEMENT.md",
+      "blob": "ae3b91276a934aa1652cf0c7a83051aebeb726c6",
+      "bytes": 5442
+    },
+    {
+      "source_path": "submission/chapter1_current/PACKAGE_MANIFEST.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/PACKAGE_MANIFEST.md",
+      "blob": "0ee3c48bccbc32f5d90b0b32ffb2b159183babd5",
+      "bytes": 5960
+    },
+    {
+      "source_path": "submission/chapter1_current/README.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/README.md",
+      "blob": "fe0258faf1781f8af814ce5e85e6b4556b9f64cd",
+      "bytes": 5553
+    },
+    {
+      "source_path": "submission/chapter1_current/SUBMISSION_CHECKLIST.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/SUBMISSION_CHECKLIST.md",
+      "blob": "ca4904d4f8a62898ebcbff76d545b984326bdea1",
+      "bytes": 4151
+    },
+    {
+      "source_path": "submission/chapter1_current/SUBMISSION_READINESS.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/SUBMISSION_READINESS.md",
+      "blob": "62089ede0aa122a0c77ee2c2eb08d8e3a93b1a4f",
+      "bytes": 6826
+    },
+    {
+      "source_path": "submission/chapter1_current/SUPPLEMENTARY_INFORMATION.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/SUPPLEMENTARY_INFORMATION.md",
+      "blob": "0eccafad62b504de54e10b209fb8f31a9b06e16b",
+      "bytes": 24882
+    },
+    {
+      "source_path": "submission/chapter1_current/TITLE_PAGE_TEMPLATE.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/TITLE_PAGE_TEMPLATE.md",
+      "blob": "edda4f4f510cd05d4322e19ee32e3deaa1b1cc49",
+      "bytes": 2019
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/EDITORIAL_PROOF_MANIFEST.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/EDITORIAL_PROOF_MANIFEST.json",
+      "blob": "d67281ac565b9f29670e32b4497216a80d1d2993",
+      "bytes": 2128
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_MAIN_ALL_PAGES_CONTACT_SHEET.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_MAIN_ALL_PAGES_CONTACT_SHEET.png",
+      "blob": "17a37dba359bf5e4d374c306695dacf21113c742",
+      "bytes": 1227237
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_01_06.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_01_06.png",
+      "blob": "4e477ed8208a33b1af75e3759bd2a946b34f76bc",
+      "bytes": 356394
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_07_12.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_07_12.png",
+      "blob": "91c514d0b3847dc568c60c5cc950b991c6be8ae7",
+      "bytes": 396651
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_13_18.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_13_18.png",
+      "blob": "8f2e58142d68fd3c7667fa840b9ed5a9b167f31e",
+      "bytes": 398488
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_19_23.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_19_23.png",
+      "blob": "cb9c9c3e1238906e6612f531fec82a8b4dcb471e",
+      "bytes": 276873
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_AUDIT.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_MAIN_PAGES_AUDIT.json",
+      "blob": "4f694fa8ab1ba3ac5fb6c3ac18b58bce5ce26eb1",
+      "bytes": 4987
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_Main_EDIT_PROOF.docx",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_Main_EDIT_PROOF.docx",
+      "blob": "b2bb9852577ea6b16f00ac2da30a4dbae10e6290",
+      "bytes": 28891
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_Main_EDIT_PROOF.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_Main_EDIT_PROOF.pdf",
+      "blob": "0437bf59fda2afbc51f688cab3a5fe2bc58cd941",
+      "bytes": 87388
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_Main_FIRST_PAGE.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_Main_FIRST_PAGE.png",
+      "blob": "a9637eef4bab597227003501ff4581618f9b886e",
+      "bytes": 151151
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_Main_plus_5_figures_REVIEW.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_Main_plus_5_figures_REVIEW.pdf",
+      "blob": "8b16e03c25fa2d3d78e0c2609474d0e22580ef1e",
+      "bytes": 774395
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_ALL_PAGES_CONTACT_SHEET.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_ALL_PAGES_CONTACT_SHEET.png",
+      "blob": "2fe717c0639460f6b08e78708788872cc1fb00e2",
+      "bytes": 639189
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_EDIT_PROOF.docx",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_EDIT_PROOF.docx",
+      "blob": "a6e88e6411e7792354d48fd26131a7e14eef9ba1",
+      "bytes": 23288
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_EDIT_PROOF.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_EDIT_PROOF.pdf",
+      "blob": "08669f58440098d1e0264aa5d5482416ec739ab2",
+      "bytes": 67664
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_FIRST_PAGE.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_FIRST_PAGE.png",
+      "blob": "1d6ac2130c5103fb6ff6fe9fb40a9c1be0330587",
+      "bytes": 261118
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_01_06.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_01_06.png",
+      "blob": "f1b33fa2e6c8f6938ef831c3f68726d91739d319",
+      "bytes": 352277
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_07_12.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_07_12.png",
+      "blob": "b8ebf77414331b8dcd333c67a74589bc37051fd0",
+      "bytes": 327706
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_13_14.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_13_14.png",
+      "blob": "6e13aa8b5e26bbb94bdd5894a27062c7645334c9",
+      "bytes": 76185
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_AUDIT.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_PAGES_AUDIT.json",
+      "blob": "493e38a38b1a16bc720f65285018cb8830336c50",
+      "bytes": 3135
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_SI_plus_7_figures_REVIEW.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_SI_plus_7_figures_REVIEW.pdf",
+      "blob": "607bdb15626d1ec947889d2be5b32d41aa781b73",
+      "bytes": 327260
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/Q1_Seven_SI_figures_A4.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/Q1_Seven_SI_figures_A4.pdf",
+      "blob": "48378f9c6c4760211137a7ce6316a273b6d38676",
+      "bytes": 253419
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_01_06.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_01_06.png",
+      "blob": "edc9728cea7b786285b3052ce9772f15bbd8063b",
+      "bytes": 436543
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_07_12.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_07_12.png",
+      "blob": "07834e4ee09f8078e17abea0a19f5e3d74c4ee13",
+      "bytes": 467714
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_13_18.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_13_18.png",
+      "blob": "eed91a4afc474c4d5602ad01957c2b6c83502402",
+      "bytes": 463517
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_19_19.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_19_19.png",
+      "blob": "892f726ead032fb40f5418e42da999f7965408da",
+      "bytes": 66664
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_AUDIT.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_MAIN_PAGES_AUDIT.json",
+      "blob": "24b1a2f7b8d3e25c2574d21473430ab3ad719ee7",
+      "bytes": 4123
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_Main_EDIT_PROOF.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_Main_EDIT_PROOF.pdf",
+      "blob": "64716796c5252b6e7edabd7fbe9db7efc1a60ff7",
+      "bytes": 184639
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_EDIT_PROOF.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_EDIT_PROOF.pdf",
+      "blob": "c0d665d4f353af5ab8a9af382e7f237b41b3c12a",
+      "bytes": 251590
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_01_06.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_01_06.png",
+      "blob": "78dbe2bdd1e09f25566d9360b9d6357f403ce7ee",
+      "bytes": 323434
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_07_12.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_07_12.png",
+      "blob": "50c967229c87c3bed1cf7c2329f9ebb2a0180d34",
+      "bytes": 254067
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_13_16.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_13_16.png",
+      "blob": "1e403d2dbb34b6c899da4c45445f7b1f0c55f8f7",
+      "bytes": 167585
+    },
+    {
+      "source_path": "submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_AUDIT.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/editorial_proofs/docx_qa/Q1_SI_PAGES_AUDIT.json",
+      "blob": "36e49682995a626c40efa9d30eb7821a09010aef",
+      "bytes": 2699
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/FIGURE_MANIFEST.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/FIGURE_MANIFEST.json",
+      "blob": "e709bdac05c1c5717eb7ff7af9e11f5f2ca7348d",
+      "bytes": 1496
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/PRINT_WIDTH_AUDIT.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/PRINT_WIDTH_AUDIT.json",
+      "blob": "db04630822a05b522ad7db0264963d2d33241dec",
+      "bytes": 1679
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig1_distinct_data_streams.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig1_distinct_data_streams.pdf",
+      "blob": "b83838bde4038c198c287b65401185542f1c72c5",
+      "bytes": 184660
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig1_distinct_data_streams.svg",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig1_distinct_data_streams.svg",
+      "blob": "91a571f53e7aea25a5eaf11bad419ff48754bdd4",
+      "bytes": 1532488
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig2_pollen_limitation_gradient.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig2_pollen_limitation_gradient.pdf",
+      "blob": "31a0ce3b5d9c950578d9b5d386cf1fb7f3140d2f",
+      "bytes": 19599
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig2_pollen_limitation_gradient.svg",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig2_pollen_limitation_gradient.svg",
+      "blob": "bb11021827243fa47a50bc7f2a3011d833ffdd76",
+      "bytes": 50535
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig3_seven_atomic_trait_responses.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig3_seven_atomic_trait_responses.pdf",
+      "blob": "d5bd20a23fee70c6881f5684dfc81f68058d7056",
+      "bytes": 50220
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig3_seven_atomic_trait_responses.svg",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig3_seven_atomic_trait_responses.svg",
+      "blob": "39d5870243472147b5baab1be3ad8ed3040eb838",
+      "bytes": 192040
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig4_selfing_adjusted_floral_response.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig4_selfing_adjusted_floral_response.pdf",
+      "blob": "1176352aa174576825df686e2c39f78feffc627d",
+      "bytes": 24942
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig4_selfing_adjusted_floral_response.svg",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig4_selfing_adjusted_floral_response.svg",
+      "blob": "f4456a60ef1d2ed5b79446093c37c4997f745e24",
+      "bytes": 100848
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig5_posthoc_functional_compatibility.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig5_posthoc_functional_compatibility.pdf",
+      "blob": "2be837d3617acdc0e323902c7833b1dabdaec1ba",
+      "bytes": 23106
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/Q1_Fig5_posthoc_functional_compatibility.svg",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/Q1_Fig5_posthoc_functional_compatibility.svg",
+      "blob": "a546ee517244c898a8138683d747fb6486ac55fc",
+      "bytes": 73227
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig1_distinct_data_streams.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig1_distinct_data_streams.png",
+      "blob": "23d91ae506d5326a80f19e34abf6a6695654ce51",
+      "bytes": 108848
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig2_pollen_limitation_gradient.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig2_pollen_limitation_gradient.png",
+      "blob": "aaf7c8950b4f74c38010cedb86f18fc560d43456",
+      "bytes": 21550
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig3_seven_atomic_trait_responses.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig3_seven_atomic_trait_responses.png",
+      "blob": "bdcbe655443dc8972cb6beece51649cfa55be746",
+      "bytes": 90239
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig4_selfing_adjusted_floral_response.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig4_selfing_adjusted_floral_response.png",
+      "blob": "9dd83ee483ac385b49552b7bb0018e6f983716b3",
+      "bytes": 48437
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig5_posthoc_functional_compatibility.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_png/Q1_Fig5_posthoc_functional_compatibility.png",
+      "blob": "e8f5a673181d0ec8a7444a180f414c77beaea2b3",
+      "bytes": 32928
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_print/PRINT_PROOF_MANIFEST.json",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_print/PRINT_PROOF_MANIFEST.json",
+      "blob": "30056bfd27544c64caeac739633e455bb44bb6a8",
+      "bytes": 1961
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_print/Q1_Main5_178mm_A4_print_proof.pdf",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_print/Q1_Main5_178mm_A4_print_proof.pdf",
+      "blob": "187f5e487352d6335b91309c32d697f5ae2079de",
+      "bytes": 679156
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_print/page-1.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_print/page-1.png",
+      "blob": "c991daa4c88b2c4cf39e5ebb0cf5a3fbbf98bdf0",
+      "bytes": 114001
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_print/page-2.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_print/page-2.png",
+      "blob": "d162c1dc8805280aa78b9e42ccedaa8f9b34e949",
+      "bytes": 27484
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_print/page-3.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_print/page-3.png",
+      "blob": "8af3c27e344115ab43e64138c8615902cce7c1c1",
+      "bytes": 92903
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_print/page-4.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_print/page-4.png",
+      "blob": "40c10659f398ca3d1008db751c737461edb66051",
+      "bytes": 52002
+    },
+    {
+      "source_path": "submission/chapter1_current/figures/q1_main5/qa_print/page-5.png",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/figures/q1_main5/qa_print/page-5.png",
+      "blob": "215f220b1db22d2ae6d8b9c48badd3f087630314",
+      "bytes": 37650
+    },
+    {
+      "source_path": "submission/chapter1_current/history/FIGURE_CAPTIONS_SOURCE6_20261015.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/history/FIGURE_CAPTIONS_SOURCE6_20261015.md",
+      "blob": "91250e1d2e22b8420bd78a9751297358e4d31a69",
+      "bytes": 4312
+    },
+    {
+      "source_path": "submission/chapter1_current/history/HYPOTHESIS_STORY_ORDER_20261015.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/history/HYPOTHESIS_STORY_ORDER_20261015.md",
+      "blob": "20d881ed0de24cc7fd5310a8467a0b2ede694bbf",
+      "bytes": 9758
+    },
+    {
+      "source_path": "submission/chapter1_current/history/SIX_QUESTIONS_READER_GUIDE_20261015.md",
+      "path": "research/editorial_history/q1_20261015/snapshot/submission/chapter1_current/history/SIX_QUESTIONS_READER_GUIDE_20261015.md",
+      "blob": "72485e894abad77d502dc8930d90ff5de566a506",
+      "bytes": 13220
+    },
+    {
+      "source_path": "tests/test_chapter1_ecology_letters_package.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/tests/test_chapter1_ecology_letters_package.py",
+      "blob": "3c79ca9b65c7af0f42e388ffc072f4ca0b0da196",
+      "bytes": 10334
+    },
+    {
+      "source_path": "tests/test_chapter1_editorial_proof_package.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/tests/test_chapter1_editorial_proof_package.py",
+      "blob": "667b8ccc7037da9fc525007231a1b768c79c5a0e",
+      "bytes": 5249
+    },
+    {
+      "source_path": "tests/test_chapter1_figure_packages.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/tests/test_chapter1_figure_packages.py",
+      "blob": "757e037d5205ccbddbda578faae0f65363baf632",
+      "bytes": 4652
+    },
+    {
+      "source_path": "tests/test_chapter1_submission_surface.py",
+      "path": "research/editorial_history/q1_20261015/snapshot/tests/test_chapter1_submission_surface.py",
+      "blob": "941c867c30eea94fc238365ae9434af35d872719",
+      "bytes": 12857
+    }
+  ],
+  "rights_cleared": false,
+  "ready_to_submit": false,
+  "real_data_rerun": false
+}
