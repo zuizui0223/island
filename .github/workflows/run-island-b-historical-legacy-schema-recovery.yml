@@ -1,0 +1,60 @@
+name: Island-B historical legacy evidence schema recovery
+on:
+  push:
+    branches: [analysis/island-b-same-k-20261202]
+    paths:
+      - '.github/workflows/run-island-b-historical-legacy-schema-recovery.yml'
+      - 'scripts/run_island_b_historical_legacy_schema_recovery.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STAGE: /tmp/island-b-historical-legacy-schema-recovery
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Authenticate original biological inputs and historical source run
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/zuizui0223/island/actions/runs/32702160934 --jq '.head_sha')" = 82ea5608a70d9b76ff9619f66dc5cbaaa4f2573b
+          test "$(gh api repos/zuizui0223/island/actions/runs/32702160934 --jq '.conclusion')" = success
+          mkdir -p "$STAGE/original"
+          gh api repos/zuizui0223/island/actions/artifacts/10058653212/zip > "$STAGE/original.zip"
+          echo 'b7d7f357d9d4d93062abc4671f27434725f6e0da07c48c1c574c2b601c64f999  '"$STAGE/original.zip" | sha256sum --check --strict
+          unzip -q "$STAGE/original.zip" -d "$STAGE/original"
+      - name: Checkout original-era committed evidence packets
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 82ea5608a70d9b76ff9619f66dc5cbaaa4f2573b
+          path: work/historical
+          persist-credentials: false
+          sparse-checkout: |
+            data/v2/staging/traits/direct_llm_pilot
+            data/v2/staging/traits/open_web_pilot
+            src/island_v2
+            analysis
+      - name: Install pinned numerical dependencies
+        run: python -m pip install numpy==2.4.6 pandas==3.1.1 scipy==1.17.1 python-dateutil==4.0.0 tzdata==2026.6
+      - name: Verify old candidate and individual review matching
+        run: |
+          set -euo pipefail
+          python scripts/run_island_b_historical_legacy_schema_recovery.py --test-only
+          python -u scripts/run_island_b_historical_legacy_schema_recovery.py --root "$STAGE/original" --historical work/historical --output "$STAGE/public/anonymous_legacy_schema_recovery.json"
+      - name: Upload anonymous counts only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: island-b-historical-legacy-schema-recovery
+          path: /tmp/island-b-historical-legacy-schema-recovery/public/anonymous_legacy_schema_recovery.json
+          if-no-files-found: error
+          retention-days: 90
