@@ -1,6 +1,6 @@
-# Global Ecology and Biogeography — Chapter 1 first-shot
+# Global Ecology and Biogeography — archived Chapter 1 editorial package
 
-**Active editorial target, 17 November 2026. Not submitted.** The underlying Chapter 1 H1–H4 scientific estimates and data-version lock remain `config/chapter1_submission_current.json` (4 October 2026).
+**Historical GEB first-shot package, 17 November 2026; superseded as the active target on 30 November 2026. Not submitted.** The current first-shot is [PRSB](../prsb_current/README.md). The later verified GEB review is [PR #370](https://github.com/zuizui0223/island/pull/370); all older GEB files and their historical configuration are preserved. Do not use their submission instructions as the active plan. The underlying Chapter 1 H1–H4 scientific estimates and data-version lock remain `config/chapter1_submission_current.json` (4 October 2026).
 
 ## Start here
 

@@ -1,12 +1,5 @@
 name: FD own GBIF reproductive capacity space
 on:
-  push:
-    branches:
-      - analysis/fd-self-db-integration-20261125
-    paths:
-      - scripts/fd_self_db_capacity_space.py
-      - tests/test_fd_self_db_capacity_space.py
-      - .github/workflows/run-fd-self-db-capacity-space.yml
   workflow_dispatch:
 permissions:
   contents: read

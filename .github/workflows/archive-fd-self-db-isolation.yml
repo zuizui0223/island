@@ -1,16 +1,12 @@
 name: Archive verified FD own-database anonymous aggregate
 on:
-  push:
-    branches:
-      - analysis/fd-self-db-integration-20261125
-    paths:
-      - .github/workflows/archive-fd-self-db-isolation.yml
   workflow_dispatch:
 permissions:
   contents: write
   actions: read
 jobs:
   archive:
+    if: github.ref == 'refs/heads/analysis/fd-self-db-integration-20261125'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}

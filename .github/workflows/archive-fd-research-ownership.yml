@@ -1,16 +1,11 @@
 name: Archive FD public own/mixed research by source ownership
 on:
-  push:
-    branches: [analysis/fd-self-db-integration-20261125]
-    paths:
-      - config/fd_data_ownership_20261125.json
-      - scripts/archive_fd_research_ownership.py
-      - .github/workflows/archive-fd-research-ownership.yml
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   archive:
+    if: github.ref == 'refs/heads/analysis/fd-self-db-integration-20261125'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

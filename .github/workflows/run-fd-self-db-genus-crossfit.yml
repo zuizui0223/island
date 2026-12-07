@@ -1,12 +1,5 @@
 name: FD own-database species-name crossfit
 on:
-  push:
-    branches:
-      - analysis/fd-self-db-integration-20261125
-    paths:
-      - scripts/fd_self_db_genus_crossfit.py
-      - tests/test_fd_self_db_genus_crossfit.py
-      - .github/workflows/run-fd-self-db-genus-crossfit.yml
   workflow_dispatch:
 permissions:
   contents: read

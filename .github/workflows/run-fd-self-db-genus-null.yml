@@ -1,12 +1,5 @@
 name: FD own-database coherent genus null
 on:
-  push:
-    branches:
-      - analysis/fd-self-db-integration-20261125
-    paths:
-      - scripts/fd_self_db_genus_null.py
-      - tests/test_fd_self_db_genus_null.py
-      - .github/workflows/run-fd-self-db-genus-null.yml
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,18 +1,12 @@
 name: FD own GBIF category and volume atlas
 on:
-  push:
-    branches:
-      - analysis/fd-self-db-integration-20261125
-    paths:
-      - scripts/fd_self_db_category_atlas.py
-      - tests/test_fd_self_db_category_atlas.py
-      - .github/workflows/run-fd-self-db-category-atlas.yml
   workflow_dispatch:
 permissions:
   contents: write
   actions: read
 jobs:
   atlas:
+    if: github.ref == 'refs/heads/analysis/fd-self-db-integration-20261125'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

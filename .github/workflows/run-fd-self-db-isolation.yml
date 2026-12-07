@@ -1,12 +1,5 @@
 name: FD own-database corrected isolation integration
 on:
-  push:
-    branches:
-      - analysis/fd-self-db-integration-20261125
-    paths:
-      - scripts/fd_self_db_isolation.py
-      - tests/test_fd_self_db_isolation.py
-      - .github/workflows/run-fd-self-db-isolation.yml
   workflow_dispatch:
 
 permissions:

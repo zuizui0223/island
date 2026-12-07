@@ -1,6 +1,8 @@
 # Island — Chapter 1 corrected submission baseline
 
-> **Active journal first-shot (17 November 2026): Global Ecology and Biogeography**. See [submission/geb_current](submission/geb_current/README.md) and [config/chapter1_geb_submission.json](config/chapter1_geb_submission.json) for editorial files. The scientific H1–H4 selector remains `config/chapter1_submission_current.json` and its frozen data are unchanged. The former Ecology Letters material remains as historical editorial provenance.
+> **Current author-review routes (5 December 2026):** [Article A separated PRSB candidate, Article B, protected B analysis, and FD/AG external manuscript](docs/CURRENT_RESEARCH_ROUTES.md). The frozen scientific selector and active PRSB journal choice below remain unchanged; review the linked PRs rather than assuming main contains the latest manuscript.
+
+> **Active journal first-shot (30 November 2026): Proceedings of the Royal Society B: Biological Sciences (PRSB)**. See [PRSB author workspace](submission/prsb_current/README.md) and [active editorial selector](config/chapter1_editorial_target.json). PRSB conversion and author/data-policy gates remain pending; not submitted. The verified GEB review (PR #370) and older EL/GEB editorial files are retained as provenance/fallback candidates, not active submission instructions. The scientific H1–H4 selector and frozen results remain unchanged.
 
 > **Current scientific surface: corrected geography + traitwise H1, no composite score (4 October 2026).**
 > Use `config/chapter1_submission_current.json` as the machine-readable selector.
@@ -9,7 +11,7 @@
 ## Start here
 
 1. [H1–H4 publication evidence map](submission/chapter1_current/H1_H4_EVIDENCE_MAP.md) — claim, estimand, regional pattern, source and inferential ceiling
-2. [Current submission manuscript](submission/chapter1_current/MANUSCRIPT.md)
+2. [PRSB author preparation and pinned verified review source](submission/prsb_current/README.md) — [frozen scientific manuscript (provenance)](submission/chapter1_current/MANUSCRIPT.md)
 3. [Current submission contract](config/chapter1_submission_current.json)
 4. [Corrected geography audit and historical September replay](docs/chapter1_corrected_submission_20260924.md)
 5. [Final H1 + WCVP results](results/h1_final_traitwise_t_20261004/)
@@ -18,9 +20,19 @@
 8. [Compact paper pipeline](docs/PAPER_PIPELINE.md)
 9. [Historical / superseded surface index](docs/CHAPTER1_HISTORY.md)
 
-## FD / Chapter 1 research integration (exploratory)
+## Research boundary with FD (source-first, 28 November 2026)
 
-[Own-database provenance audit and H1–H4 integration](docs/fd_self_db_integration_20261125.md) · [Evidence ledger](results/fd_self_db_20261125/evidence_ledger.csv) · [68-PR inventory](results/fd_self_db_20261125/pr_inventory.csv) · [Machine-readable source registry](config/fd_self_db_integration_20261125.json). This is a parallel research extension, not a change to the frozen GEB selector. The historical “GIFT 4505” label is not independent GIFT island-incidence provenance for the SHA-pinned GBIF-derived canonical occurrence/status file; distinguish mainland donors and status annotations from the target roster.
+All research dependent directly or transitively on the project GBIF flora, integrated traits or own-data cohort selection belongs to island, including floral FD, joint architecture, animal-channel models and GIFT mainland comparisons. FD hosts verified external-source-only studies. GloPL H3 remains independent supporting evidence in Chapter 1. See [source-first policy](docs/source_first_research_ownership_20261128.md) and [integrated evidence review](research/fd_own_db/current/functional_reassembly_20261128/INTEGRATION_REVIEW.md). This supersedes island #355 / fd #76. Frozen science and prior GEB review unchanged.
+
+## Scientific role in the dissertation
+
+Island is the plant-side research programme: how insular plant assemblages vary in reproductive systems, floral traits and their combinations along geographic gradients. The current Chapter 1 analysis combines project GBIF flora/traits with GloPL supporting ecological context. Animal-channel analyses dependent on the project flora remain here under the source-first rule, including the existing S12 mixed-input evidence and limitations.
+
+The complementary [FD repository](https://github.com/zuizui0223/fd) focuses on external-source plant–visitor networks and visitor morphology: whether plant-associated traits recur across spatial visitor-species turnover, and how morphology is associated with particular plant partners. FD has one general manuscript in author review, not a second island comparison paper. Its Bombus results are record-conditional morphology associations, not evidence of actual pollinator disappearance, reproductive substitution or a causal explanation of island floral change. The Caribbean finite-network example is a methodological limitation, and the registered same-plant inter-island feasibility census did not meet support.
+
+The dissertation connects these complementary perspectives through Chapter 2's theoretical question about responses to altered visitor channels and Chapter 3's proposed Izu field tests of floral traits, actual visitation, matching and reproductive outcomes. This is a synthesis and research hypothesis, not a causal chain already demonstrated by the separate papers. The standalone manuscripts need not cite each other before publication.
+
+The source-first rule, GloPL H3 supporting-evidence exception, existing mixed-source archive and H1–H4/S12 evidence remain unchanged. External-only floral analyses may belong to FD; own-flora-dependent animal analyses belong to island. Shared external observations are not independent replication merely because the endpoints differ. The current PRSB Chapter 1 baseline remains selected. A possible division into distinct plant-side publications is an author decision after overlap review, not a new publication instruction.
 
 ## Current baseline
 
@@ -121,3 +133,8 @@ It must not claim:
 - tropical Direct-only H2 accessibility as FDR-supported after correction;
 - within-lineage evolution rather than assemblage composition;
 - corrected geography as prospective confirmation.
+
+
+## Research ownership (2026-11-25)
+
+Analyses using the project's own GBIF occurrence flora, integrated trait ledger or derived aggregates (including mixed-source models) are owned by this repository. Standalone external-database-only studies belong to [fd](https://github.com/zuizui0223/fd). See [source ownership](docs/fd_data_ownership_20261125.md), [verified archive of former fd research](research/fd_own_db/README.md) and [current syndrome research workspace](research/fd_own_db/current/plant_syndrome/README.md). These historical research files do not modify the active PRSB editorial target or scientific selector or constitute new scientific claims.
