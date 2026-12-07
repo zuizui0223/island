@@ -1,0 +1,42 @@
+name: DoPI published morphology support audit
+on:
+  push:
+    branches: [analysis/afrotropical-hawkmoth-intake-20261202]
+    paths: ['scripts/dopi_published_morphology_support.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely statsmodels
+      - run: python scripts/dopi_published_morphology_support.py --self-test
+      - name: Join locked published morphology without fitting outcomes
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/dopi-published-morphology"
+          mkdir -p "$p/original" "$p/output"
+          gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$p/original"
+          FLORA="$(find "$p/original" -path '*/fixed/canonical/input/chapter1_status_flora.csv.gz' -type f -print -quit)"
+          test -s "$FLORA"
+          ROOT="${FLORA%/fixed/canonical/input/chapter1_status_flora.csv.gz}"
+          python -u scripts/dopi_published_morphology_support.py --ledger "$ROOT/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz" --work "$p/work" --out "$p/output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dopi-published-morphology-identification-${{ github.run_id }}
+          path: ${{ runner.temp }}/dopi-published-morphology/output/receipt.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/dopi-published-morphology"
