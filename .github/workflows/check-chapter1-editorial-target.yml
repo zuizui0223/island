@@ -1,0 +1,35 @@
+name: Chapter 1 editorial target guard
+on:
+  pull_request:
+    paths:
+      - README.md
+      - config/chapter1_editorial_target.json
+      - config/chapter1_submission_current.json
+      - submission/prsb_current/**
+      - tests/test_chapter1_editorial_target.py
+      - .github/workflows/check-chapter1-editorial-target.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify PRSB editorial pointer and unchanged scientific surface
+        run: |
+          python - <<'PY'
+          import runpy
+          n = runpy.run_path("tests/test_chapter1_editorial_target.py")
+          n["test_prsb_target_keeps_scientific_lock_and_archived_geb"]()
+          n = runpy.run_path("tests/test_chapter1_submission_surface.py")
+          for name in sorted(n):
+              if name.startswith("test_") and callable(n[name]):
+                  n[name]()
+          print("PRSB_EDITORIAL_AND_FROZEN_SCIENCE_GUARDS_PASS")
+          PY

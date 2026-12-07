@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-06",
+  "source_commit": "ecb9ec4444d81cbad2f5e0ef421bdd8aa94a2194",
+  "scope": "Seven active H1-H4 core/complete3/offshore aggregate tables; every source row retained. Source-specific inference rules only, not new multiplicity control. H2 complete3 table records original within-variant q (not newly recalculated). Only distance or focal score estimates are screened; not every nuisance coefficient.",
+  "n_records": 155,
+  "supported": 75,
+  "tables": [
+    {
+      "family": "H1",
+      "path": "results/h1_final_traitwise_t_20261004/traitwise_results.csv",
+      "git_blob": "0d39aa161f02cb3407f873dd617256fd3effd6b4",
+      "rows": 112,
+      "supported": 53,
+      "positive": 51,
+      "negative": 2,
+      "nominal_p_lt_05": 53,
+      "source_p_field": "p_two_sided",
+      "source_q_field": null
+    },
+    {
+      "family": "H2_All",
+      "path": "results/h1_final_directional_20261003/h2_all_finite_cluster_audit.csv",
+      "git_blob": "9ac5b34d0f714816aac7b9b9470d8986221c30ec",
+      "rows": 12,
+      "supported": 5,
+      "positive": 5,
+      "negative": 0,
+      "nominal_p_lt_05": 6,
+      "source_p_field": "distance_p_finite_cluster_t",
+      "source_q_field": "primary_H2b_q_finite_cluster_t"
+    },
+    {
+      "family": "H2_Direct",
+      "path": "results/h1_final_directional_20261003/h2_direct_finite_cluster_audit.csv",
+      "git_blob": "67632e35fc200c12d011df1bbcdfc30a348a84f4",
+      "rows": 12,
+      "supported": 6,
+      "positive": 6,
+      "negative": 0,
+      "nominal_p_lt_05": 7,
+      "source_p_field": "distance_p_finite_cluster_t",
+      "source_q_field": "primary_H2b_q_finite_cluster_t"
+    },
+    {
+      "family": "H2_complete3",
+      "path": "results/h2_complete_selfing_corrected_20261003/h2_complete_selfing_sensitivity.csv",
+      "git_blob": "1e6ccdd817d2ccda4d523a2260561dad2556da3d",
+      "rows": 8,
+      "supported": 3,
+      "positive": 3,
+      "negative": 0,
+      "nominal_p_lt_05": 5,
+      "source_p_field": "distance_p",
+      "source_q_field": "distance_q_within_variant"
+    },
+    {
+      "family": "H3",
+      "path": "results/h1_final_directional_20261003/h3_finite_publication_audit.csv",
+      "git_blob": "aa1b960acf2b2b77529a03fedcb131a56a31fcbb",
+      "rows": 3,
+      "supported": 2,
+      "positive": 2,
+      "negative": 0,
+      "nominal_p_lt_05": 2,
+      "source_p_field": "finite_publication_t_two_sided_p",
+      "source_q_field": null
+    },
+    {
+      "family": "H3_offshore",
+      "path": "results/h1_final_directional_20261003/h3_offshore_finite_publication_audit.csv",
+      "git_blob": "c778bd8dd834040e29d28042fe3d049818273b7c",
+      "rows": 2,
+      "supported": 1,
+      "positive": 1,
+      "negative": 0,
+      "nominal_p_lt_05": 1,
+      "source_p_field": "finite_publication_t_two_sided_p",
+      "source_q_field": null
+    },
+    {
+      "family": "H4",
+      "path": "results/h1_final_directional_20261003/h4_finite_publication_audit.csv",
+      "git_blob": "df55310adbb105b2e2b23df827573ade79385254",
+      "rows": 6,
+      "supported": 5,
+      "positive": 0,
+      "negative": 5,
+      "nominal_p_lt_05": 5,
+      "source_p_field": "finite_publication_t_two_sided_p",
+      "source_q_field": null
+    }
+  ]
+}

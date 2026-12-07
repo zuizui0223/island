@@ -1,0 +1,61 @@
+name: PRSB Article A separated author-editing package
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'submission/prsb_current/article_a_separated/**'
+      - 'scripts/submission/build_chapter1_prsb_article_a.py'
+      - '.github/workflows/build-chapter1-prsb-article-a.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'docs/prsb-article-a-b-separated-20261202')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7
+          path: _pinned_renderer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact plant-assembly author-review archive
+        uses: actions/download-artifact@v4
+        with:
+          name: prsb-plant-assembly-author-editing-only
+          run-id: 46654279013
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Install author-review renderer
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libreoffice-writer libcairo2 fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
+          python -m pip install -e ".[figures]" python-docx "pymupdf==1.26.7" "matplotlib==3.10.8" cairosvg pillow
+          python -c "import fitz, matplotlib; print(fitz.VersionBind, matplotlib.__version__)"
+      - name: Verify separation and render Article A
+        run: |
+          python scripts/submission/build_chapter1_prsb_article_a.py --archive "$RUNNER_TEMP/parent-review/Chapter1_PRSB_PLANT_ASSEMBLY_AUTHOR_EDITING_ONLY.zip" --renderer "$GITHUB_WORKSPACE/_pinned_renderer" --out "$RUNNER_TEMP/article-a-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-article-a-separated-author-editing-only
+          path: ${{ runner.temp }}/article-a-review/Chapter1_PRSB_ARTICLE_A_SEPARATED_AUTHOR_EDITING_ONLY.zip
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prsb-article-a-separated-page-qa
+          path: ${{ runner.temp }}/article-a-review/PAGE_QA
+          if-no-files-found: error
+          retention-days: 14

@@ -43,13 +43,9 @@ from fd_original_environmental_genus_composition import (
 from fd.two_stage_floral_forecast import (
     REQUIRED_MODELS, UNKNOWN_GENUS, score_focal_flora,
     paired_cluster_summary, dual_loss_dual_group_positive,
-    predict_flower_distribution, proper_losses,
 )
 
-ARCH_REPRO_TRAITS = ("floral_form", "floral_symmetry", "tube_depth_class")
-ASSURANCE_TRAITS = ("self_incompatibility", "autonomous_selfing_capacity")
-ARCH_REPRO_PAIRS = tuple((a, b) for a in ARCH_REPRO_TRAITS for b in ASSURANCE_TRAITS)
-PILOT_ENDPOINTS = tuple(a + "__" + b for a, b in ARCH_REPRO_PAIRS)
+PILOT_ENDPOINTS = ("floral_form", "flower_primary_color__floral_form")
 PRIMARY_REGIONS = ("northern_midlatitude", "tropical", "southern_extratropical")
 MODEL_DISTANCES = ("geographic_nearest", "environment_nearest",
                    "environment_source_nearest")
@@ -76,84 +72,61 @@ SUMMARY_GAIN_COLUMNS = tuple(
 )
 
 
-
-DEPENDENCE_COLUMNS = tuple(
-    f"{baseline}_joint_gain_vs_own_independence_{loss}"
-    for baseline in ("predicted", "regional_blind")
+EXPANDED_GAIN_COLUMNS = tuple(
+    f"expanded_{m}_gain_vs_{base}_{loss}"
+    for m in REQUIRED_MODELS
+    for base in ("regional_blind", "external_blind", "regional_genus_prior",
+                 "constrained")
+    if m != base
     for loss in ("Brier", "logloss")
 )
 
 
-def direct_architecture_assurance_pairs(source_states: dict) -> dict:
-    """True same botanical accepted-species floral-architecture×assurance states.
+def extend_external_only_congener_profiles(
+    constrained_profiles: dict[str, np.ndarray],
+    exclusive_external_source: set[str],
+    forbidden_full_flora_names: set[str],
+    states: dict[str, str],
+    indices: dict[str, int],
+    blind: np.ndarray,
+    *, alpha: float = 5.0, max_donors: int = 20,
+) -> tuple[dict[str, np.ndarray], int]:
+    """Add external trait genera NOT represented by local Direct donor genera.
 
-    Do NOT create synthetic joint states by cartesian pairing different plants.
-    A complete source ONTOLOGY nevertheless includes every logical pair, so
-    the independent-marginal null is compared in the identical K-vector.
+    Keep every existing local-congener-supported genus profile exactly
+    unchanged, including its original equal-local/external-name sample cap.
+    Hence the paired sensitivity isolates the EFFECT OF THE PREVIOUS
+    LOCAL-GENUS-SUPPORT GATE rather than changing the learned profiles of
+    genera already permitted. Candidate species names are original
+    source-private; return only anonymous counts/profile probabilities.
     """
-    if not set(ARCH_REPRO_TRAITS + ASSURANCE_TRAITS) <= set(source_states):
-        raise ValueError("Six prespecified morphology/assurance axes missing")
-    result = {}
-    for a, b in ARCH_REPRO_PAIRS:
-        first, second = source_states[a], source_states[b]
-        if not isinstance(first, dict) or not isinstance(second, dict):
-            raise ValueError("Original species Direct trait dictionary required")
-        result[a + "__" + b] = {
-            species: (first[species], second[species])
-            for species in sorted(set(first) & set(second))
-        }
-    if len(result) != 6:
-        raise AssertionError("Original morphology×assurance six-pair registration drift")
-    return result
-
-
-def full_original_joint_category_ontology(source_states: dict, a: str, b: str) -> dict:
-    """All Cartesian category labels, including unobserved joint combinations."""
-    categories_a = set(source_states[a].values())
-    categories_b = set(source_states[b].values())
-    categories = sorted(
-        {(x, y) for x in categories_a for y in categories_b}, key=repr)
-    if not categories:
-        raise ValueError("No source Direct joint-category ontology")
-    if len(categories) > 200:
-        raise ValueError("Unexpected source-only category explosion")
-    return {state: index for index, state in enumerate(categories)}
-
-
-def product_of_own_marginals(joint_prob: np.ndarray, indices: dict) -> np.ndarray:
-    """Factorized null with exactly the predicted joint model's marginals."""
-    p = np.asarray(joint_prob, dtype=float)
-    if (len(indices) != len(p) or not np.isfinite(p).all()
-            or (p < 0).any() or not np.isclose(p.sum(), 1.0)):
-        raise ValueError("Model joint probabilities not on full original category simplex")
-    left, right = defaultdict(float), defaultdict(float)
-    for pair, j in indices.items():
-        if not isinstance(pair, tuple) or len(pair) != 2:
-            raise ValueError("Actual source joint category must be a TRUE pair")
-        a, b = pair
-        left[a] += float(p[j]); right[b] += float(p[j])
-    if set(indices) != {(a, b) for a in left for b in right}:
-        raise ValueError("Full joint cartesian ontology required for factorization")
-    out = np.array([left[a] * right[b] for (a, b), j
-                    in sorted(indices.items(), key=lambda item: item[1])])
-    if not np.isclose(out.sum(), 1):
-        raise AssertionError("Factorized source joint category prior not normalized")
-    return out
-
-
-def joint_dependency_both_losses_groups(physical: dict, first: dict,
-                                        prefix: str, direction: str = "positive") -> bool:
-    """Same-source marginal-product null, not an island pollinator mechanism."""
-    if direction not in ("positive", "negative"):
-        raise ValueError("Unsupported signed joint dependence direction")
-    for summary in (physical, first):
-        if not summary.get("supported_for_inference"):
-            return False
-        for loss in ("Brier", "logloss"):
-            v = summary.get(f"{prefix}_{loss}", {}).get("bootstrap_95")
-            if not v or (v[0] <= 0 if direction == "positive" else v[1] >= 0):
-                return False
-    return True
+    if alpha <= 0 or max_donors < 1:
+        raise ValueError("External genus shrinkage settings invalid")
+    if (not np.isclose(np.sum(blind), 1)
+            or any(not np.isclose(np.sum(p), 1)
+                   for p in constrained_profiles.values())):
+        raise ValueError("External genus blind/profile simplex invalid")
+    accepted = (set(exclusive_external_source) - forbidden_full_flora_names) & set(states)
+    if accepted & forbidden_full_flora_names:
+        raise AssertionError("Forbidden accepted plant in external congener model")
+    extra = defaultdict(list)
+    for name in accepted:
+        g = genus(name)
+        if g not in constrained_profiles:
+            extra[g].append(name)
+    out = dict(constrained_profiles)
+    for g, names in extra.items():
+        names = sorted(names, key=lambda sp: hashlib.sha256(
+            ("fd:20261119:expanded-external:" + sp).encode()).hexdigest())
+        counts = np.zeros(len(blind), dtype=float)
+        for name in names[:max_donors]:
+            counts[indices[states[name]]] += 1.0
+        n = min(len(names), max_donors)
+        p = (counts + alpha * blind) / (n + alpha)
+        if not np.isclose(p.sum(), 1):
+            raise AssertionError("Expanded source genus conditional not normalized")
+        out[g] = p
+    return out, len(extra)
 
 
 def filtered_genus_matrix(
@@ -270,22 +243,13 @@ def run_analysis(floras: pd.DataFrame, geography: pd.DataFrame,
     source_by = dict(zip(ids, geo["source"]))
     blacklists = original_full_flora_group_blacklists(full, block_by, source_by)
     original = source_endpoints(direct_states)
-    if len(original) != 13:
-        raise ValueError("Original 13 true Direct endpoint provenance drift")
-    original.update(direct_architecture_assurance_pairs(direct_states))
-    if len(original) != 19 or not set(endpoints) <= original.keys():
-        raise ValueError("Original 13 + six TRUE paired architecture/reproduction endpoints missing")
-    indices_by_endpoint = {}
-    for ep in endpoints:
-        if ep in PILOT_ENDPOINTS:
-            left, right = ep.split("__", 1)
-            indices_by_endpoint[ep] = full_original_joint_category_ontology(
-                direct_states, left, right)
-        else:
-            indices_by_endpoint[ep] = {
-                value: k for k, value in
-                enumerate(sorted(set(original[ep].values()), key=repr))
-            }
+    if len(original) != 13 or not set(endpoints) <= original.keys():
+        raise ValueError("Original 13 true Direct endpoints missing")
+    indices_by_endpoint = {
+        ep: {value: k for k, value in
+             enumerate(sorted(set(original[ep].values()), key=repr))}
+        for ep in endpoints
+    }
     scope_floras = {"all_recorded": full, "original_native": native}
     all_rows = []
     for scope in scopes:
@@ -362,48 +326,49 @@ def run_analysis(floras: pd.DataFrame, geography: pd.DataFrame,
                     if ((local | external) - forbidden) & forbidden:
                         raise AssertionError("External Direct species leaked")
                     genus_profiles = source_model["external_conditional_genus_profiles"]
+                    expanded_profiles, n_extra_genera = extend_external_only_congener_profiles(
+                        genus_profiles, external, forbidden, original[ep], indices,
+                        source_model["external_genus_blind_prior"])
+                    if n_extra_genera:
+                        support[ep]["external_only_genus_sources_available_groups"] += 1
                     for focal in focals:
                         direct = sorted(membership.get(ids[focal], set()) & set(original[ep]))
                         if len(direct) < MIN_DIRECT:
                             support[ep]["fewer_than_five_Direct_carriers"] += 1
                             continue
                         preds = _distance_predictions(focal, donor_ids, Q, geo)
-                        scores = score_focal_flora(
-                            observed_codes=[indices[original[ep][name]] for name in direct],
-                            weights_by_model={
-                                m: weights_for_flower(preds[m], vocab_names) for m in REQUIRED_MODELS},
-                            external_genus_profiles=genus_profiles,
+                        observed_codes = [indices[original[ep][name]] for name in direct]
+                        weights = {m: weights_for_flower(preds[m], vocab_names)
+                                   for m in REQUIRED_MODELS}
+                        score_args = dict(
+                            observed_codes=observed_codes,
+                            weights_by_model=weights,
                             external_blind=source_model["external_genus_blind_prior"],
                             regional_blind=source_model["regional_local_genus_blind_prior"],
                             observed_focal_genera_for_ORACLE_only=[genus(name) for name in direct],
                             min_direct=MIN_DIRECT,
                         )
-                        # A fair SAME-PLANT JOINT categorical model is scored
-                        # against the independence projection of its OWN
-                        # categorical marginals: no alternative target plant
-                        # cohort, category ontology or geographical donor set.
-                        real_codes = [indices[original[ep][name]] for name in direct]
-                        genus_weights = weights_for_flower(
-                            preds["environment_source_nearest"], vocab_names)
-                        blind_local = source_model["regional_local_genus_blind_prior"]
-                        blind_external = source_model["external_genus_blind_prior"]
-                        p_joint = predict_flower_distribution(
-                            genus_weights, genus_profiles, blind_external)
-                        p_ind = product_of_own_marginals(p_joint, indices)
-                        p_blind_ind = product_of_own_marginals(blind_local, indices)
-                        loss_joint = proper_losses(p_joint, real_codes)
-                        loss_ind = proper_losses(p_ind, real_codes)
-                        loss_blind_ind = proper_losses(p_blind_ind, real_codes)
-                        loss_blind_joint = proper_losses(blind_local, real_codes)
-                        for j, loss in enumerate(("Brier", "logloss")):
-                            scores[f"predicted_joint_gain_vs_own_independence_{loss}"] = (
-                                loss_ind[j]-loss_joint[j])
-                            scores[f"regional_blind_joint_gain_vs_own_independence_{loss}"] = (
-                                loss_blind_ind[j]-loss_blind_joint[j])
-                            if not np.isclose(
-                                scores[f"environment_source_nearest_{loss}"],
-                                loss_joint[j], atol=1e-12):
-                                raise AssertionError("Same original joint categorical proper scores altered")
+                        scores = score_focal_flora(
+                            external_genus_profiles=genus_profiles, **score_args)
+                        expanded_scores = score_focal_flora(
+                            external_genus_profiles=expanded_profiles, **score_args)
+                        for model in REQUIRED_MODELS:
+                            for loss in ("Brier", "logloss"):
+                                scores[f"expanded_{model}_gain_vs_constrained_{loss}"] = (
+                                    scores[f"{model}_{loss}"] - expanded_scores[f"{model}_{loss}"])
+                                for baseline in ("regional_blind", "external_blind",
+                                                 "regional_genus_prior"):
+                                    if model == baseline:
+                                        continue
+                                    scores[f"expanded_{model}_gain_vs_{baseline}_{loss}"] = (
+                                        expanded_scores[f"{model}_gain_vs_{baseline}_{loss}"])
+                        scores["n_additional_external_only_genus_source_profiles"] = n_extra_genera
+                        added_genera = set(expanded_profiles) - set(genus_profiles)
+                        scores["predicted_extra_external_genus_weight_mass"] = float(
+                            sum(weights["environment_source_nearest"].get(g, 0.)
+                                for g in added_genera))
+                        scores["observed_Direct_carrier_extra_external_genus_fraction"] = float(
+                            sum(genus(name) in added_genera for name in direct) / len(direct))
                         scores["source_increment_Brier"] = (
                             scores["environment_nearest_Brier"]-
                             scores["environment_source_nearest_Brier"])
@@ -442,10 +407,17 @@ def run_analysis(floras: pd.DataFrame, geography: pd.DataFrame,
                     rec["mean_target_Direct_carriers"] = float(scored.n_original_direct_plant_carriers.mean())
                     rec["unknown_genus_target_fraction_mean"] = float(
                         scored.true_focal_genus_species_fraction_outside_source_support.mean())
+                    rec["mean_added_external_only_genus_profiles"] = float(
+                        scored.n_additional_external_only_genus_source_profiles.mean())
+                    rec["mean_predicted_extra_external_genus_weight_mass"] = float(
+                        scored.predicted_extra_external_genus_weight_mass.mean())
+                    rec["mean_actual_Direct_carriers_in_extra_external_genera"] = float(
+                        scored.observed_Direct_carrier_extra_external_genus_fraction.mean())
                     for k, grp in (("physical_block", "spatial_block"),
                                    ("first_source_group", "first_source")):
                         rec[k] = paired_cluster_summary(
-                            scored, group=grp, columns=SUMMARY_GAIN_COLUMNS + DEPENDENCE_COLUMNS,
+                            scored, group=grp,
+                            columns=SUMMARY_GAIN_COLUMNS + EXPANDED_GAIN_COLUMNS,
                             nboot=nboot, seed=int.from_bytes(hashlib.sha256(
                                 (scope+reg+ep+grp).encode()).digest()[:8], "big"))
                     rec["support_both_independent_source_groups"] = bool(
@@ -459,28 +431,25 @@ def run_analysis(floras: pd.DataFrame, geography: pd.DataFrame,
                         dual_loss_dual_group_positive(
                             rec["physical_block"], rec["first_source_group"],
                             "environment_source_nearest", "external_blind"))
-                    rec["external_genus_joint_dependency_over_own_marginals_supported"] = bool(
-                        joint_dependency_both_losses_groups(
+                    rec["expanded_positive_vs_local_blind_both_scores_and_groups"] = bool(
+                        dual_loss_dual_group_positive(
                             rec["physical_block"], rec["first_source_group"],
-                            "predicted_joint_gain_vs_own_independence"))
-                    rec["regional_blind_joint_dependency_over_own_marginals_supported"] = bool(
-                        joint_dependency_both_losses_groups(
+                            "expanded_environment_source_nearest", "regional_blind"))
+                    rec["expanded_positive_over_constrained_both_scores_and_groups"] = bool(
+                        dual_loss_dual_group_positive(
                             rec["physical_block"], rec["first_source_group"],
-                            "regional_blind_joint_gain_vs_own_independence"))
-                    rec["no_pollinator_guild_or_within_species_island_adaptation_measured"] = True
+                            "expanded_environment_source_nearest", "constrained"))
                 else:
                     rec["support_both_independent_source_groups"] = False
                     rec["positive_vs_local_blind_both_scores_and_groups"] = False
                     rec["positive_vs_external_blind_both_scores_and_groups"] = False
-                    rec["external_genus_joint_dependency_over_own_marginals_supported"] = False
-                    rec["regional_blind_joint_dependency_over_own_marginals_supported"] = False
-                    rec["no_pollinator_guild_or_within_species_island_adaptation_measured"] = True
+                    rec["expanded_positive_vs_local_blind_both_scores_and_groups"] = False
+                    rec["expanded_positive_over_constrained_both_scores_and_groups"] = False
                 all_rows.append(rec)
     return {
-        "status": "ORIGINAL_GIFT_STAGE2_TRUE_SAME_SPECIES_ARCHITECTURE_ASSURANCE_JOINT",
-        "n_additional_genuine_architecture_assurance_pairs_defined": 6,
-        "source_full_cartesian_ontology_not_fake_cross_species_pairings": True,
-        "nonindependence_test_keeps_both_marginals_identical": True,
+        "status": "ORIGINAL_GIFT_STAGE2_ALL_EXTERNAL_ONLY_CONGENER_ADDITION_SENSITIVITY",
+        "existing_congener_direct_profiles_preserved_exactly": True,
+        "external_only_genus_profiles_added_without_target_genus_input": True,
         "original_parent_GIFT_botanical_floras": 4505,
         "original_distinct_Direct_endpoints_total": 13,
         "frozen_pilot_endpoints": list(endpoints),
