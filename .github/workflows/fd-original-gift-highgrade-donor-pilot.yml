@@ -1,16 +1,6 @@
 name: fd_original_GIFT4505_high_grade_source_matched_two_endpoints
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [analysis/fd-gift-direct-evidence-quality-20261121]
-  push:
-    branches: [analysis/fd-highgrade-donor-matched-pilot-20261121]
-    paths:
-      - ".github/workflows/fd-original-gift-highgrade-donor-pilot.yml"
-      - "scripts/fd_original_stage2_name_disjoint_flower_forecast.py"
-      - "tests/test_fd_original_stage2_name_disjoint_flower_forecast.py"
-      - "tests/test_fd_original_gift_direct_evidence_quality_audit.py"
-      - "tests/test_fd_original_highgrade_donor_matched.py"
 permissions:
   actions: read
   contents: read
@@ -43,12 +33,12 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -m pytest -q \
-            tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
-            tests/test_fd_original_gift_direct_evidence_quality_audit.py \
-            tests/test_fd_original_highgrade_donor_matched.py \
+            research/fd_stage2_replay/pr345/tests/test_fd_original_stage2_name_disjoint_flower_forecast.py \
+            research/fd_stage2_replay/pr345/tests/test_fd_original_gift_direct_evidence_quality_audit.py \
+            research/fd_stage2_replay/pr345/tests/test_fd_original_highgrade_donor_matched.py \
             work/fd-reference/tests/test_two_stage_floral_forecast.py
           PYTHONPATH="scripts:work/fd-reference/src" python -m compileall -q \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr345.py
       - name: Restore SHA-locked original GIFT botanical flora and flower observations
         run: |
           set -euo pipefail
@@ -75,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH="scripts:work/fd-reference/src" python -u \
-            scripts/fd_original_stage2_name_disjoint_flower_forecast.py \
+            scripts/fd_original_stage2_name_disjoint_flower_forecast_pr345.py \
             --original-root "$ORIGINAL_ROOT" \
             --geography "$STAGE/geography/island_origin_crosswalk.csv" \
             --endpoints floral_symmetry flower_primary_color \
