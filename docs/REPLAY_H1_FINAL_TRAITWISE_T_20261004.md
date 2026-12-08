@@ -24,3 +24,8 @@ H2–H4 files are unchanged. H2 functional scores remain conditioning variables 
 ## 8 December — separately verifiable broad H1 route
 
 The [partial broad H1 replay guide](ARTICLE_A_BROAD_H1_REPLAY_20261208.md) separates the 56 broad All/Direct slots from the missing WCVP/TDWG inputs. The local script defaults to hash verification only and requires explicit opt-in to replay with authorised exact inputs. It does not certify full H1 replay, data rights or any new result.
+
+
+## 8 December — original WCVP and TDWG inputs recovered
+
+The Actions downloads above may be expired or unlisted. The exact original three flora/trait members and two WCVP/TDWG members were restored from authenticated owner-only preservation archives; corrected geography and original CRLF config also match all frozen SHA256s. [Actual full-input and cross-runtime diagnostic receipt](ARTICLE_A_H1_RESTORE_AND_REPLAY_20261208.md) records 111/112 converged, 93/112 all-field tolerance pass. Run the unchanged command with restored local paths in the original runtime for strict certification; do not substitute later data or loosen comparison. No public redistribution or reviewer permission is inferred.

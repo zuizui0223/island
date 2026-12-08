@@ -44,6 +44,8 @@ The manuscript's H3a/H3b correspond to frozen H3/H4 respectively. Its animal-sid
 - GSHHG 2.3.7 source-matched coastline geography; 1,113 spurious island zero distances repaired; 996 true continental GloPL zero sites retained. This is a retrospective measurement correction.
 - [Database construction](docs/DATABASE_BUILD.md), [database release boundary](DATABASE_RELEASE.md), [final H1](results/h1_final_traitwise_t_20261004/), [corrected H2–H4](results/geography_20260924/), [H1 replay](docs/REPLAY_H1_FINAL_TRAITWISE_T_20261004.md), [geography replay](scripts/geography_correction/README.md).
 
+> **8 December H1 recovery:** all seven frozen input hashes, including WCVP/TDWG, now match. The private cross-runtime run converged for 111/112 models, with unchanged sign and nominal decisions for all converged models; strict numeric reproduction is not yet certified. See [actual replay receipt](docs/ARTICLE_A_H1_RESTORE_AND_REPLAY_20261208.md). No data rights have changed.
+
 Only 46,274 of 222,688 resolved cells are cleared for redistribution in the current derivative (1,382 of 48,497 reproductive cells). The derivative cannot replace the full frozen analysis input. See the [data access gate](submission/prsb_current/DATA_ACCESS_GATE.md) and [submission preflight](submission/prsb_current/article_a_separated/SUBMISSION_PREFLIGHT_20261206.md). The package readback verifies aggregate integrity, not full original-input replay or legal access.
 
 ## Repository scope

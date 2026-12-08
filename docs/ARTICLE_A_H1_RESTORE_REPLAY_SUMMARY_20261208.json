@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-08",
+  "status": "all_frozen_H1_inputs_restored_cross_runtime_diagnostic_not_strict_pass",
+  "inputs_exact": 7,
+  "expected_inputs": 7,
+  "model_module_blobs_match": true,
+  "frozen_reference_csvs_match": true,
+  "code_artifact": {
+    "run": 47988912379,
+    "artifact": 16135986533
+  },
+  "original_runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "actual_runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3"
+  },
+  "all_rosters_and_counts_match": true,
+  "wcvp_manifest_counts_match": true,
+  "status_counts": {
+    "ok": 111,
+    "optimizer_failure": 1
+  },
+  "tolerance": {
+    "rtol": 0.00001,
+    "atol": 1e-7
+  },
+  "scopes": {
+    "all_broad": {
+      "slots": 28,
+      "converged": 28,
+      "nominal_support": 17,
+      "all_numeric_fields_pass": 26
+    },
+    "direct_broad": {
+      "slots": 28,
+      "converged": 28,
+      "nominal_support": 15,
+      "all_numeric_fields_pass": 24
+    },
+    "all_wcvp": {
+      "slots": 28,
+      "converged": 27,
+      "nominal_support": 10,
+      "all_numeric_fields_pass": 22
+    },
+    "direct_wcvp": {
+      "slots": 28,
+      "converged": 28,
+      "nominal_support": 11,
+      "all_numeric_fields_pass": 21
+    }
+  },
+  "converged_sign_mismatches": 0,
+  "converged_nominal_decision_mismatches": 0,
+  "max_abs_coefficient_difference": 0.0000045266608357033555,
+  "max_abs_p_difference": 0.00005874027781130331,
+  "failed_slot": {
+    "evidence_scope": "all",
+    "flora_scope": "wcvp",
+    "context": "northern_high_latitude",
+    "outcome": "generalized_form",
+    "optimizer_message": "ABNORMAL: ",
+    "retry_used": true,
+    "frozen_estimate": 0.062757209425346,
+    "frozen_p": 0.0573129537205402
+  },
+  "local_diagnostic_receipt_sha256": "607aea7cc5e6d1b7b630738f929e3a556350a0a1db577f5433c5d2f5e7c745e6",
+  "strict_full_replay_pass": false,
+  "rights_cleared": false,
+  "reviewer_access_approved": false,
+  "science_selector_changed": false,
+  "submission_performed": false
+}
