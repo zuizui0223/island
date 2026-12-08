@@ -1,0 +1,35 @@
+name: Article A broad H1 replay guard
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/submission/replay_h1_broad.py
+      - tests/test_article_a_broad_replay.py
+      - .github/workflows/check-article-a-broad-replay.yml
+  pull_request:
+    paths:
+      - scripts/submission/replay_h1_broad.py
+      - tests/test_article_a_broad_replay.py
+      - .github/workflows/check-article-a-broad-replay.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pandas numpy pytest ruff
+      - run: ruff check scripts/submission/replay_h1_broad.py tests/test_article_a_broad_replay.py
+      - run: pytest tests/test_article_a_broad_replay.py -q
+      - name: Verify missing private inputs stop before fitting
+        run: |
+          set +e
+          python scripts/submission/replay_h1_broad.py > /tmp/broad-preflight.json
+          status=$?
+          set -e
+          test "$status" -eq 2
+          python -c 'import json; d=json.load(open("/tmp/broad-preflight.json")); assert d["locked_reference_status"]=={"all":"exact","direct":"exact"}; assert d["input_status"]["covariates"]=="exact"; assert d["input_status"]["config"].startswith("exact"); assert not d["fit_performed"]; assert not d["full_h1_replay_certified"]'

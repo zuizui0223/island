@@ -45,3 +45,8 @@ Article A owns H1–H4 and specific reproductive-conditioned, source-relative an
 4. Render and independently verify only after substantive author-approved changes. Submission and any release require actual authorization; no external correspondence, deposit or submission is implied here.
 
 The original author-review gates, frozen selector, results and publication history are unchanged. This handoff adds routing and a concrete decision checklist, not a scientific fit.
+
+
+## 8 December — separately verifiable broad H1 route
+
+The [partial broad H1 replay guide](ARTICLE_A_BROAD_H1_REPLAY_20261208.md) separates the 56 broad All/Direct slots from the missing WCVP/TDWG inputs. The local script defaults to hash verification only and requires explicit opt-in to replay with authorised exact inputs. It does not certify full H1 replay, data rights or any new result.

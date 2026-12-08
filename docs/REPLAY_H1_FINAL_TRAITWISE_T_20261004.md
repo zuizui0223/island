@@ -19,3 +19,8 @@ The CLI replays broad + WCVP flora for all-analysis + Direct-only evidence. Expe
 `python scripts/render_h1_final_traitwise_t.py` renders the committed results to PDF/SVG/PNG. Every symbol is a fitted coefficient; none are illustrative data. The figure uses pointwise intervals and independently marks nominal unadjusted p < .05 coefficients.
 
 H2–H4 files are unchanged. H2 functional scores remain conditioning variables and H4 matching targets; this H1 request does not remove those distinct definitions. Historical directional-score modules remain for replay but are not the active H1 entry point.
+
+
+## 8 December — separately verifiable broad H1 route
+
+The [partial broad H1 replay guide](ARTICLE_A_BROAD_H1_REPLAY_20261208.md) separates the 56 broad All/Direct slots from the missing WCVP/TDWG inputs. The local script defaults to hash verification only and requires explicit opt-in to replay with authorised exact inputs. It does not certify full H1 replay, data rights or any new result.
