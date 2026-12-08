@@ -1,0 +1,53 @@
+name: Tropical H2 public life form source intake
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tropical-life-form-source-intake.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Retrieve public versioned Figshare data only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/life-form-source"
+          python - "$RUNNER_TEMP/life-form-source" <<'PY'
+          import hashlib, json, sys, urllib.request, pathlib
+          p=pathlib.Path(sys.argv[1])
+          base='https://api.figshare.com/v2/articles/20764777/versions/1'
+          with urllib.request.urlopen(base,timeout=40) as r:
+              metadata=json.load(r)
+          print(json.dumps({k:metadata.get(k) for k in ('id','title','doi','version','license','files')},ensure_ascii=False),flush=True)
+          (p/'metadata.json').write_text(json.dumps(metadata,indent=2,ensure_ascii=False))
+          assert metadata.get('id')==20764777 and metadata.get('version')==1
+          assert 'life form' in metadata['title'].lower(),metadata['title']
+          lic=metadata.get('license') or {}
+          url=lic.get('url','').lower()
+          assert ('creativecommons.org/licenses/by/' in url or 'creativecommons.org/publicdomain/zero/' in url),lic
+          receipt=[]
+          for f in metadata['files']:
+              name=f['name']
+              assert pathlib.Path(name).name==name and f['size']<=100_000_000,(name,f['size'])
+              assert f['downloadUrl'].startswith('https://'),f['downloadUrl']
+              with urllib.request.urlopen(f['downloadUrl'],timeout=60) as response:
+                  raw=response.read(100_000_001)
+              assert len(raw)==f['size']
+              md5=hashlib.md5(raw).hexdigest()
+              assert md5==f['computed_md5'],name
+              (p/name).write_bytes(raw)
+              receipt.append({'name':name,'bytes':len(raw),'md5':md5,'sha256':hashlib.sha256(raw).hexdigest()})
+          (p/'RECEIPT.json').write_text(json.dumps({'item':20764777,'version':1,'license':lic,'files':receipt},indent=2))
+          print('PUBLIC_SOURCE_VERIFIED',json.dumps(receipt),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life-form-public-source-v1
+          path: ${{ runner.temp }}/life-form-source
+          if-no-files-found: error
+          retention-days: 3
