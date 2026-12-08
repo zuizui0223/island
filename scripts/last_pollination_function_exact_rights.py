@@ -20,6 +20,8 @@ PINNED = (
 
 def allowed_license(value: str) -> bool:
     value = value.strip().casefold().rstrip("/")
+    if value.startswith(("https://creativecommons.org/", "http://creativecommons.org/")):
+        value = value.removesuffix("/legalcode")
     return value in {
         "cc by 4.0", "cc-by-4.0", "cc by 3.0", "cc-by-3.0",
         "creative commons attribution 4.0 international",
@@ -116,6 +118,8 @@ def main() -> None:
     if args.self_test:
         assert allowed_license("CC BY 4.0")
         assert allowed_license("https://creativecommons.org/licenses/by/4.0/")
+        assert allowed_license("https://creativecommons.org/licenses/by/4.0/legalcode")
+        assert not allowed_license("https://creativecommons.org/licenses/by-nc/4.0/legalcode")
         assert not allowed_license("CC BY-NC 4.0")
         assert not allowed_license("unknown")
         print("exact-license gate tests passed")
