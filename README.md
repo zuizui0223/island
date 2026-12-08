@@ -1,142 +1,67 @@
 # Island — Chapter 1 corrected submission baseline
 
-> **Current author-review routes (5 December 2026):** [Article A separated PRSB candidate, Article B, protected B analysis, and FD/AG external manuscript](docs/CURRENT_RESEARCH_ROUTES.md). The frozen scientific selector and active PRSB journal choice below remain unchanged; review the linked PRs rather than assuming main contains the latest manuscript.
+## Reproductive assurance, floral reassembly and pollination constraints across the world's islands
 
-> **Active journal first-shot (30 November 2026): Proceedings of the Royal Society B: Biological Sciences (PRSB)**. See [PRSB author workspace](submission/prsb_current/README.md) and [active editorial selector](config/chapter1_editorial_target.json). PRSB conversion and author/data-policy gates remain pending; not submitted. The verified GEB review (PR #370) and older EL/GEB editorial files are retained as provenance/fallback candidates, not active submission instructions. The scientific H1–H4 selector and frozen results remain unchanged.
+**One paper, one repository.** This repository is the research and reproducibility home of Article A: a global study of reproductive traits, floral assemblage composition and contemporary pollen-supply constraints along island isolation gradients. It is not a general floral-diversity or plant–pollinator network project.
 
-> **Current scientific surface: corrected geography + traitwise H1, no composite score (4 October 2026).**
-> Use `config/chapter1_submission_current.json` as the machine-readable selector.
-> The uncorrected v14 and v13 surfaces are preserved only as provenance.
+> **Current author-review route (8 December 2026):** the focused 7 December Article A manuscript, merged through [PR #382](https://github.com/zuizui0223/island/pull/382). This is the working route for author review, not final approval of the manuscript or a change to the frozen scientific or editorial selectors.
+>
+> **Active journal first-shot (30 November 2026): Proceedings of the Royal Society B: Biological Sciences (PRSB)**. Not submitted; author review, lawful source/reviewer access and journal-specific checks remain open.
 
-## Start here
+## Read the paper
 
-1. [H1–H4 publication evidence map](submission/chapter1_current/H1_H4_EVIDENCE_MAP.md) — claim, estimand, regional pattern, source and inferential ceiling
-2. [PRSB author preparation and pinned verified review source](submission/prsb_current/README.md) — [frozen scientific manuscript (provenance)](submission/chapter1_current/MANUSCRIPT.md)
-3. [Current submission contract](config/chapter1_submission_current.json)
-4. [Corrected geography audit and historical September replay](docs/chapter1_corrected_submission_20260924.md)
-5. [Final H1 + WCVP results](results/h1_final_traitwise_t_20261004/)
-6. [Corrected H2–H4 result tables](results/geography_20260924/)
-7. [H1 traitwise replay instructions](docs/REPLAY_H1_FINAL_TRAITWISE_T_20261004.md)
-8. [Compact paper pipeline](docs/PAPER_PIPELINE.md)
-9. [Historical / superseded surface index](docs/CHAPTER1_HISTORY.md)
+| Material | Entry point |
+|---|---|
+| Current manuscript | [Article A — focused main](submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md) |
+| Supplementary information | [Article A — focused SI](submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md) |
+| Verified Word/PDF author-review package | [7 December run 47774068840, artifact 16038533940](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038533940) (17 main + 33 SI pages; six main and ten supplementary figure PDFs; 35 references; independent package readback passed) |
+| Evidence and final work | [Article A author handoff](docs/ARTICLE_A_PAPER_SCOPE_20261208.md) |
+| Scientific reproduction | [Evidence map](submission/chapter1_current/H1_H4_EVIDENCE_MAP.md), [paper pipeline](docs/PAPER_PIPELINE.md), [scientific selector](config/chapter1_submission_current.json) |
 
-## Research boundary with FD (source-first, 28 November 2026)
+The focused manuscript is an author-review candidate, not a released paper. The 6 December verified separated package and all earlier variants remain available as provenance; the 7 December text-only revision of that earlier variant is not the focused package.
 
-All research dependent directly or transitively on the project GBIF flora, integrated traits or own-data cohort selection belongs to island, including floral FD, joint architecture, animal-channel models and GIFT mainland comparisons. FD hosts verified external-source-only studies. GloPL H3 remains independent supporting evidence in Chapter 1. See [source-first policy](docs/source_first_research_ownership_20261128.md) and [integrated evidence review](research/fd_own_db/current/functional_reassembly_20261128/INTEGRATION_REVIEW.md). This supersedes island #355 / fd #76. Frozen science and prior GEB review unchanged.
+## Research question and findings
 
-## Scientific role in the dissertation
+Does isolation favour recurrent reproductive capacity while floral composition responds in different ways, and are these assemblage patterns consistent with contemporary reproductive constraints?
 
-Island is the plant-side research programme: how insular plant assemblages vary in reproductive systems, floral traits and their combinations along geographic gradients. The current Chapter 1 analysis combines project GBIF flora/traits with GloPL supporting ecological context. Animal-channel analyses dependent on the project flora remain here under the source-first rule, including the existing S12 mixed-input evidence and limitations.
+| Manuscript hypothesis | Current evidence and limits |
+|---|---|
+| H1 — Reproductive and floral composition | Self-compatibility is positively associated with isolation in all four regional broad All analyses and WCVP-compatible All sensitivity. The seven-trait analysis uses 28 nominal, two-sided unadjusted tests per scope; other traits vary. No universal composite score or formal regional slope contrast is claimed. |
+| H2 — Floral reassembly beyond measured reproductive traits | Adjusted accessibility is FDR-supported in northern high latitudes (q = 0.00243) and tropical All (q = 0.01913), not ordinary tropical Direct-only (q = 0.1267). Tropical radial–deep joint composition and genus accounting reveal additional structure, with evidence-grade and support limitations. Conditioning does not identify mediation. |
+| H3a — Pollen limitation | GloPL full gradient beta = +0.09191 (p = 0.01594); offshore-only beta = +0.22031 (p = 0.02459). Separate standardisations; supplemental-only sensitivity unsupported. This is contemporary pollen limitation, not pollinator abundance loss. |
+| H3b — Contemporary functional correspondence | Exact-species reproductive-assurance and accessibility scores associate with lower pollen limitation (beta = −0.29830 and −0.29566). Autonomous selfing is supported; SC alone is not. Trait-by-isolation moderation was unsupported. H3a/b share GloPL. |
+| H4 — Matched animal-side context | Retrospective Marshall bee richness correspondence: northern shallow/open depth associated with lower native bee richness, including after SC adjustment. Tropical association, direct regional contrast, marginal northern isolation–depth slope and specific channel mechanisms unsupported. Genus accounting is descriptive; richness is not effective service. |
 
-The complementary [FD repository](https://github.com/zuizui0223/fd) focuses on external-source plant–visitor networks and visitor morphology: whether plant-associated traits recur across spatial visitor-species turnover, and how morphology is associated with particular plant partners. FD has one general manuscript in author review, not a second island comparison paper. Its Bombus results are record-conditional morphology associations, not evidence of actual pollinator disappearance, reproductive substitution or a causal explanation of island floral change. The Caribbean finite-network example is a methodological limitation, and the registered same-plant inter-island feasibility census did not meet support.
+The manuscript's H3a/H3b correspond to frozen H3/H4 respectively. Its animal-side H4 is an editorial integration of completed developmental analyses, not a new confirmatory H4 in the frozen selector.
 
-The dissertation connects these complementary perspectives through Chapter 2's theoretical question about responses to altered visitor channels and Chapter 3's proposed Izu field tests of floral traits, actual visitation, matching and reproductive outcomes. This is a synthesis and research hypothesis, not a causal chain already demonstrated by the separate papers. The standalone manuscripts need not cite each other before publication.
+## Data and reproducibility
 
-The source-first rule, GloPL H3 supporting-evidence exception, existing mixed-source archive and H1–H4/S12 evidence remain unchanged. External-only floral analyses may belong to FD; own-flora-dependent animal analyses belong to island. Shared external observations are not independent replication merely because the endpoints differ. The current PRSB Chapter 1 baseline remains selected. A possible division into distinct plant-side publications is an author decision after overlap review, not a new publication instruction.
+- Corrected analysis universe: **8,264 island units**; broad H1 union: **4,379 islands**.
+- Trait ledger: **106,295 species**, **222,688 / 318,885 resolved species-axis cells (69.83%)** across colour, structural complexity and reproductive assurance.
+- GloPL: **2,969 experiments / 1,248 sites / 919 publications**.
+- GSHHG 2.3.7 source-matched coastline geography; 1,113 spurious island zero distances repaired; 996 true continental GloPL zero sites retained. This is a retrospective measurement correction.
+- [Database construction](docs/DATABASE_BUILD.md), [database release boundary](DATABASE_RELEASE.md), [final H1](results/h1_final_traitwise_t_20261004/), [corrected H2–H4](results/geography_20260924/), [H1 replay](docs/REPLAY_H1_FINAL_TRAITWISE_T_20261004.md), [geography replay](scripts/geography_correction/README.md).
 
-## Current baseline
+Only 46,274 of 222,688 resolved cells are cleared for redistribution in the current derivative (1,382 of 48,497 reproductive cells). The derivative cannot replace the full frozen analysis input. See the [data access gate](submission/prsb_current/DATA_ACCESS_GATE.md) and [submission preflight](submission/prsb_current/article_a_separated/SUBMISSION_PREFLIGHT_20261206.md). The package readback verifies aggregate integrity, not full original-input replay or legal access.
 
-- analysis universe: **8,264 island units**;
-- broad H1 union: **4,379 islands**;
-- plant species: **106,295**;
-- resolved trait cells: **222,688 / 318,885 = 69.83%**;
-- GloPL: **2,969 experiments / 1,248 sites / 919 publications**;
-- geographic exposure: minimum source-matched GSHHG 2.3.7 coastline separation on a mean-radius sphere;
-- **1,113** spurious island zero distances repaired;
-- **996** true continental GloPL zero-distance sites retained.
+## Repository scope
 
-The geography repair is a post-hoc measurement correction selected as the primary exposure baseline. It is not a new prospective confirmation.
+| Path | Purpose |
+|---|---|
+| `submission/prsb_current/article_a_pollinator_reassembly/` | Current Article A author-review source, figures and evidence boundaries |
+| `submission/chapter1_current/` | Immutable scientific baseline, including [MANUSCRIPT.md](submission/chapter1_current/MANUSCRIPT.md) |
+| `config/`, `data/`, `analysis/`, `results/` | Frozen selectors, own-flora data custody, analysis and evidence |
+| `src/`, `scripts/`, `tests/`, `.github/` | Reproducible computation, validation, historical replay and data maintenance |
+| `research/`, `legacy/`, `docs/` | Provenance, scoped evidence checks and archived analyses; not alternative active manuscripts |
 
-## Current H1–H4 result spine
+Publication ownership is distinct from data custody. [island-B](https://github.com/zuizui0223/island-B) owns rare-profile geometry/repertoire and the general matched-marginal joint-profile prediction family transferred on 7 December. The A-specific tropical isolation/depth–symmetry and source-relative architecture analyses stay here. [FD](https://github.com/zuizui0223/fd) owns its independently sourced visitor-network manuscript; [izu-core](https://github.com/zuizui0223/izu-core) is separate mechanistic work. Shared observations are not independent replication. Own-flora-dependent computation and restricted source custody remain here under the [source-first policy](docs/source_first_research_ownership_20261128.md); protected Article B work (PR #379) is infrastructure, not a second publication in this repository. No restricted rows or access rights are transferred.
 
-### H1 — Final seven-trait finite-cluster analysis
+New work belongs here only if necessary for Article A or its shared-data integrity/replay obligations. Keep unrelated manuscript development in its designated repository, retain failed tests and historical sources, and do not promote results or alter frozen inputs by default. The 8 December independent-function exploration [PR #385](https://github.com/zuizui0223/island/pull/385) remains a separate draft, not a prerequisite to author review.
 
-All 112 fits converged. Primary All evidence supports 17 of 28 individual associations at nominal two-sided P < 0.05, the same set of significant traits as the original poster's normal approximation. Self-compatibility increases with isolation in all four regions (P = 0.00569, 0.00671, 0.01812 and 0.01123 in northern mid-latitude, northern high-latitude, tropical and southern extratropical floras, respectively). Selfing mating system increases in the first three regions. Autonomous selfing increases in northern high latitudes and the tropics. Generalized form increases in northern mid-latitudes, the tropics and southern extratropics; actinomorphy increases in northern high latitudes and the tropics. Shallow/open tubes increase in northern high latitudes but decrease in southern extratropics. Plain colour increases in southern extratropics.
+## Submission and history
 
-In WCVP All, 10 of 28 individual associations meet the same nominal threshold. Increasing self-compatibility remains supported in all four regions. Northern-high autonomous selfing, actinomorphy and shallow/open tubes remain positive and supported; tropical actinomorphy remains supported. Plain colour increases in both tropical and southern extratropical WCVP floras. Several broad-flora associations, including the southern shallow/open-tube decrease, no longer meet the threshold. This can reflect changed composition, precision and coverage, rather than proving an introduced-species mechanism. Direct-only yields 15/28 supported associations in broad flora and 11/28 in WCVP flora. Complete coefficients, intervals and unadjusted p values are reported in results/h1_final_traitwise_t_20261004/traitwise_results.csv.
+[Author handoff and open gates](docs/ARTICLE_A_PAPER_SCOPE_20261208.md) · [PRSB author preparation](submission/prsb_current/README.md) · [editorial selector](config/chapter1_editorial_target.json) · [A/B allocation](submission/prsb_current/article_a_pollinator_reassembly/PUBLICATION_REALLOCATION_20261207.md) · [historical routes](docs/CURRENT_RESEARCH_ROUTES.md).
 
-### H2 — Conditional decomposition
-Reproductive assurance is separated from additional floral responses. With finite-cluster t references and the same frozen BH family, selfing-adjusted accessibility is FDR-supported in northern high latitudes (q = **0.00243**) and tropical all-analysis (q = **0.01913**). Tropical Direct-only accessibility remains positive but is **not** FDR-supported (q = **0.1267**). Colour and colour × architecture responses remain region dependent.
+### Superseded v14 surface (provenance)
 
-### H3 — Supporting ecological context
-Experimental pollen limitation increases with corrected geographic isolation in both the full continental-plus-offshore analysis (`beta=0.09191`, `SE=0.03806`, finite-publication two-sided `p=0.01594`) and a post-hoc offshore-only analysis (`beta=0.22031`, `p=0.02459`). This supports an association with contemporary pollen-supply constraints, **not a measured decline in pollinator abundance**. The two distance coefficients use different within-sample standardizations and are not magnitude-comparable. Measurement-definition sensitivities, including an unsupported supplemental-only subset, remain in Supplementary Table S5 rather than the main figure. The updated Figure 6 SVG/PDF is generated from both frozen H3 gradients.
-
-### H4 — Functional compatibility
-Exact-species post-hoc functional triangulation links both H2 trait families to lower current pollen limitation:
-
-- reproductive assurance: `beta=-0.29830`, finite-publication `p=0.00417`;
-- generalized accessibility: `beta=-0.29566`, finite-publication `p=0.02334`.
-
-H4 remains an association, not causal mediation.
-
-## Database
-
-The trait database denominator remains **106,295 species × 3 raw axes = 318,885 species-axis cells**:
-
-1. flower colour;
-2. floral structural complexity;
-3. reproductive assurance.
-
-Trait construction and provenance are documented in [docs/DATABASE_BUILD.md](docs/DATABASE_BUILD.md).
-
-The historical alpha1 database bundle retains its original **8,265-unit** contract for exact replay. That historical acquisition universe is not the corrected Chapter 1 analysis universe.
-
-## Active repository map
-
-```text
-README.md
-config/chapter1_submission_current.json
-submission/chapter1_current/
-  H1_H4_EVIDENCE_MAP.md
-  MANUSCRIPT.md
-  FIGURE_CAPTIONS.md
-  COVER_LETTER_DRAFT.md
-  PACKAGE_MANIFEST.md
-  SUBMISSION_CHECKLIST.md
-docs/chapter1_corrected_submission_20260924.md
-docs/PAPER_PIPELINE.md
-docs/DATABASE_BUILD.md
-results/geography_20260924/
-scripts/geography_correction/
-src/island_v2/
-tests/
-legacy/
-```
-
-## Superseded v14 surface (provenance)
-
-The reproduced v14 surface is retained for audit and historical replay only:
-
-- `config/chapter1_v14_canonical_result_lock.json`;
-- `docs/chapter1_manuscript_full_v14_reordered_hypotheses_20260918.md`;
-- `docs/chapter1_submission_freeze_v14_20260918.md`;
-- `.github/workflows/run-chapter1-v14-reordered-hypotheses.yml`.
-
-It must not be used as the current submission result surface.
-
-Superseded v8–v14 publication/promotion/render workflows are retained as **manual-only historical replay**; `tests/test_chapter1_historical_workflows_manual_only.py` prevents automatic push/PR/schedule triggers from being reintroduced.
-
-## Frozen v13 parent paper surface
-
-v13 remains immutable parent provenance beneath v14. Pre-v13 publication branches are archived under `legacy/chapter1-pre-v13/`.
-
-The historical v13 manuscript (`docs/chapter1_manuscript_full_v13_global_pollination_constraint_20260917.md`), result lock (`config/chapter1_v13_unified_island_syndrome_result_lock.json`) and figure synchronization (`docs/chapter1_v13_submission_figure_sync_20260917.md`) remain inspectable provenance, not current submission instructions. The active H1–H4 evidence includes reproductive assurance and floral accessibility as distinct response dimensions.
-
-## Claim ceiling
-
-The current submission may claim **self-compatibility increasing with isolation in all four regional traitwise analyses** (also in WCVP regional-native-compatible sensitivity), other **region-dependent floral responses**, conditional decomposition, an independent experimental pollen-limitation gradient, and **post-hoc** functional compatibility. The selected H1 uses **no pooled global syndrome score or formal between-region slope test**; its 28 individual tests are nominal two-sided and unadjusted.
-
-It must not claim:
-
-- historical causal mediation from pollen limitation to trait evolution;
-- global pollinator abundance or visitation decline;
-- a universal named pollinator mechanism;
-- universal four-region support or uniform positive change in every H1 trait;
-- tropical Direct-only H2 accessibility as FDR-supported after correction;
-- within-lineage evolution rather than assemblage composition;
-- corrected geography as prospective confirmation.
-
-
-## Research ownership (2026-11-25)
-
-Analyses using the project's own GBIF occurrence flora, integrated trait ledger or derived aggregates (including mixed-source models) are owned by this repository. Standalone external-database-only studies belong to [fd](https://github.com/zuizui0223/fd). See [source ownership](docs/fd_data_ownership_20261125.md), [verified archive of former fd research](research/fd_own_db/README.md) and [current syndrome research workspace](research/fd_own_db/current/plant_syndrome/README.md). These historical research files do not modify the active PRSB editorial target or scientific selector or constitute new scientific claims.
+The v13/v14 result locks, older Q1 and EL/GEB editorial packages, prior separated and pollinator-reassembly variants are audit/replay sources, not current manuscript instructions. The historical alpha1 database retains its 8,265-unit acquisition contract. See [history index](docs/CHAPTER1_HISTORY.md), `legacy/chapter1-pre-v13/`, and the [previous root README](https://github.com/zuizui0223/island/blob/fb3875bafa9f85db79d81d2131962b5e1989e29c/README.md). Historical workflows remain manual-only where already required. No files, branches, frozen results, selectors or permissions were deleted or changed by this navigation update.

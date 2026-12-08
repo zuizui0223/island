@@ -1,5 +1,7 @@
 # Article A alternative author-review: reproductive constraints + pollinator evidence
 
+> **8 December 2026 — focused candidate is the current working reading route:** [main](MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md), [SI](SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md), [A/B allocation](PUBLICATION_REALLOCATION_20261207.md). PR382 was merged; [7 December run 47774068840](https://github.com/zuizui0223/island/actions/runs/47774068840) succeeded, [package](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038533940) and [readback](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038849260) verified. General matched-marginal prediction is now Article B's publication endpoint, not an active Article A supplement. Earlier variant instructions below are historical. Author review, rights, journal and approval gates remain open. [Current handoff](../../../docs/ARTICLE_A_PAPER_SCOPE_20261208.md).
+
 **Status: alternative draft; not active selector, not approved for submission.** Parent: PR #377 `0d3ee7ea108d7c5da2726228e5d030780df25544`. PR #377 and its verified package are deliberately unchanged. Author request: merge former H3/H4 and add animal-side results. This revision is retrospective and source-based; no refits, raw input transfer, new tests, release, merge or submission.
 
 ## Hypothesis mapping

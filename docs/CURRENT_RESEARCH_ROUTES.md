@@ -1,5 +1,7 @@
 # Current research routes — author-review navigation (5 December 2026)
 
+> **8 December 2026 — superseding navigation:** [Article A paper scope and handoff](ARTICLE_A_PAPER_SCOPE_20261208.md) is the current route. PR377 and PR382 have since merged. Use the [focused 7 December main](../submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md), [SI](../submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md) and [verified package](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038533940). The 7 December allocation transfers the general matched-marginal prediction family to island-B; A-specific isolation architecture stays here. The following 5 December receipt is historical, not current routing. Scientific and editorial selectors unchanged.
+
 The source-first contract of 28 November 2026 remains controlling. This is a navigation and publication-allocation receipt, **not** a new scientific selector, approved manuscript, data release, or instruction to submit. Live PR links identify the current working surface; pinned file links below record the exact inspected review versions. Do not interpret the default branch or an older PR body as the latest draft. No PR has been merged for this handoff.
 
 | Scientific home | Current working route | Inspected review version and purpose |

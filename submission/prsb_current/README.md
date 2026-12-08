@@ -1,5 +1,7 @@
 # Proceedings of the Royal Society B — Chapter 1 first-shot
 
+> **8 December 2026 — current Article A author-review route:** [focused main](article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md), [focused SI](article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md), [verified 7 December Word/PDF](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038533940), [author handoff](../../docs/ARTICLE_A_PAPER_SCOPE_20261208.md). PR382 and PR377 are merged; the text below describes earlier preparation, preserved as provenance. No selector change, human approval or submission.
+
 > **Current working Article A:** use the [separated author-review candidate in PR #377](https://github.com/zuizui0223/island/pull/377), not the older plant-assembly parent that includes Article B results. See the [cross-repository route map](../../docs/CURRENT_RESEARCH_ROUTES.md). The starting material below is provenance; no submission or author approval.
 
 **Selected by the author, 30 November 2026. First-shot journal: PRSB. Not submitted.** The active editorial selector is `config/chapter1_editorial_target.json`. The October 4 scientific lock remains `config/chapter1_submission_current.json`; this decision does not select or refit any scientific result. The GEB package is retained as a fallback candidate, not an automatic submission route.
