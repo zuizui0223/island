@@ -35,3 +35,6 @@ No new analysis or external message. Full original-input numerical replay remain
 
 
 [Water-dispersal influence follow-up](../../../research/tropical_paired_assembly_20261208/HYDROCHORY_INFLUENCE_RESULT.md): all-six deletion leaves the 165-island matched adjusted floral slope positive (.023472). This is a narrow sensitivity and an author-discussion proposal, not a promoted manuscript result.
+
+
+[Whole-flora source-relative dispersal comparison](../../../research/tropical_whole_flora_dispersal_20261208/README.md): strict native/nonendemic documented source-listed plants (91 islands, 35 blocks) have water-dispersal share +10.44 pp and wind share -9.23 pp versus candidate-only mainland flora after listing-breadth matching. Both directions supported in all 16 nested panels, including exclusion of floral pair carriers, but no Holm-supported isolation slope. Distinguish mean representation from explanation of the S8 isolation gradient. Author discussion only; unchanged primary manuscript.
