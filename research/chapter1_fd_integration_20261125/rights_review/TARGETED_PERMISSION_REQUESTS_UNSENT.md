@@ -44,4 +44,4 @@ The frozen acquisition implementation, `analysis/acquire_ken_fern_reproductive_t
 
 ## Editorial gate
 
-The GEB inquiry should distinguish the already-authorized subset from the frozen complete analysis data, note the source-specific permissions in progress and the 1,747 unmatched H1 records, and request guidance on lawful review access. Never claim the v1 crosswalk establishes rights for the original H1 lineage. Preserve the existing author approval and no-send gates.
+The current [PRSB inquiry](../../../submission/prsb_current/DATA_ACCESS_GATE.md) should distinguish the already-authorized subset from the frozen complete analysis data, note the source-specific permissions in progress and the 1,747 unmatched H1 records, and request guidance on lawful review access. Never claim the v1 crosswalk establishes rights for the original H1 lineage. Preserve the existing author approval and no-send gates.

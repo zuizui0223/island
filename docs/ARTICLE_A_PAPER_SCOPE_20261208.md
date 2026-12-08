@@ -1,8 +1,11 @@
 # Article A — publication scope and author handoff (8 December 2026)
 
-**Purpose:** make island the single-publication workspace for Article A, without altering the scientific lock or journal choice. The focused 7 December version is the current author-review reading route. It is not an author-approved final manuscript or a submission instruction.
+> **Current revised text:** [main](../submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261208.md) (blob 820050668514d3f87e4da229d96f0986e6df88f0); [SI](../submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261208.md) (blob 509ddf38fd725e14b029aaffbb303284a41cddc3). [Revision handoff](ARTICLE_A_REPRODUCIBILITY_REVISION_HANDOFF_20261208.md). The following original package is retained as provenance; do not pair its Word/PDF with the revised Markdown.
 
-## Exact working version
+
+**Purpose:** make island the single-publication workspace for Article A, without altering the scientific lock or journal choice. The 8 December reproducibility revision is the current author-review reading route; the exact 7 December package below is its immutable parent. It is not an author-approved final manuscript or a submission instruction.
+
+## Verified 7 December parent (historical)
 
 - Main: [focused manuscript](../submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md), blob `5d2957055c76ed9520497b13097eff81d7577786`.
 - SI: [focused supplement](../submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md), blob `7eb9044cdfcfcd2a47703ff4f306d46eafb51e5b`.

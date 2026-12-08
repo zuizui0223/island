@@ -6,7 +6,7 @@
 
 **One paper, one repository.** This repository is the research and reproducibility home of Article A: a global study of reproductive traits, floral assemblage composition and contemporary pollen-supply constraints along island isolation gradients. It is not a general floral-diversity or plant–pollinator network project.
 
-> **Current author-review route (8 December 2026):** the focused 7 December Article A manuscript, merged through [PR #382](https://github.com/zuizui0223/island/pull/382). This is the working route for author review, not final approval of the manuscript or a change to the frozen scientific or editorial selectors.
+> **Current author-review route (8 December 2026):** the 8 December reproducibility revision of the focused Article A manuscript (verified 7 December parent merged through [PR #382](https://github.com/zuizui0223/island/pull/382)). This is the working route for author review, not final approval of the manuscript or a change to the frozen scientific or editorial selectors.
 >
 > **Active journal first-shot (30 November 2026): Proceedings of the Royal Society B: Biological Sciences (PRSB)**. Not submitted; author review, lawful source/reviewer access and journal-specific checks remain open.
 
@@ -14,13 +14,14 @@
 
 | Material | Entry point |
 |---|---|
-| Current manuscript | [Article A — focused main](submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md) |
-| Supplementary information | [Article A — focused SI](submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md) |
-| Verified Word/PDF author-review package | [7 December run 47774068840, artifact 16038533940](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038533940) (17 main + 33 SI pages; six main and ten supplementary figure PDFs; 35 references; independent package readback passed) |
+| Current manuscript | [Article A — focused main](submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261208.md) |
+| Supplementary information | [Article A — focused SI](submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261208.md) |
+| Previous verified Word/PDF package (7 December parent) | [7 December run 47774068840, artifact 16038533940](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038533940) (17 main + 33 SI pages; six main and ten supplementary figure PDFs; 35 references; independent package readback passed) |
+| Revised Word/PDF build and readback | [8 December revision CI](https://github.com/zuizui0223/island/actions/runs/48014778265) — separate author-review build; use only once successful and checked |
 | Evidence and final work | [Article A author handoff](docs/ARTICLE_A_PAPER_SCOPE_20261208.md) |
 | Scientific reproduction | [Evidence map](submission/chapter1_current/H1_H4_EVIDENCE_MAP.md), [paper pipeline](docs/PAPER_PIPELINE.md), [scientific selector](config/chapter1_submission_current.json) |
 
-The focused manuscript is an author-review candidate, not a released paper. The 6 December verified separated package and all earlier variants remain available as provenance; the 7 December text-only revision of that earlier variant is not the focused package.
+The 8 December text is the working author-review candidate, not a released paper. The 7 December archive is exact historical provenance, not a render of the revised text. See the [revision and remaining author decisions](docs/ARTICLE_A_REPRODUCIBILITY_REVISION_HANDOFF_20261208.md). The 6 December verified separated package and all earlier variants remain available as provenance; the 7 December text-only revision of that earlier variant is not the focused package.
 
 ## Research question and findings
 

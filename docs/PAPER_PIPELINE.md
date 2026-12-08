@@ -1,5 +1,8 @@
 # Current submission pipeline — corrected geography
 
+> **8 December reproducibility revision:** [Article A main](../submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261208.md), [SI](../submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261208.md), [handoff](ARTICLE_A_REPRODUCIBILITY_REVISION_HANDOFF_20261208.md). Original scientific selector unchanged. The 7 December focused archive is the historical verified parent; the revised source has its own [render/readback run](https://github.com/zuizui0223/island/actions/runs/48014778265). No new fit or submission approval.
+
+
 > **8 December 2026 — manuscript reading route:** [focused Article A](../submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md) and [author handoff](ARTICLE_A_PAPER_SCOPE_20261208.md). The pipeline below is the unchanged frozen scientific baseline. In the focused editorial manuscript, frozen H3/H4 appear as H3a/H3b; its H4 is the retrospective animal-side integration. These are label changes, not new scientific selectors. The general matched-marginal prediction family belongs to Article B under the 7 December allocation.
 
 > **Journal routing:** PRSB first-shot as of 30 November 2026. See [PRSB author workspace](../submission/prsb_current/README.md) and [editorial selector](../config/chapter1_editorial_target.json). The locked scientific H1–H4 selector below is unchanged; EL and GEB files are historical editorial provenance.
