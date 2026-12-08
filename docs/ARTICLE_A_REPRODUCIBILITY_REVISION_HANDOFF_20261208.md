@@ -33,3 +33,8 @@ Do not delay author reading for more H1 fits. Do not mark strict replay complete
 - Initial general CI run 48014778145 failed two builder lint rules (PIE810 and I001); formatting-only fix bb6bf7bd966d5f631514f0206df68546fb03c036. [Corrected geography/submission guard run 48015084559](https://github.com/zuizui0223/island/actions/runs/48015084559) SUCCESS. The separate render/readback run 48014778265 already succeeded before the formatting fix; source and data bytes unchanged. A duplicate render was triggered by the code fix; it is not necessary for use of the verified archive above.
 
 **Remaining gate:** genuine author scientific/prose review, source-specific data permissions, lawful reviewer access and editorial agreement, and current journal requirements. No external contact, approval, raw release or submission.
+
+
+## 8 December — model-ready reviewer access preflight
+
+[Verified private H1 input minimization and provider decision packet](../research/article_a_review_access_20261208/README.md): all 112 model-ready input arrays reconstructed and matched, but 9,682 single-informative-species island/model rows and 2,595 single-species Broad-minus-WCVP differences flag disclosure risk. Candidate is not authorized or shared; exact source audit and H2–H4 access still required. Both priority provider families could unlock at most 7,220 additional frozen v1 axis cells under full authorization (2,699 reproductive); no cells newly authorized. Editor/provider drafts now distinguish aggregate results, controlled model inputs and original source records. No fit, new package, approval or message sent.

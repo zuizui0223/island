@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-08",
+  "h1_model_input_audit": {
+    "status": "exact_model_input_roundtrip_no_refit",
+    "input_hashes_verified": 7,
+    "frozen_reference_csvs_verified": 5,
+    "original_model_blobs_verified": 3,
+    "wcvp_counts_exact": true,
+    "panels": 112,
+    "all_panel_keys_counts_and_cluster_counts_match": true,
+    "stored_arrays_equal_original_design_inputs": true,
+    "original_cluster_partition_and_sorted_sum_order_preserved": true,
+    "scope_disclosure_screen": {
+      "all_broad": {
+        "rows": 26481,
+        "n_eq_1": 3204,
+        "n_le_5": 7412,
+        "all_same_state": 5710,
+        "n_le_5_all_same_state": 5167,
+        "unique_design_rows": 26481
+      },
+      "all_wcvp": {
+        "rows": 14141,
+        "n_eq_1": 1504,
+        "n_le_5": 3902,
+        "all_same_state": 3078,
+        "n_le_5_all_same_state": 2660,
+        "unique_design_rows": 14141
+      },
+      "direct_broad": {
+        "rows": 25702,
+        "n_eq_1": 3305,
+        "n_le_5": 7612,
+        "all_same_state": 5483,
+        "n_le_5_all_same_state": 5154,
+        "unique_design_rows": 25702
+      },
+      "direct_wcvp": {
+        "rows": 13589,
+        "n_eq_1": 1669,
+        "n_le_5": 4138,
+        "all_same_state": 2947,
+        "n_le_5_all_same_state": 2746,
+        "unique_design_rows": 13589
+      }
+    },
+    "same_evidence_broad_minus_wcvp_screen": {
+      "all": {
+        "overlap_rows": 14141,
+        "rows": 11607,
+        "n_eq_1": 1314,
+        "n_le_5": 3744,
+        "all_same_state": 2479,
+        "n_le_5_all_same_state": 2275
+      },
+      "direct": {
+        "overlap_rows": 13589,
+        "rows": 11032,
+        "n_eq_1": 1281,
+        "n_le_5": 3638,
+        "all_same_state": 2303,
+        "n_le_5_all_same_state": 2161
+      }
+    },
+    "model_input_candidate_bytes": 4186992,
+    "raw_species_or_island_ids_exported": false,
+    "anonymity_certified": false,
+    "permission_granted": false,
+    "review_access_granted": false,
+    "new_fit": false,
+    "strict_replay_certified": false
+  },
+  "rights_planning": {
+    "archive_hashes": {
+      "rights": "6c5f2577e85e95e841b8659427e27c72ce631f59a3da5a335f54f505de5ea32a",
+      "source": "5d3e5ea80e1cf9757cc7b3bbb64db2ca67f0b8ecce7f7f52668472511f07ad36"
+    },
+    "single_blocker_review_cells": 63174,
+    "scenarios": {
+      "biolflor_only": {
+        "additional_cells": 1842,
+        "additional_by_axis": {
+          "reproductive_assurance": 1433,
+          "floral_structural_complexity": 409
+        }
+      },
+      "pladias_only": {
+        "additional_cells": 3585,
+        "additional_by_axis": {
+          "flower_colour": 2215,
+          "floral_structural_complexity": 1182,
+          "reproductive_assurance": 188
+        }
+      },
+      "both_providers": {
+        "additional_cells": 7220,
+        "additional_by_axis": {
+          "reproductive_assurance": 2699,
+          "floral_structural_complexity": 2306,
+          "flower_colour": 2215
+        }
+      },
+      "both_plus_europepmc": {
+        "additional_cells": 8460,
+        "additional_by_axis": {
+          "reproductive_assurance": 3813,
+          "floral_structural_complexity": 2335,
+          "flower_colour": 2312
+        }
+      }
+    },
+    "pladias_historical_features": {
+      "7": {
+        "direct_reproductive_rows": 0,
+        "by_trait": {}
+      },
+      "9": {
+        "direct_reproductive_rows": 0,
+        "by_trait": {}
+      },
+      "145": {
+        "direct_reproductive_rows": 1607,
+        "by_trait": {
+          "mating_system": 1413,
+          "self_incompatibility": 194
+        }
+      },
+      "242": {
+        "direct_reproductive_rows": 49,
+        "by_trait": {
+          "cleistogamy": 49
+        }
+      },
+      "319": {
+        "direct_reproductive_rows": 0,
+        "by_trait": {}
+      },
+      "323": {
+        "direct_reproductive_rows": 0,
+        "by_trait": {}
+      }
+    },
+    "newly_authorized_cells": 0,
+    "interpretation": "counterfactual ceilings for v1 axis cells only; not H1 lineage or reviewer-access clearance"
+  },
+  "local_input_audit_sha256": "fca7474d4e7327049e98e970b091a2c25c263045cd375362026bca98afe31954",
+  "private_arrays_committed": false,
+  "external_messages_sent": false,
+  "manuscript_changed": false
+}

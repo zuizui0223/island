@@ -47,6 +47,8 @@ The manuscript's H3a/H3b correspond to frozen H3/H4 respectively. Its animal-sid
 
 > **8 December H1 recovery and numerical diagnosis:** all seven frozen input hashes and the three recorded numerical package versions match. Both private runs converged for 111/112 models (93/112 within all-field tolerance), with unchanged sign and nominal decisions among converged fits. All 19 nonpassing slots hit the concentration upper bound; the four fixed controls did not. [Recorded-version replay and boundary diagnosis](docs/ARTICLE_A_H1_RECORDED_VERSION_DIAGNOSIS_20261208.md). Strict numerical reproduction did not pass; no rights changed.
 
+[Model-ready reviewer input and rights preflight](research/article_a_review_access_20261208/README.md): all 112 H1 input arrays matched; no new fit or sharing. Small-count and cross-panel disclosure risks preclude automatic public release. Both priority provider families could conditionally unlock 7,220 cells; none newly authorized.
+
 Only 46,274 of 222,688 resolved cells are cleared for redistribution in the current derivative (1,382 of 48,497 reproductive cells). The derivative cannot replace the full frozen analysis input. See the [data access gate](submission/prsb_current/DATA_ACCESS_GATE.md) and [submission preflight](submission/prsb_current/article_a_separated/SUBMISSION_PREFLIGHT_20261206.md). The package readback verifies aggregate integrity, not full original-input replay or legal access.
 
 ## Repository scope

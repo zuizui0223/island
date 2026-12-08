@@ -12,7 +12,7 @@ Dear Dr Harpke and the BiolFlor data team,
 
 We are preparing an academic study of reproductive and floral trait composition across island plant assemblages. Our existing normalized species-level trait database includes 5,420 direct reproductive trait records linked to the combined FloraWeb/BiolFlor source family, including self-incompatibility, mating system, autonomous selfing capacity and cleistogamy. This count is of our trait records, not distinct original database records. We would appreciate your help confirming the applicable version, upstream data providers, and conditions for research use, source attribution, and distribution of normalized categorical trait values.
 
-In particular, may the relevant derived trait codes and source references be made available to journal editors and reviewers for reproducibility, and may a source-attributed derived table be published under an appropriate licence? If not, could a provider-approved restricted access or reconstruction route be arranged? We would be glad to discuss appropriate citation, scope, and potential cooperation.
+In particular, may the relevant derived trait codes and source references be made available to journal editors and reviewers for reproducibility, and may a source-attributed derived table be published under an appropriate licence? Separately, would you authorize controlled reviewer access to model-ready island-level counts derived from the relevant traits (no source prose or species identifiers, but small-count linkage risks remain)? If unrestricted sharing is not permitted, could a provider-approved restricted access or reconstruction route be arranged? We would be glad to discuss appropriate citation, scope, and potential cooperation.
 
 [Corresponding author, affiliation and coauthor approval to be confirmed.]
 
@@ -24,9 +24,9 @@ Subject: Scope-specific permission and potential cooperation on Pladias reproduc
 
 Dear Professor Chytrý and the Pladias Governing Board,
 
-We are preparing an academic study of island plant assemblages using a compiled species-level trait database. Our frozen ledger contains 1,656 direct reproductive trait records associated with Pladias, principally mating system and self-incompatibility, plus a smaller cleistogamy component. The original compilation retains six Pladias feature-source identifiers and their citation signatures. The planned output is a comparative research article and reproducible analysis materials, not a reproduction of the Pladias website.
+We are preparing an academic study of island plant assemblages using a compiled species-level trait database. Our frozen ledger contains 1,656 direct reproductive trait records associated with Pladias, principally mating system and self-incompatibility, plus a smaller cleistogamy component. The original compilation retains six Pladias feature-source identifiers and their citation signatures. Within our frozen direct reproductive mapping, historical feature 145 accounts for 1,607 records (1,413 mating-system and 194 self-incompatibility codes), and feature 242 for 49 cleistogamy records; the other four identifiers do not contribute direct reproductive rows. These are our normalized record counts, not claims about the current feature definitions. Could you confirm the historical feature labels, relevant versions and upstream data owners? The planned output is a comparative research article and reproducible analysis materials, not a reproduction of the Pladias website.
 
-We would like to discuss the extent and provider-specific conditions of this use, appropriate citations and potential collaboration under your database rules. Could you advise whether we may share the relevant normalized categorical trait codes and source references with editors and reviewers, and publish a derived table under an explicitly authorized licence? If data sharing is restricted, we would be grateful for advice on a lawful alternative access or reconstruction plan. We can provide the exact feature/source scope and approved author list upon request.
+We would like to discuss the extent and provider-specific conditions of this use, appropriate citations and potential collaboration under your database rules. Could you advise whether we may share the relevant normalized categorical trait codes and source references with editors and reviewers, and publish a derived table under an explicitly authorized licence? We would also like to distinguish permission for aggregate findings, controlled access to exact island-level model counts, and public release of source-attributed derived categorical records. If data sharing is restricted, we would be grateful for advice on a lawful alternative access or reconstruction plan, including small-count linkage restrictions. We can provide the exact feature/source scope and approved author list upon request.
 
 [Corresponding author, affiliation and all collaborators to be confirmed.]
 
@@ -45,3 +45,8 @@ The frozen acquisition implementation, `analysis/acquire_ken_fern_reproductive_t
 ## Editorial gate
 
 The current [PRSB inquiry](../../../submission/prsb_current/DATA_ACCESS_GATE.md) should distinguish the already-authorized subset from the frozen complete analysis data, note the source-specific permissions in progress and the 1,747 unmatched H1 records, and request guidance on lawful review access. Never claim the v1 crosswalk establishes rights for the original H1 lineage. Preserve the existing author approval and no-send gates.
+
+
+## 8 December scope checkpoint
+
+[Exact private minimization and conditional source-family ceilings](../../../research/article_a_review_access_20261208/README.md). Do not confuse permission for research use, publication of aggregate results, controlled reviewer computation or redistribution of species traits. No attachment or data transfer without specific author/provider authorization. Current editor enquiry remains unsent.
