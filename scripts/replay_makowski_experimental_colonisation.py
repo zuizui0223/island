@@ -117,7 +117,7 @@ def run():
             if not str(row[sc["pop"]]).strip():
                 raise ValueError("missing experimental population identity")
             p = str(row[sc["pop"]]).strip()
-            t = category(row[sc["treatment"]], {"control", "supplemented"})
+            t = {"c": "control", "s": "supplemented"}[category(row[sc["treatment"]], {"c", "s"})]
             a = category(row[sc["autonomy"]], {"high", "low"})
             z = category(row[sc["size"]], {"single", "small"})
             populations[p].append((str(row[sc["site"]]).strip(), str(row[sc["source"]]).strip(),
@@ -126,13 +126,13 @@ def run():
         for row in visit:
             p = str(row[vc["pop"]]).strip()
             if p in vmap:
-                raise ValueError("duplicate visit population")
+                raise ValueError("duplicate visit population; verify exact identity or additional source roster")
             vmap[p] = (str(row[vc["site"]]).strip(), str(row[vc["source"]]).strip(),
                        category(row[vc["autonomy"]], {"high", "low"}),
                        category(row[vc["size"]], {"single", "small"}),
                        number(row[vc["visits"]]))
         if len(populations) != 53:
-            raise ValueError("expected 53 experimental populations from original article")
+            raise ValueError(f"expected 53 experimental populations from original article; got {len(populations)}")
         groups = defaultdict(list)
         incomplete = 0
         unpaired_arm_groups = 0
