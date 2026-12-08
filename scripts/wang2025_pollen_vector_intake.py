@@ -93,9 +93,22 @@ def process(out, dest):
     if not 0<size<=30_000_000:
         raise ValueError("unexpected size")
     file_url = link(f,"stash:download","download")
-    data = read_bytes(file_url,30_000_000)
+    if vu != BASE + "/api/v2/versions/362264" or d.get("versionNumber") != 7:
+        raise ValueError("source version changed")
+    if size != 2719385 or alg != "sha256" or str(f["digest"]).casefold() != "dfb34e3ce42bb07bdae6e2dea71de3653155670bc3032bc11e5f2d58303759e6":
+        raise ValueError("file identity changed after metadata lock")
+    # A separate publisher-deposited supplement is explicitly listed by the
+    # paper. Do not retry the API that requested authorization, or circumvent
+    # its access controls. Read the public supplement only if byte-identical.
+    supplement = ("https://nph.onlinelibrary.wiley.com/doi/suppl/10.1111/nph.70196/"
+                  "supinfo/nph70196-sup-0002-DatasetS2.Rdata")
+    out["transport"] = {"prior_dryad_api_http_status":401,
+                        "attempt":"publisher_public_supplement","url":supplement}
+    data = read_bytes(supplement,30_000_000)
+    out["transport"]["response_size"]=len(data)
+    out["transport"]["response_sha256"]=hashlib.sha256(data).hexdigest()
     if len(data)!=size or hashlib.new(alg,data).hexdigest().casefold()!=str(f["digest"]).casefold():
-        raise ValueError("source size/digest mismatch")
+        raise ValueError("publisher supplement not byte-identical to locked Dryad file")
     out["verified_file"] = {"name":FILENAME,"size":size,"digest_type":alg,"digest":f["digest"],
                             "sha256":hashlib.sha256(data).hexdigest()}
     import rdata
