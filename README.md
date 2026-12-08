@@ -120,6 +120,8 @@ Superseded v8–v14 publication/promotion/render workflows are retained as **man
 
 v13 remains immutable parent provenance beneath v14. Pre-v13 publication branches are archived under `legacy/chapter1-pre-v13/`.
 
+The historical v13 manuscript (`docs/chapter1_manuscript_full_v13_global_pollination_constraint_20260917.md`), result lock (`config/chapter1_v13_unified_island_syndrome_result_lock.json`) and figure synchronization (`docs/chapter1_v13_submission_figure_sync_20260917.md`) remain inspectable provenance, not current submission instructions. The active H1–H4 evidence includes reproductive assurance and floral accessibility as distinct response dimensions.
+
 ## Claim ceiling
 
 The current submission may claim **self-compatibility increasing with isolation in all four regional traitwise analyses** (also in WCVP regional-native-compatible sensitivity), other **region-dependent floral responses**, conditional decomposition, an independent experimental pollen-limitation gradient, and **post-hoc** functional compatibility. The selected H1 uses **no pooled global syndrome score or formal between-region slope test**; its 28 individual tests are nominal two-sided and unadjusted.

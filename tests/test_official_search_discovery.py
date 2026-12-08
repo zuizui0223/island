@@ -9,6 +9,7 @@ import urllib.parse
 from pathlib import Path
 
 import pytest
+from click import unstyle
 from typer.testing import CliRunner
 
 import island_v2.official_search_discovery as discovery_module
@@ -382,7 +383,7 @@ def test_cli_requires_hard_budget_and_help_never_renders_secret_values(
         env={BRAVE_API_KEY_ENV: "brave-secret"},
     )
     assert missing_budget.exit_code == 2
-    assert "--max-queries" in missing_budget.output
+    assert "--max-queries" in unstyle(missing_budget.output)
 
     zero_budget = runner.invoke(
         app,
@@ -397,7 +398,7 @@ def test_cli_requires_hard_budget_and_help_never_renders_secret_values(
         env={BRAVE_API_KEY_ENV: "brave-secret"},
     )
     assert zero_budget.exit_code == 2
-    assert "--max-queries" in zero_budget.output
+    assert "--max-queries" in unstyle(zero_budget.output)
 
     explicit_secret = "explicit-google-secret"
     incomplete_google = runner.invoke(
@@ -419,9 +420,9 @@ def test_cli_requires_hard_budget_and_help_never_renders_secret_values(
         },
     )
     assert incomplete_google.exit_code == 2
-    assert "Google Custom Search requires" in incomplete_google.output
-    assert "google_cx" in incomplete_google.output
-    assert explicit_secret not in incomplete_google.output
+    assert "Google Custom Search requires" in unstyle(incomplete_google.output)
+    assert "google_cx" in unstyle(incomplete_google.output)
+    assert explicit_secret not in unstyle(incomplete_google.output)
 
     google_secret = "google-help-secret"
     brave_secret = "brave-help-secret"
@@ -435,11 +436,11 @@ def test_cli_requires_hard_budget_and_help_never_renders_secret_values(
         },
     )
     assert help_result.exit_code == 0
-    assert "--google-api-key" in help_result.output
-    assert "--google-cx" in help_result.output
-    assert "--brave-api-key" in help_result.output
-    assert google_secret not in help_result.output
-    assert brave_secret not in help_result.output
+    assert "--google-api-key" in unstyle(help_result.output)
+    assert "--google-cx" in unstyle(help_result.output)
+    assert "--brave-api-key" in unstyle(help_result.output)
+    assert google_secret not in unstyle(help_result.output)
+    assert brave_secret not in unstyle(help_result.output)
     assert google_secret not in repr(app)
     assert brave_secret not in repr(app)
 

@@ -1,0 +1,7 @@
+# Post-consolidation test repair — 7 December 2026
+
+Baseline: [run 47820984845](https://github.com/zuizui0223/island/actions/runs/47820984845), head a7c6755cac93d866b27e69652f42e89b94b27157, produced 1,821 passed / 9 failed / 4 collection errors / 1 skipped, while all 11 historical replay test groups, 465 workflow contracts and 97 archive/runner blobs passed. The 56 matched H1 rows have identical optimizer flags and maximal raw decimal differences 1.11e-16; no result CSV changes are warranted.
+
+Changes: preserve v13 as explicitly historical documentation, compare frozen H1 serialization at absolute tolerance 5e-16 (exact identities, flags and nominal decisions), normalize CLI ANSI formatting without removing budget/secret assertions, distinguish complete checkout-qualified test paths from island-local paths, remove one obsolete trigger path, keep independent Marshall Bombus audit manual-only, and run the four FD-dependent test files using the separately pinned original dependency family (819b8138a8c577754c81ee40a618d058b23aabd2). The four tests are not dropped; they execute separately from the main suite. All archived FD replay groups still run with their original pins.
+
+This is a technical test/CI repair only, not a new biological fit or approval of source access or publication. PR #319 is archived by #383 and remains draft; #379 remains explicitly unmerged. The active scientific and editorial selectors, manuscript files and frozen numerical results are unchanged. No claim of a green repaired run until its actual result is available.
