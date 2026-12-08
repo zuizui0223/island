@@ -40,7 +40,7 @@ Article A owns H1–H4 and specific reproductive-conditioned, source-relative an
 ## Submission-critical work (in order)
 
 1. Author-led scientific and prose review of the focused manuscript/SI and all six main figures, including the H3/H4 crosswalk, evidence ceilings, and explicit acceptance or removal of the retrospective animal-side section. Technical receipts are not author approval.
-2. Resolve source-specific redistribution and reviewer access. Cleared derivative 46,274/222,688 cells; reproductive 1,382/48,497; 176,413 pending rights review and one semantic review. The exact H1 WCVP/TDWG inputs are now recovered; complete the original-environment strict H1 replay and lawful access review. Review Marshall deposit citation and permission. Obtain prior editorial agreement for restrictions rather than asserting request-only reproducibility.
+2. Resolve source-specific redistribution and reviewer access. Cleared derivative 46,274/222,688 cells; reproductive 1,382/48,497; 176,413 pending rights review and one semantic review. The exact H1 WCVP/TDWG inputs are now recovered; the recorded-version H1 replay was attempted and did not pass; document the boundary diagnosis and pursue lawful access review rather than repeat the same run. Review Marshall deposit citation and permission. Obtain prior editorial agreement for restrictions rather than asserting request-only reproducibility.
 3. Confirm current journal-specific length/files, final anonymous Word, citation context, reviewer access, genuine author revision and accurate AI-use declaration; confirm companion-work overlap, author metadata and approval.
 4. Render and independently verify only after substantive author-approved changes. Submission and any release require actual authorization; no external correspondence, deposit or submission is implied here.
 
@@ -55,3 +55,8 @@ The [partial broad H1 replay guide](ARTICLE_A_BROAD_H1_REPLAY_20261208.md) separ
 ## 8 December — exact H1 input recovery and full cross-runtime diagnostic
 
 [Actual replay receipt](ARTICLE_A_H1_RESTORE_AND_REPLAY_20261208.md): all seven input hashes, original model code and all fixed model keys/sample counts match; 111/112 converged, 93/112 within the existing all-field tolerance. The strict original-runtime numerical replay remains open. [Factual manuscript correction docket](ARTICLE_A_H1_DATA_AVAILABILITY_CORRECTIONS_20261208.md) preserves the verified package. Earlier missing-input statements are historical; no permissions or new manuscript approval.
+
+
+## 8 December — recorded-version replay completed, strict gate not passed
+
+[Numerical diagnosis](ARTICLE_A_H1_RECORDED_VERSION_DIAGNOSIS_20261208.md): exact recorded Python/NumPy/SciPy versions and all seven inputs; 111/112 convergence, 93/112 strict tolerance, zero sign/nominal-decision changes among converged fits. All 19 nonpassing slots reach log(kappa)=12; four fixed controls do not. Stop identical reruns. The author-review candidate must distinguish qualitative stability from strict numeric reproduction; source rights, reviewer access and human approval remain open.

@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-08",
+  "status": "recorded_versions_matched_strict_numeric_replay_failed_boundary_diagnosis",
+  "runtime": {
+    "workflow_run": 48004169648,
+    "head": "5d5828c83bc1d5a91e307c3a047da5fd5edcdbea",
+    "artifact_manifest": 16142309173,
+    "artifact_parts": [
+      16142438769,
+      16143085481,
+      16143126086,
+      16143036507
+    ],
+    "archive_bytes": 116378074,
+    "archive_sha256": "cb37cbecc9ad176ec3adcdfa36d68032bc461bf74803dbf6994ebadb61624543",
+    "receipt_sha256": "2f682d866bf3054b2f01ee830f9a6b56774b81c48c6fed28bbec8684d9b934bc",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "pandas": "2.2.3",
+    "actual_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "original_os_and_unrecorded_dependencies_certified": false
+  },
+  "input_hashes_match": 7,
+  "frozen_reference_csvs_match": 5,
+  "model_keys_and_sample_counts_match": true,
+  "wcvp_coverage_match": true,
+  "actual_fit_manifest_sha256": "64a0b5a35e3c3c295a679b531c0a3d7515c88c6f6a2b7f5798126a7fc8f87fc6",
+  "comparison_receipt_sha256": "5692a4c771634c8abecd9bb21ab56f0680c03fa0e1488580a801d18600387245",
+  "comparison": {
+    "rtol": 0.00001,
+    "atol": 1e-7,
+    "scopes": {
+      "all_broad": {
+        "converged": 28,
+        "all_fields_pass": 26,
+        "nominal_support": 17
+      },
+      "direct_broad": {
+        "converged": 28,
+        "all_fields_pass": 24,
+        "nominal_support": 15
+      },
+      "all_wcvp": {
+        "converged": 27,
+        "all_fields_pass": 22,
+        "nominal_support": 10
+      },
+      "direct_wcvp": {
+        "converged": 28,
+        "all_fields_pass": 21,
+        "nominal_support": 11
+      }
+    },
+    "converged": 111,
+    "slots": 112,
+    "all_fields_pass": 93,
+    "sign_mismatch_converged": 0,
+    "nominal_decision_mismatch_converged": 0,
+    "max_abs_coefficient_difference": 0.0000045266608357033555,
+    "max_abs_p_difference": 0.00005874027781130331,
+    "nonpassing_by_region": {
+      "northern_high_latitude": 16,
+      "southern_extratropical": 3
+    },
+    "nonpassing_fields_including_failed_slot": {
+      "ci_low": 17,
+      "p_two_sided": 17,
+      "effective_clusters": 9,
+      "maximum_cluster_variance_share": 8,
+      "se": 6,
+      "ci_high": 6,
+      "estimate": 2,
+      "optimizer_success": 1,
+      "status": 1,
+      "df": 1,
+      "n_clusters": 1
+    }
+  },
+  "diagnostic": {
+    "receipt_sha256": "9770d7d8750c9b3eca8386d1de06ae9c9c537377d567e3232f60d219ae678654",
+    "selection": "all 19 nonpassing slots and four first-context first-endpoint controls",
+    "step_multipliers": [
+      0.1,
+      1,
+      10
+    ],
+    "nonpassing": {
+      "n": 19,
+      "upper_bound": 19,
+      "condition_number_min": 418237.47527599474,
+      "condition_number_max": 15374660.059136262,
+      "max_relative_se_span": 0.0007845912011837807,
+      "median_relative_se_span": 0.00005668372696195427
+    },
+    "controls": {
+      "n": 4,
+      "upper_bound": 0,
+      "condition_number_min": 125.47979368598159,
+      "condition_number_max": 987.6604700958407,
+      "max_relative_se_span": 3.2756680629236726e-8,
+      "median_relative_se_span": 6.838169863758881e-9
+    },
+    "converged_rows": 22,
+    "nominal_decision_changes": 0,
+    "max_abs_p_difference": 0.00019427512282294002,
+    "failed_slot": {
+      "key": [
+        "all",
+        "wcvp",
+        "northern_high_latitude",
+        "generalized_form"
+      ],
+      "islands": 234,
+      "message": "ABNORMAL: ",
+      "iterations": 35,
+      "log_kappa": 12,
+      "projected_gradient_inf": 0.002168856694593879,
+      "hessian_condition": 1429655.241622104
+    }
+  },
+  "strict_numeric_pass": false,
+  "rights_cleared": false,
+  "reviewer_access_approved": false,
+  "scientific_result_promoted": false,
+  "science_selector_changed": false,
+  "submission_performed": false
+}

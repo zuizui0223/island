@@ -60,3 +60,8 @@ The aggregate-only local diagnostic receipt SHA-256 is `607aea7cc5e6d1b7b630738f
 The verified 7 December Word/PDF, its exact source files and scientific/editorial selectors are immutable provenance. The author-review correction docket is [here](ARTICLE_A_H1_DATA_AVAILABILITY_CORRECTIONS_20261208.md). Correct the present-tense WCVP missing-input disclosure in the next approved manuscript revision; retain statements that inputs were unavailable during earlier extensions. Do not claim that those extensions were rerun. The active [editorial inquiry](../submission/prsb_current/DATA_ACCESS_GATE.md) now distinguishes input recovery from reviewer rights and strict refit.
 
 Reproduce the original numerical environment privately and rerun the unchanged 112-model CLI once, comparing all four 28-key scopes using the same numeric tolerance. Do not keep fitting in the alternate environment or change the tolerance to manufacture a pass. No source-specific permission, anonymous reviewer access, original-input replay of all H2–H4 extensions, author approval, journal-length confirmation or submission follows from this work.
+
+
+## Later 8 December checkpoint
+
+The [recorded-version replay and boundary diagnosis](ARTICLE_A_H1_RECORDED_VERSION_DIAGNOSIS_20261208.md) completes the attempted numerical-version restoration above. Python, NumPy and SciPy versions match exactly, but the strict result remains 111/112 converged and 93/112 all-field passes. All 19 nonpassing slots hit the log-concentration upper bound. Do not repeat the same unchanged Linux run. Original OS/BLAS and unrecorded dependencies are unverified. This is a numerical diagnosis, not a changed scientific result.
