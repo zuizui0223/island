@@ -41,3 +41,8 @@ No new analysis or external message. Full original-input numerical replay remain
 
 
 [Nonpaired whole-flora dispersal bridge](../../../research/tropical_dispersal_floral_bridge_20261208/README.md): all 32 preceding source comparison panels reproduced and all four fixed bridge panels fit. On 256 islands the isolation coefficient remains positive after conditioning on nonpaired flora dispersal composition (nearest-five source .029628 → .027042; change Holm p=.61027; climate source .031440 → .029680; Holm p=1). No adjusted mode or attenuation test supported across the four panels. The 78-island native-contextual predictor subset already lacks original S8 support. Discuss source-relative dispersal representation as distinct from explanation of the focal gradient. No change to current Word/PDF or manuscript.
+
+
+## Life-history alternative (9 December)
+
+[Completed life-history diagnostic](../../../research/tropical_life_history_20261209/README.md): external v1 exact life form data, 551/718 joint-state matches; 192 islands, adjusted conditional slope .026197 → .018558 (change Holm=.125). Woodiness-only deep woody share negatively associated with paired contrast (Holm=.004796), but primary joint family does not support a sufficient explanation. Native/nonendemic source-relative perennial-herb deficit approximately −6 pp across both source modes; woody enrichment supported only in broad recorded flora. Nonpaired S8 bridge 256 islands, slopes .031143 → .029904 and .032140 → .031004; no adjusted mode/change test supported. Retrospective author discussion evidence, no changed primary text or estimates.

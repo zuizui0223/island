@@ -1,0 +1,119 @@
+{
+  "status": "completed_retrospective_diagnostic",
+  "protocol_commit": "c68990c2ed8e5ceb0a07f71fed26b49f7cac7f28",
+  "source": {
+    "doi": "10.6084/m9.figshare.20764777.v1",
+    "file": 37005529,
+    "sha256": "83b23e7874d73387a0c24aeae3e2931c50ec7c78cad52ff26cdfc99d1b6623b1",
+    "license": "CC BY 4.0 (versioned DataCite rights)",
+    "raw_rows": 257401,
+    "documented_joint": 198043
+  },
+  "coverage": {
+    "parent_species": 718,
+    "life_cycle": 599,
+    "woodiness": 577,
+    "joint": 551
+  },
+  "carriers": [
+    {
+      "scope": "joint",
+      "n": 192,
+      "blocks": 59,
+      "before": 0.02619743419609706,
+      "after": 0.01855821203189851,
+      "change_holm": 0.12501234039475584,
+      "deep_woody_holm": 0.05995436078051966
+    },
+    {
+      "scope": "woodiness",
+      "n": 226,
+      "blocks": 63,
+      "before": 0.029274994058128057,
+      "after": 0.023269905170554862,
+      "change_holm": 0.05831067447759814,
+      "deep_woody_beta": -0.04076014874893712,
+      "deep_woody_holm": 0.004796081410875167
+    },
+    {
+      "scope": "life_cycle",
+      "n": 205,
+      "blocks": 61,
+      "before": 0.024208346630164,
+      "after": 0.022611544902696675,
+      "change_holm": 0.5421010463893561
+    }
+  ],
+  "whole": {
+    "original_panels": 16,
+    "common_panels": 16,
+    "perennial_herb_mean_supported": [
+      15,
+      16
+    ],
+    "woody_perennial_mean_supported": [
+      8,
+      8
+    ],
+    "native_whole_common_n": 96,
+    "native_perennial_herb_mean": [
+      -0.06034310910000698,
+      -0.0601955395
+    ],
+    "native_perennial_herb_holm": [
+      0.00040652692473269574,
+      0.000222451336
+    ],
+    "native_woody_mean": [
+      0.04419730368083822,
+      0.0387225061
+    ],
+    "native_woody_holm": [
+      0.4003524906563766,
+      0.515270255
+    ],
+    "broad_whole_common_n": 792,
+    "broad_woody_mean": [
+      0.125989402,
+      0.118461947
+    ]
+  },
+  "bridge": [
+    {
+      "scope": "broad",
+      "mode": "geo",
+      "n": 256,
+      "before": 0.031143094607611645,
+      "after": 0.029904198414673667,
+      "change_holm": 1
+    },
+    {
+      "scope": "broad",
+      "mode": "climate",
+      "n": 256,
+      "before": 0.03214033288293334,
+      "after": 0.031004071522645078,
+      "change_holm": 1
+    },
+    {
+      "scope": "native_context",
+      "mode": "geo",
+      "n": 77,
+      "before": 0.004336892617678417,
+      "after": -0.0013794950410382853,
+      "change_holm": 0.4454167167348222
+    },
+    {
+      "scope": "native_context",
+      "mode": "climate",
+      "n": 77,
+      "before": 0.006125596131288963,
+      "after": 0.0016000349867578909,
+      "change_holm": 0.26873809353903966
+    }
+  ],
+  "new_primary_result": false,
+  "manuscript_changed": false,
+  "protected_data_released": false,
+  "summary_precision": "selected receipt values, some rounded"
+}
