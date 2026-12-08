@@ -1,5 +1,7 @@
 # Island — Chapter 1 corrected submission baseline
 
+**Article B code transfer (8 December):** [Island-B](https://github.com/zuizui0223/island-B) is the separate manuscript/analysis home. The general six-pair prediction scripts and three dedicated workflows are no longer active here; [exact handoff and custody boundary](docs/ARTICLE_B_CODE_HANDOFF_20261208.md).
+
 ## Reproductive assurance, floral reassembly and pollination constraints across the world's islands
 
 **One paper, one repository.** This repository is the research and reproducibility home of Article A: a global study of reproductive traits, floral assemblage composition and contemporary pollen-supply constraints along island isolation gradients. It is not a general floral-diversity or plant–pollinator network project.

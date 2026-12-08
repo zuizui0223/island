@@ -1,6 +1,8 @@
 # Ecology Letters upgrade test 1 — matched-carrier recurrence
 29 November 2026. Separate exploratory branch from main at 8acc237a. No change to frozen GEB submission, authorship, release rights, or prior estimates. This is a post-outcome analysis plan fixed before the new execution, not preregistration.
 
+**Current allocation (8 December):** matched-carrier recurrence (Gate 1) belongs to A. The general Gate 2 joint-profile/common-OR/stratified-OR family belongs to [island-B](https://github.com/zuizui0223/island-B); its code and execution route have moved. The following 29 November plan is historical. [Handoff](../../docs/ARTICLE_B_CODE_HANDOFF_20261208.md).
+
 ## Primary question
 Does a recurrent positive reproductive response coexist with an opposing floral response on the SAME measured species and islands, across a shared distance range? Do not equate different pointwise significance counts with differences in regional response. Test every combination of the three frozen reproductive states (SC, selfing mating system, autonomous/delayed selfing) and four frozen floral outcomes (plain colour, generalized form, actinomorphy, shallow/open tube). No endpoint chosen after these fits.
 
