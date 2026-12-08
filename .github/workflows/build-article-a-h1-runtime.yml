@@ -1,0 +1,150 @@
+name: Article A H1 offline numerical runtime
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/build-article-a-h1-runtime.yml
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.14"
+      - name: Assemble public runtime only
+        id: bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/h1-runtime"
+          out="$RUNNER_TEMP/h1-runtime-parts"
+          mkdir -p "$stage/python" "$stage/deps" "$stage/wheels" "$out"
+          prefix="$(python -c 'import sys; print(sys.base_prefix)')"
+          cp -a "$prefix"/. "$stage/python/"
+          python -m pip download --only-binary=:all: --dest "$stage/wheels" \
+            'numpy==2.3.5' 'scipy==1.18.1' 'pandas==2.2.3' 'PyYAML==6.0.2' 'typer==0.15.4'
+          python -m pip install --no-index --find-links "$stage/wheels" --target "$stage/deps" \
+            'numpy==2.3.5' 'scipy==1.18.1' 'pandas==2.2.3' 'PyYAML==6.0.2' 'typer==0.15.4'
+          export PYTHONHOME="$stage/python"
+          export PYTHONPATH="$stage/deps"
+          export LD_LIBRARY_PATH="$stage/python/lib"
+          "$stage/python/bin/python3.12" - <<'PY' > "$stage/RUNTIME_RECEIPT.json"
+          import hashlib, importlib.metadata, json, pathlib, platform, sys
+          import numpy, scipy, pandas, yaml, typer
+          from scipy.optimize import minimize
+          assert (platform.python_version(), numpy.__version__, scipy.__version__) == ("3.12.14", "2.3.5", "1.18.1")
+          assert minimize(lambda x: (x[0]-1)**2, [0.]).success
+          root = pathlib.Path(sys.prefix).parent
+          print(json.dumps({
+              "python": platform.python_version(),
+              "numpy": numpy.__version__,
+              "scipy": scipy.__version__,
+              "pandas": pandas.__version__,
+              "platform": platform.platform(),
+              "libc": platform.libc_ver(),
+              "distributions": {d.metadata["Name"]: d.version for d in importlib.metadata.distributions(path=[str(root/"deps")])},
+              "wheels": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((root/"wheels").glob("*.whl"))},
+              "original_os_and_unrecorded_dependencies_certified": False,
+              "protected_data_used": False,
+              "biological_fit_performed": False,
+          }, indent=2))
+          PY
+          unset PYTHONHOME PYTHONPATH LD_LIBRARY_PATH
+          # The wheel hashes remain in the receipt; avoid duplicating installed packages.
+          rm -rf "$stage/wheels"
+          find "$stage" -type d -name __pycache__ -prune -exec rm -rf {} +
+          tar -C "$stage" -czf "$out/runtime.tar.gz" python deps RUNTIME_RECEIPT.json
+          split -b 32M -d -a 2 "$out/runtime.tar.gz" "$out/runtime.part"
+          python - "$out" <<'PY'
+          import hashlib, json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          files = sorted(root.glob("runtime.part*"))
+          assert 1 <= len(files) <= 8
+          def entry(p):
+              return {"name": p.name, "bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+          (root/"PARTS.json").write_text(json.dumps({"archive": entry(root/"runtime.tar.gz"), "parts": [entry(p) for p in files]}, indent=2)+"\n")
+          PY
+          cp "$stage/RUNTIME_RECEIPT.json" "$out/"
+          for i in 00 01 02 03 04 05 06 07; do
+            if [[ -f "$out/runtime.part$i" ]]; then echo "part$i=true" >> "$GITHUB_OUTPUT"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-h1-runtime-manifest
+          path: |
+            ${{ runner.temp }}/h1-runtime-parts/PARTS.json
+            ${{ runner.temp }}/h1-runtime-parts/RUNTIME_RECEIPT.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part00 == 'true'
+        with:
+          name: article-a-h1-runtime-part00
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part00
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part01 == 'true'
+        with:
+          name: article-a-h1-runtime-part01
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part01
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part02 == 'true'
+        with:
+          name: article-a-h1-runtime-part02
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part02
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part03 == 'true'
+        with:
+          name: article-a-h1-runtime-part03
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part03
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part04 == 'true'
+        with:
+          name: article-a-h1-runtime-part04
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part04
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part05 == 'true'
+        with:
+          name: article-a-h1-runtime-part05
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part05
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part06 == 'true'
+        with:
+          name: article-a-h1-runtime-part06
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part06
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.bundle.outputs.part07 == 'true'
+        with:
+          name: article-a-h1-runtime-part07
+          path: ${{ runner.temp }}/h1-runtime-parts/runtime.part07
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
