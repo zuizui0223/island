@@ -80,11 +80,10 @@ def preserved_parent(files):
     return {
         k: v for k, v in files.items()
         if k.startswith(PREFIX) and not (
-            k.endswith(".docx") or
+            k.endswith((".docx", "MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md",
+                        "SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md")) or
             (k.endswith(".pdf") and not k.startswith(
-                (PREFIX+"MAIN_FIGURES/", PREFIX+"SUPPLEMENTARY_FIGURES/"))) or
-            k.endswith(("MANUSCRIPT_POLLINATOR_FOCUSED_20261207.md",
-                        "SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261207.md"))
+                (PREFIX+"MAIN_FIGURES/", PREFIX+"SUPPLEMENTARY_FIGURES/")))
         )
     }
 
@@ -204,7 +203,11 @@ def build(parent, renderer, out):
     require(set(groups) == set("123456") | {"S3","S4","S8","S9","S10"}, "caption roster")
     sys.path.insert(0, str(renderer/"scripts/submission"))
     from build_chapter1_geb_integrated_candidate import (
-        BANNED, check_docx, convert_review_pdfs, raster_qa, save_blind_doc,
+        BANNED,
+        check_docx,
+        convert_review_pdfs,
+        raster_qa,
+        save_blind_doc,
     )
     from present_chapter1_geb_comprehensive import restart_si_lists
     for p in blind.rglob("*"):
