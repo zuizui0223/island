@@ -1,0 +1,28 @@
+name: Exact corrected geography for private vector support replay
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths: ['.github/workflows/vector-private-geography-readback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geography:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d4a5dafab5f0737ea6c1c0263fc20decf6035c
+          persist-credentials: false
+      - name: Verify exact committed geography bytes
+        run: |
+          p=results/geography_20260924/corrected_geography_covariates.csv
+          test "$(git hash-object "$p")" = 04fb3a8e8a1f7fb44b37231cee85b1989a366844
+          echo "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7  $p" | sha256sum --check --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vector-private-geography-readback-${{ github.run_id }}
+          path: results/geography_20260924/corrected_geography_covariates.csv
+          if-no-files-found: error
+          retention-days: 1
