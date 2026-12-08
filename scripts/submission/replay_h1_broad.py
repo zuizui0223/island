@@ -86,10 +86,9 @@ def compare_scope(observed, reference) -> dict:
     if not a["status"].eq("ok").all() or not b["status"].eq("ok").all():
         raise ValueError("Incomplete model fits")
     for column in EXACT:
-        if not a[column].equals(b[column]):
-            # Equal values are required, not an identical pandas dtype.
-            if not (a[column].notna() & b[column].notna() & a[column].eq(b[column])).all():
-                raise ValueError(f"Replay differs in fixed field: {column}")
+        # Equal nonmissing values are required, not an identical pandas dtype.
+        if not (a[column].notna() & b[column].notna() & a[column].eq(b[column])).all():
+            raise ValueError(f"Replay differs in fixed field: {column}")
     differences = {}
     for column in NUMERIC:
         x, y = a[column].to_numpy(float), b[column].to_numpy(float)

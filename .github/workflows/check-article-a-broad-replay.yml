@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install pandas numpy pytest ruff
+      - run: pip install 'pandas>=2.2,<4' 'numpy>=1.26,<3' 'pytest>=8,<10' 'ruff>=0.6,<0.16'
       - run: ruff check scripts/submission/replay_h1_broad.py tests/test_article_a_broad_replay.py
       - run: pytest tests/test_article_a_broad_replay.py -q
       - name: Verify missing private inputs stop before fitting
