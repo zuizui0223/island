@@ -1,0 +1,39 @@
+name: Same-study pollination treatment support census
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths:
+      - 'scripts/same_study_pollination_treatment_census.py'
+      - '.github/workflows/same-study-pollination-treatment-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@v4
+        with:
+          repository: idiv-biodiversity/pollen-limitation-data-descriptor
+          ref: abbe193770981b2c61713e75a0f01e004bdded8e
+          path: work/glopl
+          persist-credentials: false
+      - run: python scripts/same_study_pollination_treatment_census.py --self-test
+      - name: Pinned metadata and treatment-availability census
+        run: |
+          set -euo pipefail
+          test "$(git hash-object work/glopl/Output/GloPL.csv)" = ef3fbc9ac144da55a5f5ff936bbab734711d53d0
+          test "$(git hash-object results/geography_20260924/glopl_corrected_site_distances.csv)" = 87d2b5c10590cff6a3e05dcd1585dd61ae8153ee
+          python scripts/same_study_pollination_treatment_census.py --glopl work/glopl/Output/GloPL.csv --geography results/geography_20260924/glopl_corrected_site_distances.csv --out "$RUNNER_TEMP/treatment-census/receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: same-study-treatment-census-${{ github.run_id }}
+          path: ${{ runner.temp }}/treatment-census/receipt.json
+          if-no-files-found: error
