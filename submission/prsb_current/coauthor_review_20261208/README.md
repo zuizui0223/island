@@ -27,3 +27,8 @@ No new analysis or external message. Full original-input numerical replay remain
 ## Tropical H2 follow-up, 8 December
 
 [Completed exploratory genus contribution and documented ocean-dispersal sensitivity](../../../research/tropical_h2_assembly_20261208/README.md). Unlike the separate October colour–depth endpoint, deleting the same literature-qualified species leaves the matched tropical conditional symmetry–depth slope essentially unchanged (239 islands: .033430 → .033125). The contribution is distributed across genera; positive contributions do not necessarily indicate increasing total genus share. The note supplies a bounded coauthor discussion proposal; no promotion or change to this delivered draft.
+
+
+## Post-package discussion evidence (8 December)
+
+[Independent dispersal-category conditioning](../../../research/tropical_paired_assembly_20261208/README.md): exact 270-species join, 176 supported islands; paired tropical symmetry-depth slope .034222 → .025457 after six depth-specific dispersal-share adjustments; paired change p=.07846. Deep hydrochory representation slope +.007811 (Holm6 p=.02286; only four deep-classified species). Retrospective diagnostic; no manuscript/result promotion or new package. Discuss as a possible assembly component, not a causal explanation. The earlier 13-species exclusion remains a distinct test.

@@ -1,0 +1,207 @@
+{
+  "coverage": {
+    "parent_islands": 257,
+    "parent_blocks": 66,
+    "parent_species": 718,
+    "parent_beta": 0.027620206725441798,
+    "known_species": 270,
+    "species_by_dispersal": {
+      "Zoochory": 143,
+      "Autochory": 63,
+      "Anemochory": 58,
+      "Hydrochory": 6
+    },
+    "original_cell_species": [
+      185,
+      135,
+      342,
+      56
+    ],
+    "matched_cell_species": [
+      70,
+      49,
+      125,
+      26
+    ],
+    "median_island_paired_coverage": 0.5979381443298969,
+    "eligible_islands": 176,
+    "eligible_blocks": 62,
+    "eligible_matched_species": 265,
+    "eligible_cell_species": [
+      69,
+      48,
+      122,
+      26
+    ],
+    "eligible_species_by_mode": {
+      "Zoochory": 139,
+      "Autochory": 62,
+      "Anemochory": 58,
+      "Hydrochory": 6
+    },
+    "matched_pair_occurrences": 5949,
+    "all_pair_occurrences": 10531,
+    "outcome_fits": false,
+    "public_source_join_checksum_fnv32": "028743ef",
+    "gate_pass": true
+  },
+  "analysis": {
+    "status": "retrospective_diagnostic",
+    "parent_beta": 0.027620206725441798,
+    "islands": 176,
+    "blocks": 62,
+    "models": {
+      "all_paired_same_islands": {
+        "beta": 0.029200374839056062,
+        "se": 0.004355602236147078,
+        "ci": [
+          0.020490809880799668,
+          0.037909939797312456
+        ],
+        "p": 7.454183802448412e-9
+      },
+      "dispersal_known_same_X": {
+        "beta": 0.03419226788918496,
+        "se": 0.00632135895582825,
+        "ci": [
+          0.02155192943189181,
+          0.04683260634647811
+        ],
+        "p": 0.000001119667071401052
+      },
+      "dispersal_known_reaggregated": {
+        "beta": 0.03422195607634601,
+        "se": 0.006212900148596912,
+        "ci": [
+          0.021798494407993065,
+          0.04664541774469896
+        ],
+        "p": 7.695486299135453e-7
+      }
+    },
+    "adjusted": {
+      "beta": 0.02545680661853359,
+      "se": 0.00492971137054166,
+      "ci": [
+        0.015599239494780762,
+        0.03531437374228642
+      ],
+      "p": 0.0000028021700085983374
+    },
+    "adjusted_minus_baseline": {
+      "beta": -0.00876514945781242,
+      "se": 0.004897469082868446,
+      "ci": [
+        -0.0185582441426997,
+        0.0010279452270748595
+      ],
+      "p": 0.07846107283078547
+    },
+    "fixed_original_covariates_sensitivity": {
+      "adjusted": {
+        "beta": 0.025464654781762238,
+        "se": 0.0048383351630538,
+        "ci": [
+          0.015789805677609528,
+          0.03513950388591495
+        ],
+        "p": 0.0000019364041589874463
+      },
+      "difference": {
+        "beta": -0.008727613107422722,
+        "se": 0.004768540469285125,
+        "ci": [
+          -0.01826289909580809,
+          0.0008076728809626472
+        ],
+        "p": 0.0720994256085852
+      }
+    },
+    "mode_depth_support": {
+      "Zoochory": {
+        "distinct_species": 139,
+        "deep_species": 39,
+        "shallow_species": 100,
+        "deep_islands": 172,
+        "shallow_islands": 176
+      },
+      "Anemochory": {
+        "distinct_species": 58,
+        "deep_species": 36,
+        "shallow_species": 22,
+        "deep_islands": 157,
+        "shallow_islands": 165
+      },
+      "Hydrochory": {
+        "distinct_species": 6,
+        "deep_species": 4,
+        "shallow_species": 2,
+        "deep_islands": 121,
+        "shallow_islands": 64
+      },
+      "Autochory": {
+        "distinct_species": 62,
+        "deep_species": 38,
+        "shallow_species": 24,
+        "deep_islands": 175,
+        "shallow_islands": 164
+      }
+    },
+    "design_condition_numbers": {
+      "baseline": 10.63248830749618,
+      "adjusted": 11.38610738933874
+    },
+    "no_causal_claim": true,
+    "primary_manuscript_changed": false
+  },
+  "secondary_rounded": [
+    {
+      "endpoint": "deep_Anemochory",
+      "beta": -0.0091856,
+      "p": 0.08209457,
+      "holm_p": 0.41047286
+    },
+    {
+      "endpoint": "deep_Hydrochory",
+      "beta": 0.007811,
+      "p": 0.00381069,
+      "holm_p": 0.02286412
+    },
+    {
+      "endpoint": "deep_Autochory",
+      "beta": 0.00147236,
+      "p": 0.74399649,
+      "holm_p": 1
+    },
+    {
+      "endpoint": "shallow_Anemochory",
+      "beta": 0.00056271,
+      "p": 0.91080953,
+      "holm_p": 1
+    },
+    {
+      "endpoint": "shallow_Hydrochory",
+      "beta": 0.0017347,
+      "p": 0.47120944,
+      "holm_p": 1
+    },
+    {
+      "endpoint": "shallow_Autochory",
+      "beta": 0.00033506,
+      "p": 0.9556193,
+      "holm_p": 1
+    }
+  ],
+  "source": {
+    "doi": "10.1111/nph.70967",
+    "commit": "1735259680abfdc6dfe71959ab77dfb85949ffe1",
+    "blob": "b3cb1303843e108dfdb94901492f911e3595aa7b",
+    "rows": 35131,
+    "local_match_sha256": "9a544f1f72de9034a8812ad7c942bbb25f03cabdaccc3fda6565833d623ea139"
+  },
+  "local_receipts_sha256": {
+    "coverage": "5aa95cb2609b7873c12d3e62baccb0196c635b10bc0e5f4ce251cbc5222a405a",
+    "analysis": "73c675170940044bc3483ff55b54ac094eb0946448fb77bed8b63f5937c8e085"
+  },
+  "note": "Aggregate transcription of the local results, secondary association values rounded; this file is not the original local receipt."
+}
