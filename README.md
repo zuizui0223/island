@@ -17,7 +17,7 @@
 | Current manuscript | [Article A — focused main](submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261208.md) |
 | Supplementary information | [Article A — focused SI](submission/prsb_current/article_a_pollinator_reassembly/SUPPLEMENTARY_INFORMATION_POLLINATOR_FOCUSED_20261208.md) |
 | Previous verified Word/PDF package (7 December parent) | [7 December run 47774068840, artifact 16038533940](https://github.com/zuizui0223/island/actions/runs/47774068840/artifacts/16038533940) (17 main + 33 SI pages; six main and ten supplementary figure PDFs; 35 references; independent package readback passed) |
-| Revised Word/PDF build and readback | [8 December revision CI](https://github.com/zuizui0223/island/actions/runs/48014778265) — separate author-review build; use only once successful and checked |
+| Current verified Word/PDF author-review package | [8 December revision](https://github.com/zuizui0223/island/actions/runs/48014778265/artifacts/16146434074) (17 main + 34 SI pages; 65 manifest files; [independent readback](https://github.com/zuizui0223/island/actions/runs/48014778265/artifacts/16147700479)) |
 | Evidence and final work | [Article A author handoff](docs/ARTICLE_A_PAPER_SCOPE_20261208.md) |
 | Scientific reproduction | [Evidence map](submission/chapter1_current/H1_H4_EVIDENCE_MAP.md), [paper pipeline](docs/PAPER_PIPELINE.md), [scientific selector](config/chapter1_submission_current.json) |
 
