@@ -32,3 +32,6 @@ No new analysis or external message. Full original-input numerical replay remain
 ## Post-package discussion evidence (8 December)
 
 [Independent dispersal-category conditioning](../../../research/tropical_paired_assembly_20261208/README.md): exact 270-species join, 176 supported islands; paired tropical symmetry-depth slope .034222 → .025457 after six depth-specific dispersal-share adjustments; paired change p=.07846. Deep hydrochory representation slope +.007811 (Holm6 p=.02286; only four deep-classified species). Retrospective diagnostic; no manuscript/result promotion or new package. Discuss as a possible assembly component, not a causal explanation. The earlier 13-species exclusion remains a distinct test.
+
+
+[Water-dispersal influence follow-up](../../../research/tropical_paired_assembly_20261208/HYDROCHORY_INFLUENCE_RESULT.md): all-six deletion leaves the 165-island matched adjusted floral slope positive (.023472). This is a narrow sensitivity and an author-discussion proposal, not a promoted manuscript result.

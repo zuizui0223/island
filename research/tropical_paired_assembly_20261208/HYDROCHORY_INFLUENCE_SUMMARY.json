@@ -1,0 +1,80 @@
+{
+  "protocol_commit": "0e1fecdcf891ae4c11155fce9077db8402caea24",
+  "script_blob": "556c43a68778db1bd2853666ee4770b40a382fa2",
+  "local_receipt_sha256": "4165f952c5a3d48f812defd29fda148e2b9518de66224c20224e22832d7b8db0",
+  "fixed_slots": 7,
+  "passed_slots": 7,
+  "individual_deletions": {
+    "count": 6,
+    "islands_range": [
+      170,
+      176
+    ],
+    "blocks_range": [
+      60,
+      62
+    ],
+    "adjusted_slope_range": [
+      0.02375427656222892,
+      0.026045150025838463
+    ],
+    "matched_adjusted_change_range": [
+      -0.00043366651832479897,
+      0.0008142991064549257
+    ],
+    "deep_water_slope_range": [
+      0.003487717508508655,
+      0.009603050046537158
+    ],
+    "deep_pointwise_interval_excludes_zero": 5,
+    "shallow_water_slope_range": [
+      0.00009385766925071754,
+      0.0020843410823416925
+    ],
+    "shallow_pointwise_interval_excludes_zero": 0
+  },
+  "all_six_deleted": {
+    "islands": 165,
+    "blocks": 59,
+    "matched_baseline": {
+      "beta": 0.03059222214589622,
+      "ci": [
+        0.017605941228061632,
+        0.04357850306373081
+      ]
+    },
+    "matched_adjusted": {
+      "beta": 0.021805702224119827,
+      "ci": [
+        0.01144929399801624,
+        0.032162110450223415
+      ]
+    },
+    "deleted_baseline": {
+      "beta": 0.0295747042881788,
+      "ci": [
+        0.016517713479848047,
+        0.042631695096509555
+      ]
+    },
+    "deleted_adjusted": {
+      "beta": 0.023472273931711064,
+      "ci": [
+        0.014046376297032582,
+        0.03289817156638955
+      ],
+      "p": 0.0000059392012392871854
+    },
+    "matched_change": {
+      "beta": 0.0016665717075912377,
+      "ci": [
+        -0.0013503221778327964,
+        0.004683465593015272
+      ],
+      "p": 0.273389623417553
+    },
+    "hydro_share": "structural_zero_not_tested"
+  },
+  "new_confirmatory_claim": false,
+  "manuscript_changed": false
+}

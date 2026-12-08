@@ -42,3 +42,8 @@ The ecological implication is that dispersal-associated representation may contr
 ## Replay and custody
 
 Executed code exact blobs: coverage.py 0c61d82431b8bc79aed8361c526a4aa03fe865a7; dispersal_analysis.py 1490cf395bbe7c986a8cbe4dbbdc8e92943b72cf. Both are local-only and expect authorized files in /tmp/island-tropical-h2 (or change ROOT in a private copy). Do not invoke the coverage.py CLI in public CI; its main routine emits local name hashes for the connector matching step. To reconstruct public_matches.tsv, read the pinned full external CSV, verify the blob, normalize Accepted_Name using norm(), restrict to the 718 parent species from prep(), remove conflicting categories, sort by name, and write normalized name and exact category (no header, tab separated). Check 270 rows and FNV32 028743ef. No partial match file committed. The local analysis has been run using that checked matched TSV; direct full CSV replay remains unverified. [Aggregate summary](SUMMARY.json) contains no matched source rows. Exact local receipts SHA256: coverage 5aa95cb2609b7873c12d3e62baccb0196c635b10bc0e5f4ce251cbc5222a405a; analysis 73c675170940044bc3483ff55b54ac094eb0946448fb77bed8b63f5937c8e085. The committed aggregate is a transcription, not a byte-for-byte receipt. No new sharing, rights authorization, manuscript promotion, or independent causal replication.
+
+
+## Completed hydrochory influence screen
+
+[All seven fixed deletion slots](HYDROCHORY_INFLUENCE_RESULT.md) passed. All-six removal: 165 matched islands; adjusted slope .021806 → .023472 (change p=.27339). The deep water-share association is sensitive to individual species; no general marine dispersal or causal explanation. Manuscript unchanged.
