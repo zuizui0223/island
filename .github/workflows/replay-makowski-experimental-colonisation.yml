@@ -1,0 +1,27 @@
+name: Published experimental colonisation data replay
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths:
+      - 'scripts/replay_makowski_experimental_colonisation.py'
+      - '.github/workflows/replay-makowski-experimental-colonisation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  published-experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/replay_makowski_experimental_colonisation.py --out "$RUNNER_TEMP/colonisation-replay/receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: makowski-experimental-colonisation-${{ github.run_id }}
+          path: ${{ runner.temp }}/colonisation-replay/receipt.json
+          if-no-files-found: error

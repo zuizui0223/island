@@ -1,0 +1,31 @@
+name: External pollen-vector source metadata and label intake
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths:
+      - 'scripts/wang2025_pollen_vector_intake.py'
+      - '.github/workflows/wang2025-pollen-vector-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  external-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install rdata
+      - name: Validate version, license, file digest and extract public label keys
+        run: python scripts/wang2025_pollen_vector_intake.py --out "$RUNNER_TEMP/wang-mode-intake"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wang2025-pollen-vector-intake-${{ github.run_id }}
+          path: ${{ runner.temp }}/wang-mode-intake/*
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/wang-mode-intake"
