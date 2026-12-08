@@ -10,40 +10,51 @@ permissions:
 jobs:
   source:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
-      - name: Retrieve public versioned Figshare data only
-        shell: bash
+      - name: Retrieve versioned source with explicit data licence
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/life-form-source"
           python - "$RUNNER_TEMP/life-form-source" <<'PY'
-          import hashlib, json, sys, urllib.request, pathlib
+          import hashlib, json, sys, urllib.request, pathlib, re
           p=pathlib.Path(sys.argv[1])
-          base='https://api.figshare.com/v2/articles/20764777/versions/1'
-          with urllib.request.urlopen(base,timeout=40) as r:
-              metadata=json.load(r)
-          print(json.dumps({k:metadata.get(k) for k in ('id','title','doi','version','license','files')},ensure_ascii=False),flush=True)
-          (p/'metadata.json').write_text(json.dumps(metadata,indent=2,ensure_ascii=False))
-          assert metadata.get('id')==20764777 and metadata.get('version')==1
-          assert 'life form' in metadata['title'].lower(),metadata['title']
-          lic=metadata.get('license') or {}
-          url=lic.get('url','').lower()
-          assert ('creativecommons.org/licenses/by/' in url or 'creativecommons.org/publicdomain/zero/' in url),lic
-          receipt=[]
-          for f in metadata['files']:
-              name=f['name']
-              assert pathlib.Path(name).name==name and f['size']<=100_000_000,(name,f['size'])
-              assert f['downloadUrl'].startswith('https://'),f['downloadUrl']
-              with urllib.request.urlopen(f['downloadUrl'],timeout=60) as response:
-                  raw=response.read(100_000_001)
-              assert len(raw)==f['size']
-              md5=hashlib.md5(raw).hexdigest()
-              assert md5==f['computed_md5'],name
-              (p/name).write_bytes(raw)
-              receipt.append({'name':name,'bytes':len(raw),'md5':md5,'sha256':hashlib.sha256(raw).hexdigest()})
-          (p/'RECEIPT.json').write_text(json.dumps({'item':20764777,'version':1,'license':lic,'files':receipt},indent=2))
-          print('PUBLIC_SOURCE_VERIFIED',json.dumps(receipt),flush=True)
+          def get(url):
+              try:
+                  with urllib.request.urlopen(url,timeout=25) as r:
+                      return json.load(r)
+              except Exception as exc:
+                  print("Metadata unavailable",url,type(exc).__name__,str(exc)[:200],flush=True)
+                  return {}
+          def allowed(url):
+              return isinstance(url,str) and ('creativecommons.org/licenses/by/' in url.lower() or 'creativecommons.org/publicdomain/zero/' in url.lower())
+          md=get('https://api.figshare.com/v2/articles/20764777/versions/1')
+          current=get('https://api.figshare.com/v2/articles/20764777')
+          dc=get('https://api.datacite.org/dois/10.6084/m9.figshare.20764777.v1')
+          rights=dc.get('data',{}).get('attributes',{}).get('rightsList',[])
+          for label,v in [('exact',md),('current',current)]:
+              print(label,json.dumps({k:v.get(k) for k in ('id','title','doi','version','license','files')}),flush=True)
+          print("DataCite versioned rights",json.dumps(rights),flush=True)
+          assert md.get('id')==20764777 and md.get('version')==1 and re.sub(r'\s+','',md['title'].lower())=='lifeformtraitdatabase'
+          files=md['files']; assert len(files)==1 and files[0]['id']==37005529 and files[0]['computed_md5']=='c3226914c5654034e64761e748dec77f'
+          licences=[]
+          if allowed((md.get('license') or {}).get('url')):
+              licences.append(('figshare_v1',md['license']))
+          if current.get('id')==20764777 and current.get('version')==1 and current.get('files') and current['files'][0].get('computed_md5')==files[0]['computed_md5'] and allowed((current.get('license') or {}).get('url')):
+              licences.append(('figshare_current_same_v1',current['license']))
+          licences += [('datacite_exact_v1',x) for x in rights if allowed(x.get('rightsUri')) and dc.get('data',{}).get('attributes',{}).get('doi','').lower()=='10.6084/m9.figshare.20764777.v1']
+          assert licences,"No explicit permissive licence for these exact bytes; do not distribute."
+          f=files[0]
+          name=f['name'];assert pathlib.Path(name).name==name and f['size']<=100_000_000
+          url=f['download_url'];assert url=='https://ndownloader.figshare.com/files/37005529'
+          with urllib.request.urlopen(url,timeout=60) as response:
+              raw=response.read(100_000_001)
+          assert len(raw)==f['size'] and hashlib.md5(raw).hexdigest()==f['computed_md5']
+          (p/name).write_bytes(raw)
+          receipt={'name':name,'bytes':len(raw),'md5':hashlib.md5(raw).hexdigest(),'sha256':hashlib.sha256(raw).hexdigest(),'item':20764777,'version':1,'licences':licences}
+          (p/'RECEIPT.json').write_text(json.dumps(receipt,indent=2))
+          (p/'metadata.json').write_text(json.dumps({'exact':md,'current':current,'versioned_datacite_rights':rights},indent=2))
+          print("PUBLIC_SOURCE_VERIFIED",json.dumps(receipt),flush=True)
           PY
       - uses: actions/upload-artifact@v4
         with:
