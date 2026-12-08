@@ -12,6 +12,8 @@
 
 ## Read the paper
 
+> **Coauthor discussion first:** [8 December clean reading draft](submission/prsb_current/coauthor_review_20261208/README.md) — [main](submission/prsb_current/coauthor_review_20261208/MANUSCRIPT.md) and [supplement](submission/prsb_current/coauthor_review_20261208/SUPPLEMENTARY_INFORMATION.md). Numerical results are unchanged; the separately delivered Word/PDF discussion package is not an approved submission or public deposit. The verified reproducibility revision below is its numerical parent.
+
 | Material | Entry point |
 |---|---|
 | Current manuscript | [Article A — focused main](submission/prsb_current/article_a_pollinator_reassembly/MANUSCRIPT_POLLINATOR_FOCUSED_20261208.md) |

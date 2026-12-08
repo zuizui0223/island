@@ -1,0 +1,24 @@
+# Article A — coauthor discussion draft, 8 December 2026
+
+**Immediate goal: coauthor scientific review, not further model fitting or journal submission.** Read [manuscript](MANUSCRIPT.md), [supplement](SUPPLEMENTARY_INFORMATION.md) and [figure-label/legend corrections](FIGURE_CORRECTIONS.md). The user asked to get the manuscript to a stage suitable for sharing with coauthors. The verified 8 December reproducibility revision remains the numerical parent (main blob 820050668514d3f87e4da229d96f0986e6df88f0; SI blob 509ddf38fd725e14b029aaffbb303284a41cddc3; CI 48014778265, artifact 16146434074). The coauthor copy is editorial, not a new scientific or journal selector.
+
+The separately delivered local coauthor ZIP includes two editable line-numbered Word files, their PDFs (17 and 33 pages), six main and ten supplementary figure PDFs, 17 aggregate CSVs, an anonymous aggregate JSON, and a Japanese reading guide. ZIP contains 39 files and was independently read back. It is supplied directly to the author, not committed as a public archive. No protected input rows are included. SHA-256:
+
+| Local file | SHA-256 |
+|---|---|
+| Island_Article_A_Coauthor_Review_20261208.zip | f8e76b284da38470d29ba9d248d28140ec43c8f505cf2d10ab31faede730f33a |
+| 01_Manuscript.docx | 93c1635fb9fe0d4ec352f708541f236da1688f645dfa9d0034ada4822884794c |
+| 01_Manuscript.pdf | fc98507431ebdfa30d5f6837188b6eaca2dae91bba114afbe17d42392bd7375b |
+| 02_Supplementary_information.docx | 49cc62b3662dda8155bc0a9a59c6e110ff862b241d8bb4424f2f7494eb25b229 |
+| 02_Supplementary_information.pdf | 7ee179bda2a0c612c36a81dc676f2c863b7d88761e9c44b578bced4207fda41a |
+
+The abstract (187 words), opening question, four-question framing and conclusion were rewritten for ecological readability. Internal opening revision banners and obsolete Article B allocation notes were removed from the reading copy. Numerical Results (except the noncausal wording of the 564-species reproductive score), all 35 references, all 22 SI Word tables and the 17 aggregate CSVs were compared to the parent and preserved. Figure labels were corrected separately; the PDF/Word files were rendered and all-page layout sheets and text/image bounds checked. This is not a full independent human scientific or bibliographic proof.
+
+## Coauthor questions to resolve before the final paper
+
+1. Is the distinction between recurrent self-compatibility and geographically contingent floral architecture the central contribution beyond Baker's law, selfing and pollination syndromes?
+2. Are the reproductive conditioning, tropical depth–symmetry comparison and descriptive taxonomic accounting biologically persuasive and clearly distinguished?
+3. Should the retrospective animal-side H4 remain a main result or move to the supplement? Does its evidence support the restrained interpretation?
+4. What literature, explanatory details and figures need revision; what are the actual author roles and AI-use disclosure?
+
+No new analysis or external message. Full original-input numerical replay remains unsuccessful (111/112 converged, 93/112 within tolerance); separate same-data conditional sensitivity retained all signs and nominal decisions. Data-use rights, lawful reviewer access, final journal length requirements, author identity/order/contributions and genuine coauthor approval remain open. See [existing access gate](../DATA_ACCESS_GATE.md) and [technical parent handoff](../../../docs/ARTICLE_A_REPRODUCIBILITY_REVISION_HANDOFF_20261208.md). No more H1 fits or rights investigations are necessary to begin internal manuscript discussion; source-specific restrictions continue to apply.

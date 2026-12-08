@@ -38,3 +38,8 @@ Do not delay author reading for more H1 fits. Do not mark strict replay complete
 ## 8 December — model-ready reviewer access preflight
 
 [Verified private H1 input minimization and provider decision packet](../research/article_a_review_access_20261208/README.md): all 112 model-ready input arrays reconstructed and matched, but 9,682 single-informative-species island/model rows and 2,595 single-species Broad-minus-WCVP differences flag disclosure risk. Candidate is not authorized or shared; exact source audit and H2–H4 access still required. Both priority provider families could unlock at most 7,220 additional frozen v1 axis cells under full authorization (2,699 reproductive); no cells newly authorized. Editor/provider drafts now distinguish aggregate results, controlled model inputs and original source records. No fit, new package, approval or message sent.
+
+
+## Coauthor discussion checkpoint (8 December)
+
+[Clean reading draft and coauthor questions](../submission/prsb_current/coauthor_review_20261208/README.md) now take priority over further rights/replay work for internal discussion. The directly delivered Word/PDF copy preserves the numerical parent and adds editorial changes and label/legend repairs; no new fit, external correspondence, source-data release or approval. The final submission gates remain open.
