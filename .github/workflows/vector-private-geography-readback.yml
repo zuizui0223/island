@@ -13,7 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d4a5dafab5f0737ea6c1c0263fc20decf6035c
           persist-credentials: false
       - name: Verify exact committed geography bytes
         run: |
