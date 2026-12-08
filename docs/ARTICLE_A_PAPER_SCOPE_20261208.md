@@ -60,3 +60,8 @@ The [partial broad H1 replay guide](ARTICLE_A_BROAD_H1_REPLAY_20261208.md) separ
 ## 8 December — recorded-version replay completed, strict gate not passed
 
 [Numerical diagnosis](ARTICLE_A_H1_RECORDED_VERSION_DIAGNOSIS_20261208.md): exact recorded Python/NumPy/SciPy versions and all seven inputs; 111/112 convergence, 93/112 strict tolerance, zero sign/nominal-decision changes among converged fits. All 19 nonpassing slots reach log(kappa)=12; four fixed controls do not. Stop identical reruns. The author-review candidate must distinguish qualitative stability from strict numeric reproduction; source rights, reviewer access and human approval remain open.
+
+
+## Completed H1 boundary sensitivity
+
+[Fixed-family result](../research/h1_boundary_sensitivity_20261208/README.md): 112/112 acceptance, no sign or nominal decision changes. 26 active upper faces, 101 solver-success flags and 11 non-progress flags accepted by fixed score/KKT/curvature rules. Retrospective conditional sensitivity only; strict historical replay failed. Stop further H1 fits; prioritize source-specific permissions and author review.

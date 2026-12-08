@@ -69,3 +69,6 @@ New work belongs here only if necessary for Article A or its shared-data integri
 ### Superseded v14 surface (provenance)
 
 The v13/v14 result locks, older Q1 and EL/GEB editorial packages, prior separated and pollinator-reassembly variants are audit/replay sources, not current manuscript instructions. The historical alpha1 database retains its 8,265-unit acquisition contract. See [history index](docs/CHAPTER1_HISTORY.md), `legacy/chapter1-pre-v13/`, and the [previous root README](https://github.com/zuizui0223/island/blob/fb3875bafa9f85db79d81d2131962b5e1989e29c/README.md). Historical workflows remain manual-only where already required. No files, branches, frozen results, selectors or permissions were deleted or changed by this navigation update.
+
+
+**8 December — completed boundary sensitivity:** [112-slot active-face audit](research/h1_boundary_sensitivity_20261208/README.md) retained all coefficient signs and nominal decisions; 112/112 satisfy fixed score/KKT/curvature criteria (101 solver success flags, 11 non-progress flags). Strict frozen numeric replay remains failed. No change to frozen scientific results or rights.

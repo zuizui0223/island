@@ -10,3 +10,8 @@ The previously verified 7 December manuscript and SI are preserved at their orig
 | SI, S8 and S15 historic diagnostic passages (lines 398, 740) | historical availability at the time of the extension | retain the historical scope; clarify that H1 input recovery does not retrospectively perform those extension analyses |
 
 The 7 December focused package has 16 retained parent CSVs including the acquisition roster; the old main availability sentence “17 retained Article A aggregate CSVs” also needs the exact package inventory checked and corrected at the next build. Do not invent a new aggregate count or claim the existing archive was regenerated. No main Results or numerical table changed. Keep the original H1 nominal inference, WCVP compatibility caveat and all adverse findings.
+
+
+## Additional H1 sensitivity for author review
+
+See the [executed boundary sensitivity and proposed SI paragraph](../research/h1_boundary_sensitivity_20261208/README.md#proposed-author-review-addition-not-inserted-into-frozen-manuscript). This resolves the qualitative robustness question, not the strict original numeric failure. Do not claim all original fits now reproduced.

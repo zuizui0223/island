@@ -46,3 +46,8 @@ The failed model has 234 fitted islands, log(kappa)=12, projected gradient infin
 - Update the author-review data availability correction and unsent editorial enquiry. No rights clearance, reviewer access, H2–H4 rerun, new journal approval, submission, or public deposit. The 7 December manuscript and SI and both selectors are unchanged.
 
 [Compact numerical receipt](ARTICLE_A_H1_RECORDED_VERSION_SUMMARY_20261208.json) records the locally executed comparison and diagnostic in aggregate form only; the full private work directory and raw observations are not published.
+
+
+## Completed follow-up
+
+The [pre-specified retrospective active-face sensitivity](../research/h1_boundary_sensitivity_20261208/README.md) has now run across all 112 frozen slots with zero sign or nominal decision changes. All pass the separate numerical criteria, including 11 non-progress flags. Do not reinterpret this as strict historical replay success. No further H1 fits for current submission preparation.

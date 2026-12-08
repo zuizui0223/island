@@ -42,3 +42,6 @@ Thank you for your advice.
 ## Gate
 
 Corresponding-author approval and identity are required before sending. Provider requests and any source-specific attachments need separate scope and approval. No actual permission, reviewer sharing, email, deposit or submission is authorized. Do not expose the owner DOI/profile in anonymous files without an approved route. Do not mark strict H1 numerical replay complete: the recorded-version attempt failed the unchanged comparison gates. Do not repeat the same Linux run or relax the tolerance to manufacture a pass.
+
+
+**Later numerical sensitivity, 8 December (not a clearance):** [same-data active-face audit](../../research/h1_boundary_sensitivity_20261208/README.md) passed its separately fixed acceptance criteria in all 112 slots; no sign or nominal decision changes. 11 non-progress solver flags met the residual/KKT/curvature gate. This does not remove the disclosed strict replay failure, guarantee unconditional inference, or resolve lawful access. The inquiry remains unsent.

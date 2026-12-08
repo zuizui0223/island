@@ -1,0 +1,23 @@
+{
+  "protocol_commit": "90abf629f48791235b03a42b444d0aaf73b54853",
+  "script_blob": "c688338fa45a7e22c96b819b13d5b7cb487a4a70",
+  "local_output_sha256": "7bc6a6b13f7f5192a2f6253d808e298a34664886c4cc1d6c4149c1237cbc7e4a",
+  "local_summary_sha256": "b0242ee2592f5954ccce9f63839c72ee8ebb0bad0f29cf6f38dc79ccf17938e5",
+  "attempted": 112,
+  "accepted": 112,
+  "root_success": 101,
+  "root_status_5": 11,
+  "upper": 26,
+  "interior": 86,
+  "lower": 0,
+  "sign_changes": 0,
+  "nominal_decision_changes": 0,
+  "max_abs_beta_delta": 0.00000520150881215542,
+  "max_abs_p_delta": 0.0018175305902073668,
+  "max_rel_se_delta": 0.0053264426260597325,
+  "max_projected_score": 5.420130468397201e-12,
+  "score_tolerance": 1e-8,
+  "strict_replay_certified": false,
+  "source_rights_cleared": false,
+  "scientific_result_promoted": false
+}
