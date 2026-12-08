@@ -1,0 +1,109 @@
+name: PRSB Article A reproducibility revision (author review only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'submission/prsb_current/article_a_pollinator_reassembly/*FOCUSED_20261208.md'
+      - 'scripts/submission/build_article_a_reproducibility_review.py'
+      - '.github/workflows/build-article-a-reproducibility-review.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    outputs:
+      inner: ${{ steps.digest.outputs.sha }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      outer: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 3c4f03ecaf3fa95d21421a7b5e0b4685f2d5d9e7
+          path: _pinned_renderer
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: prsb-article-a-focused-author-review-only
+          run-id: 47774068840
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Install pinned review renderer dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libreoffice-writer libcairo2 fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea
+          python -m pip install -e ".[figures]" python-docx "pymupdf==1.26.7" "matplotlib==3.10.8" cairosvg pillow
+      - name: Render revised text with unchanged parent figures
+        run: python scripts/submission/build_article_a_reproducibility_review.py --parent "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_FOCUSED_AUTHOR_REVIEW_ONLY.zip" --renderer "$GITHUB_WORKSPACE/_pinned_renderer" --out "$RUNNER_TEMP/revision"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-reproducibility-page-qa
+          path: ${{ runner.temp }}/revision/PAGE_QA
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Record exact inner digest
+        id: digest
+        run: echo "sha=$(sha256sum "$RUNNER_TEMP/revision/Chapter1_PRSB_ARTICLE_A_REPRODUCIBILITY_AUTHOR_REVIEW_ONLY.zip" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: article-a-reproducibility-author-review-only
+          path: ${{ runner.temp }}/revision/Chapter1_PRSB_ARTICLE_A_REPRODUCIBILITY_AUTHOR_REVIEW_ONLY.zip
+          if-no-files-found: error
+          retention-days: 30
+  readback:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: prsb-article-a-focused-author-review-only
+          run-id: 47774068840
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/parent-review
+      - name: Download exact revised archive and independently verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.render.outputs.artifact }}
+          OUTER_SHA: ${{ needs.render.outputs.outer }}
+          INNER_SHA: ${{ needs.render.outputs.inner }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" -o "$RUNNER_TEMP/revision-outer.zip"
+          printf '%s  %s\n' "${OUTER_SHA#sha256:}" "$RUNNER_TEMP/revision-outer.zip" | sha256sum --check
+          python - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import sys, zipfile
+          p=Path(sys.argv[1])
+          with zipfile.ZipFile(p/"revision-outer.zip") as z:
+              assert z.testzip() is None
+              names=[n for n in z.namelist() if not n.endswith("/")]
+              assert names==["Chapter1_PRSB_ARTICLE_A_REPRODUCIBILITY_AUTHOR_REVIEW_ONLY.zip"]
+              (p/"revision-inner.zip").write_bytes(z.read(names[0]))
+          PY
+          python scripts/submission/build_article_a_reproducibility_review.py --parent "$RUNNER_TEMP/parent-review/Chapter1_PRSB_ARTICLE_A_FOCUSED_AUTHOR_REVIEW_ONLY.zip" --verify "$RUNNER_TEMP/revision-inner.zip" --expected-sha "$INNER_SHA" --out "$RUNNER_TEMP/readback.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-reproducibility-readback
+          path: ${{ runner.temp }}/readback.json
+          if-no-files-found: error
+          retention-days: 30
