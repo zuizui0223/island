@@ -22,3 +22,8 @@ The abstract (187 words), opening question, four-question framing and conclusion
 4. What literature, explanatory details and figures need revision; what are the actual author roles and AI-use disclosure?
 
 No new analysis or external message. Full original-input numerical replay remains unsuccessful (111/112 converged, 93/112 within tolerance); separate same-data conditional sensitivity retained all signs and nominal decisions. Data-use rights, lawful reviewer access, final journal length requirements, author identity/order/contributions and genuine coauthor approval remain open. See [existing access gate](../DATA_ACCESS_GATE.md) and [technical parent handoff](../../../docs/ARTICLE_A_REPRODUCIBILITY_REVISION_HANDOFF_20261208.md). No more H1 fits or rights investigations are necessary to begin internal manuscript discussion; source-specific restrictions continue to apply.
+
+
+## Tropical H2 follow-up, 8 December
+
+[Completed exploratory genus contribution and documented ocean-dispersal sensitivity](../../../research/tropical_h2_assembly_20261208/README.md). Unlike the separate October colour–depth endpoint, deleting the same literature-qualified species leaves the matched tropical conditional symmetry–depth slope essentially unchanged (239 islands: .033430 → .033125). The contribution is distributed across genera; positive contributions do not necessarily indicate increasing total genus share. The note supplies a bounded coauthor discussion proposal; no promotion or change to this delivered draft.

@@ -1,0 +1,110 @@
+{
+  "status": "retrospective_same_data_diagnostic",
+  "protocol_commit": "4e81d358ec67d0d6283ed7bdedaabb360cc3e9cf",
+  "script_git_blob": "e8b3abc5c452dfcbf7e47ef1e7190ce1d3217250",
+  "private_local_receipt_sha256": "0a0bf36dec91b43ba4605e2bdf07efa5d9e4e098d5bc3cc206e3fe2eab2f63ce",
+  "original_input_hashes_verified": 3,
+  "original_zip_crc": "pass",
+  "parent_slopes_within_1e_10": true,
+  "panels": [
+    {
+      "scope": "broad_n10",
+      "islands": 257,
+      "blocks": 66,
+      "paired_species": 718,
+      "genera": 371,
+      "observed_slope": 0.027620206725441743,
+      "positive_sum": 0.08774731071881578,
+      "negative_sum": -0.06012710399337404,
+      "positive_genera": 137,
+      "negative_genera": 115,
+      "top5_share_positive": 0.2313436876972498,
+      "top10_share_positive": 0.36540926789411465,
+      "top10_whole_flora_positive": 4,
+      "top10_nonpaired_positive": 9,
+      "ocean_whole_share_beta": 0.0004085687922831669,
+      "ocean_whole_holm_p": 0.0654588444036003,
+      "ocean_nonpaired_share_beta": 0.00018963019063662724,
+      "ocean_nonpaired_holm_p": 0.0654588444036003,
+      "additive_group_slope": 0.006015562283246793,
+      "exclusion": {
+        "n": 239,
+        "blocks": 66,
+        "original": 0.03342984533726023,
+        "removed": 0.03312465183070091,
+        "change": -0.0003051935065593275,
+        "ci": [
+          -0.00259678653175167,
+          0.001986399518633015
+        ],
+        "p": 0.7910979473887594,
+        "recomputed_covariates": 0.0333468102406272
+      }
+    },
+    {
+      "scope": "broad_n30",
+      "islands": 122,
+      "blocks": 49,
+      "paired_species": 684,
+      "genera": 358,
+      "observed_slope": 0.023451866728747175,
+      "positive_sum": 0.0856000512575397,
+      "negative_sum": -0.062148184528792505,
+      "top10_share_positive": 0.35231660382904456,
+      "top10_whole_flora_positive": 7,
+      "top10_nonpaired_positive": 7,
+      "ocean_whole_share_beta": 0.00042933540381303025,
+      "ocean_whole_holm_p": 0.00035625026396431364,
+      "ocean_nonpaired_share_beta": 0.00015459032341172196,
+      "ocean_nonpaired_holm_p": 0.006648745166847168,
+      "additive_group_slope": 0.006629221787278828,
+      "exclusion": {
+        "n": 122,
+        "blocks": 49,
+        "original": 0.02345186672874718,
+        "removed": 0.02279958671004567,
+        "change": -0.0006522800187015098,
+        "ci": [
+          -0.002888392606984599,
+          0.0015838325695815792
+        ],
+        "p": 0.5602828107885588,
+        "recomputed_covariates": 0.023461684809738786
+      }
+    },
+    {
+      "scope": "high_only_n10",
+      "islands": 62,
+      "blocks": 30,
+      "paired_species": 134,
+      "genera": 90,
+      "observed_slope": -0.000722344169700853,
+      "positive_sum": 0.07136641292503469,
+      "negative_sum": -0.07208875709473554,
+      "top10_share_positive": 0.8006555033977109,
+      "ocean_whole_share_beta": 0.00048372096001515085,
+      "ocean_whole_holm_p": 0.027128729918064785,
+      "ocean_nonpaired_share_beta": 0.00047402549303660025,
+      "ocean_nonpaired_holm_p": 0.027128729918064785,
+      "additive_group_slope": 0.003838776765593186,
+      "exclusion": {
+        "n": 59,
+        "blocks": 28,
+        "original": -0.0011482325185131143,
+        "removed": -0.0013400778348590554,
+        "change": -0.00019184531634594136,
+        "ci": [
+          -0.00272187985247436,
+          0.002338189219782478
+        ],
+        "p": 0.8775179421506212,
+        "recomputed_covariates": -0.0014378250875086507
+      }
+    }
+  ],
+  "literal_native_status": "insufficient_parent_support_44_islands",
+  "private_genus_rankings_and_small_cell_counts_omitted": true,
+  "science_selector_changed": false,
+  "manuscript_changed": false,
+  "protected_data_released": false
+}
