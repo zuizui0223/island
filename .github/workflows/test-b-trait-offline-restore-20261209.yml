@@ -1,0 +1,20 @@
+name: Article B owner-local restore synthetic test only
+on:
+  push:
+    branches: [custody/b-trait-evidence-tier-overlap-20261209]
+    paths:
+      - 'scripts/run_b_trait_evidence_tier_overlap_offline_20261209.py'
+      - '.github/workflows/test-b-trait-offline-restore-20261209.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python scripts/run_b_trait_evidence_tier_overlap_offline_20261209.py --test-only
