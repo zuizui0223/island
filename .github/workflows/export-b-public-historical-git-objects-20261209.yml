@@ -1,0 +1,46 @@
+name: Fetch already-public historical Git objects for owner-side replay
+on:
+  push:
+    branches: [custody/b-trait-evidence-tier-overlap-20261209]
+    paths:
+      - '.github/workflows/export-b-public-historical-git-objects-20261209.yml'
+      - 'scripts/export_b_public_historical_git_objects_20261209.py'
+permissions:
+  contents: read
+jobs:
+  public-git-transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 82ea5608a70d9b76ff9619f66dc5cbaaa4f2573b
+          path: work/historical
+          persist-credentials: false
+          sparse-checkout: |
+            data/v2/staging/traits/direct_llm_pilot
+            data/v2/staging/traits/open_web_pilot
+            src/island_v2
+            analysis
+            config/trait_ontology.yml
+            data/v2/staging/gbif/collected/island_taxa.csv
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: zuizui0223/island-B
+          ref: 9705455e3864c956dd97bf0075ec815d5d3ce58a
+          path: work/public-b-receipt
+          persist-credentials: false
+          sparse-checkout: |
+            evidence/HISTORICAL_PACKAGE_MEMBERSHIP_AGGREGATE_20261207.json
+      - name: Transport public tracked Git objects only
+        run: |
+          python scripts/export_b_public_historical_git_objects_20261209.py --historical work/historical --receipt work/public-b-receipt/evidence/HISTORICAL_PACKAGE_MEMBERSHIP_AGGREGATE_20261207.json --output "$RUNNER_TEMP/b-public-git"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: b-historical-public-git-objects-only
+          path: ${{ runner.temp }}/b-public-git/
+          if-no-files-found: error
+          retention-days: 1
