@@ -1,0 +1,263 @@
+{
+  "status": "pass",
+  "comparisons": 12,
+  "numeric_fields": 60,
+  "p_family_labels": 12,
+  "broad_positive_adjusted": 8,
+  "change_tests_supported": 0,
+  "whole_dispersal_panels_supported_both": 16,
+  "whole_dispersal_gradients_supported": 0,
+  "nonpaired_dispersal_mode_change_tests_supported": 0,
+  "life_form_perennial_deficit_panels": [
+    15,
+    16
+  ],
+  "source_means": [
+    {
+      "name": "water",
+      "pp": 10.439192,
+      "p": 0.00071496484,
+      "main": "+10.44",
+      "si": "+10.4392",
+      "pSI": ".000715"
+    },
+    {
+      "name": "wind",
+      "pp": -9.2251546,
+      "p": 2.6593308e-13,
+      "main": "−9.23",
+      "si": "-9.2252",
+      "pSI": "2.6593e-13"
+    },
+    {
+      "name": "perennial herb geo",
+      "pp": -6.034310910000698,
+      "p": 0.00040652692473269574,
+      "main": "−6.03",
+      "si": "6.034",
+      "pSI": ".0004065"
+    },
+    {
+      "name": "perennial herb climate",
+      "pp": -6.01955395,
+      "p": 0.000222451336,
+      "main": "−6.02",
+      "si": "6.020",
+      "pSI": ".0002225"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Dispersal: depth-specific carrier shares",
+      "n": 176,
+      "blocks": 62,
+      "baseline": 0.03422195607634601,
+      "adjusted": 0.02545680661853359,
+      "change_p": 0.07846107283078547,
+      "family": "nominal",
+      "reported": [
+        "176 / 62",
+        ".034222",
+        ".025457",
+        ".07846 (nominal)"
+      ],
+      "change": -0.00876514945781242
+    },
+    {
+      "label": "Life history: joint annual herb / perennial herb / woody perennial",
+      "n": 192,
+      "blocks": 59,
+      "baseline": 0.02619743419609706,
+      "adjusted": 0.01855821203189851,
+      "change_p": 0.12501234039475584,
+      "family": "Holm5",
+      "reported": [
+        "192 / 59",
+        ".02619743",
+        ".01855821",
+        ".125012 (Holm5)"
+      ],
+      "change": -0.007639222164198552
+    },
+    {
+      "label": "Life history: woodiness-only carrier shares",
+      "n": 226,
+      "blocks": 63,
+      "baseline": 0.029274994058128057,
+      "adjusted": 0.023269905170554862,
+      "change_p": 0.05831067447759814,
+      "family": "Holm family",
+      "reported": [
+        "226 / 63",
+        ".02927499",
+        ".02326991",
+        ".058311 (Holm family)"
+      ],
+      "change": -0.006005088887573194
+    },
+    {
+      "label": "Life history: life-cycle-only carrier shares",
+      "n": 205,
+      "blocks": 61,
+      "baseline": 0.024208346630164,
+      "adjusted": 0.022611544902696675,
+      "change_p": 0.5421010463893561,
+      "family": "Holm family",
+      "reported": [
+        "205 / 61",
+        ".02420835",
+        ".02261154",
+        ".542101 (Holm family)"
+      ],
+      "change": -0.0015968017274673243
+    },
+    {
+      "label": "Dispersal: nonpaired all-recorded, geographic source",
+      "n": 256,
+      "blocks": 66,
+      "baseline": 0.029627895,
+      "adjusted": 0.0270422538,
+      "change_p": 0.610265897,
+      "family": "Holm4",
+      "reported": [
+        "256 / 66",
+        ".029628",
+        ".027042",
+        ".61027 (Holm4)"
+      ],
+      "change": -0.0025856412000000023
+    },
+    {
+      "label": "Dispersal: nonpaired all-recorded, climate source",
+      "n": 256,
+      "blocks": 66,
+      "baseline": 0.0314398441,
+      "adjusted": 0.0296803252,
+      "change_p": 1,
+      "family": "Holm4",
+      "reported": [
+        "256 / 66",
+        ".031440",
+        ".029680",
+        "1 (Holm4)"
+      ],
+      "change": -0.0017595189000000032
+    },
+    {
+      "label": "Life history: nonpaired all-recorded, geographic source",
+      "n": 256,
+      "blocks": 66,
+      "baseline": 0.031143094607611645,
+      "adjusted": 0.029904198414673667,
+      "change_p": 1,
+      "family": "Holm3",
+      "reported": [
+        "256 / 66",
+        ".03114309",
+        ".02990420",
+        "1 (Holm3)"
+      ],
+      "change": -0.0012388961929379778
+    },
+    {
+      "label": "Life history: nonpaired all-recorded, climate source",
+      "n": 256,
+      "blocks": 66,
+      "baseline": 0.03214033288293334,
+      "adjusted": 0.031004071522645078,
+      "change_p": 1,
+      "family": "Holm3",
+      "reported": [
+        "256 / 66",
+        ".03214033",
+        ".03100407",
+        "1 (Holm3)"
+      ],
+      "change": -0.0011362613602882606
+    },
+    {
+      "label": "Dispersal: nonpaired native-context, geographic source",
+      "n": 78,
+      "blocks": 33,
+      "baseline": 0.00624405075,
+      "adjusted": 0.0020983952,
+      "change_p": 1,
+      "family": "Holm4",
+      "reported": [
+        "78 / 33",
+        ".006244",
+        ".002098",
+        "1 (Holm4)"
+      ],
+      "change": -0.00414565555
+    },
+    {
+      "label": "Dispersal: nonpaired native-context, climate source",
+      "n": 78,
+      "blocks": 33,
+      "baseline": 0.00306688932,
+      "adjusted": 0.00194148988,
+      "change_p": 1,
+      "family": "Holm4",
+      "reported": [
+        "78 / 33",
+        ".003067",
+        ".001941",
+        "1 (Holm4)"
+      ],
+      "change": -0.0011253994400000002
+    },
+    {
+      "label": "Life history: nonpaired native-context, geographic source",
+      "n": 77,
+      "blocks": 32,
+      "baseline": 0.004336892617678417,
+      "adjusted": -0.0013794950410382853,
+      "change_p": 0.4454167167348222,
+      "family": "Holm3",
+      "reported": [
+        "77 / 32",
+        ".00433689",
+        "-.00137950",
+        ".445417 (Holm3)"
+      ],
+      "change": -0.005716387658716703
+    },
+    {
+      "label": "Life history: nonpaired native-context, climate source",
+      "n": 77,
+      "blocks": 32,
+      "baseline": 0.006125596131288963,
+      "adjusted": 0.0016000349867578909,
+      "change_p": 0.26873809353903966,
+      "family": "Holm3",
+      "reported": [
+        "77 / 32",
+        ".00612560",
+        ".00160003",
+        ".268738 (Holm3)"
+      ],
+      "change": -0.004525561144531072
+    }
+  ],
+  "scope": "Committed aggregate readback only; no original data, new model fit, human validation, or rights clearance.",
+  "checked_commit": "d0bf50ca5c71c1307966c1b4cf70b45c93c21f5f",
+  "source_blobs": {
+    "main": "06abb4d0cf87805db38121bc6f41d0fbc8f08af2",
+    "si": "b853efb89f60ddee6da144c1e26e98bb0e73c578",
+    "pair": "d23638b4d083ed6f33470fddb87590f604640319",
+    "life": "272382d886a6df1387ed3ed3b960c2a1d3757d42",
+    "lifeReadme": "23df6c7fe3e823c59b5f90e9a67b950d7f45b8cb",
+    "dispBridge": "b3ec6df434e4608614bcb6e73835a4cbdbbf7134",
+    "dispWhole": "7876d8523304ae67f2f97eca24da30558bc15ea2",
+    "dispCommon": "265d2d42ddc4732529e648ecabf4e867a79d6537",
+    "lifePanels": "983144e07cf900dd2f7fa526571f1149edbf9884"
+  },
+  "tamper_tests": {
+    "wrong_slope": true,
+    "wrong_islands": true,
+    "wrong_p_family": true,
+    "wrong_main_pp": true
+  },
+  "execution": "verify function executed on exact connector-returned file contents; standalone Node CLI not executed in this environment."
+}
