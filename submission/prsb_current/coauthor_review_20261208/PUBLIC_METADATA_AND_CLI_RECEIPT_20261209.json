@@ -1,0 +1,46 @@
+{
+  "status": "verified_public_metadata_and_standalone_aggregate_cli",
+  "run_id": 48308492828,
+  "job_id": 148319067118,
+  "workflow_commit": "0ecc365205f144f1e47deccd2ee7a8273357025e",
+  "node": "v24.22.3",
+  "cli_result": {
+    "comparisons": 12,
+    "numeric_fields": 60,
+    "p_family_labels": 12,
+    "broad_positive_adjusted": 8,
+    "change_tests_supported": 0
+  },
+  "lifeform": {
+    "doi": "10.6084/m9.figshare.20764777.v1",
+    "title": "LifeForm Trait Database",
+    "creator": "Tyler Poppenwimer",
+    "publisher": "figshare",
+    "publication_date": "2022-09-01",
+    "version": 1,
+    "datacite_rights": "CC BY 4.0",
+    "figshare_license_field": null,
+    "source_identity": "exact Figshare and DataCite versioned DOI; file bytes previously verified in run 48145894775"
+  },
+  "bee": {
+    "doi": "10.5281/zenodo.23222636",
+    "title": "Data and code from: Global Patterns and Drivers of Bee Richness and Endemism on Islands",
+    "publisher": "Zenodo",
+    "publication_date": "2026-10-07",
+    "zenodo_access": "open",
+    "zenodo_license": "cc-by-4.0",
+    "datacite_rights": [
+      "CC BY 4.0",
+      "MIT"
+    ],
+    "related_article": "10.1038/s41586-026-11325-6",
+    "scope": "record-level metadata only; file-level licence mapping and third-party inputs not independently audited"
+  },
+  "revision": {
+    "main_blob": "7a1a0aa65ad36215bc4a5556f4e88f47c37ea38a",
+    "si_blob": "88f320b67794d98161c4fb04e91b74bbe8900a6f",
+    "references": 38,
+    "changes": "Version-specific dataset citation and exact bee deposit reference; renumbered old references 33–37 to 34–38; no primary estimates or results changes. CLI ran on pre-citation-update manuscript, not on these exact new blobs; citation-only differences checked."
+  },
+  "limits": "No protected data downloaded or shared; no new fit, data-rights promotion for own flora, human approval, or Word/PDF render."
+}
