@@ -170,7 +170,7 @@ Conditional accessibility associations in northern high latitudes and tropical A
 
 The tropical radial–deep covariance contrast was dominated by its between-genus component (+4.06 percentage points versus −0.04 within genera; Table S9b). This complements geographically structured trait covariance [10] and functional island biogeography [30]. Taxonomic representation therefore matters, but this accounting cannot identify colonisation or evolution. Prevalence, covariance and slope contrasts are distinct; evidence grade, carrier completeness and taxonomic adjustment limit generalisation.
 
-Published dispersal and life-form classifications [31,32] reveal additional compositional differences outside the focal floral carriers (Appendix S16). Their separate adjustment tests did not establish an explanation of the symmetry–depth gradient. These categories describe representation, not realised seed transport or establishment; hydrochory need not involve seawater. Residual floral associations cannot be attributed to pollinator selection by elimination.
+Published dispersal and life-form classifications [31,32,33] reveal additional compositional differences outside the focal floral carriers (Appendix S16). Their separate adjustment tests did not establish an explanation of the symmetry–depth gradient. These categories describe representation, not realised seed transport or establishment; hydrochory need not involve seawater. Residual floral associations cannot be attributed to pollinator selection by elimination.
 
 ### Reproductive constraints provide a functional context rather than a historical mediator
 
@@ -182,11 +182,11 @@ Autonomous selfing and floral accessibility each have negative exact-species ass
 
 Published island bee checklists have established a richness–isolation gradient and a relationship with angiosperm richness [25,26]. In our matched northern-midlatitude cohort, lower native bee richness corresponds to greater shallow/open-tube prevalence, including after self-compatibility adjustment. Genus-reference composition accounts for much of this correspondence, a distinct endpoint from tropical joint architecture. Within-genus and residual tests, the near-zero marginal isolation–depth slope and unsupported regional contrast do not establish mediation; H2 and H4 use different reproductive adjustments.
 
-Island network studies show that interaction structure and opportunities can vary with geography [33]. Local studies also show that remaining visitors can shift their floral niches when long-tongued pollinators are scarce [34], and that functional rather than taxonomic pollinator diversity can better track trait matching and reproductive success [35]. Richness cannot establish effective pollen delivery or channel loss; our Bombus and measured-mouthpart tests did not identify those mechanisms. Plant resources may also influence bee richness, and the cross-sectional associations cannot distinguish this reciprocal possibility from a plant response to pollinators or shared environmental and historical drivers. Channel disruption, rewiring and replacement remain hypotheses.
+Island network studies show that interaction structure and opportunities can vary with geography [34]. Local studies also show that remaining visitors can shift their floral niches when long-tongued pollinators are scarce [35], and that functional rather than taxonomic pollinator diversity can better track trait matching and reproductive success [36]. Richness cannot establish effective pollen delivery or channel loss; our Bombus and measured-mouthpart tests did not identify those mechanisms. Plant resources may also influence bee richness, and the cross-sectional associations cannot distinguish this reciprocal possibility from a plant response to pollinators or shared environmental and historical drivers. Channel disruption, rewiring and replacement remain hypotheses.
 
 ### Scope and limitations
 
-Recorded floras and species-level traits do not distinguish lineage sorting, founder variation and local evolution. Candidate mainland pools are contemporary references, not ancestral populations. GBIF records are opportunistic presences, not abundance or complete inventories; effort, digitization, taxonomic interest and coordinate uncertainty may vary with isolation [36,37]. Spatial adjustment does not remove these biases. Trait coverage of 69.83% is uneven among endpoints, and origin remains unresolved for 83.65% of island-by-species records; WCVP indicates regional compatibility rather than island nativeness.
+Recorded floras and species-level traits do not distinguish lineage sorting, founder variation and local evolution. Candidate mainland pools are contemporary references, not ancestral populations. GBIF records are opportunistic presences, not abundance or complete inventories; effort, digitization, taxonomic interest and coordinate uncertainty may vary with isolation [37,38]. Spatial adjustment does not remove these biases. Trait coverage of 69.83% is uneven among endpoints, and origin remains unresolved for 83.65% of island-by-species records; WCVP indicates regional compatibility rather than island nativeness.
 
 H1 uses retrospective unadjusted tests. The subsequent matched-carrier comparison of reproductive and floral recurrence supported none of six estimable complete regional pairs (Appendix S11.1). H2 is conditional on an imperfectly measured reproductive score; the tropical Direct-only and strict joint-trait sensitivities limit its interpretation. H3a/b share GloPL and have mixed measurement sensitivities and unsupported combination-specific tests. H4 is a retrospective selected-cohort analysis of published native bee richness and recorded floral composition, potentially with overlapping GBIF inputs. Its effort, origin, genus and coverage sensitivities limit inference. Adverse outcomes remain in the SI; no dataset jointly observes establishment history, effective visitation and reproductive consequences on the same complete island population roster.
 
@@ -246,7 +246,7 @@ The clearest recurrent association across the world's recorded island floras is 
 
 25. Marshall L, Ascher JS, Whittaker RJ, Orr MC, Hughes AC, Schrader J, Weigelt P, Kreft H, Vereecken NJ. 2026 Global patterns and drivers of bee richness and endemism on islands. *Nature*. (doi:10.1038/s41586-026-11325-6). Published 18 November 2026.
 
-26. Marshall L et al. 2026 Data and code associated with Global patterns and drivers of bee richness and endemism on islands. Zenodo. (doi:10.5281/zenodo.23222636).
+26. Marshall L, Ascher JS, Whittaker RJ, Orr MC, Hughes AC, Schrader J, Weigelt P, Kreft H, Vereecken NJ. 2026 Data and code from: Global Patterns and Drivers of Bee Richness and Endemism on Islands. Zenodo. (doi:10.5281/zenodo.23222636).
 
 27. Trethowan LA, Jennings L, Bramley G, Briggs M, Clark R, Dawson S, Fontaine M, Heatubun C, Lewis G, Lucas E et al. 2024 Island area, isolation and climate effects upon flower traits in a megadiverse archipelago. *J. Biogeogr.*, 51, 1659–1669. (doi:10.1111/jbi.14751).
 
@@ -260,15 +260,17 @@ The clearest recurrent association across the world's recorded island floras is 
 
 32. Poppenwimer T, Mayrose I, DeMalach N. 2023 Revising the global biogeography of annual and perennial plants. *Nature*, 624, 109–114. (doi:10.1038/s41586-023-06644-x).
 
-33. Traveset A, Tur C, Trøjelsgaard K, Heleno R, Castro-Urgal R, Olesen JM 2016 Global patterns of mainland and insular pollination networks. *Glob. Ecol. Biogeogr.*, 25, 880–890. (doi:10.1111/geb.12362).
+33. Poppenwimer T. 2022 LifeForm Trait Database. Version 1. figshare. (doi:10.6084/m9.figshare.20764777.v1).
 
-34. Hiraiwa MK, Ushimaru A 2017 Low functional diversity promotes niche changes in natural island pollinator communities. *Proc. R. Soc. B*, 284, 20162218. (doi:10.1098/rspb.2016.2218).
+34. Traveset A, Tur C, Trøjelsgaard K, Heleno R, Castro-Urgal R, Olesen JM 2016 Global patterns of mainland and insular pollination networks. *Glob. Ecol. Biogeogr.*, 25, 880–890. (doi:10.1111/geb.12362).
 
-35. Hiraiwa MK, Ushimaru A 2024 Loss of functional diversity rather than species diversity of pollinators decreases community-wide trait matching and pollination function. *Funct. Ecol.*, 38, 1296–1308. (doi:10.1111/1365-2435.14527).
+35. Hiraiwa MK, Ushimaru A 2017 Low functional diversity promotes niche changes in natural island pollinator communities. *Proc. R. Soc. B*, 284, 20162218. (doi:10.1098/rspb.2016.2218).
 
-36. Meyer C, Weigelt P, Kreft H 2016 Multidimensional biases, gaps and uncertainties in global plant occurrence information. *Ecol. Lett.*, 19, 992–1006. (doi:10.1111/ele.12624).
+36. Hiraiwa MK, Ushimaru A 2024 Loss of functional diversity rather than species diversity of pollinators decreases community-wide trait matching and pollination function. *Funct. Ecol.*, 38, 1296–1308. (doi:10.1111/1365-2435.14527).
 
-37. Daru BH, Park DS, Primack RB, Willis CG, Barrington DS, Whitfeld TJS, Seidler TG, Sweeney PW, Foster DR, Ellison AM et al. 2018 Widespread sampling biases in herbaria revealed from large-scale digitization. *New Phytol.*, 217, 939–955. (doi:10.1111/nph.14855).
+37. Meyer C, Weigelt P, Kreft H 2016 Multidimensional biases, gaps and uncertainties in global plant occurrence information. *Ecol. Lett.*, 19, 992–1006. (doi:10.1111/ele.12624).
+
+38. Daru BH, Park DS, Primack RB, Willis CG, Barrington DS, Whitfeld TJS, Seidler TG, Sweeney PW, Foster DR, Ellison AM et al. 2018 Widespread sampling biases in herbaria revealed from large-scale digitization. *New Phytol.*, 217, 939–955. (doi:10.1111/nph.14855).
 
 ## Data and code availability
 
