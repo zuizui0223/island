@@ -30,9 +30,10 @@ def get(url):
 xml=get("https://www.ebi.ac.uk/europepmc/webservices/rest/"+PMC+"/fullTextXML")
 tree=ET.fromstring(xml)
 assert any((el.text or "").strip().lower()==DOI for el in tree.findall(".//article-id"))
-licences=[dict(el.attrib) for el in tree.findall(".//license")]
+licences=[ET.tostring(el,encoding="unicode") for el in tree.findall(".//license")]
 print("ARTICLE_LICENCE",json.dumps(licences),flush=True)
-cc=any("creativecommons.org/licenses/by/" in str(v) for d in licences for v in d.values())
+# JATS often puts the CC licence link on a nested ext-link, not the parent.
+cc=any(re.search(r"https?://creativecommons\\.org/licenses/by/(?:[0-9.]+)",s,re.I) or re.search(r"Creative Commons Attribution \\(CC BY\\)",s,re.I) for s in licences)
 assert cc,"Require explicit CC BY licence"
 supp=[]
 for el in tree.findall(".//supplementary-material"):
