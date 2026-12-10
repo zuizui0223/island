@@ -1,0 +1,43 @@
+name: Bombus explicit origin evidence feasibility
+on:
+  push:
+    branches: [research/bombus-source-domain-20261210]
+    paths:
+      - '.github/workflows/bombus-origin-evidence.yml'
+      - 'research/bombus_source_domain_20261210/origin_evidence_audit.py'
+      - 'research/bombus_source_domain_20261210/origin_checklist_roster.R'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  origin:
+    if: github.ref == 'refs/heads/research/bombus-source-domain-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/bombus_source_domain_20261210
+      - uses: actions/download-artifact@v4
+        with:
+          name: bombus-accepted-name-audit
+          run-id: 48494194878
+          github-token: ${{ github.token }}
+          path: accepted-source
+      - name: Reacquire exact BeeBDC public checklist only
+        run: |
+          mkdir checklist-source
+          curl --fail --silent --show-error --location --max-time 120 https://ndownloader.figshare.com/files/60945823 -o checklist-source/checklist.rds
+          printf '%s  %s\n' 3738deec6430cf31f017bd3d67c2a8b6621aa853e8785c200e976c8a4b76c97e checklist-source/checklist.rds | sha256sum --check
+      - run: command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends r-base-core)
+      - run: Rscript research/bombus_source_domain_20261210/origin_checklist_roster.R checklist-source/checklist.rds accepted-source/accepted_bombus_reference.csv beebdc-pairs.csv
+      - run: python research/bombus_source_domain_20261210/origin_evidence_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bombus-explicit-origin-audit
+          path: origin-audit/SUMMARY.json
+          if-no-files-found: warn
+          retention-days: 14
