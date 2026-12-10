@@ -28,3 +28,26 @@ for rid in (20525239,20525240):
     rows.append(item)
 print("PREFLIGHT_ONLY",json.dumps({"records_returned":sum(bool(x["zenodo_id"]) for x in rows),"raw_data_downloaded":False,"outcomes_opened":False}),flush=True)
 Path("source_metadata.json").write_text(json.dumps(rows,indent=2)+"\n")
+
+# Inspect only declared small documentation/script files; do not execute them.
+import hashlib
+exact=read("https://zenodo.org/api/records/20525240")
+assert exact.get("doi")=="10.5281/zenodo.20525240"
+assert exact.get("metadata",{}).get("license",{}).get("id")=="cc-by-4.0"
+pins={"readme.txt":(2653,"5bc019789f321b6a94d8baad24f585c2"),"3_Bee_generate_PA_mat.r":(4536,"a0e6fa162bc89f983b5c278352661abb"),"4_Bee_bioregion_analysis_data_export.r":(14671,"9dd9d647685c8ce684b429dd650fcb8c"),"2_Bee_process_range_estimates.r":(4220,"59f70a206ed56a6e6e516ea50dc60ab2")}
+files={f["key"]:f for f in exact["files"]}
+for name,(size,md5) in pins.items():
+    f=files[name]
+    assert f["size"]==size and f["checksum"]=="md5:"+md5
+    with urllib.request.urlopen(f["links"]["self"],timeout=40) as resp:
+        raw=resp.read(size+1)
+    assert len(raw)==size and hashlib.md5(raw).hexdigest()==md5
+    decoded=raw.decode("utf-8-sig")
+    print("DOC_START",name,hashlib.sha256(raw).hexdigest(),flush=True)
+    if name=="readme.txt":
+        print(decoded,flush=True)
+    else:
+        for line in decoded.splitlines():
+            if any(x in line.lower() for x in ("read","write","save","load","\.rds","\.rdata","\.csv","\.gpkg","\.shp","\.tif","pa_mat","pa.mat","presence","taxon","species","native","introduced","exotic")):
+                print(line,flush=True)
+    print("DOC_END",name,flush=True)
