@@ -1,0 +1,62 @@
+name: Article B A-Islands public source intake
+on:
+  push:
+    branches: [custody/b-a-islands-public-intake-20261210]
+    paths:
+      - '.github/workflows/b-a-islands-public-intake-20261210.yml'
+      - 'scripts/b_a_islands_public_intake_20261210.py'
+permissions:
+  contents: read
+jobs:
+  public-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Zenodo licence and retrieve exact public version
+        run: python scripts/b_a_islands_public_intake_20261210.py "$RUNNER_TEMP/a-islands"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b-a-islands-licensed-public-input
+          path: ${{ runner.temp }}/a-islands/
+          if-no-files-found: error
+          retention-days: 1
+  public-geography:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4f298029ce83a1a8c8573f7db48d3a54878aa0d6
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+      - name: Rebuild historical GSHHG geography from public source
+        run: |
+          island-v2-gshhg build --output-dir "$RUNNER_TEMP/gshhg"
+          python - <<'PY'
+          import os,json,hashlib
+          from pathlib import Path
+          import geopandas as gpd
+          from shapely.geometry import box
+          p=Path(os.environ['RUNNER_TEMP']);r=p/'gshhg/prepared'
+          g=gpd.read_file(r/'islands_v2.gpkg');assert len(g)==8265 and g.island_id.is_unique
+          g=g.to_crs(4326);g=g[g.intersects(box(110,-46,157,-8))]
+          o=p/'australia-public-geography';o.mkdir()
+          f=o/'gshhg_australia.gpkg';g.to_file(f,driver='GPKG',index=False)
+          policy=json.loads((r/'source_policy.json').read_text())
+          assert policy['source_backend']=='gshhg' and str(policy['source_version'])=='2.3.7'
+          h=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
+          (o/'receipt.json').write_text(json.dumps({'historical_code_commit':'4f298029ce83a1a8c8573f7db48d3a54878aa0d6','global_islands':8265,'bbox':[110,-46,157,-8],'public_geometry_rows':len(g),'sha256':h(f),'source_policy':policy,'source':'https://www.soest.hawaii.edu/wessel/gshhg/','license':'GNU Lesser General Public License','focal_private_keys_used':False},indent=2)+'\n')
+          (o/'SOURCE_AND_LICENSE.txt').write_text('GSHHG 2.3.7, Wessel and Smith 1996, https://www.soest.hawaii.edu/wessel/gshhg/. Original release under GNU Lesser General Public License; subset of public geography derived by pinned historical code, no private data. See source policy and historical code for reproduction.\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b-australia-public-historical-geography
+          path: ${{ runner.temp }}/australia-public-geography/
+          if-no-files-found: error
+          retention-days: 1
