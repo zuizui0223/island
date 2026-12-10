@@ -1,0 +1,42 @@
+{
+  "status": "archived_support_ceiling_verified_locally",
+  "inputs": {
+    "qualification_artifact": 10314984302,
+    "qualification_sha256": "c643b8432e04de0392867028810606f0f60f5a1d45b94bca1e28a1696ffc292d",
+    "search_artifact": 10313926043,
+    "search_sha256": "9d4e800dccc48f98662b59d73a59776607da9286119c9b103762506fa6b828b2",
+    "both_crc_verified": true
+  },
+  "scope": "Historical 7154 source-record-available islands, no plant outcomes, no geographic reclassification",
+  "effort_gate": {
+    "background_record_count": 50,
+    "background_spatial_units": 3,
+    "background_temporal_units": 2,
+    "distinct_dataset_count": 2,
+    "latest_background_year": 2006
+  },
+  "effort_qualified_by_archived_state": {
+    "detected": 144,
+    "adequate_non_detection": 23,
+    "insufficient_effort": 0,
+    "unresolved": 0
+  },
+  "source_groups_with_negatives": 12,
+  "negative_group_sizes_sorted_descending": [
+    5,
+    4,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "max_negatives_per_exact_source_label": 5,
+  "additional_previously_unresolved_or_insufficient_positive_candidates_with_archived_effort": 0,
+  "implication": "Additional positive records alone cannot increase the number of archived effort-qualified positive candidates outside existing detected or adequate-nondetection states. Replacing discordant old non-detections with documentary positives can change the positive arm only by decreasing the negative arm. No exact source label can ever attain 10 qualified non-detections by positive-only augmentation. Need genuine new negative/survey evidence or a separately justified different estimand; no threshold relaxation."
+}
