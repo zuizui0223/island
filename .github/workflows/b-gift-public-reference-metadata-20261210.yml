@@ -1,0 +1,31 @@
+name: B public GIFT 3.2 bibliographic metadata transport
+on:
+  push:
+    branches: [custody/b-gift-public-reference-metadata-20261210]
+    paths:
+      - '.github/workflows/b-gift-public-reference-metadata-20261210.yml'
+      - 'scripts/b_gift_public_reference_metadata_20261210.py'
+permissions:
+  contents: read
+jobs:
+  public-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve public version-specific metadata only
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/provider"
+          for query in lists references; do
+            curl --fail --location --retry 2 --connect-timeout 15 --max-time 120 --max-filesize 50000000 "https://gift.uni-goettingen.de/api/extended/index3.2.php?query=$query" -o "$RUNNER_TEMP/provider/$query.json"
+          done
+          python scripts/b_gift_public_reference_metadata_20261210.py --input "$RUNNER_TEMP/provider" --output "$RUNNER_TEMP/b-public-metadata"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b-gift-3-2-public-bibliographic-metadata-only
+          path: ${{ runner.temp }}/b-public-metadata/
+          if-no-files-found: error
+          retention-days: 1
