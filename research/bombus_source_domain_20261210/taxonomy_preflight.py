@@ -33,7 +33,7 @@ assert any((el.text or "").strip().lower()==DOI for el in tree.findall(".//artic
 licences=[ET.tostring(el,encoding="unicode") for el in tree.findall(".//license")]
 print("ARTICLE_LICENCE",json.dumps(licences),flush=True)
 # JATS often puts the CC licence link on a nested ext-link, not the parent.
-cc=any(re.search(r"https?://creativecommons\\.org/licenses/by/(?:[0-9.]+)",s,re.I) or re.search(r"Creative Commons Attribution \\(CC BY\\)",s,re.I) for s in licences)
+cc=any("https://creativecommons.org/licenses/by/4.0/" in s and "Creative Commons Attribution (CC BY)" in s for s in licences)
 assert cc,"Require explicit CC BY licence"
 supp=[]
 for el in tree.findall(".//supplementary-material"):
