@@ -38,5 +38,7 @@
   ],
   "max_negatives_per_exact_source_label": 5,
   "additional_previously_unresolved_or_insufficient_positive_candidates_with_archived_effort": 0,
-  "implication": "Additional positive records alone cannot increase the number of archived effort-qualified positive candidates outside existing detected or adequate-nondetection states. Replacing discordant old non-detections with documentary positives can change the positive arm only by decreasing the negative arm. No exact source label can ever attain 10 qualified non-detections by positive-only augmentation. Need genuine new negative/survey evidence or a separately justified different estimand; no threshold relaxation."
+  "implication": "Additional positive records alone cannot increase the number of archived effort-qualified positive candidates outside existing detected or adequate-nondetection states. Replacing discordant old non-detections with documentary positives can change the positive arm only by decreasing the negative arm. No exact source label can ever attain 10 qualified non-detections by positive-only augmentation. Need genuine new negative/survey evidence or a separately justified different estimand; no threshold relaxation.",
+  "minimum_newly_qualified_islands_to_reach_ten_per_state_in_one_existing_source_group": 15,
+  "calculation": "For each of the 12 existing exact source labels with qualified nondetections, max(0,10-old symmetric detections)+max(0,10-old qualified nondetections); minimum over labels 15. This lower bound assumes optimal allocation of new observations and no existing status losses; no guarantee of 50 islands, independent blocks, detectability, native source applicability or power."
 }
