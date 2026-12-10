@@ -1,0 +1,167 @@
+{
+  "run_id": 48497454630,
+  "job_id": 148983163809,
+  "artifact_id": 16378995482,
+  "artifact_sha256": "3cc821748a261f741e7f4143d489f013564991b7fa82148c8eb927b625e87c14",
+  "source_commit": "4eb4aaa51bc421dc0cef67a171dbc37d69f1e5c8",
+  "griis": {
+    "source": {
+      "doi": "10.5281/zenodo.6348164",
+      "title": "Country Compendium of the Global Register of Introduced and Invasive Species. Dataset.",
+      "file": "GRIIS - Country Compendium V1_0.csv",
+      "size": 23964428,
+      "md5": "6cdbed57a49f49d696ece545908baf1f",
+      "sha256": "eb64e37cc08b27696fc4a2e9691958af8cef14ef361b91eb97b790dae2cd218b",
+      "licence": {
+        "id": "cc-by-4.0"
+      },
+      "datacite_rights": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc-by-4.0",
+          "rightsIdentifierScheme": "SPDX"
+        },
+        {
+          "rights": "Open Access",
+          "rightsUri": "info:eu-repo/semantics/openAccess"
+        }
+      ]
+    },
+    "result": {
+      "dataset": "GRIIS",
+      "all_rows": 101104,
+      "fields": [
+        "recordID",
+        "scientificName",
+        "reportedTaxon",
+        "species",
+        "kingdom",
+        "phylum",
+        "class",
+        "order",
+        "family",
+        "taxonRank",
+        "isHybrid",
+        "country",
+        "countryCode_alpha2",
+        "countryCode_alpha3",
+        "habitat",
+        "occurrenceStatus",
+        "establishmentMeans",
+        "isInvasive"
+      ],
+      "bombus_label_rows": 18,
+      "bombus_raw_labels": 8,
+      "exact_species_rows": 18,
+      "exact_species": 8,
+      "exact_species_location_pairs": 18,
+      "location_count": 10,
+      "origin_field": "establishmentMeans",
+      "occurrence_field": "occurrenceStatus",
+      "rank_field": "taxonRank",
+      "country_code_field": "countryCode_alpha3",
+      "source_field_value_counts": {},
+      "state_sets": {
+        "alien": 18
+      },
+      "native_only_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "alien_only_annotations": {
+        "pairs": 18,
+        "species": 8,
+        "locations": 10
+      },
+      "mixed_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "other_or_uncertain_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "native_only_occurrence_sets": {},
+      "alien_only_occurrence_sets": {
+        "present": 18
+      },
+      "beebdc_pairs": 2444,
+      "beebdc_overlap_any_explicit_origin": {
+        "pairs": 14,
+        "species": 7,
+        "locations": 6
+      },
+      "beebdc_overlap_alien_only": {
+        "pairs": 14,
+        "species": 7,
+        "locations": 6
+      },
+      "beebdc_overlap_mixed": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "beebdc_overlap_other": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "beebdc_no_griis_match": 2430,
+      "negative_control_country_counts": [
+        {
+          "country": "AUS",
+          "beebdc_listed": 3,
+          "griis_exact_alien_only": 1,
+          "shared_exact_alien_only": 1
+        },
+        {
+          "country": "NZL",
+          "beebdc_listed": 4,
+          "griis_exact_alien_only": 4,
+          "shared_exact_alien_only": 4
+        },
+        {
+          "country": "ZAF",
+          "beebdc_listed": 2,
+          "griis_exact_alien_only": 0,
+          "shared_exact_alien_only": 0
+        }
+      ],
+      "native_state_assigned": false,
+      "plant_outcomes_opened": false
+    }
+  },
+  "sinas_initial": {
+    "source": {
+      "doi": "10.5281/zenodo.21933976",
+      "title": "SInAS: A global dataset of native and alien distributions of alien species",
+      "file": "SInAS_3.2.csv",
+      "size": 125378169,
+      "md5": "dcbf54c9e23def1694ab0d1fd70784e0",
+      "sha256": "9061b49bebacf763241cca3be7bacffeb748ad3b43a51da59324981de3d0cdd5",
+      "licence": {
+        "id": "cc-by-4.0"
+      },
+      "datacite_rights": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc-by-4.0",
+          "rightsIdentifierScheme": "SPDX"
+        }
+      ]
+    },
+    "error": {
+      "status": "unresolved",
+      "error": "ValueError: missing documented field ['taxon']"
+    },
+    "reason": "Exact published file has quoted whitespace header despite .csv filename; schema not parsed by initial comma delimiter. No SInAS result claimed."
+  },
+  "warning": "No unmatched BeeBDC pair assigned native, no country-level absence, no island-level assignment or plant outcomes."
+}
