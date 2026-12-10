@@ -115,7 +115,6 @@ def main(qualification, concordance, out):
     (out/'MARSHALL_CONCORDANCE_FOLLOWUP.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
     print('PASS',len(tab),int(groups.capacity.sum()),int(groups.near_gate_capacity.sum()),fail_hist)
 
-
 if __name__=='__main__':
     p = argparse.ArgumentParser()
     for k in ('qualification','concordance','out'):
