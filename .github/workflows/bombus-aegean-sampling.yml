@@ -1,0 +1,31 @@
+name: Aegean field sampling data feasibility
+on:
+  push:
+    branches: [research/bombus-source-domain-20261210]
+    paths:
+      - '.github/workflows/bombus-aegean-sampling.yml'
+      - 'research/bombus_source_domain_20261210/aegean_sampling_preflight.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  aegean:
+    if: github.ref == 'refs/heads/research/bombus-source-domain-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/bombus_source_domain_20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'openpyxl==3.1.5'
+      - run: python research/bombus_source_domain_20261210/aegean_sampling_preflight.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bombus-aegean-sampling-preflight
+          path: aegean-preflight/SUMMARY.json
+          if-no-files-found: error
+          retention-days: 14
