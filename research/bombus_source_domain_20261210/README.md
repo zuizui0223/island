@@ -98,3 +98,19 @@ The 12 historic negative-bearing source labels contain 587 islands, including 7 
 
 **Decision:** close the positive-only checklist augmentation route: it increases documentary positives but cannot create the necessary same-effort negative support. No new fit, threshold change, biological null conclusion or Article A change. The next scientific input must be genuine new survey/collection evidence from a fixed independently justified source-domain and observation protocol, or a separately defined estimand that does not assert local absence. A candidate collection design may start with the 69 one-/two-failure islands, but must independently verify geometry, source-native relevance, spatial blocking, sampling units and dates; not a request to perform further same-source outcome searches. No external transfer or durable archive backup inferred.
 
+
+## Geographic capacity — 11 December JST
+
+[Fixed protocol](GEOGRAPHIC_CAPACITY_PROTOCOL.md); [executed audit](audit_geographic_capacity.py); [successful run 48581978179](https://github.com/zuizui0223/island/actions/runs/48581978179); [result](GEOGRAPHIC_CAPACITY_RESULT.json). Exact archived qualification and corrected geography hashes checked. Synthetic solver tests passed, and all 587 historical candidates across 12 negative-bearing source labels matched the corrected geography. The previous 69-island priority is entirely tropical and spans only three spatial blocks (44, 24, 1 islands); the 23 currently qualified/near-threshold islands occupy just two blocks. Consequently neither 15 new qualifying observations nor a larger rescan within that label can satisfy the 10-block-per-state gate. The prior arithmetic priority is superseded.
+
+| Regional roster | All candidates (islands/blocks) | Pooled count-feasible strata (islands/blocks) | Full optimistic capacity |
+|---|---:|---:|---|
+| Northern midlatitude | 239/14 | 209/9 | No |
+| Northern high latitude | 0/0 | 0/0 | No |
+| Tropical | 339/23 | 323/17 | Yes, arithmetic only |
+| Southern extratropical | 9/1 | 0/0 | No |
+
+The primary count-only screen passes 8/12 source labels; no individual label passes the spatial/50-island gate. North-midlatitude near-threshold roster: 40 islands/10 blocks overall, zero strata with count capacity; even before requiring source overlap the possible positive/negative block counts are 9/6. The tropical full pooled roster has six count-feasible strata, 0 qualified detections, 13 qualified nondetections and 310 unknown candidates. Its optimistic feasibility does not establish actual native-source relevance, observation coverage, future detections, comparable sampling, or a workable survey. No near-threshold pooled regional panel passes. These are simultaneous assignment upper bounds, not power calculations or biological estimates.
+
+**Decision:** do not issue new requests for the previous 69-island label or select new outcomes from the same-source archive to rescue a fit. The northern hypothesis cannot be resolved by the nominated 12-label sampling frame, even under the stated optimistic assumptions. Future work needs an independently designed, geographically broader native-source sampling frame (or a distinct estimand not asserting local absence); do not claim a general biological null or impossibility of all alternative designs. The tropical arithmetic pass is not a reason to switch the north-temperate hypothesis to a more convenient region. No new occurrence retrieval, plant outcome, biological fit, source-native classification, canonical data modification, or Article A change. CI artifact 16421617677, digest sha256:5cfc103f25e3056b0ef81538ee429b1d2d6f580a4a25fd294996d74d95707402; JSON in Git is a parsed actual CI-log receipt rather than the original archive bytes.
+
