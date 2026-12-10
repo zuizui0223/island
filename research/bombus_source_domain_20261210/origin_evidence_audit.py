@@ -72,7 +72,18 @@ def field(fields, names, required=True):
 
 def audit(tag,path):
     with path.open(encoding="utf-8-sig",newline="") as f:
-        reader=csv.DictReader(f)
+        first=f.readline()
+        f.seek(0)
+        default=next(csv.reader([first]))
+        if tag=="SInAS" and len(default)==1:
+            # The exact v3.2 deposit is whitespace-separated R write.table
+            # output despite the .csv name. Respect its quoted multiword fields.
+            alternate=next(csv.reader([first],delimiter=" ",skipinitialspace=True,escapechar="\\"))
+            assert [header(x) for x in alternate]==["location","locationid","taxon","taxonid","eventdate","habitat","occurrencestatus","establishmentmeans","degreeofestablishment","pathway","datasetname","bibliographiccitation"], alternate
+            reader=csv.DictReader(f,delimiter=" ",skipinitialspace=True,escapechar="\\")
+            print("SINAS_DELIMITER_REPAIRED exact R-style quoted whitespace schema",flush=True)
+        else:
+            reader=csv.DictReader(f)
         fields=reader.fieldnames
         print("ORIGIN_SCHEMA",tag,json.dumps(fields),flush=True)
         tax=field(fields,["species"] if tag=="GRIIS" else ["taxon"])
@@ -86,6 +97,7 @@ def audit(tag,path):
         rows=[]
         total=0
         for row in reader:
+            assert None not in row and all(v is not None for v in row.values()), ("row_width",tag,total+1)
             total+=1
             if norm(row[tax]).startswith("bombus "):
                 rows.append(row)
@@ -149,7 +161,16 @@ def audit(tag,path):
         return result
 
 results={}
+prior=Path("prior-origin/SUMMARY.json")
+if prior.exists():
+    saved=json.loads(prior.read_text())["GRIIS"]
+    assert saved["source"]["sha256"]=="eb64e37cc08b27696fc4a2e9691958af8cef14ef361b91eb97b790dae2cd218b"
+    assert saved["result"]["beebdc_pairs"]==2444 and saved["result"]["alien_only_annotations"]["pairs"]==18
+    assert saved["result"]["beebdc_overlap_alien_only"]["pairs"]==14
+    results["GRIIS"]=saved
+    print("RETAINED_GRIIS_RECEIPT",json.dumps(saved),flush=True)
 for tag in PINS:
+    if tag in results:continue
     try:
         path,receipt=fetch(tag)
         results[tag]={"source":receipt,"result":audit(tag,path)}
