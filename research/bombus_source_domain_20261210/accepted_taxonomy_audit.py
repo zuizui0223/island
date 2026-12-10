@@ -11,6 +11,7 @@ import json
 import re
 import subprocess
 import tempfile
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
@@ -35,7 +36,7 @@ assert hashlib.sha256(raw).hexdigest()=="4ab60814f8cf18737a261a8010ffa5bb81f1f6d
 rows=[]
 with fitz.open(stream=raw,filetype="pdf") as doc:
     assert len(doc)==7
-    assert "first three entries are outgroups" in doc[0].get_text()
+    assert "first three entries are outgroups" in " ".join(unicodedata.normalize("NFKC", doc[0].get_text()).split())
     for i,page in enumerate(doc,1):
         spans=[s for b in page.get_text("dict")["blocks"] for line in b.get("lines",[]) for s in line["spans"]]
         col=sorted((s for s in spans if 134.5<s["bbox"][0]<135.5 and "Italic" in s["font"] and s["text"].strip()),key=lambda s:s["bbox"][1])
