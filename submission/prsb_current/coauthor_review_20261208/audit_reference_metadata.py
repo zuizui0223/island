@@ -5,12 +5,12 @@ No automatic reference rewriting or claim-context certification.
 """
 from __future__ import annotations
 
-import concurrent.futures as cf
 import html
 import json
 import re
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -46,7 +46,7 @@ def read_refs():
     return refs
 
 
-def check(ref):
+def check(ref, crossref):
     n, before, doi = ref
     try:
         if doi in DATASETS:
@@ -58,7 +58,9 @@ def check(ref):
             venue, vol, page = raw.get("publisher", ""), "", ""
             provider = "DataCite"
         else:
-            raw = get("https://api.crossref.org/works/" + doi)["message"]
+            raw = crossref.get(doi)
+            if raw is None:
+                raise ValueError("Exact DOI missing from Crossref batch; not individually retried")
             assert raw["DOI"].lower() == doi
             title = raw["title"][0]
             authors = [{"family": a.get("family", ""), "given": a.get("given", "")} for a in raw.get("author", [])]
@@ -93,8 +95,27 @@ def check(ref):
 
 def main():
     refs = read_refs()
-    with cf.ThreadPoolExecutor(max_workers=4) as ex:
-        rows = list(ex.map(check, refs))
+    journal_dois = [doi for _, _, doi in refs if doi not in DATASETS]
+    query = urllib.parse.urlencode({
+        "filter": ",".join("doi:" + doi for doi in journal_dois),
+        "rows": len(journal_dois),
+        "select": "DOI,title,author,published,published-print,published-online,issued,container-title,volume,page,article-number",
+    })
+    crossref = {}
+    try:
+        response = get("https://api.crossref.org/works?" + query)["message"]
+        for raw in response["items"]:
+            doi = raw["DOI"].lower()
+            if doi not in journal_dois or doi in crossref:
+                raise ValueError("Unexpected or duplicate DOI in batch")
+            crossref[doi] = raw
+        print("CROSSREF_BATCH", json.dumps({"requested": len(journal_dois), "returned": len(crossref), "total_results": response.get("total-results")}), flush=True)
+    except Exception as exc:
+        crossref = {}
+        print("CROSSREF_BATCH_UNAVAILABLE", type(exc).__name__, str(exc)[:200], flush=True)
+    # A single documented OR-filter request replaces 35 per-record requests.
+    # DataCite contains three distinct datasets; query those separately at low concurrency.
+    rows = [check(ref, crossref) for ref in refs]
     for row in rows:
         # Public bibliographic fields only.
         print("REFERENCE_METADATA", json.dumps(row, ensure_ascii=True, sort_keys=True), flush=True)
