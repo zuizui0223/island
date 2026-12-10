@@ -38,7 +38,7 @@ try:
     result["datacite"]={k:dc.get(k) for k in ("doi","titles","publicationYear","rightsList","version","dates")}
     rights=dc.get("rightsList",[])
     cc0=any("creativecommons.org/publicdomain/zero/" in str(r.get("rightsUri","")) or str(r.get("rightsIdentifier","")).casefold()=="cc0-1.0" for r in rights)
-    ds=meta(BASE+"/api/v2/datasets/doi:"+DOI)
+    ds=meta(BASE+"/api/v2/datasets/"+urllib.parse.quote("doi:"+DOI,safe=""))
     assert str(ds.get("identifier","")).lower() in (DOI,"doi:"+DOI)
     result["dataset_id"]=ds.get("id")
     result["dataset_title"]=ds.get("title")
@@ -91,6 +91,9 @@ try:
 except Exception as e:
     result["status"]="source_unavailable_or_unresolved"
     result["error"]=type(e).__name__+": "+str(e)[:300]
+    if hasattr(e,"url"):
+        u=urllib.parse.urlsplit(e.url)
+        result["failed_endpoint"]=u.scheme+"://"+u.netloc+u.path
     result["decision"]="No biological inference or absence assignment."
 print("AEGEAN_PREFLIGHT",json.dumps(result,ensure_ascii=True),flush=True)
 (OUT/"SUMMARY.json").write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
