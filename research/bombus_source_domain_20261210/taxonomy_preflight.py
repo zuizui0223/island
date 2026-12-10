@@ -69,6 +69,10 @@ with zipfile.ZipFile(io.BytesIO(raw)) as z:
         data=z.read(m)
         if ext==".zip":
             with zipfile.ZipFile(io.BytesIO(data)) as inner:
+                print("INNER_SUPPLEMENT_ROSTER",json.dumps([(k.filename,k.file_size) for k in inner.infolist()]),flush=True)
+                assert name=="insects-17-00540-s001.zip" and len(data)==233442 and inner.testzip() is None
+                (OUT/name).write_bytes(data)
+                print("INNER_SUPPLEMENT_SHA256",hashlib.sha256(data).hexdigest(),flush=True)
                 candidates=[(Path(k.filename).name,inner.read(k)) for k in inner.infolist() if not k.is_dir() and Path(k.filename).suffix.lower() in (".docx",".xlsx") and k.file_size<LIMIT]
         else:
             candidates=[(name,data)]
