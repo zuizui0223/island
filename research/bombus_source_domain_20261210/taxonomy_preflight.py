@@ -1,87 +1,65 @@
-"""Retrieve the published Williams et al. taxonomic reference, not occurrence data.
+"""Retrieve the exact publisher supplementary archive; public CC BY source only.
 
-Only official open-access supplementary files; no access-control workarounds.
-Retain the actual schema and stop if the accepted-name field is ambiguous.
+The previous successful workflow 48492482236 verified DOI, CC BY 4.0 JATS
+licence and supplement filename. It recovered the inner 233442-byte archive
+but did not retain it. The next attempt received a transient HTTP 503.
+Do not use a different taxonomy, inferred names, or silently accept a new
+supplement version.
 """
 import hashlib
 import io
 import json
-import re
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
-ROOT=Path(__file__).resolve().parent
 OUT=Path("taxonomy-preflight")
 OUT.mkdir(exist_ok=True)
-LIMIT=35_000_000
-PMC="PMC13300377"
-DOI="10.3390/insects17060540"
+NAME="insects-17-00540-s001.zip"
+EXPECTED_SIZE=233442
+MAX_BYTES=35_000_000
 
-def get(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"Island Bombus taxonomic reference audit/1.0"})
-    with urllib.request.urlopen(req,timeout=35) as res:
-        raw=res.read(LIMIT+1)
-    assert len(raw)<=LIMIT,"bounded download"
+# Official links tied to the already verified paper and supplementary identifier.
+SOURCES=(
+    ("publisher", "https://www.mdpi.com/article/10.3390/insects17060540/s1"),
+    ("europe_pmc", "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13300377/supplementaryFiles"),
+)
+
+def retrieve(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"Island Bombus supplementary audit/1.0"})
+    with urllib.request.urlopen(req,timeout=45) as res:
+        raw=res.read(MAX_BYTES+1)
+    assert len(raw)<=MAX_BYTES
     return raw
 
-# Identify exact article, licence, and supplementary names using OA full text.
-xml=get("https://www.ebi.ac.uk/europepmc/webservices/rest/"+PMC+"/fullTextXML")
-tree=ET.fromstring(xml)
-assert any((el.text or "").strip().lower()==DOI for el in tree.findall(".//article-id"))
-licences=[ET.tostring(el,encoding="unicode") for el in tree.findall(".//license")]
-print("ARTICLE_LICENCE",json.dumps(licences),flush=True)
-# JATS often puts the CC licence link on a nested ext-link, not the parent.
-cc=any("https://creativecommons.org/licenses/by/4.0/" in s and "Creative Commons Attribution (CC BY)" in s for s in licences)
-assert cc,"Require explicit CC BY licence"
-supp=[]
-for el in tree.findall(".//supplementary-material"):
-    for item in el.iter():
-        for k,v in item.attrib.items():
-            if k.endswith("}href"):
-                supp.append(v)
-print("SUPPLEMENT_LINKS",json.dumps(supp),flush=True)
-# Retrieve supplementary files through the official Europe PMC OA API.
-raw=get("https://www.ebi.ac.uk/europepmc/webservices/rest/"+PMC+"/supplementaryFiles")
-print("SUPPLEMENT_ZIP",len(raw),hashlib.sha256(raw).hexdigest(),flush=True)
-
-def read_docx(raw):
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        t=ET.fromstring(z.read("word/document.xml"))
-        ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
-        return [[["".join(x.text or "" for x in c.findall(".//w:t",ns)).strip() for c in tr.findall("w:tc",ns)] for tr in tbl.findall("w:tr",ns)] for tbl in t.findall(".//w:tbl",ns)]
-
-def read_xlsx(raw):
-    import openpyxl
-    book=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
-    return [[[str(v or "") for v in row] for row in sheet.iter_rows(values_only=True)] for sheet in book.worksheets]
-
-with zipfile.ZipFile(io.BytesIO(raw)) as z:
-    assert len(z.infolist())<500
-    members=[m for m in z.infolist() if not m.is_dir()]
-    print("SUPPLEMENT_ROSTER",json.dumps([(m.filename,m.file_size) for m in members]),flush=True)
-    for m in members:
-        name=Path(m.filename).name
-        ext=Path(name).suffix.lower()
-        if ext not in (".docx",".xlsx",".zip"):continue
-        assert m.file_size<LIMIT
-        data=z.read(m)
-        if ext==".zip":
-            with zipfile.ZipFile(io.BytesIO(data)) as inner:
-                print("INNER_SUPPLEMENT_ROSTER",json.dumps([(k.filename,k.file_size) for k in inner.infolist()]),flush=True)
-                assert name=="insects-17-00540-s001.zip" and len(data)==233442 and inner.testzip() is None
-                (OUT/name).write_bytes(data)
-                print("INNER_SUPPLEMENT_SHA256",hashlib.sha256(data).hexdigest(),flush=True)
-                candidates=[(Path(k.filename).name,inner.read(k)) for k in inner.infolist() if not k.is_dir() and Path(k.filename).suffix.lower() in (".docx",".xlsx") and k.file_size<LIMIT]
-        else:
-            candidates=[(name,data)]
-        for name,data in candidates:
-            tabs=read_docx(data) if name.lower().endswith(".docx") else read_xlsx(data)
-            for idx,table in enumerate(tabs):
-                print("TABLE_SCHEMA",json.dumps({"file":name,"sha256":hashlib.sha256(data).hexdigest(),"table":idx,"rows":len(table),"first_rows":table[:5]},ensure_ascii=True),flush=True)
-                if 285<=len(table)<=350:
-                    # Only extract tabular values for local schema inspection.
-                    # No automatic synonym or accepted-species mapping at this stage.
-                    (OUT/(f"candidate_{idx}_{Path(name).stem}.json")).write_text(json.dumps(table,ensure_ascii=False)+"\n")
-print("TAXONOMY_SCHEMA_PREFLIGHT_ONLY",flush=True)
+result=None
+for provider,url in SOURCES:
+    try:
+        raw=retrieve(url)
+        assert zipfile.is_zipfile(io.BytesIO(raw)), "response is not a ZIP"
+        with zipfile.ZipFile(io.BytesIO(raw)) as outer:
+            assert len(outer.infolist())<500
+            if provider=="europe_pmc":
+                member=[m for m in outer.infolist() if Path(m.filename).name==NAME]
+                assert len(member)==1 and member[0].file_size==EXPECTED_SIZE
+                inner=outer.read(member[0])
+            else:
+                inner=raw
+            assert len(inner)==EXPECTED_SIZE,"supplement version-size mismatch"
+            with zipfile.ZipFile(io.BytesIO(inner)) as z:
+                assert 0<len(z.infolist())<100 and sum(m.file_size for m in z.infolist())<MAX_BYTES
+                assert z.testzip() is None
+                roster=[{"filename":m.filename,"bytes":m.file_size,"crc":f"{m.CRC:08x}"} for m in z.infolist()]
+                result={"provider":provider,"doi":"10.3390/insects17060540","pmc":"PMC13300377","source_url":url,
+                        "expected_size_from_prior_verified_intake":EXPECTED_SIZE,"bytes":len(inner),
+                        "sha256":hashlib.sha256(inner).hexdigest(),"roster":roster,
+                        "licence":"CC BY 4.0 (verified JATS in run 48492482236)",
+                        "accepted_taxa_extracted":False}
+                (OUT/NAME).write_bytes(inner)
+                (OUT/"SUPPLEMENT_RECEIPT.json").write_text(json.dumps(result,indent=2)+"\n")
+                print("INNER_SUPPLEMENT_RESULT",json.dumps(result),flush=True)
+                break
+    except (urllib.error.URLError, TimeoutError, AssertionError, zipfile.BadZipFile) as exc:
+        print("OFFICIAL_ROUTE_UNAVAILABLE",provider,type(exc).__name__,str(exc)[:200],flush=True)
+assert result is not None,"official supplementary acquisition unresolved; stop"
