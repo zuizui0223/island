@@ -1,0 +1,68 @@
+name: Article A S16 aggregate and public metadata check
+on:
+  push:
+    branches: [review/article-a-assembly-alternatives-20261209]
+    paths:
+      - '.github/workflows/article-a-s16-aggregate-review.yml'
+      - 'submission/prsb_current/coauthor_review_20261208/verify_s16_aggregates.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/review/article-a-assembly-alternatives-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            submission/prsb_current/coauthor_review_20261208
+            research/tropical_paired_assembly_20261208
+            research/tropical_life_history_20261209
+            research/tropical_dispersal_floral_bridge_20261208
+            research/tropical_whole_flora_dispersal_20261208
+      - name: Run the standalone aggregate verifier
+        run: |
+          node --version
+          node submission/prsb_current/coauthor_review_20261208/verify_s16_aggregates.mjs > "$RUNNER_TEMP/s16-cli.json"
+          node -e 'const f=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(f.status!=="pass"||f.comparisons!==12||f.numeric_fields!==60||f.p_family_labels!==12) process.exit(1); console.log("S16_CLI_PASS", JSON.stringify({comparisons:f.comparisons,numeric_fields:f.numeric_fields,p_family_labels:f.p_family_labels,broad_positive_adjusted:f.broad_positive_adjusted,change_tests_supported:f.change_tests_supported}));' "$RUNNER_TEMP/s16-cli.json"
+      - name: Read public DOI metadata only
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+
+          def get(url):
+              try:
+                  req = urllib.request.Request(url, headers={"Accept":"application/json","User-Agent":"Island Article A bibliographic verification"})
+                  with urllib.request.urlopen(req, timeout=12) as response:
+                      return json.load(response)
+              except Exception as exc:
+                  print("METADATA_UNAVAILABLE", url, type(exc).__name__, str(exc)[:180], flush=True)
+                  return {}
+
+          def out(tag, obj):
+              print(tag, json.dumps(obj, ensure_ascii=True, sort_keys=True), flush=True)
+
+          for doi in ("10.6084/m9.figshare.20764777.v1", "10.5281/zenodo.23222636"):
+              obj = get("https://api.datacite.org/dois/" + doi)
+              a = obj.get("data", {}).get("attributes", {})
+              if str(a.get("doi", "")).lower() != doi:
+                  out("DATACITE_IDENTITY_UNVERIFIED", {"expected": doi, "returned": a.get("doi")})
+                  continue
+              out("DATACITE_EXACT", {k:a.get(k) for k in ("doi","titles","creators","publicationYear","dates","publisher","version","rightsList","types","relatedIdentifiers")})
+          f = get("https://api.figshare.com/v2/articles/20764777/versions/1")
+          if f.get("id") == 20764777 and f.get("version") == 1 and str(f.get("doi", "")).lower() == "10.6084/m9.figshare.20764777.v1":
+              out("FIGSHARE_EXACT", {k:f.get(k) for k in ("id","version","doi","title","authors","published_date","license")})
+          else:
+              out("FIGSHARE_IDENTITY_UNVERIFIED", {"id":f.get("id"),"version":f.get("version"),"doi":f.get("doi")})
+          z = get("https://zenodo.org/api/records/23222636")
+          m = z.get("metadata", {})
+          if str(z.get("doi", "")).lower() == "10.5281/zenodo.23222636":
+              out("ZENODO_EXACT", {"doi":z.get("doi"),"id":z.get("id"), **{k:m.get(k) for k in ("title","creators","publication_date","version","license","access_right")}})
+          else:
+              out("ZENODO_IDENTITY_UNVERIFIED", {"doi":z.get("doi"),"id":z.get("id")})
+          print("PUBLIC_METADATA_ONLY_COMPLETE; missing metadata is not permission or a verified reference.")
+          PY

@@ -1,0 +1,38 @@
+name: Article A pinned coauthor reading sources
+on:
+  push:
+    branches: [review/article-a-assembly-alternatives-20261209]
+    paths: ['.github/workflows/article-a-coauthor-reading-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    if: github.ref == 'refs/heads/review/article-a-assembly-alternatives-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: eee06177e5d7ad487eefb8fa4e8ff9550b2980e8
+          sparse-checkout: |
+            submission/prsb_current/coauthor_review_20261208
+      - name: Export only pinned existing reading sources
+        run: |
+          set -euo pipefail
+          p=submission/prsb_current/coauthor_review_20261208
+          dest="$RUNNER_TEMP/reading-sources"
+          mkdir -p "$dest"
+          test "$(git hash-object "$p/MANUSCRIPT.md")" = "7a1a0aa65ad36215bc4a5556f4e88f47c37ea38a"
+          test "$(git hash-object "$p/SUPPLEMENTARY_INFORMATION.md")" = "88f320b67794d98161c4fb04e91b74bbe8900a6f"
+          test "$(git hash-object "$p/COAUTHOR_DECISIONS_20261210.md")" = "4c665bc679f3b05bd7689905b780062bfd5f7292"
+          cp "$p/MANUSCRIPT.md" "$p/SUPPLEMENTARY_INFORMATION.md" "$p/COAUTHOR_DECISIONS_20261210.md" "$p/FIGURE_CORRECTIONS.md" "$dest/"
+          (cd "$dest"; sha256sum *.md > SHA256SUMS)
+          cat "$dest/SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-pinned-reading-sources-20261210
+          path: ${{ runner.temp }}/reading-sources
+          if-no-files-found: error
+          retention-days: 3

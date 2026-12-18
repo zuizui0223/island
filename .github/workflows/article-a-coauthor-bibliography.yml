@@ -1,0 +1,28 @@
+name: Article A coauthor bibliography audit
+on:
+  push:
+    branches: [review/article-a-assembly-alternatives-20261209]
+    paths:
+      - '.github/workflows/article-a-coauthor-bibliography.yml'
+      - 'submission/prsb_current/coauthor_review_20261208/audit_reference_metadata.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.ref == 'refs/heads/review/article-a-assembly-alternatives-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: submission/prsb_current/coauthor_review_20261208
+      - name: Check all exact DOI records
+        run: python submission/prsb_current/coauthor_review_20261208/audit_reference_metadata.py "$RUNNER_TEMP/reference-metadata.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-public-reference-metadata
+          path: ${{ runner.temp }}/reference-metadata.json
+          if-no-files-found: error
+          retention-days: 14
