@@ -1,3 +1,15 @@
+# Article A — 18 December 2026 coauthor revision
+
+[Main text](MANUSCRIPT.md) · [Supporting information, Appendix S3.1](SUPPLEMENTARY_INFORMATION.md) · [Table S2c](Table_S2c_H1_replay.csv) · [Aggregate check](verify_h1_replay.py)
+
+The 18 December reading copies supersede the earlier discussion drafts below. All four primary self-compatibility models met the original tolerances. Across all scopes, 93/112 models passed and 111 converged. Signs and nominal decisions agreed in all converged fits. The separate conditional sensitivity retained all 112 signs and decisions. Its interior and upper-bound groups had 86/86 and 7/26 strict matches, respectively. The failed WCVP All northern high-latitude generalised-form refit has no inferential result.
+
+Run `python verify_h1_replay.py` from this directory in a full checkout. It compares the seven numeric fields with the frozen estimates, uses the recorded discrete-field flag, and checks the classification against the rounded sensitivity results. This aggregate check cannot rerun the private fits. Use `pass` for strict agreement. The narrower `core_pass` omits two cluster diagnostics. The frozen results and submission selectors are unchanged.
+
+The separately delivered 17-page main and 36-page SI Word/PDF package is for coauthor review. Archive SHA-256 for `Island_A_H1_revision_20261218.zip` is `78c3213644049a43b16a86a4a6a47127b82936ee4cb3bc82373c472abd89e35b`. Earlier receipts and the 10 December decision sheet refer to their respective versions. Author approval and data-access arrangements remain open.
+
+---
+
 # Article A — coauthor discussion draft, 8 December 2026
 
 > **9 December review-branch revision only (PR #386):** the Markdown main/SI on this branch now incorporate the bounded tropical assembly-alternative discussion and Appendix S16, including two source references and the twelve matched comparisons. This is a proposed coauthor reading revision, not an author-approved or rendered submission. The December 8 ZIP and all hashes listed below refer to the unchanged parent package on main, not the revised Markdown. No new biological fit, data permission, figure or frozen selector change. See [integration rationale](ASSEMBLY_ALTERNATIVES_REVIEW_20261209.md).
