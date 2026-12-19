@@ -1,4 +1,4 @@
-name: Article A tropical selfing contrasts
+name: Article A regional selfing contrasts
 on:
   push:
     branches: [review/article-a-tropical-sc-20261219]
@@ -18,3 +18,5 @@ jobs:
           python -m py_compile conditional.py wp.py regional.py
           python check.py
           python check_regional.py
+          python -m py_compile panel.py polygons.py gbif.py summarize.py southern.py
+          python check_southern.py
