@@ -24,3 +24,5 @@ jobs:
           python effort_report.py
           git diff --exit-code -- effort_bins.csv
           python check_effort.py
+          python -m py_compile guilds.py pair.py
+          python check_guild.py
