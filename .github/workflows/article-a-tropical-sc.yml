@@ -32,3 +32,5 @@ jobs:
           python check_bridge.py
           python -m py_compile reach.py
           python check_reach.py
+          python -m py_compile long_test.py
+          python check_long.py
