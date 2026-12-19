@@ -28,5 +28,5 @@ jobs:
           python check_guild.py
           python -m py_compile matched.py
           python check_matched.py
-          python -m py_compile matched.py
-          python check_matched.py
+          python -m py_compile bridge.py bridge_fit.py bridge_sensitivity.py
+          python check_bridge.py
