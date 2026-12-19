@@ -1,0 +1,19 @@
+name: Article A tropical selfing contrasts
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/**'
+      - '.github/workflows/article-a-tropical-sc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  aggregate-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          python -m py_compile conditional.py wp.py
+          python check.py
