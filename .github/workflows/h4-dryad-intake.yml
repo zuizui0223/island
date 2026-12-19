@@ -1,0 +1,61 @@
+name: H4 Dryad measured mouthpart intake
+on:
+  push:
+    branches: [analysis/h4-dryad-intake-20261219]
+    paths: ['.github/workflows/h4-dryad-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Acquire public source metadata and CSV bytes
+        run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request as u, urllib.parse as p, json, hashlib, csv, io, pathlib
+          root=pathlib.Path('intake')
+          base='https://datadryad.org'
+          def get(url):
+              with u.urlopen(u.Request(url,headers={'User-Agent':'island-H4-source-audit/1.0'}),timeout=60) as r:
+                  return r.read()
+          report=[]
+          for doi in ['10.5061/dryad.rr4xgxdkw','10.5061/dryad.1g1jwsv6d']:
+              row={'doi':doi,'files':[]}
+              report.append(row)
+              try:
+                  meta=json.loads(get(base+'/api/v2/datasets/'+p.quote('doi:'+doi,safe='')))
+                  row['metadata']=meta
+                  link=meta['_links']['stash:version']['href']
+                  version=json.loads(get(p.urljoin(base,link)))
+                  row['version']=version
+                  url=p.urljoin(base,version['_links']['stash:files']['href'])
+                  while url:
+                      listing=json.loads(get(url))
+                      for f in listing['_embedded']['stash:files']:
+                          name=f.get('path','')
+                          if not name.lower().endswith('.csv'): continue
+                          rec={'path':name,'metadata':f}
+                          row['files'].append(rec)
+                          try:
+                              raw=get(p.urljoin(base,f['_links']['stash:download']['href']))
+                              rec['sha256']=hashlib.sha256(raw).hexdigest()
+                              rec['bytes']=len(raw)
+                              rows=list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
+                              rec['header']=rows[0] if rows else []
+                              rec['data_rows']=max(0,len(rows)-1)
+                          except Exception as e: rec['error']=str(e)
+                      nxt=listing.get('_links',{}).get('next',{}).get('href')
+                      url=p.urljoin(base,nxt) if nxt else None
+              except Exception as e: row['error']=str(e)
+          (root/'receipt.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps([{ 'doi':r['doi'],'error':r.get('error'),'files':[{k:v for k,v in f.items() if k!='metadata'} for f in r['files']]} for r in report],indent=2))
+          assert all(any('sha256' in f for f in r['files']) for r in report), 'Source acquisition incomplete'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h4-dryad-intake
+          path: intake/receipt.json
