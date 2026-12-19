@@ -15,5 +15,6 @@ jobs:
       - uses: actions/checkout@v4
       - working-directory: analysis/article_a_tropical_sc_20261219
         run: |
-          python -m py_compile conditional.py wp.py
+          python -m py_compile conditional.py wp.py regional.py
           python check.py
+          python check_regional.py
