@@ -20,3 +20,7 @@ jobs:
           python check_regional.py
           python -m py_compile panel.py polygons.py gbif.py summarize.py southern.py
           python check_southern.py
+          python -m py_compile effort.py effort_join.py effort_models.py
+          python effort_report.py
+          git diff --exit-code -- effort_bins.csv
+          python check_effort.py
