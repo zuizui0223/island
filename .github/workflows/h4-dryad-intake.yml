@@ -11,15 +11,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Acquire public source metadata and CSV bytes
+      - name: Acquire source metadata and CSV bytes
+        env:
+          DRYAD_TOKEN: ${{ secrets.DRYAD_API_TOKEN }}
         run: |
           mkdir -p intake
           python - <<'PY'
-          import urllib.request as u, urllib.parse as p, json, hashlib, csv, io, pathlib
+          import urllib.request as u, urllib.parse as p, json, hashlib, csv, io, pathlib, os
           root=pathlib.Path('intake')
           base='https://datadryad.org'
-          def get(url):
-              with u.urlopen(u.Request(url,headers={'User-Agent':'island-H4-source-audit/1.0'}),timeout=60) as r:
+          def get(url, authenticated=False):
+              headers={'User-Agent':'island-H4-source-audit/1.0'}
+              if authenticated:
+                  assert p.urlparse(url).hostname=='datadryad.org'
+                  headers['Authorization']='Bearer '+os.environ['DRYAD_TOKEN']
+              with u.urlopen(u.Request(url,headers=headers),timeout=60) as r:
                   return r.read()
           report=[]
           for doi in ['10.5061/dryad.rr4xgxdkw','10.5061/dryad.1g1jwsv6d']:
@@ -43,9 +49,11 @@ jobs:
                               api_url=p.urljoin(base,f['_links']['stash:download']['href'])
                               file_id=api_url.rstrip('/').split('/')[-2]
                               assert file_id.isdigit(), api_url
-                              raw=get(base+'/stash/downloads/file_stream/'+file_id)
+                              if not os.environ.get('DRYAD_TOKEN'):
+                                  raise RuntimeError('DRYAD_API_TOKEN secret required after verified 401/403')
+                              raw=get(api_url, authenticated=True)
                               assert not raw.lstrip().lower().startswith((b'<!doctype html',b'<html')), 'HTML instead of CSV'
-                              rec['download_route']='public file_stream'
+                              rec['download_route']='authenticated API'
                               rec['sha256']=hashlib.sha256(raw).hexdigest()
                               rec['bytes']=len(raw)
                               rows=list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
