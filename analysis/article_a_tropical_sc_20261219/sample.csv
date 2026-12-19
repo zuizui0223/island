@@ -1,0 +1,11 @@
+scope,target,records,islands,species,positive_species,introduced,unknown
+all,known,13762,957,718,365,1160,8383
+all,SC,10512,900,485,321,992,6180
+all,SI,3250,541,233,44,168,2203
+all,SC_coverage,35253,1097,2471,485,2468,19360
+all,exclude_flagged,12311,929,674,321,1053,7204
+direct,known,13068,946,591,328,1143,8105
+direct,SC,10115,894,404,284,981,6024
+direct,SI,2953,529,187,44,162,2081
+direct,SC_coverage,28151,1077,1321,404,2135,16218
+direct,exclude_flagged,11617,917,547,284,1036,6926
