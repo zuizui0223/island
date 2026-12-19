@@ -36,23 +36,30 @@ jobs:
                       listing=json.loads(get(url))
                       for f in listing['_embedded']['stash:files']:
                           name=f.get('path','')
-                          if not name.lower().endswith('.csv'): continue
+                          if name not in ('Bumble_bee_tongue_length_-_Macior_1974_Original.csv','BB_Diss_Traits_10-22-24.csv'): continue
                           rec={'path':name,'metadata':f}
                           row['files'].append(rec)
                           try:
-                              raw=get(p.urljoin(base,f['_links']['stash:download']['href']))
+                              api_url=p.urljoin(base,f['_links']['stash:download']['href'])
+                              file_id=api_url.rstrip('/').split('/')[-2]
+                              assert file_id.isdigit(), api_url
+                              raw=get(base+'/stash/downloads/file_stream/'+file_id)
+                              assert not raw.lstrip().lower().startswith((b'<!doctype html',b'<html')), 'HTML instead of CSV'
+                              rec['download_route']='public file_stream'
                               rec['sha256']=hashlib.sha256(raw).hexdigest()
                               rec['bytes']=len(raw)
                               rows=list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))))
                               rec['header']=rows[0] if rows else []
                               rec['data_rows']=max(0,len(rows)-1)
+                              assert len(rows)>1 and len(rows[0])>1, 'Invalid CSV'
+                              (root/name).write_bytes(raw)
                           except Exception as e: rec['error']=str(e)
                       nxt=listing.get('_links',{}).get('next',{}).get('href')
                       url=p.urljoin(base,nxt) if nxt else None
               except Exception as e: row['error']=str(e)
           (root/'receipt.json').write_text(json.dumps(report,indent=2))
           print(json.dumps([{ 'doi':r['doi'],'error':r.get('error'),'files':[{k:v for k,v in f.items() if k!='metadata'} for f in r['files']]} for r in report],indent=2))
-          assert all(any('sha256' in f for f in r['files']) for r in report), 'Source acquisition incomplete'
+          assert all(any('data_rows' in f and 'error' not in f for f in r['files']) for r in report), 'Source acquisition incomplete'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
