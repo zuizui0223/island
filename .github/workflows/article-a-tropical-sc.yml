@@ -26,3 +26,7 @@ jobs:
           python check_effort.py
           python -m py_compile guilds.py pair.py
           python check_guild.py
+          python -m py_compile matched.py
+          python check_matched.py
+          python -m py_compile matched.py
+          python check_matched.py
