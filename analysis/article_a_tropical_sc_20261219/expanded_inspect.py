@@ -6,7 +6,7 @@ for id in [16160265,16337136]:
     d=json.loads(get(f'https://api.figshare.com/v2/articles/{id}'))
     print('LICENSE',d.get('license'),d.get('metadata_reason'),d.get('is_public'))
     for f in d['files']:
-        u=f['downloadUrl'];data=get(u); print('DATA',f['name'],len(data),hashlib.sha256(data).hexdigest())
+        print('FILEMETA',f);u=f.get('downloadUrl') or f.get('download_url') or 'https://api.figshare.com/v2/file/download/'+str(f['id']);data=get(u); print('DATA',f['name'],len(data),hashlib.sha256(data).hexdigest())
         if f['name'].endswith('.csv'):
             reader=csv.reader(io.StringIO(data.decode('utf-8-sig'))); header=next(reader)
             print('HEADER',header)
