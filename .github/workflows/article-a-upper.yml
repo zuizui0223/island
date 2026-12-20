@@ -28,3 +28,11 @@ jobs:
         run: |
           python -m py_compile upper_panel.py upper_fit.py upper_zero.py upper_pool.py check_upper.py
           python check_upper.py
+      - name: Pool expanded-island complete-loss models
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          python vanish_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-loss-estimates
+          path: analysis/article_a_tropical_sc_20261219/vanish_results.csv
