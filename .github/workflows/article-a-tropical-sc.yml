@@ -36,3 +36,5 @@ jobs:
           python check_long.py
           python -m py_compile moth_join.py moth_fit.py
           python check_moth.py
+          python -m py_compile trio_join.py trio_traits.py trio_panel.py trio_fit.py
+          python check_trio.py
