@@ -1,0 +1,8 @@
+tag,islands,family_island_rows,north,tropical,north_blocks,tropical_blocks,blocks,families,endpoints
+primary,348,606,306,42,38,22,59,apidae|fly|moth,3
+near,310,405,281,29,38,16,53,apidae|moth,3
+strict,289,316,263,26,38,11,48,apidae|moth,3
+moth,152,152,119,33,27,17,44,moth,3
+clade10,348,606,306,42,38,22,59,apidae|fly|moth,3
+clade40,348,606,306,42,38,22,59,apidae|fly|moth,3
+all5,348,606,306,42,38,22,59,apidae|fly|moth,5
