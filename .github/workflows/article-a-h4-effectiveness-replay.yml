@@ -1,0 +1,67 @@
+name: Article A H4 paired effectiveness macro test
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/h4eff_replay*'
+      - '.github/workflows/article-a-h4-effectiveness-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: h4-paired-effectiveness-public
+          run-id: 50679182858
+          github-token: ${{ github.token }}
+          path: analysis/article_a_tropical_sc_20261219/h4eff_public
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          sha256sum h4eff_public/PageNicholson2021_SVE-visit-regression_data.csv | grep e28ebe99e0dfb27b73fbe6638e568bf98fa95b92c920e1d3d981e8eaea27519a
+          cp h4eff_calibration.csv expected_calibration.csv
+          python h4eff_prepare.py
+          python h4eff_calibration.py
+          cat h4eff_replay_input.json.gz.part* | gzip -dc > h4eff_replay_input.json
+          cat h4eff_expected.zip.part* > expected.zip
+          unzip -q expected.zip -d expected
+          python -m py_compile h4eff_model.py h4eff_calibrated_model.py h4eff_replay.py
+          OPENBLAS_NUM_THREADS=1 python h4eff_replay.py
+          python - <<'PY'
+          import pandas as pd,numpy as np
+          pairs=[('h4eff_calibration.csv','expected_calibration.csv')]+[(f'h4eff_{k}.csv',f'expected/h4eff_{k}.csv') for k in ['results','changes','fit']]
+          for a,b in pairs:
+              x=pd.read_csv(a);y=pd.read_csv(b)
+              assert x.shape==y.shape and x.columns.equals(y.columns)
+              for k in x:
+                  if pd.api.types.is_numeric_dtype(x[k]):assert np.allclose(x[k],y[k],rtol=1e-6,atol=1e-8,equal_nan=True),(a,k)
+                  else:assert x[k].equals(y[k]),(a,k)
+          for t in ['native_pool','local_site']:
+              s=pd.read_csv('h4eff_support_'+t+'.csv')
+              assert not ((s.n>=35)&(s.north>=8)&(s.tropical>=8)).any()
+          print('Public calibration and matched macro estimates reproduced; direct coverage gate not met.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4-effectiveness-macro-results
+          path: |
+            analysis/article_a_tropical_sc_20261219/h4eff_results.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_changes.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_fit.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_calibration.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_support_*.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_calibrated_support.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_raw_guild_support.csv
+            analysis/article_a_tropical_sc_20261219/H4_EFFECTIVENESS.md
