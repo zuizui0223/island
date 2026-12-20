@@ -42,3 +42,5 @@ jobs:
           python check_north56.py
           python -m py_compile link56.py dependence56.py
           python check_dependence.py
+          python -m py_compile coast_records.py source_panel.py supply_fit.py
+          python check_supply.py
