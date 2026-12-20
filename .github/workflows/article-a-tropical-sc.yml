@@ -38,3 +38,5 @@ jobs:
           python check_moth.py
           python -m py_compile trio_join.py trio_traits.py trio_panel.py trio_fit.py
           python check_trio.py
+          python -m py_compile north56.py
+          python check_north56.py
