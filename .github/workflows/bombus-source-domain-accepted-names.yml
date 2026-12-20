@@ -1,0 +1,49 @@
+name: Bombus exact accepted-name coverage audit
+on:
+  push:
+    branches: [research/bombus-source-domain-20261210]
+    paths: ['.github/workflows/bombus-source-domain-accepted-names.yml','research/bombus_source_domain_20261210/accepted_taxonomy_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  accepted:
+    if: github.ref == 'refs/heads/research/bombus-source-domain-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/bombus_source_domain_20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: bombus-taxonomy-schema-preflight
+          run-id: 48493443127
+          github-token: ${{ github.token }}
+          path: taxonomy-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: bombus-public-range-preflight
+          run-id: 48491466319
+          github-token: ${{ github.token }}
+          path: range-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: bombus-grid-coordinate-audit
+          run-id: 48493322698
+          github-token: ${{ github.token }}
+          path: centre-source
+      - run: python -m pip install 'pymupdf==1.26.7'
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+      - run: python research/bombus_source_domain_20261210/accepted_taxonomy_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bombus-accepted-name-audit
+          path: accepted-name-audit/
+          if-no-files-found: error
+          retention-days: 14

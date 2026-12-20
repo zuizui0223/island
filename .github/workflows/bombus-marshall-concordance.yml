@@ -1,0 +1,55 @@
+name: Marshall Bombus concordance and support audit
+on:
+  push:
+    branches: [research/bombus-source-domain-20261210]
+    paths: ['.github/workflows/bombus-marshall-concordance.yml','research/bombus_source_domain_20261210/marshall_gbif_concordance.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: bombus-marshall-concordance
+  cancel-in-progress: true
+jobs:
+  concordance:
+    if: github.ref == 'refs/heads/research/bombus-source-domain-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/bombus_source_domain_20261210
+            scripts
+            results/geography_20260924
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: bombus-accepted-name-audit
+          run-id: 48494194878
+          github-token: ${{ github.token }}
+          path: accepted-source
+      - name: Retrieve exact historic observation archives within original repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/concordance"
+          for id in 10313926043 10314984302; do
+            curl --fail --silent --show-error --location --retry 2 --max-time 120 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$RUNNER_TEMP/concordance/$id.zip"
+          done
+          cd "$RUNNER_TEMP/concordance"
+          printf '%s\n' '9d4e800dccc48f98662b59d73a59776607da9286119c9b103762506fa6b828b2  10313926043.zip' 'c643b8432e04de0392867028810606f0f60f5a1d45b94bca1e28a1696ffc292d  10314984302.zip' | sha256sum --check
+      - run: python -m pip install 'numpy==2.2.6' 'pandas==2.2.3' 'scipy==1.15.3' requests 'geopandas==1.1.1' 'pyogrio==0.11.1' 'shapely==2.1.2'
+      - name: Run support-only concordance
+        run: |
+          python research/bombus_source_domain_20261210/marshall_gbif_concordance.py --search "$RUNNER_TEMP/concordance/10313926043.zip" --qualified "$RUNNER_TEMP/concordance/10314984302.zip" --reference accepted-source/accepted_bombus_reference.csv --geography results/geography_20260924/corrected_geography_covariates.csv --work "$RUNNER_TEMP/concordance/work" --out "$RUNNER_TEMP/concordance/SUMMARY.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bombus-marshall-concordance-aggregates
+          path: ${{ runner.temp }}/concordance/SUMMARY.json
+          if-no-files-found: error
+          retention-days: 14

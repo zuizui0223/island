@@ -1,0 +1,11 @@
+# Recreate exact BeeBDC roster in temporary CI storage only.
+args <- commandArgs(trailingOnly=TRUE)
+d <- readRDS(args[1])
+ref <- read.csv(args[2],stringsAsFactors=FALSE)
+stopifnot(nrow(ref)==289,length(unique(ref$normalized_species))==289)
+norm <- function(x) tolower(trimws(gsub("[[:space:]]+"," ",as.character(x))))
+b <- data.frame(taxon=norm(d$canonical),country=toupper(trimws(as.character(d[["Alpha-3"]]))),rank=norm(d$taxon_rank),stringsAsFactors=FALSE)
+b <- unique(b[which(b$taxon %in% ref$normalized_species & b$rank=="species" & !is.na(b$country) & grepl("^[A-Z]{3}$",b$country)),c("taxon","country")])
+stopifnot(nrow(b)==2444,length(unique(b$taxon))==276,length(unique(b$country))==130)
+write.csv(b,args[3],row.names=FALSE)
+cat("BEEBDC_EXACT_PAIR_ROSTER_REPLAY",nrow(b),length(unique(b$taxon)),"\n")

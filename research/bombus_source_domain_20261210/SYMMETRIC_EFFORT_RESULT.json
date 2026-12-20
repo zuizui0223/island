@@ -1,0 +1,122 @@
+{
+  "status": "local_verified_aggregate_support_audit",
+  "archives": {
+    "search": {
+      "bytes": 826410,
+      "sha256": "9d4e800dccc48f98662b59d73a59776607da9286119c9b103762506fa6b828b2",
+      "crc_verified": true
+    },
+    "qualified": {
+      "bytes": 10704856,
+      "sha256": "c643b8432e04de0392867028810606f0f60f5a1d45b94bca1e28a1696ffc292d",
+      "crc_verified": true
+    }
+  },
+  "historical_islands": 8265,
+  "source_available": 7154,
+  "source_unresolved": 1111,
+  "structurally_absent": 0,
+  "raw_projected_observation_states_match": 7154,
+  "raw_observation_counts": {
+    "insufficient_effort": 5983,
+    "detected": 824,
+    "unresolved": 324,
+    "adequate_non_detection": 23
+  },
+  "symmetric_effort_gate": {
+    "background_record_count": 50,
+    "background_spatial_units": 3,
+    "background_temporal_units": 2,
+    "distinct_dataset_count": 2,
+    "latest_background_year": 2006
+  },
+  "original_asymmetric": {
+    "retained_islands": 824,
+    "qualified_nondetection_islands": 23,
+    "source_groups": 95,
+    "retained_source_groups": 89,
+    "nondetection_source_groups": 12,
+    "mixed_source_groups": 6,
+    "mixed_retained": 31,
+    "mixed_nondetected": 6,
+    "source_groups_with_at_least_10_each": 0,
+    "anonymous_mixed_group_size_pairs": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        10,
+        1
+      ]
+    ]
+  },
+  "symmetric": {
+    "retained_islands": 144,
+    "qualified_nondetection_islands": 23,
+    "source_groups": 54,
+    "retained_source_groups": 46,
+    "nondetection_source_groups": 12,
+    "mixed_source_groups": 4,
+    "mixed_retained": 7,
+    "mixed_nondetected": 4,
+    "source_groups_with_at_least_10_each": 0,
+    "anonymous_mixed_group_size_pairs": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "criterion_failures_among_detected": {
+    "background_record_count": 604,
+    "background_spatial_units": 556,
+    "background_temporal_units": 190,
+    "distinct_dataset_count": 355,
+    "latest_background_year": 45
+  },
+  "criterion_failures_among_nondetected": {
+    "background_record_count": 0,
+    "background_spatial_units": 0,
+    "background_temporal_units": 0,
+    "distinct_dataset_count": 0,
+    "latest_background_year": 0
+  },
+  "regional_design_ceiling": {
+    "reverte_planned_island_or_archipelago_units": 10,
+    "reverte_distinct_political_mainland_contexts": 6,
+    "lazaro_islands": 13,
+    "lazaro_sites": 41,
+    "lazaro_maximum_possible_smaller_binary_island_group": 6,
+    "minimum_islands_for_10_each": 20
+  },
+  "limits": "Archived pre-correction 8265 island universe. Exact source_region_id group labels, not independent spatial blocks. Symmetric thresholds are a support sensitivity, not evidence of equal detection probability; GBIF searches may stop at detection. Source-positive means source record, not certified native source status. No island IDs, source IDs, plant outcomes or new regression exported. No updated geography overlay."
+}

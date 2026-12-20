@@ -1,0 +1,39 @@
+name: Bombus country checklist feasibility
+on:
+  push:
+    branches: [research/bombus-source-domain-20261210]
+    paths:
+      - '.github/workflows/bombus-source-domain-checklist.yml'
+      - 'research/bombus_source_domain_20261210/checklist_intake.py'
+      - 'research/bombus_source_domain_20261210/checklist_audit.R'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  checklist:
+    if: github.ref == 'refs/heads/research/bombus-source-domain-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/bombus_source_domain_20261210
+      - uses: actions/download-artifact@v4
+        with:
+          name: bombus-accepted-name-audit
+          run-id: 48494194878
+          github-token: ${{ github.token }}
+          path: accepted-source
+      - run: python research/bombus_source_domain_20261210/checklist_intake.py
+      - name: Ensure R base
+        run: command -v Rscript || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends r-base-core)
+      - run: Rscript research/bombus_source_domain_20261210/checklist_audit.R checklist-source/checklist.rds accepted-source/accepted_bombus_reference.csv
+      - run: cp checklist-source/RECEIPT.json checklist-audit/SOURCE_RECEIPT.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bombus-country-checklist-audit
+          path: checklist-audit/
+          if-no-files-found: error
+          retention-days: 14
