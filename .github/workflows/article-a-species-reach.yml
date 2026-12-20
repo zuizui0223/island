@@ -1,0 +1,35 @@
+name: Article A species-specific pollinator reach
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/h4_species_*'
+      - '.github/workflows/article-a-species-reach.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Recompute fixed-effect contrasts from anonymous sufficient statistics
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          python -m py_compile h4_species_panel.py h4_species_fit.py h4_species_replay.py
+          python h4_species_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h4-species-reach
+          path: |
+            analysis/article_a_tropical_sc_20261219/h4_species_support.csv
+            analysis/article_a_tropical_sc_20261219/h4_species_results.csv
+            analysis/article_a_tropical_sc_20261219/H4_SPECIES_REACH.md
