@@ -26,5 +26,5 @@ jobs:
       - name: Fit both contrasts and recompute plant permutation tests
         working-directory: analysis/article_a_tropical_sc_20261219
         run: |
-          python -m py_compile upper_panel.py upper_fit.py upper_pool.py check_upper.py
+          python -m py_compile upper_panel.py upper_fit.py upper_zero.py upper_pool.py check_upper.py
           python check_upper.py

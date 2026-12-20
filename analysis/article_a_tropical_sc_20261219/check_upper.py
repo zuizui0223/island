@@ -29,3 +29,14 @@ summary.extend(['','Tail effect per whole fraction missing. Backup effect per lo
 print('\n'.join(summary))
 if 'GITHUB_STEP_SUMMARY' in os.environ:
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as stream:print('\n'.join(summary),file=stream)
+from scipy.stats import t
+with open('upper_zero.csv') as stream:zeros=list(csv.DictReader(stream))
+assert len(zeros)==8
+for r in zeros:
+    assert int(r['draws_at_least_five'])<=500
+    p=2*t.sf(abs(float(r['slope_per_tenth'])/float(r['se'])),13)
+    np.testing.assert_allclose(p,float(r['mix_p']),atol=1e-7)
+    if r['event']=='reach':
+        m,=[s for s in rows if (s['scope'],s['depth'],s['endpoint'],s['mode'],s['km'],s['pct'])==('direct','20','binary','primary',r['km'],r['pct'])]
+        assert m['no_replacement']==r['probability']
+print('Eight complete-loss diagnostics verified')
