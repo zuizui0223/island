@@ -48,3 +48,5 @@ jobs:
           python check_bend.py
           python -m py_compile turn_fit.py
           python check_turn.py
+          python -m py_compile nest_panel.py nest_fit.py nest_draws.py
+          python check_nest.py
