@@ -46,3 +46,56 @@ near(z,loss_interaction_rmse=4.088,zero_interaction_rmse=3.957,additive_rmse=4.0
 z=get('redundancy_results.csv',tag='classes_20_depth_reference',contrast='joint_loss_minus_zero')
 near(z,effect=-.085,p=.918)
 print(f'PASS: {len(frozen_result_hashes)} original result paragraphs, original refs and SI S1–S16, H1–H4 structure, linked extension records, regional and paired contrasts')
+
+# December 21 H4 integration audit: read result receipts rather than rerun protected inputs.
+import io, zipfile, math
+def zipped(prefix, member):
+    payload=b''.join(x.read_bytes() for x in sorted(root.glob(prefix+'.zip.part*')))
+    assert payload, prefix
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        return list(csv.DictReader(io.StringIO(z.read(member).decode())))
+def pick(rows,**kw):
+    z=[r for r in rows if all(r[k]==str(v) for k,v in kw.items())]
+    assert len(z)==1,(kw,len(z))
+    return z[0]
+assert len(a.split('## Abstract\n\n')[1].split('\n\n**Keywords:')[0].split())<=200
+for t in ('S17.4.7','S17.4.8','S17.4.9'):
+    assert '### '+t+'.' in s
+assert '**direct test not estimable**' in s and 'Direct plant-species matching was not estimable across regions' in a
+for trait,e,pv in [('shallow',.001,.999),('radial',.051,.686),('plain',-.174,.665)]:
+    z=get('macro_h4_results.csv',tag='primary',endpoint=trait,term='reach_T_minus_N')
+    near(z,estimate=e,spatial_p=pv)
+    assert abs(float(z['spatial_p_holm'])-1)<1e-10
+z=get('h4_backup_network_results.csv',tag='wol_pair2',metric='any')
+near(z,tropical=.949,north=.754,difference=.195,study_perm_p=.0242)
+assert (int(z['north_studies']),int(z['tropical_studies']))==(8,4)
+for trait,nt,rt in [('plain',.2954,.0370),('radial',.2921,.0852),('shallow',.2784,.0837)]:
+    for reg,val in [('northern_midlatitude',nt),('tropical',rt)]:
+        z=get('h4_six_function_substitution.csv',tag='native_pool_all_six',trait=trait,cut=30,region=reg)
+        near(z,rescue_fraction=val)
+rr=zipped('h4_six_function_expected','h4_six_function_results.csv')
+for tr,ef,pv in [('plain',.475,.809),('radial',.156,.780),('shallow',-.377,.614)]:
+    z=pick(rr,tag='native_pool_all_six_30_'+tr,model=2,term='extra')
+    near(z,beta=ef,p=pv)
+dep=zipped('h4_dependence_expected','h4_dependence_results.csv')
+ints=[x for x in dep if x['term'].startswith('interaction_')]
+assert len(ints)==187 and min(float(x['p']) for x in ints)>=.05
+raw=list(csv.DictReader((root/'h4eff_raw_guild_support.csv').open()))
+assert sum(int(x['rows']) for x in raw)==623
+assert {x['guild']:int(x['rows']) for x in raw}=={'Bombus':145,'butterfly':28,'hawkmoth':11,'hoverfly':72,'nectar_bird':21,'other_bee':252,'other_or_unresolved':94}
+for f in ('h4eff_support_native_pool.csv','h4eff_support_local_site.csv'):
+    rows=list(csv.DictReader((root/f).open()))
+    assert not any(int(x['n'])>=35 and min(int(x['north']),int(x['tropical']))>=8 for x in rows)
+effects=zipped('h4eff_expected','h4eff_results.csv')
+changes=zipped('h4eff_expected','h4eff_changes.csv')
+inc=[x for x in effects if x['term'] in ('increment','importance')]
+assert len(inc)==144 and min(float(x['p']) for x in inc)>=.05
+for trait,beta,pv,orig,adj,cp in [('plain',.167,.926,-.760,-.743,.993),('radial',.423,.270,.045,-.045,.830),('shallow',-.472,.292,2.518,2.602,.916)]:
+    z=pick(effects,mode='strict_calibrated',trait=trait,cut=30,model=2,term='increment')
+    near(z,beta=beta,p=pv)
+    z=pick(changes,mode='strict_calibrated',trait=trait,cut=30,from_model=0,to_model=3)
+    near(z,base=orig,adjusted=adj,p=cp)
+for trait,frac in [('plain',0),('radial',.02589),('shallow',.054545)]:
+    z=get('h4eff_calibrated_support.csv',mode='strict_hybrid',trait=trait,cut=30,min_per_state=3)
+    near(z,median_measured_fraction=frac)
+print('PASS: H4 regional reach, co-visitation, six-guild rescue, 187 dependence terms, paired importance coverage/144 coefficients and regional slope changes.')

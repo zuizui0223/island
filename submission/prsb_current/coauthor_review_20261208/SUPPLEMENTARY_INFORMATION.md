@@ -2,7 +2,7 @@
 
 ## Reproductive assurance, floral reassembly and pollination constraints across the world's islands
 
-Appendices S1–S7 describe the data, core analyses and limitations. S8–S9 examine paired floral architecture and candidate mainland reference composition; S10–S11 present animal-channel limitations and matched-carrier comparisons; S12 documents source citations; S13 provides additional methods and sensitivities; S14 describes the matched bee richness analysis; S15 evaluates tube-depth denominators; S16 evaluates retrospective plant-assembly alternatives to the tropical symmetry–depth response; S17 integrates the 19–20 December retrospective extensions by H1–H4. Table S2b reports the separate numerical sensitivity. Literature citations refer to the main manuscript reference list. Some table filenames retain earlier hypothesis labels (former H3 = H3a; former H4 = H3b).
+Appendices S1–S7 describe the data, core analyses and limitations. S8–S9 examine paired floral architecture and candidate mainland reference composition; S10–S11 present animal-channel limitations and matched-carrier comparisons; S12 documents source citations; S13 provides additional methods and sensitivities; S14 describes the matched bee richness analysis; S15 evaluates tube-depth denominators; S16 evaluates retrospective plant-assembly alternatives to the tropical symmetry–depth response; S17 integrates the 19–21 December retrospective extensions by H1–H4. Table S2b reports the separate numerical sensitivity. Literature citations refer to the main manuscript reference list. Some table filenames retain earlier hypothesis labels (former H3 = H3a; former H4 = H3b).
 
 The geography correction is a post-hoc repair of a known exposure mismatch. H3b is post-hoc functional triangulation. Neither is reclassified here as prospective confirmation.
 
@@ -800,7 +800,7 @@ The original S8 contrast, all frozen core estimates and earlier adverse findings
 
 
 
-# Appendix S17. Integrated retrospective extensions of H1–H4 (19–20 December 2026)
+# Appendix S17. Integrated retrospective extensions of H1–H4 (19–21 December 2026)
 
 The four original hypotheses, frozen primary estimates, figure panels and original multiplicity families are unchanged. These extensions are exploratory, nested and not independent replications. The machine-readable aggregate tables, code, input provenance and replay procedures are in [analysis/article_a_tropical_sc_20261219](../../../analysis/article_a_tropical_sc_20261219/). Relative links below refer to that directory. PP denotes percentage points. The H1–H4 organization is interpretive; the extended tests were developed after the primary analysis.
 
@@ -842,7 +842,7 @@ Mean PL by shallow/intermediate/deep = .123/.469/1.560. Method adjustment, auton
 
 Visitor-specific pollen receipt was reanalysed from Newman et al. (doi:10.1086/738374, doi:10.5061/dryad.nk98sf81g), 153 visits of Tritoniopsis revoluta at two South African sites; 125 matched locality × taxon group mouthpart means (not visiting individuals). Taxon-by-site intercepts hold local visitor context constant. Absolute length gap slope on log(1 + pollen grains) was +.022 per 10 mm (p=.800); longer tube slope +.553 for long-proboscid flies versus +.128 for shorter-mouthed insects, difference +.425 [.194,.656], nominal p=.000384. Shared length-range estimate +.432. Repeated individual plants/insects could not be identified. Absolute gap is mechanically length-dependent; no general mediation mechanism can be inferred. A separate Ros et al. morph-by-treatment seed experiment (doi:10.1111/j.1095-8312.2011.01705.x) yields short minus long log supplementation ratios −.862 [−2.030,.305], p=.148 under independent-arm delta approximation; not the original model or same populations. Sources: [BRIDGE.md](../../../analysis/article_a_tropical_sc_20261219/BRIDGE.md), [REACH.md](../../../analysis/article_a_tropical_sc_20261219/REACH.md), bridge_models.csv, bridge_sensitivity.csv, reach_results.csv, reach_seed.csv.
 
-## S17.4 H4 — pollinator context, source-function loss and dependence
+## S17.4 H4 — regional pollinator context, functional substitution and source-plant dependence
 
 ### S17.4.1. Southern pollinator records and shared trait carriers
 
@@ -931,6 +931,92 @@ On the shared complete-case sample (88 cells, 416 flowers, 16 species–season s
 
 An auxiliary public network screen matched the same plant and visit-recording method between geographically nearby island and mainland sites. No same-study pairs qualified at 500 km, and the stringent 1,000-km support was only two species. Relaxed EuPPollNet matching and equal 20-record rarefaction retained 59 pairs (19 plants, seven island and eight mainland studies); island-only recorded visitor share was .651 versus .153 from pooled common-frequency draws. For potential three-family reach at fixed 10 mm, mean lost mainland share was .115 and novel island share .015; at 20 mm, .196 and .001. These fixed-depth scenarios and public taxon reach draws do not identify total functional compensation, and cross-study differences and clustered pairs preclude a general causal replacement claim. Web of Life had no qualifying matches. No protected raw rows are redistributed. Full design, source checksums, support and results: [H4_REWIRE.md](../../../analysis/article_a_tropical_sc_20261219/H4_REWIRE.md).
 
+### S17.4.7. Regional visitors, alternative channels and source-pool composition
+
+**Direct regional reach comparison.** The expanded geographic occurrence screen found 1,054 islands with precise records of at least one focal family. Rarefaction of mainland/island records, direct trait support, mouthpart coverage of at least 50% and regional support gates reduced the common comparison to 348 islands (306 northern midlatitude, 42 tropical; 59 blocks; 606 island-family rows). Southern and high-northern samples could not support regional slopes. Use the same 500 mouthpart draws, fixed family-specific thresholds (10 mm Apidae, 5 mm Syrphidae, 30 mm feeding Sphingidae), 1,000-km mainland windows (500-km sensitivity), within-family standardization, WP-20 clade residuals, coherent plant-label permutation and joint spatial/source covariance. Selective loss is the difference in fraction of trait-resolved rarefied richness reaching each threshold, separate from log richness loss. One unit of total weight per island across family rows; endpoints share islands but not necessarily scored plants. This analysis estimates potential reach, not detection-adjusted occupancy or actual pollen delivery.
+
+| Floral outcome | Tropical minus northern reach-loss slope (PP) | 95% interval | Spatial/source p | WP p |
+| --- | ---: | --- | ---: | ---: |
+| Shallow/open | +.001 | [−.846,.848] | .999 | .999 |
+| Radial | +.051 | [−.199,.300] | .686 | .443 |
+| Plain colour | −.174 | [−.976,.627] | .665 | .312 |
+
+All spatial Holm p = 1. For shallow flowers, richness-loss regional contrast +.760 (p=.125), reach-minus-richness contrast −.760 (p=.185). In 152 hawkmoth-only islands the shallow reach-loss regional contrast was −.073 (p=.917). These analyses did not identify superior explanation by potential reach.
+
+**Observed co-visitation versus source overlap.** Web of Life weighted and unweighted positive links and the pinned EuPPollNet data (doi:10.5281/zenodo.15183272, version 1.3.0) were classified consistently, with duplicate DOIs removed, unresolved links excluded and broad-order EU studies selected. Restrict to bee-visited plants, sites with at least two detected guilds and at least three eligible plants. Rarefy to two distinct visitor labels conditional on a bee label; estimate the probability of any non-bee or butterfly/bird co-visitation; weight sites equally within studies and studies equally. This conditional measure does not assess single-guild communities or effectiveness.
+
+| Web of Life island screen (k=2) | Northern (8 study labels) | Tropical (4 study labels) | Difference [95% Welch interval] | Study-label permutation p |
+| --- | ---: | ---: | --- | ---: |
+| Any non-bee alternative | .754 | .949 | +.195 [.039,.352] | .0242 |
+| Butterfly/bird alternative | .145 | .376 | +.231 [−.299,.762] | .135 |
+
+Any-alternative difference remains positive when deleting any one study label (+.169 to +.246), but strict resolved-coverage support is only one study per region, k=3 has only three tropical studies, and qualifying tropical mainland studies are absent. Thus a regional difference in co-visitation is not a demonstrated buffering mechanism or a region-by-island interaction.
+ 
+Independent candidate mainland pools constructed using WCVP regions and the same geographic windows contain empirical alternative scores for 320 plants from 29 mainland studies; 107 plants have nonzero butterfly backup and none has reliably nonzero bird backup. On the 311-island comparison (285 N, 26 T, 54 blocks), median assessed source coverage was 1.76% of the full native candidate pool. Joint backup-by-reach/richness-loss and regional interactions (Apidae and Sphingidae; Syrphidae failed support) yield no supported modification: shallow −.215 (p=.632), radial −.140 (p=.309), plain +.340 (p=.392), Holm p=.927 for all. The nominal radial reach-minus-richness contrast −.528 (p=.024) does not recur at 500 km or in the hawkmoth-only analysis. The separate 305-island whole-vector clade null for floral diversity (Rao Q over paired depth/symmetry/colour) also gives an uncertain regional modifier −.082 [−.583,.418], p=.743.
+
+**Guild composition and retained opportunity.** An independent iNaturalist/GBIF occurrence-platform screen (2010–2021; no eBird) compared Bombus, six butterfly families and three nectar-bird families on shared island/mainland source geometry. Joint rarefaction uses expected source richness S, island richness I, shared richness J, and retained source contribution J/sum(S). No failed request is a biological absence; ratios conditional on source presence are not true occupancy or dispersal estimates. Of 177 screened islands, 106 retained at least 30 joint records and all three direct floral traits (70 N, 36 T). Mean source Bombus share was 9.18% N versus 2.37% T; expected shared contribution 3.63% versus .0103%; conditional retention 37.1% (68 islands) versus 5.7% (10 islands). The paired net richness-loss isolation-slope differences Bombus minus butterfly (−.601; 108 islands, p=.033) and Bombus minus nectar bird (−.648; 48 islands, p=.045) run opposite to preferential Bombus loss on this measure. Neither identifies actual dispersal capacity. Source composition and all three retained contributions did not explain the regional isolation slopes (paired shallow change p=.437, radial .354, plain .430), and spatial-block prediction did not improve. In 94 islands the any-guild versus single-guild shallow loss contrast was +1.173 [−.652,2.997], p=.199; radial −.242 (p=.256, 100 islands), plain −.333 (p=.412, 96 islands). These are independence/alternative-opportunity scenarios, not measured effective substitution.
+
+Sources, full covariance, support gates and sensitivities: [H4_MACRO.md](../../../analysis/article_a_tropical_sc_20261219/H4_MACRO.md), [H4_BACKUP.md](../../../analysis/article_a_tropical_sc_20261219/H4_BACKUP.md), [H4_DISPERSAL.md](../../../analysis/article_a_tropical_sc_20261219/H4_DISPERSAL.md), [H4_GUILD_RETENTION.md](../../../analysis/article_a_tropical_sc_20261219/H4_GUILD_RETENTION.md), [H4_FLORAL_GUILD.md](../../../analysis/article_a_tropical_sc_20261219/H4_FLORAL_GUILD.md), [H4_FUNCTIONAL_SUBSTITUTION.md](../../../analysis/article_a_tropical_sc_20261219/H4_FUNCTIONAL_SUBSTITUTION.md).
+
+### S17.4.8. Matched three versus six guilds and source dependence
+
+Extend the same 177-island frame with other bees, hoverflies and hawkmoths (six groups: Bombus, butterflies, nectar birds, other bees, hoverflies, hawkmoths). Public occurrence acquisition [50667546516](https://github.com/zuizui0223/island/actions/runs/50667546516) returned 129 failed requests out of 1,416, zero subtraction mismatches; failed calls are not used as zeros. At the 30-record threshold 81 islands have complete six-group occurrence support globally. Exact local source-site matching failed the tropical support gate. The feasible WCVP native source-pool transfer uses the same mainland polygons with >=80% approximate TDWG level-3 geographic assignment and >=1% assigned source area per region; network observations may be elsewhere on the mainland. On each trait endpoint use identical source species/site sets and island rows for three- and six-guild versions, equal sites within study and studies within plant, >=3 source plants per trait state. Do not use realised island flora to construct predictors.
+
+Let A_g = min(1,S_g) be a recorded opportunity and R_g = A_g J_g/S_g the retained opportunity (S=0 yields no documented source opportunity). For a plant-site's observed guilds, the independent-channel scenario defines any-source opportunity 1−product(1−A_g), retained opportunity 1−product(1−R_g). Their difference is modeled opportunity loss, not estimated pollination probability. Selective loss is negative-state minus positive-state plant mean; the six-minus-three contrast tests incremental loss conditioned on the three-guild contrast. Additional-channel rescue fraction is the ratio of regional mean focal-three loss covered by retained additional opportunities to the regional mean focal-three loss. New channels also introduce source opportunities, so total six-guild loss can rise even where additional channels provide rescue.
+
+| Endpoint | N/T islands | North/Tropical rescue (%) | Incremental six vs three beta [95% CI] | Paired six replacing three isolation-slope change [95% CI] |
+| --- | --- | --- | --- | --- |
+| Plain | 53/20 | 29.5 / 3.7 | +.475 [−3.495,4.444] | −.273 [−1.502,.956] |
+| Radial | 53/21 | 29.2 / 8.5 | +.156 [−.976,1.287] | −.396 [−1.728,.937] |
+| Shallow | 53/21 | 27.8 / 8.4 | −.377 [−1.891,1.137] | +.666 [−.606,1.937] |
+
+The rescue summaries are descriptive, not inferential regional differences. Models adjust region × standardized isolation, area, four climate PCs, effort, sampling and source-state counts, studies, source richness and original guild share; WP-20 centered plant proportions, spatial/source HC3 kernel and common spatial-block CV. Three vs six replacing three regional slope change p=.653/.548/.293. No nominal p<.05 for the additional-guild term in 21 sensitivity fits; common-three and >=50% linked-visitor coverage shallow comparisons fail tropical support. Block CV RMSE three vs six: plain 2.595→2.890, radial .858→1.019, shallow 3.261→3.485 PP. 
+
+A complementary source dependency proxy used the negative-minus-positive floral state difference in observed distinct visitor taxon shares (all resolved visitors in denominator), interacting each guild's share difference with its recorded opportunity loss. Main effects of share and loss are included, separately and jointly over all six groups; pooled loss is the sum of groupwise raw dependency contrasts × raw loss. Sensitivity uses exclusively recorded guilds, not physiological dependence. At primary effort, on the same 73–74 islands:
+
+| Group | Plain beta (p) | Radial beta (p) | Shallow beta (p) |
+| --- | ---: | ---: | ---: |
+| Bombus | +.028 (.976) | +.070 (.836) | −.284 (.635) |
+| Butterfly | −.359 (.394) | +.033 (.920) | −.002 (.998) |
+| Nectar bird | −.745 (.712) | +.210 (.262) | +.629 (.898) |
+| Other bee | +1.193 (.311) | +.107 (.685) | −1.114 (.132) |
+| Hoverfly | +.344 (.564) | −.005 (.973) | −.253 (.675) |
+| Hawkmoth | +.022 (.954) | +.010 (.925) | −.549 (.269) |
+
+Among 122 fitted model triplets and 187 overlapping interaction estimates, none has nominal p<.05 (minimum .05687). The joint six-guild model numerically attenuates shallow region slope +2.518 to −.619, but the paired change is imprecise (−3.137 [−17.639,11.364], p=.661), condition number 164, and spatial CV RMSE worsens (3.244→6.067). The low-dimensional pooled measure gives shallow beta −.709 [−3.131,1.714], p=.554; regional slope +2.518→+2.724 (paired p=.854). Neither model demonstrates explanation of regional trait response. All are cross-sectional proxies; actual timing of loss and plant dependencies are not measured.
+
+Full derivation, all endpoints and sensitivity results: [H4_SIXGUILD.md](../../../analysis/article_a_tropical_sc_20261219/H4_SIXGUILD.md), [H4_SIX_FUNCTION_MODEL.md](../../../analysis/article_a_tropical_sc_20261219/H4_SIX_FUNCTION_MODEL.md), [H4_DEPENDENCE_LOSS.md](../../../analysis/article_a_tropical_sc_20261219/H4_DEPENDENCE_LOSS.md). Actions replays [50669028292](https://github.com/zuizui0223/island/actions/runs/50669028292) and [50676229550](https://github.com/zuizui0223/island/actions/runs/50676229550) reproduce estimates from anonymous sufficient matrices, not private-data ingestion.
+
+### S17.4.9. Empirically weighted pollination importance: direct support and transfer
+
+Use the public paired data accompanying Page ML, Nicholson CC et al. (2021), *American Journal of Botany* 108, 2196–2207, doi:10.1002/ajb2.1764 (paired table doi:10.6084/m9.figshare.16160265.v1, metadata doi:10.6084/m9.figshare.16337136.v1). This reuses the paired compilation in S17.4.4 but addresses six-guild regional floral response, rather than the northern length-dependent Rodger overlap. There are 623 rows, 102 plant species and 69 study IDs. Observations with nonnegative paired values are classified using the named visitor taxa and original group; ambiguous/broader taxa kept in the denominator, not assigned to focal groups. Normalize frequency v and importance v×e within plant, study, site, year, outcome and frequency metric. Strict subset: native noncrop plants, conspecific pollen grains per visit, explicit rate measures, at least two reported taxa and positive denominators (58 contexts, 47 plants, 26 study families). Expanded native-all-endpoint and all-frequency modes retain 79 contexts/67 species and 94 contexts/82 species respectively. Context-normalization does not equate pollen, fruit or seed endpoints or estimate lifetime reproduction.
+
+| Guild | Raw rows | Plants (overlapping) | Strict relative frequency | Strict relative importance | Strict study labels |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bombus | 145 | 54 | 1.354 | 1.450 | 16 |
+| Butterfly | 28 | 13 | .724 | .392 | 7 |
+| Nectar bird | 21 | 10 | 1.102 | 1.113 | 4 |
+| Other bee | 252 | 81 | 1.078 | 1.128 | 19 |
+| Hoverfly | 72 | 32 | .782 | .595 | 5 |
+| Hawkmoth | 11 | 8 | 1.342 | .172 | 5 |
+| Other/unresolved | 94 | 46 | .768 | .655 | 17 |
+
+The factors are context-mean normalized per reported taxon and study averaged, not absolute efficiencies or universal guild ranks. Study-level variation and sparse bird/moth data limit transfer. Additional Dryad acquisitions (10.5061/dryad.17pp3, 10.7280/D19X0D, 10.5061/dryad.05qfttf1n) failed (401/403); first two already appear in the meta-analysis; the latter has deposition data, not necessarily paired visitation. No fabricated rows or new independent study count.
+
+**Direct analysis:** only exact measured plant species in the independent candidate source pools; compare trait-state differences of guild loss weighted by the measured frequency or importance share. At >=30 joint records and >=3 measured plants of each state, strict N/T support is plain 0/0, radial 15/0, shallow 13/0; all-frequency support is 16/0, 15/0, 15/0. Relaxing to one plant/state in all-frequency support gives 22/4, 19/1 and 49/2. Strict local-source geography also gives no eligible tropical islands. No valid regional contrast under the existing minimum 35 islands and eight per region; **direct test not estimable**, not evidence of no effect.
+
+**Secondary transfer:** preserve the six-guild source-network plants and island support. Multiply observed visitor taxon counts by relative frequency or importance calibration factors (include other visitors in the denominator), then normalize. Hybrid replaces inferred shares with exact measured shares for any matched plant, including measurements transferred across localities. Median exact coverage in strict hybrid = 0% plain, 2.59% radial, 5.45% shallow. The calibrated comparisons use the same 73–74 islands. Models: baseline M0, M1 visitation-weighted loss, M2 M1 plus importance-minus-visitation contrast, M3 importance-weighted loss instead. Same controls and inference as above; calibration factor uncertainty is not fully propagated.
+
+| Endpoint | M2 incremental beta [95% CI] | p | Regional slope M0→M3 | Paired change p | CV RMSE M0/M1/M3 |
+| --- | --- | ---: | --- | ---: | --- |
+| Plain | +.167 [−3.478,3.811] | .926 | −.760→−.743 | .993 | 2.603/3.154/3.176 |
+| Radial | +.423 [−.347,1.193] | .270 | +.045→−.045 | .830 | .901/1.012/1.017 |
+| Shallow | −.472 [−1.372,.428] | .292 | +2.518→+2.602 | .916 | 3.244/3.376/3.382 |
+
+Across 72 fitted families (144 overlapping coefficients for incremental and importance terms), none has nominal p<.05. Hybrid shallow regional slope +2.518→+2.722 (paired p=.818). The transferred calibration does not improve prediction or show explanation of the regional contrast. It is not a direct measure of plant-specific effective losses and cannot refute the proposed channel-dependent mechanism.
+
+Public paired data acquisition [50679182858](https://github.com/zuizui0223/island/actions/runs/50679182858) (artifact 17386963701, SHA256 e28ebe99e0dfb27b73fbe6638e568bf98fa95b92c920e1d3d981e8eaea27519a). [50679818466](https://github.com/zuizui0223/island/actions/runs/50679818466) verifies public-data calibration, coverage gate and local model coefficient replays from anonymous Schur sufficient matrices; it does not rerun private plant matching. Raw data are not committed; source license and editorial reviewer access require confirmation. Full sources, code and all sensitivities: [H4_EFFECTIVENESS.md](../../../analysis/article_a_tropical_sc_20261219/H4_EFFECTIVENESS.md).
+
 ### Integration across H1–H4
 
-The extensions sharpen the distinction of H1 between compatible lineage composition and autonomous reproduction, motivate H2 as a joint-architecture rather than a simplification hypothesis, add H3 evidence for visitor-dependent functional consequences, and constrain H4 by distinguishing species richness, potential function and actual dependence. They do not establish a causal history, a formal global regional interaction or a universal threshold of pollination function. Preserve the original positive core findings and their original test families without selecting favourable nominal results from the developmental extensions.
+The extensions sharpen the distinction of H1 between compatible lineage composition and autonomous reproduction, motivate H2 as a joint-architecture rather than a simplification hypothesis, add H3 evidence for visitor-dependent functional consequences, and frame H4 as a distinction among taxonomic loss, potential channel overlap and effective pollen delivery. The regional comparisons and the local pollen-delivery contrast motivate the source-dependence × functional-substitution hypothesis, but the six-guild regional mechanism remains unidentified. They do not establish a causal history, a formal global regional interaction or a universal threshold of pollination function. Preserve the original positive core findings and their original test families without selecting favourable nominal results from the developmental extensions.

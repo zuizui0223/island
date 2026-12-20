@@ -1,3 +1,11 @@
+# Article A — 21 December 2026 functional-substitution H4 revision
+
+[Main text](MANUSCRIPT.md) · [Supporting information](SUPPLEMENTARY_INFORMATION.md) · [editorial and aggregate check](verify_s17_integration.py)
+
+H4 is reframed as a channel-dependent ecological hypothesis: the available effective alternatives and source plant dependence, rather than visitor loss alone, may determine the floral response to isolation. The abstract, H4 question, methods/results/discussion, scope and conclusion connect the northern bee-richness association, regional network overlap and matched Japanese pollen-delivery contrast to the macro mechanism tests. Appendix S17.4.7–S17.4.9 integrates the 348/311-island regional tests, matched three/six-guild comparison, 187 source dependence interactions and 623 paired empirical records with the direct-support failure and separately labeled transfer analyses. All prior H1–H3 result paragraphs, original H4 result paragraphs, primary families, figures, reference list and S1–S16 are retained; no new biological fit, rights clearance or Word/PDF render. This is an AI-assisted Markdown coauthor draft, requiring independent author scientific/prose review and data/reviewer access before submission. PR #388 remains open.
+
+---
+
 # Article A — 20 December 2026 integrated H1–H4 reading revision
 
 [Main text](MANUSCRIPT.md) · [Supporting information](SUPPLEMENTARY_INFORMATION.md) · [revision verification](verify_s17_integration.py)
