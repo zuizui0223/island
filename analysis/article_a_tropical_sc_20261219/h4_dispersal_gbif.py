@@ -4,7 +4,7 @@ import pandas as pd,numpy as np
 from scipy.stats import hypergeom
 from h4_dispersal_fit import model,scale,covars
 from pathlib import Path
-G={'Bombus':['Bombus'],'butterfly':['Hesperiidae','Papilionidae','Pieridae','Lycaenidae','Riodinidae','Nymphalidae','Hedylidae'],'nectar_bird':['Trochilidae','Nectariniidae','Meliphagidae']}
+G={'Bombus':['Bombus'],'butterfly':['Hesperiidae','Papilionidae','Pieridae','Lycaenidae','Riodinidae','Nymphalidae'],'nectar_bird':['Trochilidae','Nectariniidae','Meliphagidae']}
 BASE='https://api.gbif.org/v1/'
 DATA='50c9509d-22c7-4a22-a47d-8c48425ef4a7'
 def get(path,params):

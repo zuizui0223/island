@@ -30,7 +30,7 @@ conditions. Clade correction does not create a full phylogenetic mixed model.
 ## Independent observation-platform comparison
 Public iNaturalist Research-grade Observations through GBIF, 2010–2021
 (dataset 50c9509d-22c7-4a22-a47d-8c48425ef4a7). No eBird. Same source and
-island geometry across guilds. Bombus genus, seven butterfly families and
+island geometry across guilds. Bombus genus, six butterfly families (Hedylidae omitted because GBIF backbone returned only Animalia) and
 three nectar-feeding bird families (proxies, not all members effective pollinators).
 Outcome-blind candidate roster: all non-northern-midlatitude in the existing
 309 island roster and 20 random northern islands per isolation quartile.
