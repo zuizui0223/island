@@ -1,0 +1,43 @@
+name: H4 macro source composition versus shared retention
+on:
+  push:
+    branches: [analysis/h4-macro-supply-retention-20261221]
+    paths:
+      - 'analysis/h4_macro_supply_retention_20261221/**'
+      - '.github/workflows/h4-macro-supply-retention.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decompose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5 pandas==2.2.3
+      - name: Verify fixed input and decompose regional loss
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: analysis/h4_macro_supply_retention_20261221
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17382469411/zip" > input.zip
+          echo 'abf444d20bddc2164004e726150958a35bc15d45ec8041ddf7080f6f25ed219c  input.zip' | sha256sum -c -
+          unzip -t input.zip
+          unzip -p input.zip h4_sixguild_panel.csv > panel.csv
+          python -m unittest -v test_h4_supply_retention
+          python h4_supply_retention.py panel.csv results
+          cat results/support.csv
+          head -7 results/guilds.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4-macro-supply-retention-aggregate
+          path: analysis/h4_macro_supply_retention_20261221/results/*.csv
+          if-no-files-found: error
