@@ -1,0 +1,13 @@
+trait,region,eligible,all,median_studies
+plain,northern_high_latitude,4,4,28.0
+plain,northern_midlatitude,122,122,27.0
+plain,southern_extratropical,2,8,8.0
+plain,tropical,34,43,24.0
+radial,northern_high_latitude,4,4,28.0
+radial,northern_midlatitude,122,122,27.0
+radial,southern_extratropical,3,8,8.0
+radial,tropical,35,43,24.0
+shallow,northern_high_latitude,4,4,28.0
+shallow,northern_midlatitude,122,122,27.0
+shallow,southern_extratropical,2,8,8.0
+shallow,tropical,35,43,24.0

@@ -5,7 +5,9 @@ source polygons and same island flora. No private inputs committed.
 import argparse,json
 from pathlib import Path
 import numpy as np,pandas as pd
-from shapely import from_wkt,contains_xy
+from shapely import from_wkt,contains_xy,make_valid
+from shapely.geometry import shape
+from shapely.strtree import STRtree
 from wp import tree,ancestry
 from h4_dispersal_fit import model,scale,covars,REPLAY
 
@@ -20,12 +22,24 @@ def contrasts(m,A,R):
     old=m.copy();old[:,3:]=0
     return np.column_stack([loss(old,A,R),loss(m,A,R)-loss(old,A,R),loss(m,A,R)])
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--archive',default='restored');p.add_argument('--panel',default='h4_sixguild_panel.csv');p.add_argument('--polygons',default='h4_guild_retention_polygons.csv.gz');p.add_argument('--network',default='private_functional_network_all.csv.gz');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--archive',default='restored');p.add_argument('--panel',default='h4_sixguild_panel.csv');p.add_argument('--polygons',default='h4_guild_retention_polygons.csv.gz');p.add_argument('--network',default='private_functional_network_all.csv.gz');p.add_argument('--tdwg',default='mainland_tdwg.geojson');p.add_argument('--source-mode',choices=['native_pool','local_site'],default='native_pool');args=p.parse_args()
     root=Path(args.archive);poly=pd.read_csv(args.polygons);z=pd.read_csv(args.panel).merge(poly[['id','mainland']],on='id',validate='one_to_one');z=z[z.region.isin(['northern_midlatitude','tropical'])].copy()
     raw=pd.read_csv(root/'work/traitwise/source/fixed/canonical/input/chapter1_status_flora.csv.gz')
     tr=pd.read_csv(root/'work/traitwise/source/snapshot/chapter1_trait_state_audit_direct.csv.gz');tr=tr[tr.resolved_for_primary]
     native=pd.read_csv(root/'work/traitwise/wcvp/ch1-wcvp/ranges/wcvp_native_range_summary.csv.gz');valid=set(native.accepted_species.str.lower())
     tips,par=tree('WP');states={}
+    if args.source_mode=='native_pool':
+        t=json.loads(Path(args.tdwg).read_text())['features'];codes=np.array([f['properties']['LEVEL3_COD'] for f in t]);geoms=[make_valid(shape(f['geometry'])) for f in t];index=STRtree(geoms)
+        nr=native.dropna(subset=['native_l3_codes']).copy();nr['name']=nr.accepted_species.str.lower();nr['code']=nr.native_l3_codes.str.split('|');nr=nr.explode('code');by={k:set(x.name) for k,x in nr.groupby('code')}
+        def source_pool(source):
+            # mainland polygon intersection, latitude-weighted approximate area.
+            vals=[]
+            for j in index.query(source,predicate='intersects'):
+                a=source.intersection(geoms[j]);weight=a.area*np.cos(np.radians(a.centroid.y)) if not a.is_empty else 0.
+                if weight>0:vals.append((codes[j],weight))
+            total=sum(w for k,w in vals);area=source.area*np.cos(np.radians(source.centroid.y))
+            if total<=0 or total/max(area,1e-9)<.8:return set()
+            return set().union(*(by.get(k,set()) for k,w in vals if w/total>=.01))
     for l,trait,pos,neg in TRAITS:
         def code(x):
             k=set(x.split('|'));return 1. if k<=pos else 0. if k<=neg else np.nan
@@ -46,7 +60,9 @@ def main():
     mask=cnt[G].gt(0);cnt['six_count']=cnt[G].sum(axis=1);cnt['coverage']=cnt.six_count/(cnt.six_count+cnt.other);cnt['old_present']=mask.iloc[:,:3].any(axis=1);cnt=cnt[cnt.six_count>0]
     rows=[]
     for a in z.itertuples():
-        source=from_wkt(a.mainland);site=cnt[contains_xy(source,cnt.lon.to_numpy(),cnt.lat.to_numpy())]
+        source=from_wkt(a.mainland)
+        if args.source_mode=='local_site':site=cnt[contains_xy(source,cnt.lon.to_numpy(),cnt.lat.to_numpy())]
+        else:site=cnt[cnt.plant.isin(source_pool(source))]
         if site.empty:continue
         S=np.array([getattr(a,g+'_source') for g in G]);J=np.array([getattr(a,g+'_shared') for g in G]);A=np.minimum(1,S);R=np.divide(A*J,S,out=np.zeros(6),where=S>0);R=np.clip(R,0,A)
         for tag,cov,common in [('all_six',0,False),('common_three',0,True),('coverage50',.5,False)]:
@@ -58,7 +74,7 @@ def main():
                 t=s.reindex(v.index);P=t.eq(1);N=t.eq(0)
                 if min(P.sum(),N.sum())<3:continue
                 d=v.loc[N].mean()-v.loc[P].mean()
-                rows.append(dict(id=a.id,trait=l,tag=tag,n_pos=int(P.sum()),n_neg=int(N.sum()),studies=h.study.nunique(),source_total=S.sum(),old_share=S[:3].sum()/max(S.sum(),1e-8),**d.to_dict()))
+                rows.append(dict(id=a.id,trait=l,tag=args.source_mode+'_'+tag,n_pos=int(P.sum()),n_neg=int(N.sum()),studies=h.study.nunique(),source_total=S.sum(),old_share=S[:3].sum()/max(S.sum(),1e-8),**d.to_dict()))
     panel=pd.DataFrame(rows)
     if panel.empty:raise RuntimeError('No eligible source-network trait cells')
     panel=panel.merge(z,on='id')

@@ -1,12 +1,7 @@
 # Planned matched six-vs-three floral test
 Local private refit script h4_six_function_model.py. Uses the recovered
 2026-11-11 archive, public network and six-guild occurrence artifacts.
-Unlike previous TDWG pool transfer, primary predictors use actual mainland
-network sites inside the same 1000-km source polygon; exact lower-case
-accepted plant name matching to archived WCVP range names (no fuzzy matches),
-rather than inferring a species's presence from island flora. This stricter
-local network criterion may reduce regional coverage, explicit support
-gates. Each corrected floral state contrast uses equal site within study
+The strict local-site source test has zero eligible tropical islands for all three floral traits (43 candidate islands), so no N/T contrast can be estimated. Primary feasible alternative follows previous source-pool transfer: intersect the same mainland polygons with TDWG level-3 geometry, require >=80% approximate geographic assignment and >=1% source area per region; use archived WCVP native-range codes and exact lower-case plant name matching, without using island flora. This estimates transfer potential, not local network service. TDWG geojson verified SHA256 c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840 (tdwg/wgsrpd master geojson/level3.geojson). Each corrected floral state contrast uses equal site within study
 and equal study per source plant, minimum three independent plants per state.
 The three-guild scenario zeros additional guild opportunities for the
 identical observed plant-site sets; six-guild scenario retains them.
