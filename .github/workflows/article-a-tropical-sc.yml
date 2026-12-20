@@ -44,3 +44,5 @@ jobs:
           python check_dependence.py
           python -m py_compile coast_records.py source_panel.py supply_fit.py
           python check_supply.py
+          python -m py_compile bend_fit.py
+          python check_bend.py
