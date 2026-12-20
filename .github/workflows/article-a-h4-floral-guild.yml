@@ -1,0 +1,52 @@
+name: Article A H4 floral guild explanation
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/h4_floral_guild_*'
+      - '.github/workflows/article-a-h4-floral-guild.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  floral-guild-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - name: Refit all regional and paired contrasts from aggregate matrices
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          cat h4_floral_guild_aggregate.json.gz.part* | gzip -dc > h4_floral_guild_aggregate.json
+          cat h4_floral_guild_coefficients.csv.gz.part* | gzip -dc > h4_floral_guild_coefficients.csv
+          python -m py_compile h4_floral_guild_fit.py h4_floral_guild_replay.py
+          for x in coefficients changes fit; do cp "h4_floral_guild_${x}.csv" "expected_${x}.csv"; done
+          OPENBLAS_NUM_THREADS=1 python h4_floral_guild_replay.py
+          python - <<'PY'
+          import pandas as pd,numpy as np
+          for x in ['coefficients','changes','fit']:
+              a=pd.read_csv('h4_floral_guild_'+x+'.csv');b=pd.read_csv('expected_'+x+'.csv')
+              assert list(a.columns)==list(b.columns) and a.shape==b.shape
+              for k in a:
+                  if pd.api.types.is_numeric_dtype(a[k]):assert np.allclose(a[k],b[k],rtol=1e-6,atol=1e-8,equal_nan=True),(x,k)
+                  else:assert a[k].equals(b[k]),(x,k)
+          p=pd.read_csv('h4_floral_guild_fit.csv').query('tag=="clade20_native0_effort30_plant3"')
+          assert set(p.n)=={106} and set(p.north)=={70} and set(p.tropical)=={36}
+          print('Verified every model and contrast on frozen same-island sufficient statistics.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4-floral-guild-explanation
+          path: |
+            analysis/article_a_tropical_sc_20261219/h4_floral_guild_coefficients.csv
+            analysis/article_a_tropical_sc_20261219/h4_floral_guild_changes.csv
+            analysis/article_a_tropical_sc_20261219/h4_floral_guild_fit.csv
+            analysis/article_a_tropical_sc_20261219/h4_floral_guild_baseline.csv
+            analysis/article_a_tropical_sc_20261219/H4_FLORAL_GUILD.md
