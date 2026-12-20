@@ -34,3 +34,5 @@ jobs:
           python check_reach.py
           python -m py_compile long_test.py
           python check_long.py
+          python -m py_compile moth_join.py moth_fit.py
+          python check_moth.py
