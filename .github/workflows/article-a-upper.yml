@@ -36,3 +36,12 @@ jobs:
         with:
           name: complete-loss-estimates
           path: analysis/article_a_tropical_sc_20261219/vanish_results.csv
+      - name: Reconstruct detection-adjusted reach slopes
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          python -m py_compile detection_panel.py detect_fit.py detect_replay.py
+          python detect_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detection-adjusted-reach
+          path: analysis/article_a_tropical_sc_20261219/detect_results.csv
