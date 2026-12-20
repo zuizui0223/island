@@ -52,9 +52,15 @@ for group,t in traits.items():
     return [len(x),x.sum(),long.sum(),long.mean(),prob[long].sum(),prob.sum(),np.log(length).mean()]
    linked=q.index.isin(a.index)
    big=q.index.map(t)>=cut
-   rows.append([k,r,group,*v[j],*summary(q),*summary(a),m,(linked&big).sum(),(linked&~big).sum()])
+   # Each name has inclusion probability 1 on the smaller, fully drawn side.
+   def inclusion(counts):
+    probs=hypergeom.sf(0,counts.sum(),counts.values,m)
+    return pd.Series(probs,index=counts.index)
+   shared=inclusion(q).mul(inclusion(a),fill_value=0)
+   matched=shared[shared.index.map(t)>=cut].sum()
+   rows.append([k,r,group,*v[j],*summary(q),*summary(a),m,(linked&big).sum(),(linked&~big).sum(),matched,shared.sum()-matched])
 st='n rec long share rareLong rareTotal logLen'.split()
-df=pd.DataFrame(rows,columns=['id','radius','group','x','y','z']+[p+'_'+s for p in ['main','isl'] for s in st]+['draw','sharedLong','sharedShort'])
+df=pd.DataFrame(rows,columns=['id','radius','group','x','y','z']+[p+'_'+s for p in ['main','isl'] for s in st]+['draw','sharedLong','sharedShort','matchedLong','matchedShort'])
 df.to_csv('private_supply.csv',index=False)
 for radius,b in df.groupby('radius'):
  g=b.groupby('id')

@@ -1,5 +1,7 @@
 # Does the slope change at zero net loss?
 
+**Follow-up correction.** [Species-level audit](TURNOVER.md) found zero island-only long species across all four panels. Gains below refer only to differences in rarefied expected richness. The bend weakens after conditioning on matched replacement.
+
 The primary fitted curve has a minimum near parity by construction of the knot and the estimated slope signs. Evidence for a bend is sensitive to the reference test, source window and definition of shallow share. There is no clear evidence of a stronger response to losses than to equal-sized gains.
 
 ## Two direct contrasts
