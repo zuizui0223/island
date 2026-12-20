@@ -40,3 +40,5 @@ jobs:
           python check_trio.py
           python -m py_compile north56.py
           python check_north56.py
+          python -m py_compile link56.py dependence56.py
+          python check_dependence.py
