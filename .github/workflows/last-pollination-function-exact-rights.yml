@@ -1,0 +1,28 @@
+name: Exact pollination-function deposit rights readback
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths:
+      - 'scripts/last_pollination_function_exact_rights.py'
+      - '.github/workflows/last-pollination-function-exact-rights.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/last_pollination_function_exact_rights.py --self-test
+      - run: python scripts/last_pollination_function_exact_rights.py --out "$RUNNER_TEMP/pollination-function/rights.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: last-pollination-function-exact-rights-${{ github.run_id }}
+          path: ${{ runner.temp }}/pollination-function/rights.json
+          if-no-files-found: error

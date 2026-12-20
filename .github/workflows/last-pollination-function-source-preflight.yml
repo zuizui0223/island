@@ -1,0 +1,29 @@
+name: Last independent pollination-function source preflight
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths:
+      - 'scripts/last_pollination_function_source_preflight.py'
+      - '.github/workflows/last-pollination-function-source-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/last_pollination_function_source_preflight.py --self-test
+      - name: Catalog public source metadata and eligible headers
+        run: python scripts/last_pollination_function_source_preflight.py --out "$RUNNER_TEMP/pollination-function/receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: last-pollination-function-source-preflight-${{ github.run_id }}
+          path: ${{ runner.temp }}/pollination-function/receipt.json
+          if-no-files-found: error

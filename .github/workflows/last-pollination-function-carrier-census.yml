@@ -1,0 +1,47 @@
+name: Last pollination-function outcome-blind carrier census
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths:
+      - 'scripts/last_pollination_function_carrier_census.py'
+      - '.github/workflows/last-pollination-function-carrier-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  carrier-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Public metadata carrier upper bound
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/last_pollination_function_carrier_census.py --out "$RUNNER_TEMP/function-census/output/public.json"
+      - name: Match original protected Direct evidence inside island only
+        run: |
+          set -euo pipefail
+          umask 077
+          p="$RUNNER_TEMP/function-census"
+          mkdir -p "$p/original"
+          gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$p/original"
+          ledger="$(find "$p/original" -path '*/fixed/source/current/evidence/direct_only_trait_ledger.csv.gz' -type f -print -quit)"
+          test -s "$ledger"
+          python scripts/last_pollination_function_carrier_census.py --ledger "$ledger" --out "$p/output/matched.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: last-pollination-function-carrier-census-${{ github.run_id }}
+          path: ${{ runner.temp }}/function-census/output/*.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/function-census"
