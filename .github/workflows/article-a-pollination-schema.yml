@@ -1,0 +1,20 @@
+name: Article A public pollination dataset schema
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/expanded_inspect.py'
+      - '.github/workflows/article-a-pollination-schema.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - run: python analysis/article_a_tropical_sc_20261219/expanded_inspect.py
