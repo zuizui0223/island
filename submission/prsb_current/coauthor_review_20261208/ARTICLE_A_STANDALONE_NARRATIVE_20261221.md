@@ -4,9 +4,9 @@ Article A is an independent empirical paper. Its motivation, hypotheses, support
 
 ## Story
 
-**Question:** Do island floras share a reproductive response to isolation without converging on one floral phenotype?
+**Question:** How do island floras respond to a shared reproductive constraint: by reducing dependence on pollen delivery, facilitating visitor access, or both?
 
-**Answer:** Recurrent self-compatibility associations coexist with variable floral organisation. Functional evidence links autonomous reproduction and floral accessibility to lower contemporary pollen limitation. Visitor context offers candidate explanations, not a demonstrated regional mechanism.
+**Answer:** Two potentially complementary functional responses are supported by contemporary trait–pollen-limitation associations (H3b): autonomous or delayed selfing and generalized accessibility. H3a establishes the isolation–limitation gradient; H1 and H2 locate the responses in island floras; H4 relates floral depth to the animal-side context. Distinct associations are not a causal separation of pathways or a test of their comparative effectiveness.
 
 ## Figure sequence and proposed message-led caption titles
 
@@ -18,12 +18,14 @@ This is a narrative guide for the existing six figures, not a new set of plotted
 | 2 | Self-compatibility recurs across regions while floral associations vary | Show seven separate trait–isolation associations, including all evidence scopes shown by the existing figure. Nominal associations are not formal regional interaction tests. |
 | 3 | Accessibility associations persist beyond measured reproductive traits | Show conditional H2 associations and regional support; no causal mediation. |
 | 4 | Floral architecture is reassembled through combinations and taxonomic representation | Separate depth-dependent symmetry slope, source-relative joint prevalence and covariance decomposition; distinguish rosters. Do not portray taxonomic accounting as a historical mechanism. |
-| 5 | Isolation and two trait correlates of contemporary pollen limitation | Connect isolation to pollen limitation, then reproductive and accessibility traits to lower limitation. The two distance coefficients use separate standardisation; traits were not experimentally assigned. |
+| 5 | One reproductive constraint, two functional responses | Connect isolation to pollen limitation, then reproductive and accessibility traits to lower limitation. The two distance coefficients use separate standardisation; traits were not experimentally assigned. |
 | 6 | Native bee richness corresponds to floral depth in northern midlatitudes | Animal-side context and genus accounting; report the unsupported direct regional contrast. No functional-replacement or pollination-service mechanism implied by the plot. |
 
-The reader should progress from the global pattern to the non-single-axis floral response, then see its reproductive relevance, then animal-side context. H4 is an ecological extension of this central empirical story, not a prerequisite for it. Full source-retention and replacement tests are presented in S17 and summarised in Results; their adverse outcomes remain visible.
+The reader first meets the common reproductive constraint and proposed routes in the opening text, then sees the global trait patterns (Figs 1–4), and reaches the functional climax in Fig. 5 (H3a/b). Fig. 6 examines visitor context. H4 is an ecological extension, not a prerequisite for the two-response interpretation. Full source-retention and replacement tests are presented in S17 and summarised in Results; their adverse outcomes remain visible.
 
 ## Implementation and boundaries
+
+- Latest impact revision: positive title; H3a/b coefficients highlighted in the opening Discussion; H1–H4 ordering and all their Methods/Results remain unchanged. Supplement changes only its title. Figure 5 is the functional climax; no new plot or analysis.
 
 - Abstract, introduction, H1 result ordering, discussion and conclusion revised for standalone readability.
 - No change to Methods; all Results numeric tokens retained; H1 model-replay paragraph moved behind the biological results. Bibliography/data statement unchanged. Supplement and prior figure assets unchanged.

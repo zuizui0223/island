@@ -1,3 +1,11 @@
+# Article A — one constraint, two responses (author-review revision, 21 December 2026)
+
+**Current empirical manuscript:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative and figure guide](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md).
+
+The manuscript now leads with the positive biological question: whether a common reproductive constraint is associated with two potentially complementary routes to reproduction. H3a/b are the functional centre, H1/H2 locate these responses in island floras, and H4 evaluates animal-side context. The title, abstract (189 whitespace-delimited words), introduction, discussion order and conclusion are revised; the H1–H4 Methods and Results are byte-identical, as are the reference list and data availability. The supplement title is synchronized. The two associations are not causal proof of distinct mechanisms, region-specific dominance, or an isolation-buffering interaction. The old reading ZIP is historical, and the new text has not yet been rendered to Word/PDF.
+
+---
+
 # Article A — standalone narrative revision (author review, 21 December 2026)
 
 **Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative and figure sequence](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md). Article A must stand entirely on its own empirical evidence and cited literature. The new text does not require, cite or present results from any companion study. Previous cross-project framing is historical author-side material only, not part of the submission. The previous Word/PDF ZIP remains historical; a revised render is outstanding. No new fits, numerical changes, permission approvals or submission.
