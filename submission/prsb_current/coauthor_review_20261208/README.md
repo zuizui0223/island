@@ -1,3 +1,15 @@
+# Article A — 21 December 2026 conceptual impact revision (author review)
+
+**Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supporting information](SUPPLEMENTARY_INFORMATION.md) · [Article A × Izu-core conceptual bridge](ARTICLE_A_IZU_CORE_CONCEPT_BRIDGE_20261221.md) · [editorial checks](ARTICLE_A_CONCEPTUAL_REVISION_RECEIPT_20261221.json).
+
+The new narrative asks why recurrent reproductive capacity can coexist with diverse floral architecture. H1 establishes the recurring self-compatibility association; H2 identifies floral organisation beyond measured reproductive traits; H3 links both autonomous reproduction and floral accessibility to contemporary limitation; H4 tests animal-side context and candidate functional replacement. Reproductive assurance, matching and investment are distinct theoretical dimensions, not a one-to-one mapping between Izu-core coordinates and empirical flower traits. The two papers remain standalone. No results from the unpublished model manuscript were inserted or cited as established field evidence.
+
+Rewritten title, abstract (183 whitespace-delimited words), introduction, discussion and conclusion; Methods/Results section headings retitled for readability but all non-heading lines are unchanged. All 38 references, numerical results, figure material, data availability, and supplementary body are preserved (only SI title updated). No new fit, selector changes, data rights approval or journal submission.
+
+**The earlier 21 December ZIP and its receipt describe the previous version, not this new text.** A fresh Word/PDF render is needed before sharing the conceptual revision with coauthors. The historical README entries below retain their version-specific status.
+
+---
+
 # Article A — 21 December 2026 regional pollinator context revision (author review)
 
 **Current proposed reading copies on this branch:** [main manuscript](MANUSCRIPT.md) · [supporting information](SUPPLEMENTARY_INFORMATION.md), new Appendix S17. This draft supersedes the 18 December reading text only after author review. The previous rendered Word/PDF and ZIP remain historical and do not contain this revision.

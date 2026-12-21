@@ -1,6 +1,6 @@
 # Supplementary information
 
-## Reproductive assurance, floral reassembly and pollination constraints across the world's islands
+## Reproductive assurance without a universal floral syndrome across the world's islands
 
 Appendices S1–S7 describe the data, core analyses and limitations. S8–S9 examine paired floral architecture and candidate mainland reference composition; S10–S11 present animal-channel limitations and matched-carrier comparisons; S12 documents source citations; S13 provides additional methods and sensitivities; S14 describes the matched bee richness analysis; S15 evaluates tube-depth denominators; S16 evaluates retrospective plant-assembly alternatives to the tropical symmetry–depth response; S17 summarises subsequent regional source-retention and functional-replacement tests under contemporary H4 (not former H4 = H3b). Table S2b reports the separate numerical sensitivity. Literature citations refer to the main manuscript reference list. Some table filenames retain earlier hypothesis labels (former H3 = H3a; former H4 = H3b).
 
