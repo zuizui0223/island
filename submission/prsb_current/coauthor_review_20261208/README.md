@@ -1,3 +1,9 @@
+# Article A — standalone narrative revision (author review, 21 December 2026)
+
+**Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative and figure sequence](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md). Article A must stand entirely on its own empirical evidence and cited literature. The new text does not require, cite or present results from any companion study. Previous cross-project framing is historical author-side material only, not part of the submission. The previous Word/PDF ZIP remains historical; a revised render is outstanding. No new fits, numerical changes, permission approvals or submission.
+
+---
+
 # Article A — 21 December 2026 conceptual impact revision (author review)
 
 **Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supporting information](SUPPLEMENTARY_INFORMATION.md) · [Article A × Izu-core conceptual bridge](ARTICLE_A_IZU_CORE_CONCEPT_BRIDGE_20261221.md) · [editorial checks](ARTICLE_A_CONCEPTUAL_REVISION_RECEIPT_20261221.json).
