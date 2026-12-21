@@ -1,0 +1,33 @@
+name: Article A public bee match recovery
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths: ['.github/workflows/article-a-public-bee-match.yml', 'scripts/article_a_public_bee_match.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas pyogrio shapely
+      - name: Restore public-only matched geography and bee richness
+        run: |
+          set -euo pipefail
+          umask 077
+          python scripts/article_a_public_bee_match.py --geography results/geography_20260924/corrected_geography_covariates.csv --work "$RUNNER_TEMP/article-a-bee" --out "$RUNNER_TEMP/article-a-out/public_bee_match.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-public-bee-match
+          path: ${{ runner.temp }}/article-a-out/public_bee_match.csv
+          retention-days: 7
+          if-no-files-found: error
