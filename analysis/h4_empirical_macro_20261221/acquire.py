@@ -76,8 +76,8 @@ def run(source,method,arg):
             try: audit[f["file"]]=schema(f["file"],(folder/f["file"]).read_bytes())
             except Exception as ex: audit[f["file"]]={"error":str(ex)}
     return source,{"files":files,"schema":audit}
-jobs=[("ratto2018",ratto,None),("galapagos2018",figshare,6142373),("sulawesi",dryad,"10.5061/dryad.j74b646"),("dominica",dryad,"10.5061/dryad.5732bd7"),("island_network2025",dryad,"10.5061/dryad.t76hdr8bj")]
-with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+jobs=[("rodger2021",figshare,14607882),("ratto2018",ratto,None),("galapagos2018",figshare,6142373),("sulawesi",dryad,"10.5061/dryad.j74b646"),("dominica",dryad,"10.5061/dryad.5732bd7"),("island_network2025",dryad,"10.5061/dryad.t76hdr8bj")]
+with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
     audit=dict(pool.map(lambda j:run(*j),jobs))
 (out/"audit.json").write_text(json.dumps(audit,indent=2,ensure_ascii=False))
 for k,v in audit.items(): print(k,[(f.get("file"),f.get("bytes"),f.get("error")) for f in v["files"]])

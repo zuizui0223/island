@@ -20,3 +20,5 @@ Keep the island-by-plant macroecological analysis as the primary analysis. Repla
 - Dryad candidates: 10.5061/dryad.j74b646; 10.5061/dryad.5732bd7; 10.5061/dryad.t76hdr8bj. Screen endpoints and duplicate coverage before use.
 
 Acquisition is not validation. No new effect estimate is asserted until source schemas and contrasts have been checked.
+
+- Rodger et al. 2021 Science Advances (10.1126/sciadv.abd3524), 10.6084/m9.figshare.14607882, 1,174 plant species. Total pollinator exclusion estimates autonomous reproduction rather than guild replaceability. Use as an independent covariate/sensitivity for total animal-pollination dependence; source overlap with GloPL must be acknowledged and study IDs deduplicated. Test whether selective-guild loss predicts floral traits beyond total animal dependence on common support, not as a surrogate for replaceability.
