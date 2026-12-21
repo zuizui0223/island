@@ -1,0 +1,40 @@
+name: Article A mainland plant pool dependence interaction
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/mainland_*'
+      - 'analysis/article_a_tropical_sc_20261219/mod_*.npz'
+      - '.github/workflows/article-a-mainland-interaction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Refit mainland association interaction contrasts
+        working-directory: analysis/article_a_tropical_sc_20261219
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python -m py_compile mainland_pool.py mainland_wcvp.py mainland_modifier.py mainland_interaction_fit.py mainland_interaction_replay.py
+          python mainland_interaction_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mainland-dependence-interactions
+          path: |
+            analysis/article_a_tropical_sc_20261219/mainland_interaction_results.csv
+            analysis/article_a_tropical_sc_20261219/mainland_interaction_cv.csv
+            analysis/article_a_tropical_sc_20261219/mainland_interaction_support.csv
+            analysis/article_a_tropical_sc_20261219/mainland_modifier_support.csv
+            analysis/article_a_tropical_sc_20261219/mainland_network_support.csv

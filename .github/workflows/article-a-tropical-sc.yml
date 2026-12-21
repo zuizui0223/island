@@ -1,0 +1,54 @@
+name: Article A regional selfing contrasts
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/**'
+      - '.github/workflows/article-a-tropical-sc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  aggregate-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          python -m py_compile conditional.py wp.py regional.py
+          python check.py
+          python check_regional.py
+          python -m py_compile panel.py polygons.py gbif.py summarize.py southern.py
+          python check_southern.py
+          python -m py_compile effort.py effort_join.py effort_models.py
+          python effort_report.py
+          git diff --exit-code -- effort_bins.csv
+          python check_effort.py
+          python -m py_compile guilds.py pair.py
+          python check_guild.py
+          python -m py_compile matched.py
+          python check_matched.py
+          python -m py_compile bridge.py bridge_fit.py bridge_sensitivity.py
+          python check_bridge.py
+          python -m py_compile reach.py
+          python check_reach.py
+          python -m py_compile long_test.py
+          python check_long.py
+          python -m py_compile moth_join.py moth_fit.py
+          python check_moth.py
+          python -m py_compile trio_join.py trio_traits.py trio_panel.py trio_fit.py
+          python check_trio.py
+          python -m py_compile north56.py
+          python check_north56.py
+          python -m py_compile link56.py dependence56.py
+          python check_dependence.py
+          python -m py_compile coast_records.py source_panel.py supply_fit.py
+          python check_supply.py
+          python -m py_compile bend_fit.py
+          python check_bend.py
+          python -m py_compile turn_fit.py
+          python check_turn.py
+          python -m py_compile nest_panel.py nest_fit.py nest_draws.py
+          python check_nest.py
+          python -m py_compile select50.py ottpaths.py reach504.py fd504.py fd504_fit.py
+          python check_fd504.py

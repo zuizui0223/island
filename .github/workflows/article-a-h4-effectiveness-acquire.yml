@@ -1,0 +1,25 @@
+name: Article A H4 paired visitation effectiveness data
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/h4eff_acquire.py'
+      - '.github/workflows/article-a-h4-effectiveness-acquire.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: python h4eff_acquire.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h4-paired-effectiveness-public
+          path: analysis/article_a_tropical_sc_20261219/h4eff_public/

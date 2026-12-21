@@ -1,0 +1,101 @@
+name: Article A H4 six guilds
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/h4_sixguild*'
+      - '.github/workflows/article-a-h4-sixguild.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          cat h4_guild_retention_polygons.csv.gz.part* > h4_guild_retention_polygons.csv.gz
+          OPENBLAS_NUM_THREADS=1 python h4_sixguild.py acquire ${{ matrix.shard }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sixguild-shard-${{ matrix.shard }}
+          path: analysis/article_a_tropical_sc_20261219/sixguild_shard_*.json
+  integrate:
+    needs: acquire
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sixguild-shard-*
+          path: analysis/article_a_tropical_sc_20261219/shards
+      - uses: actions/download-artifact@v4
+        with:
+          name: H4-expanded-guild-retention
+          run-id: 50627852791
+          github-token: ${{ github.token }}
+          path: analysis/article_a_tropical_sc_20261219/prior
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          cat h4_guild_retention_polygons.csv.gz.part* > h4_guild_retention_polygons.csv.gz
+          OPENBLAS_NUM_THREADS=1 python h4_sixguild.py integrate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4-sixguild-panel
+          path: |
+            analysis/article_a_tropical_sc_20261219/h4_sixguild_panel.csv
+            analysis/article_a_tropical_sc_20261219/h4_sixguild_baseline.csv
+            analysis/article_a_tropical_sc_20261219/h4_sixguild_support.csv
+            analysis/article_a_tropical_sc_20261219/h4_sixguild_results.csv
+  network-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          ROOT=https://raw.githubusercontent.com/joseblanuza/EuPPollNet/806744c52d1ef7b64b756ad9ea68f20a7de2da9f/Data/3_Final_data
+          curl -fsSL --retry 3 "$ROOT/Interaction_data.csv.gz" -o rodger_eupp.csv.gz
+          curl -fsSL --retry 3 "$ROOT/Metadata.csv" -o rodger_eupp_metadata.csv
+          curl -fsSL --retry 3 'https://www.web-of-life.es/download/everything/' -o mainland_wol.zip
+          python h4_functional_network_prepare.py
+          mkdir -p trees/data
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/jinyizju/V.PhyloMaker2/master/data/GBOTB.extended.WP.rda' -o trees/data/GBOTB.extended.WP.rda
+          echo '7fc97970fcd9e69f6506b0c860b1296f4a797635193a8ce4bcb052a83fd1f965  trees/data/GBOTB.extended.WP.rda' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: H4-public-network-rebuild
+          path: |
+            analysis/article_a_tropical_sc_20261219/private_functional_network_all.csv.gz
+            analysis/article_a_tropical_sc_20261219/trees/data/GBOTB.extended.WP.rda

@@ -1,0 +1,5 @@
+region,n,source_present,island_recorded,source_mean,island_mean
+northern_high_latitude,6,6,6,15.95758742721227,10.833333333333334
+northern_midlatitude,259,259,250,11.245736671413871,6.640057129221651
+southern_extratropical,8,3,6,0.7415655034462998,1.5
+tropical,36,23,1,2.3183354389094695,0.027777777777777776

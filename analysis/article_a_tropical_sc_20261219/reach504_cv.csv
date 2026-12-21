@@ -1,0 +1,7 @@
+family,holdout,n,rmse_log,baseline_rmse_log,coverage95
+apidae,species,21,0.2755305,0.2684059,1
+apidae,genus,21,0.4216888,0.2829272,1
+fly,species,24,0.3476347,0.4620138,0.9583333
+fly,genus,24,0.4022338,0.4761089,0.9583333
+moth,species,7,0.4681921,0.5957226,0.8571429
+moth,genus,7,0.7571866,0.6005775,0.8571429
