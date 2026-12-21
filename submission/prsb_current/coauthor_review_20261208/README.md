@@ -1,3 +1,16 @@
+# Article A — 21 December 2026 regional pollinator context revision (author review)
+
+**Current proposed reading copies on this branch:** [main manuscript](MANUSCRIPT.md) · [supporting information](SUPPLEMENTARY_INFORMATION.md), new Appendix S17. This draft supersedes the 18 December reading text only after author review. The previous rendered Word/PDF and ZIP remain historical and do not contain this revision.
+
+- H1: recurrent trait associations; H2: additional regional floral organization; H3a/b: experimental pollen limitation and trait correspondence (including former October H4). H4: animal-side regional pollinator context. The October hypothesis labels in the separate analysis pause note are historical, not the current manuscript's hypothesis labels.
+- Updated abstract, introduction, H4 methods/results and discussion, limitations, conclusion. Preserved all original numerical results, H1–H3 methods/results, existing main figures, reference list, S1–S16 and frozen scientific selectors.
+- New S17 integrates the December 19–21 global macroecological occurrence, source-retention, three/six-guild, contribution-weighted and morphology-constrained models, including adverse results, coverage failures and exact pinned references. Neither regional functional replacement nor an explanatory regional interaction is demonstrated. The primary positive H4 result remains the northern bee richness–depth association.
+- No new fit, figure, original-data access, submission, journal communication or rights clearance. No raw private data added. Existing source permissions, author review and numerical replay restrictions still apply. The previous delivered Word/PDF must not be forwarded as if revised. New bibliography entries for the S17 source datasets and final typeset/figure integration require author verification prior to submission; pinned source records are provided in the appendix.
+
+The 18 December native bee evidence and December exploratory follow-ups are distinct, overlapping selected-cohort analyses, not independent replication. Article B is unchanged.
+
+---
+
 # Article A — 18 December 2026 coauthor revision
 
 [Main text](MANUSCRIPT.md) · [Supporting information, Appendix S3.1](SUPPLEMENTARY_INFORMATION.md) · [Table S2c](Table_S2c_H1_replay.csv) · [Aggregate check](verify_h1_replay.py)
