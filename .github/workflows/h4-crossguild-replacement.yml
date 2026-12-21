@@ -1,0 +1,43 @@
+name: H4 cross-guild replacement
+on:
+  push:
+    branches: [analysis/h4-macro-supply-retention-20261221]
+    paths:
+      - 'analysis/h4_crossguild_replacement_20261221/**'
+      - '.github/workflows/h4-crossguild-replacement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests
+      - name: Reacquire source and verify exact public inputs
+        run: python analysis/h4_crossguild_replacement_20261221/audit_public.py
+      - name: Recalculate coefficients, paired contrasts and blocked CV from anonymous moments
+        run: |
+          python -c "import base64,gzip,pathlib; p=pathlib.Path('analysis/h4_crossguild_replacement_20261221/'); (p/'moments.json').write_bytes(gzip.decompress(base64.b64decode(''.join(x.read_text().strip() for x in sorted(p.glob('moments.b64.part*'))))))"
+          python analysis/h4_crossguild_replacement_20261221/replay.py --src analysis/h4_crossguild_replacement_20261221/ --out replacement_results
+      - name: Check local-to-Actions reproducibility
+        run: |
+          python - <<'PY'
+          import pandas as pd,numpy as np
+          a=pd.read_csv('analysis/h4_crossguild_replacement_20261221/expected_summary.csv');b=pd.read_csv('replacement_results/summary.csv')
+          assert list(a.key)==list(b.key)
+          assert np.allclose(a.select_dtypes('number'),b.select_dtypes('number'),rtol=1e-8,atol=1e-9,equal_nan=True)
+          print('All',len(a),'fitted model panels reproduced.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crossguild-replacement-results
+          path: |
+            replacement_results/
+            public_audit/public_counts.json
+            analysis/h4_crossguild_replacement_20261221/support.csv
