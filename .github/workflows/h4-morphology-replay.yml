@@ -1,0 +1,68 @@
+name: H4 morphology constrained replacement
+on:
+  push:
+    branches: [analysis/h4-macro-supply-retention-20261221]
+    paths: ['analysis/h4_morphological_replacement_20261221/morphology_refit.py','analysis/h4_morphological_replacement_20261221/moments.b64.part*','.github/workflows/h4-morphology-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy
+      - name: Restore actual public morphology sources and recheck hashes
+        run: |
+          gh run download 50712469755 --repo zuizui0223/island --name h4-morphology-sources --dir morph_sources
+          cp research/hawkmoth_bridge/feeding_proboscis_cc0.csv morph_sources/hawkmoth.csv
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path('morph_sources')
+          a=json.loads((p/'audit.json').read_text())
+          for k,v in a.items():
+              if 'sha256' in v:
+                  assert hashlib.sha256((p/k).read_bytes()).hexdigest()==v['sha256'],k
+          print('Public source hash checks passed')
+          PY
+      - name: Recompute exact-name morphology inventory
+        run: |
+          PYTHONPATH=analysis/h4_morphological_replacement_20261221/ python - <<'PY'
+          from morphology_inputs import parse
+          import json,pathlib
+          _,_,counts=parse('morph_sources')
+          expected=json.loads(pathlib.Path('analysis/h4_morphological_replacement_20261221/source_counts.json').read_text())
+          assert all(counts[k]==expected[k] for k in counts),(counts,expected)
+          pathlib.Path('morphology_public_counts.json').write_text(json.dumps(counts,indent=2))
+          print(counts)
+          PY
+      - run: python analysis/h4_morphological_replacement_20261221/validate_flow.py
+      - name: Recalculate paired regional slopes, morphology terms, and blocked prediction
+        run: |
+          python -c "import base64,gzip,pathlib; p=pathlib.Path('analysis/h4_morphological_replacement_20261221/'); (p/'moments.json').write_bytes(gzip.decompress(base64.b64decode(''.join(x.read_text().strip() for x in sorted(p.glob('moments.b64.part*'))))))"
+          python analysis/h4_morphological_replacement_20261221/morphology_replay.py --src analysis/h4_morphological_replacement_20261221/ --out morphology_replay
+      - name: Check all 18 panels against local full private refit
+        run: |
+          python - <<'PY'
+          import numpy as np,pandas as pd
+          a=pd.read_csv('analysis/h4_morphological_replacement_20261221/expected_summary.csv');b=pd.read_csv('morphology_replay/summary.csv')
+          assert len(a)==len(b)==18 and list(a.key)==list(b.key)
+          assert np.allclose(a.select_dtypes('number'),b.select_dtypes('number'),rtol=1e-8,atol=1e-9,equal_nan=True)
+          print('All 18 model families reproduced')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: morphology-replacement-results
+          path: |
+            morphology_replay/
+            morphology_public_counts.json
+            analysis/h4_morphological_replacement_20261221/support.csv
+            analysis/h4_morphological_replacement_20261221/source_counts.json

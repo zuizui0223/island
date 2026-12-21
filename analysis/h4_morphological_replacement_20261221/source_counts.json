@@ -1,0 +1,17 @@
+{
+  "tube": 2279,
+  "external_symmetry": 1907,
+  "mouth": 412,
+  "itd": 573,
+  "body": 338,
+  "mouth_and_size": 246,
+  "network_plants": 1094,
+  "network_visitors": 1835,
+  "network_tube": 407,
+  "network_mouth": 40,
+  "network_joint_flower": 362,
+  "network_joint_visitor": 39,
+  "plants_any_known_pair": 173,
+  "plants_any_complete_pair": 95,
+  "plants_any_compatible_pair": 65
+}
