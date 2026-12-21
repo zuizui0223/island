@@ -1,0 +1,9 @@
+dataset,metric,matched_species,species,islands_5,islands_10,islands_20
+all,dep,274,1120,24,18,9
+all,breadth,185,739,21,15,2
+all,specialized,273,1118,24,18,9
+all,high_dep,274,1120,24,18,9
+no_glopl,dep,140,623,18,10,0
+no_glopl,breadth,76,323,11,2,0
+no_glopl,specialized,139,621,18,10,0
+no_glopl,high_dep,140,623,18,10,0
