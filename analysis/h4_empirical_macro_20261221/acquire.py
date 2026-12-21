@@ -22,7 +22,7 @@ def figshare(folder,id):
     result=[]
     for f in data.get("files",[]):
         try:
-            value=fetch_file(f["downloadUrl"],folder,f["name"],f.get("computed_md5"))
+            value=fetch_file(f["download_url"],folder,f["name"],f.get("computed_md5"))
             if value: result.append(value)
         except Exception as ex: result.append({"file":f["name"],"error":str(ex)})
     return result
