@@ -1,0 +1,87 @@
+{
+  "parent_commit": "3bb58e38a9fd21d206d61001bb1ef7dbf34e6367",
+  "scope": "editorial redesign only; existing models and results unchanged",
+  "main_figure_order": [
+    "Global coverage and two routes",
+    "H3 functional evidence",
+    "H1/H2 region and conditional response",
+    "Tropical floral reassembly",
+    "H4 matched bee richness"
+  ],
+  "source_files": {
+    "corrected_geography_covariates.csv": "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7",
+    "glopl_corrected_site_distances.csv": "bcb33ca6d798caf380464f13d913d551b0794829e9d6528b9e04e7d4253c6ab1",
+    "mainland_tdwg.geojson": "c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840"
+  },
+  "main_figure_width_mm": 175,
+  "main_figure_min_font_pt": 8.5,
+  "target_170mm_min_font_pt": 8.257,
+  "plot_files": {
+    "MAIN_FIGURES/Figure_1.pdf": {
+      "sha256": "0d4d09a9e90a3e3a42d4e697695b70bb89282fd8b799cace7b95d732b011de89",
+      "git_blob": "66ed29b0abd54bd08d674c7edfc286e3810276c3"
+    },
+    "MAIN_FIGURES/Figure_2.pdf": {
+      "sha256": "92ed0c0b442df90bba78d7401024c19fc71549bfb95b2ce18c334943fcf25da9",
+      "git_blob": "2d935005833f222dc7c35f2ad34f539259266207"
+    },
+    "MAIN_FIGURES/Figure_3.pdf": {
+      "sha256": "eed4c6430e14950d8616ffe520e85358fd298f1572a086777bc3f224c4e7d210",
+      "git_blob": "7ee9cc6c4c65a1f8e678d6e64feaf610caac4363"
+    },
+    "MAIN_FIGURES/Figure_4.pdf": {
+      "sha256": "47aa21e04b6e2a4ce65438ff3384b576f1fb4d51433a7daf8d9ee18fce56d9f0",
+      "git_blob": "bf470646cd39cba75f82717328e51e1ce212b839"
+    },
+    "MAIN_FIGURES/Figure_5.pdf": {
+      "sha256": "22a1bd05b5b79c90d2a5a3125366fb5a9346f277028c1b6baeaac6c7ebd03736",
+      "git_blob": "a10fbacc57830d1107171ede625ddc4417f1b023"
+    },
+    "SUPPLEMENTARY_FIGURES/Figure_S11.pdf": {
+      "sha256": "c6d061bcff24f0242b44a1e373bfc47e643ef479d122efc3fc9bf65b83299922",
+      "git_blob": "a3c561285aa677ceaac454593bcf6fc69a79adb1"
+    },
+    "SUPPLEMENTARY_FIGURES/Figure_S12.pdf": {
+      "sha256": "772164c5cef4be05d96739e885d33e80a3edce48620c0a69eba20a30af0a192f",
+      "git_blob": "ece7bac3d087fd596434341ab35bc4a96b6fbdf2"
+    },
+    "SUPPLEMENTARY_FIGURES/Figure_S13.pdf": {
+      "sha256": "ec94d1864eb1806b89647bcf96b9650d14d61b28a6d47c17af86b8a2e1811745",
+      "git_blob": "5b27f30f468b9adfc688e411c5124982ec801c7a"
+    },
+    "SUPPLEMENTARY_FIGURES/Figure_S14.pdf": {
+      "sha256": "0e64babccce84cce508f5f89be4ee9987627478935b193cae277e61eda438e88",
+      "git_blob": "13d350310acc2d1e17376198b2546144c991ccd6"
+    }
+  },
+  "aggregate_inputs": {
+    "H4_MATCHED_LINK_PANELS.json": "deca8388f2f8f29a7612ebb31b403cc80ab3505b4dd8f1e2ca08230d7fc97f16",
+    "Table_GBIF_download_citations.csv": "1ad1ee6dcd46bf612c95817420826a5e797e402b6143edaa8fabd5ee127eee71",
+    "Table_S11c_matched_recurrence_all_panels.csv": "4370b30d636806790c59479bb0032c645851756adbfb0abd4b318bbe4c99e282",
+    "Table_S16a_matched_assembly_alternatives.csv": "6acf19824dff8115cbc149ee2b976af3a318ecb4ee9430135334a61018cba931",
+    "Table_S17a_matched_guilds.csv": "67a5b2210497935f33bb5b1eb897a0123fa2bbc9781695f11ca15a16aea2e388",
+    "Table_S1_data_summary.csv": "ca1970e97598a5d0948d1bda2bca97589f18e74c200f7560e00f1f77b9ce6bdf",
+    "Table_S2_H1_traitwise.csv": "1968bb0f097ac98b3361819ccd7898a760d74a2094ee10f540f87246ae8034c6",
+    "Table_S2b_H1_boundary_sensitivity.csv": "ab0ad6c682b2fa0e842dbb10f4ab1444c211bcea54ae30184a9fa8b8ade73fa1",
+    "Table_S2c_H1_replay.csv": "fbe408957e4c8f5a67ce8354f4b147fa23f693e9a96b66064f7b81a37c158245",
+    "Table_S3a_H2_all_finite_cluster.csv": "9fa305e79dadd03c5a3de452d12e9603a6c311f852e3c37b89f5fe22436b9f37",
+    "Table_S3b_H2_direct_finite_cluster.csv": "a1367c130926a1ef64dd47a1bfd09d68d33a15b83f3675336be56e2419061116",
+    "Table_S5_H3_pollen_limitation.csv": "b8abf9a2802ddc86d41e29debfd65bd96c1bcdf0a34d1773317f23ba36b67cc5",
+    "Table_S6a_H4_scores.csv": "f8609febce6c57e4fc40c7b25ce3b732cfebbf56c00382ac68399395aed6b5e2",
+    "Table_S8a_flower_pair_isolation.csv": "72f5f917d3f81774eeee6372fcb3a810738af43ac6cc469a493c1dea6d653521",
+    "Table_S8b_reproductive_conditioning.csv": "4af896544d3147046a69968b805ef2f3c5c51cc664c0be420a11611b8d1097f6",
+    "Table_S8c_depth_specific_components.csv": "6e99014198556efafbb60b73863521a664e6033f49f0191e9ec335d72d455b05",
+    "Table_S8d_grade_matched_diagnostic.csv": "8f3426fd04e3db11f683aad47eee531d7541437b0ed2b3c7281a5357e3865b53",
+    "Table_S8e_GloPL_joint_support.csv": "db624048967f92296403360d0d2897c53e01458f5ddc9627fe11451b03292593",
+    "Table_S8f_local_genus_margins.csv": "349de946af6edecfc6d1aee7b8b29cd2f0da4804c8e3066abc887daa63ca1040",
+    "Table_S8g_genus_transport.csv": "e3cae2025d31dc777aa70248cbef6d369971ff46ccfa6be6c594745705fd4878",
+    "Table_S8h_genus_transport_coverage.csv": "c39806360f6386424c37ccc5b182a08883f89014db7b67068653e6778e543457"
+  },
+  "limits": [
+    "H3 separate samples, not equivalent effects",
+    "H4 direct region contrast unsupported",
+    "Offshore-only t interval reconstructed from published rounded estimate/SE",
+    "Main figures 5; SI figures 14; SI tables 24",
+    "Supplemental legacy figures not redrawn; main figures use Liberation Serif (Times-compatible)"
+  ]
+}
