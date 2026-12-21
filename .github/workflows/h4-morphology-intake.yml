@@ -1,0 +1,25 @@
+name: H4 morphology source intake
+on:
+  push:
+    branches: [analysis/h4-macro-supply-retention-20261221]
+    paths: ['analysis/h4_morphological_replacement_20261221/acquire.py','.github/workflows/h4-morphology-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pandas pyreadr openpyxl
+      - run: python analysis/h4_morphological_replacement_20261221/acquire.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h4-morphology-sources
+          path: morph_sources/
+          retention-days: 7
