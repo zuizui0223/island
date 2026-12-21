@@ -1,0 +1,37 @@
+name: H4 selective functional loss beyond mean loss
+on:
+  push:
+    branches: [analysis/h4-macro-supply-retention-20261221]
+    paths:
+      - 'analysis/h4_selective_loss_20261221/**'
+      - '.github/workflows/h4-selective-loss.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - name: Verify and replay anonymous FWL moments
+        working-directory: analysis/h4_selective_loss_20261221/
+        run: |
+          cat aggregate.b64.part* | base64 -d > aggregate.json.gz
+          echo '3d2b52ceb5b61cd5ecbba7c74b2ba16065a06a96bcdefd339bfb4ff6236f4afb  aggregate.json.gz' | sha256sum -c -
+          gzip -dc aggregate.json.gz > aggregate.json
+          python selective_replay.py aggregate.json results
+          python check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4-selective-loss-aggregate
+          path: analysis/h4_selective_loss_20261221/results/*.csv
+          if-no-files-found: error
