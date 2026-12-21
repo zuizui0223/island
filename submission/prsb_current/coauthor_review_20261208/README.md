@@ -1,3 +1,11 @@
+# Article A — two-route focus revision (21 December 2026)
+
+**Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md).
+
+The primary Direct-only reproductive-assurance and generalized-accessibility scores now anchor the Abstract and opening Discussion (−0.29830 and −0.29566, respectively; same 0–1 scale, separate species/publication samples), with H3b atomic-trait estimates retained in Results. H4 is focused on the northern shallow/open-tube association with native bee richness; the December expanded tests remain in Appendices S10/S14/S17, with their unsupported incremental explanation summarised in the body. No new analysis, model selector, effect estimate, reference or supplementary text changed. H1–H3 methods and H1–H3a results are identical; H3b existing paragraphs are reordered. Main whitespace count 7240 → 6704; abstract 191 words. Neither coefficient equivalence nor historical mechanism is established. Earlier Word/PDF render is historical until regenerated.
+
+---
+
 # Article A — one constraint, two responses (author-review revision, 21 December 2026)
 
 **Current empirical manuscript:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative and figure guide](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md).
