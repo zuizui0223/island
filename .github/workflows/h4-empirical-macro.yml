@@ -1,0 +1,27 @@
+name: H4 empirical macro source audit
+on:
+  push:
+    branches: [analysis/h4-macro-supply-retention-20261221]
+    paths:
+      - 'analysis/h4_empirical_macro_20261221/**'
+      - '.github/workflows/h4-empirical-macro.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pandas openpyxl xlrd beautifulsoup4
+      - run: python analysis/h4_empirical_macro_20261221/acquire.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h4-empirical-source-audit
+          path: h4_empirical_out/
+          retention-days: 7
