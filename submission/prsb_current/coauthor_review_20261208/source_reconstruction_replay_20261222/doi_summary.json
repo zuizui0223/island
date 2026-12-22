@@ -1,0 +1,14 @@
+{
+  "requested": 173,
+  "identity_matched": 163,
+  "with_title": 163,
+  "with_version": 4,
+  "with_registered_rights": 124,
+  "registries": {
+    "crossref": 154,
+    "unresolved": 10,
+    "datacite": 9
+  },
+  "historical_access_dates_inferred": 0,
+  "redistribution_clearances": 0
+}

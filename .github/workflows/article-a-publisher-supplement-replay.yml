@@ -1,0 +1,26 @@
+name: Article A publisher supplement replay
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-publisher-supplement-replay.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_replay_20261222/publisher_replay.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wang-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 pyreadr==0.5.3
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_replay_20261222/publisher_replay.py "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-publisher-replay-receipt
+          path: ${{ runner.temp }}/receipt/
