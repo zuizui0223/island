@@ -1,0 +1,33 @@
+{
+  "ledger_sha256": "a6eef8d731b2730a99e388ddd0683d7ac9b2af30d43f1f9569c857f89f664b2a",
+  "resolved_cells": 222688,
+  "unique_lineage_tokens": 95835,
+  "cells_by_doi_lineage": {
+    "non_doi_only": 207029,
+    "mixed": 13448,
+    "doi_only": 2211
+  },
+  "axis_by_doi_lineage": {
+    "floral_structural_complexity": {
+      "non_doi_only": 91568,
+      "doi_only": 16,
+      "mixed": 51
+    },
+    "flower_colour": {
+      "non_doi_only": 78641,
+      "doi_only": 661,
+      "mixed": 3254
+    },
+    "reproductive_assurance": {
+      "mixed": 10143,
+      "non_doi_only": 36820,
+      "doi_only": 1534
+    }
+  },
+  "groups": 226,
+  "url_hosts": 46,
+  "bhl_page_ids": 18581,
+  "efloras_treatment_ids": 7164,
+  "group_counts_overlap": true,
+  "source_rows_or_traits_exported": false
+}
