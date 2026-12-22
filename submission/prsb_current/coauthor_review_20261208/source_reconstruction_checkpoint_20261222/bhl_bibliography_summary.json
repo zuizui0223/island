@@ -1,0 +1,52 @@
+{
+  "n_requested": 18581,
+  "source_url": "https://www.biodiversitylibrary.org/data/TSV/data.zip",
+  "retrieval_utc": "2026-12-22T07:05:36.963862+00:00",
+  "metadata_license": "CC0",
+  "historical_page_text_reconstructed": false,
+  "download": {
+    "status": "downloaded",
+    "bytes": 2407064088,
+    "sha256": "24d32794311251ea6c5f5878c0f5fbba4f3da1d492d814cc848a232bc561e28a",
+    "expected_sha256": null,
+    "exact_sha_match": null
+  },
+  "page_matched": 18581,
+  "unique_items": 1401,
+  "unique_titles": 660,
+  "match_counts": {
+    "page_item_title_matched": 18581
+  },
+  "item_copyright_status_counts": {
+    "Public domain. The BHL considers that this work is no longer under copyright protection.": 257,
+    "Not provided. Contact Holding Institution to verify copyright status.": 184,
+    "In copyright. Digitized with the permission of the rights holder.": 332,
+    "NOT_IN_COPYRIGHT": 459,
+    "Public domain. The BHL considers that this work is no longer under copyright protection": 2,
+    "Not in copyright. The BHL knows of no copyright restrictions on this item.": 21,
+    "In Copyright. Digitized with the permission of the rights holder": 48,
+    "Permission to digitize granted by rights holder": 16,
+    "Public domain.  The BHL considers that this work is no longer under copyright protection.": 35,
+    "No known copyright restrictions as determined by scanning institution": 7,
+    "In copyright.  Digitized with permission of the Field Museum of Chicago.  Contact dcc@library.uiuc.edu for information.": 1,
+    "No known copyright restrictions as determined by scanning institution.": 4,
+    "In Copyright. Digitized with the permission of the rights holder.": 9,
+    "Public domain.. The BHL considers that this work is no longer under copyright protection.": 1,
+    "In copyright.  Digitized with permission of the rights holder.  Contact digicc@library.illinois.edu for information.": 2,
+    "In copyright. Digitized with permission of the University of Illinois Board of Trustees.  Contact digicc@library.illinois.edu for information.": 1,
+    "Permission to digitize granted by the rights holder": 12,
+    "Permissions to digitize granted by rights holder.": 2,
+    "Permission_to_digitize_granted_by_rights_holder": 1,
+    "The contributing institution believes that this item is not in copyright": 4,
+    "The Library of Congress is unaware of any copyright restrictions for this item.": 2,
+    "Copyright owner: WCMC": 1
+  },
+  "item_license_counts": {
+    "missing": 1007,
+    "http://creativecommons.org/licenses/by-nc-sa/3.0/": 284,
+    "http://creativecommons.org/licenses/by-nc-sa/4.0/": 55,
+    "http://creativecommons.org/licenses/by-nc/3.0/": 9,
+    "https://creativecommons.org/licenses/by-nc-sa/4.0/": 43,
+    "https://biodiversitylibrary.org/permissions": 3
+  }
+}
