@@ -1,0 +1,23 @@
+{
+  "scope": "actual local preserved files, not source-download provenance; no underlying rows included",
+  "sha256": {
+    "restored/work/traitwise/source/fixed/canonical/input/chapter1_status_flora.csv.gz": "6b5006322d15dd87aa3aad3b4dd050d4c6420485521be314ae511f39e05b859a",
+    "restored/work/traitwise/source/snapshot/chapter1_trait_state_audit_all.csv.gz": "c0e5e4b14911caeaeb36ba9243b55ebb7f1b288445ba571c7ddced016ea4f510",
+    "restored/work/traitwise/source/snapshot/chapter1_trait_state_audit_direct.csv.gz": "4890da7df53b2e240c4b1493ef93c0814a68435a5e1670e3c0e7c3e6717b90e7",
+    "restored/results/geography_20260924/corrected_geography_covariates.csv": "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7",
+    "restored/work/traitwise/wcvp/ch1-wcvp/ranges/wcvp_native_range_summary.csv.gz": "271441009365279780e5c2e3e220a9bc176e98fcfeceaa2a474a6ae55b706f3f",
+    "restored/work/traitwise/status/resolved/island_tdwg_l3_mapping.csv": "e28351c297ab1ca7416b50b55a99fafd2c5d4ab6c8b984761fe987e0a57953b3",
+    "private/direct_only_trait_ledger.csv.gz": "9ddac1cedf2bf6235f3b426f37688550391ee8d96586e8d6a095ea3150bbe745",
+    "visual/h3_corrected_measurement_cells.csv.gz": "84cc86c98fe72ea458a71517379c8933be53338809ff034883fcc5d4c2af41cb"
+  },
+  "gbif_roster": {
+    "n": 103,
+    "unique_dois": 103,
+    "all_recorded_hashes": true,
+    "fresh_downloads": 0,
+    "roster_sha256": "1ad1ee6dcd46bf612c95817420826a5e797e402b6143edaa8fabd5ee127eee71"
+  },
+  "figure_4_5_original_replay_pass": true,
+  "strict_full_H1_replay_pass": false,
+  "public_source_reconstruction_pass": false
+}

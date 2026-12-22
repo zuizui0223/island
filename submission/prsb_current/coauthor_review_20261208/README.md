@@ -1,3 +1,7 @@
+# Article A — submission preflight + source reconstruction (22 December 2026)
+
+**Current author-review pack:** [PRSB preflight](prsb_preflight_20261222/README.md) · [updated manuscript](prsb_preflight_20261222/01_Manuscript.pdf) · [source reconstruction register](prsb_preflight_20261222/source_register.tsv). Layout and length tightened; scientific results unchanged. No external release, submission, or restricted-source redistribution cleared.
+
 # Article A — final response-scale coauthor review (22 December 2026)
 
 **Current review package:** [Word/PDF, five main figures, source-recovery receipt and updated text](figure_response_scale_final_20261222/README.md). This supersedes the provisional response-scale candidate. Fig. 4/5 original inputs and displayed estimates were exactly recovered; redistribution rights and author approval remain pending.
