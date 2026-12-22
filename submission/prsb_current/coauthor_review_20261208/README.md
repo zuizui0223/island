@@ -1,3 +1,7 @@
+# Article A — final response-scale coauthor review (22 December 2026)
+
+**Current review package:** [Word/PDF, five main figures, source-recovery receipt and updated text](figure_response_scale_final_20261222/README.md). This supersedes the provisional response-scale candidate. Fig. 4/5 original inputs and displayed estimates were exactly recovered; redistribution rights and author approval remain pending.
+
 # Article A — two-route focus revision (21 December 2026)
 
 **Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md).
