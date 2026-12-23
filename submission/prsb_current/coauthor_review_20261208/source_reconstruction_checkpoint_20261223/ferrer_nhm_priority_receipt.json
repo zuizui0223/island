@@ -1,0 +1,64 @@
+{
+  "ferrer_run": 51263558227,
+  "ferrer": {
+    "doi": "10.1093/aob/mcae056",
+    "expected_sha256": "8ef2f5ac99780ca19a15b847442272457634064577f8a12fbb9710f5521e5899",
+    "rights": "Oxford Standard Journals Publication Model; research audit only, no raw or row-level redistribution",
+    "attempts": [
+      {
+        "route": "OUP",
+        "sha256": "8ef2f5ac99780ca19a15b847442272457634064577f8a12fbb9710f5521e5899"
+      }
+    ],
+    "pmc_keys": [],
+    "workbook_hash_match": true,
+    "reference_rows": 5686,
+    "phenotype_rows": 5686,
+    "source_evidence_counts": {
+      "reference_supported_SC": 3086,
+      "phenotype_confirmed_partial_SI": 137,
+      "phenotype_confirmed_SI": 483
+    },
+    "source_name_conflicts": 47,
+    "unambiguous_source_names": 3612,
+    "public_ferrer_linked_exact_name_comparison": {
+      "eligible": 114,
+      "exact": 106,
+      "no_exact_name_candidate": 8
+    }
+  },
+  "nhm_run": 51263558196,
+  "nhm": {
+    "doi": "10.5519/p3dm31kc",
+    "resource_id": "cc636680-abfb-4143-9b99-62dcb562f8da",
+    "historical_evidence_sha256": "e392e51671a11438f054d332616a81741bccd6e61c6b000790efef264d36f39a",
+    "historical_staging_rows": 3148,
+    "unique_record_ids": 3148,
+    "source_rule": "original prepare_nhm_adept_bhl_source_package_20260808.py: midpoint <=5 mm shallow; <=20 intermediate; else deep",
+    "provider_license_page": "https://data.nhm.ac.uk/dataset/angiosperm-functional-traits-extracted-from-botanical-descriptions",
+    "current_resource": {
+      "id": "cc636680-abfb-4143-9b99-62dcb562f8da",
+      "name": "bhl.csv",
+      "url": "https://data.nhm.ac.uk/dataset/9d05fda3-e22c-4919-bc29-76dd09cfa903/resource/cc636680-abfb-4143-9b99-62dcb562f8da/download/bhl.csv",
+      "last_modified": "2026-02-13T12:37:16.028650",
+      "created": "2026-02-13T12:37:16.104227",
+      "hash": "",
+      "format": "CSV"
+    },
+    "bulk_error": "403 Client Error: Forbidden for url: https://data.nhm.ac.uk/dataset/9d05fda3-e22c-4919-bc29-76dd09cfa903/resource/cc636680-abfb-4143-9b99-62dcb562f8da/download/bhl.csv",
+    "retrieved_records": 0,
+    "identity_conflicts": 0,
+    "numeric_absent": 0,
+    "staging_comparison": {
+      "eligible": 3148,
+      "missing": 3148
+    },
+    "candidate_states": {},
+    "public_page_species_comparison": {
+      "eligible": 1176,
+      "missing": 1176
+    },
+    "scope": "Archived staging record IDs and species/page keys used only as scaffold. Classification from refreshed public structured measurements. No assertion of historical raw byte equality, no private resolved data or new model fitting."
+  },
+  "note": "NHM old ID lookup returned zero, official bulk URL HTTP403; cursor diagnostic on original public datastore launched separately."
+}
