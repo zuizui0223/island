@@ -5,11 +5,9 @@ import pathlib,sys,json,hashlib,runpy,collections
 import numpy as np,pandas as pd,yaml
 from island_v2.chapter1_all_data_probability import _prepare
 mode=sys.argv[1];out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
-inputs=pathlib.Path(sys.argv[3]);saved=sys.argv[:]
-integration=pathlib.Path(__file__).parent.parent/"source_reconstruction_integrated_20261223"/"integrate.py"
-sys.argv=[str(integration),str(inputs),str(out/"source_receipt")]
-result=runpy.run_path(str(integration));sys.argv=saved
-resolved=result["resolved"]
+inputs=pathlib.Path(sys.argv[3])
+from source_subset import resolve,traits
+resolved,source_inputs=resolve(inputs)
 p=pathlib.Path("data/v2/staging/gbif/collected/island_species_occurrences.csv.gz")
 ref=pd.read_csv(p,usecols=["island_id","species"],dtype=str).fillna("")
 assert len(ref)==1039757 and not ref.duplicated().any()
@@ -23,6 +21,7 @@ if mode=="replay":
     r.update(archive_blocks_complete=len(rr),matching_source_rows=sum(a["source_rows_match"] for a in rr),matching_exact_assignment_counts=sum(a["exact_rows_match"] for a in rr),matching_retained_counts=sum(a["retained_rows_match"] for a in rr),geometry_modes=dict(collections.Counter(a["geometry_mode"] for a in rr)),matched_reference_pairs=len(idx),missing_reference_pairs=len(ref)-len(idx),unmatched_new_pair_incidences_upper_bound=sum(a["n_new_pairs"] for a in rr))
     ref=ref.iloc[idx].copy()
     r["matched_reference_islands"]=ref.island_id.nunique()
+r["source_inputs"]=source_inputs
 r["analysis_membership_scope"]="public committed collection keys only, original origin status not reconstructed; broad all-observed comparison"
 cfg=yaml.safe_load(open("config/chapter1_h1_final_traitwise_t_20261004.yml"))
 geo=pathlib.Path("results/geography_20260924/corrected_geography_covariates.csv")
@@ -36,7 +35,7 @@ orig=pd.read_csv("results/h1_final_traitwise_t_20261004/direct_broad.csv")
 rows=[];union=set()
 for outcome,spec in cfg["broad_outcomes"].items():
     t=spec["trait_name"]
-    if t not in result["traits"]:continue
+    if t not in traits:continue
     pos=set(spec["positive_states"]);neg=set(spec["negative_states"])
     values={n:int(bool(v&pos)) for (n,k),v in resolved.items() if k==t and len(v)==1 and bool(v&(pos|neg))}
     d=ref[ref.species.isin(values)].copy()
