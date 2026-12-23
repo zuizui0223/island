@@ -1,0 +1,281 @@
+{
+  "run_id": 51256337901,
+  "artifact_id": 17630117774,
+  "wfo": {
+    "malformed_rows_excluded": 0,
+    "non_utf8_identity_rows_excluded": 0,
+    "non_utf8_other_field_rows": 9,
+    "doi": "10.5281/zenodo.15704590",
+    "filename": "_DwC_backbone_R.zip",
+    "md5": "ebc2471046bd9c2b7cb252eef87e5982",
+    "sha256": "0e2c3cfd6137b433721e71e9f2579dd11523e410061ce333801d4fe04a0db151",
+    "bytes": 119930806,
+    "schema": [
+      "taxonID",
+      "scientificNameID",
+      "localID",
+      "scientificName",
+      "taxonRank",
+      "parentNameUsageID",
+      "scientificNameAuthorship",
+      "family",
+      "subfamily",
+      "tribe",
+      "subtribe",
+      "genus",
+      "subgenus",
+      "specificEpithet",
+      "infraspecificEpithet",
+      "verbatimTaxonRank",
+      "nomenclaturalStatus",
+      "namePublishedIn",
+      "taxonomicStatus",
+      "acceptedNameUsageID",
+      "originalNameUsageID",
+      "nameAccordingToID",
+      "taxonRemarks",
+      "created",
+      "modified",
+      "references",
+      "source",
+      "majorGroup",
+      "tplID"
+    ],
+    "member": "classification.csv",
+    "species_rows_by_status": {
+      "unchecked": 129785,
+      "accepted": 380800,
+      "synonym": 677433
+    },
+    "unambiguous_names": 898321,
+    "ambiguous_names_excluded": 104718,
+    "unresolved_synonym_targets": 82586,
+    "license_basis": "https://www.worldfloraonline.org/downloadData (CC0 taxonomy only)",
+    "zenodo_license": {
+      "id": "cc-zero"
+    }
+  },
+  "cohorts": {
+    "development": {
+      "extraction": {
+        "cohort": "development",
+        "sample": 512,
+        "statuses": {
+          "ocr_retrieved": 512
+        },
+        "prior_ocr_hash_matches": 512,
+        "baseline": {
+          "candidates_by_trait": {
+            "floral_form": 16,
+            "flower_primary_color": 250
+          },
+          "pages_with_candidates": 135,
+          "heading_types": {
+            "full": 256,
+            "abbreviated": 10
+          }
+        },
+        "wfo": {
+          "candidates_by_trait": {
+            "flower_primary_color": 318,
+            "floral_form": 16
+          },
+          "pages_with_candidates": 168,
+          "heading_types": {
+            "synonym_full": 99,
+            "literal_full": 225,
+            "literal_abbreviated": 8,
+            "synonym_abbreviated": 2
+          }
+        }
+      },
+      "baseline": {
+        "overall": {
+          "eligible": 479,
+          "exact_state_set": 29,
+          "partial_overlap": 38,
+          "no_candidate": 411,
+          "disjoint": 1
+        },
+        "by_trait": {
+          "flower_primary_color": {
+            "eligible": 464,
+            "exact_state_set": 29,
+            "partial_overlap": 38,
+            "no_candidate": 396,
+            "disjoint": 1
+          },
+          "floral_symmetry": {
+            "eligible": 13,
+            "no_candidate": 13
+          },
+          "floral_form": {
+            "eligible": 2,
+            "no_candidate": 2
+          }
+        },
+        "by_quality": {
+          "high": {
+            "eligible": 447,
+            "exact_state_set": 29,
+            "partial_overlap": 38,
+            "no_candidate": 379,
+            "disjoint": 1
+          },
+          "low": {
+            "eligible": 32,
+            "no_candidate": 32
+          }
+        },
+        "overlap_fraction": 0.13987473903966596
+      },
+      "wfo": {
+        "overall": {
+          "eligible": 479,
+          "exact_state_set": 34,
+          "no_candidate": 383,
+          "partial_overlap": 61,
+          "disjoint": 1
+        },
+        "by_trait": {
+          "flower_primary_color": {
+            "eligible": 464,
+            "exact_state_set": 34,
+            "no_candidate": 368,
+            "partial_overlap": 61,
+            "disjoint": 1
+          },
+          "floral_symmetry": {
+            "eligible": 13,
+            "no_candidate": 13
+          },
+          "floral_form": {
+            "eligible": 2,
+            "no_candidate": 2
+          }
+        },
+        "by_quality": {
+          "high": {
+            "eligible": 447,
+            "exact_state_set": 34,
+            "no_candidate": 351,
+            "partial_overlap": 61,
+            "disjoint": 1
+          },
+          "low": {
+            "eligible": 32,
+            "no_candidate": 32
+          }
+        },
+        "overlap_fraction": 0.19832985386221294
+      }
+    },
+    "holdout": {
+      "extraction": {
+        "cohort": "holdout",
+        "sample": 512,
+        "statuses": {
+          "ocr_retrieved": 512
+        },
+        "baseline": {
+          "candidates_by_trait": {
+            "flower_primary_color": 78,
+            "floral_form": 6
+          },
+          "pages_with_candidates": 54,
+          "heading_types": {
+            "full": 82,
+            "abbreviated": 2
+          }
+        },
+        "wfo": {
+          "candidates_by_trait": {
+            "floral_form": 7,
+            "flower_primary_color": 105
+          },
+          "pages_with_candidates": 66,
+          "heading_types": {
+            "synonym_full": 35,
+            "literal_full": 75,
+            "literal_abbreviated": 2
+          }
+        }
+      },
+      "baseline": {
+        "overall": {
+          "eligible": 495,
+          "partial_overlap": 10,
+          "no_candidate": 478,
+          "exact_state_set": 7
+        },
+        "by_trait": {
+          "flower_primary_color": {
+            "eligible": 483,
+            "partial_overlap": 10,
+            "no_candidate": 466,
+            "exact_state_set": 7
+          },
+          "floral_symmetry": {
+            "eligible": 7,
+            "no_candidate": 7
+          },
+          "floral_form": {
+            "eligible": 5,
+            "no_candidate": 5
+          }
+        },
+        "by_quality": {
+          "high": {
+            "eligible": 375,
+            "partial_overlap": 10,
+            "no_candidate": 358,
+            "exact_state_set": 7
+          },
+          "low": {
+            "eligible": 120,
+            "no_candidate": 120
+          }
+        },
+        "overlap_fraction": 0.03434343434343434
+      },
+      "wfo": {
+        "overall": {
+          "eligible": 495,
+          "partial_overlap": 14,
+          "no_candidate": 470,
+          "exact_state_set": 11
+        },
+        "by_trait": {
+          "flower_primary_color": {
+            "eligible": 483,
+            "partial_overlap": 14,
+            "no_candidate": 458,
+            "exact_state_set": 11
+          },
+          "floral_symmetry": {
+            "eligible": 7,
+            "no_candidate": 7
+          },
+          "floral_form": {
+            "eligible": 5,
+            "no_candidate": 5
+          }
+        },
+        "by_quality": {
+          "high": {
+            "eligible": 375,
+            "partial_overlap": 14,
+            "no_candidate": 350,
+            "exact_state_set": 11
+          },
+          "low": {
+            "eligible": 120,
+            "no_candidate": 120
+          }
+        },
+        "overlap_fraction": 0.050505050505050504
+      }
+    }
+  },
+  "scope": "Public resolved reference; title-ID disjoint holdout, not independent source-level manual accuracy; no model refit or private matrix recovery."
+}
