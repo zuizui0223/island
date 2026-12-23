@@ -1,0 +1,3 @@
+# Source-derived public symmetry matrix
+
+Run 51256529290, artifact 17630951059 (`article-a-source-derived-public-symmetry`), verified downloaded candidate TSV SHA256 `7336b8bd48dcf5b396c583c294e01652579b8ca7fe8910d8a351f9447fe7f7c7`, 21,155 data rows. Wang-source values independently extracted from exact original Data S2 RData, using the public resolved symmetry lineage/name scaffold only. 21,143 single-state candidates, 12 missing; 21,136 exact, 1 partial, 6 disjoint. No private data uploaded or model refitted. This is a reproducible partial component, not the original full matrix. BHL title-disjoint run 51256337901 in progress at checkpoint; no result assumed.
