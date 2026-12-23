@@ -1,0 +1,30 @@
+{
+  "failed_run": 51279290973,
+  "failed_shards": 8,
+  "failed_stage": "con.register(chunk,a)",
+  "failure": "DuckDB NotImplementedException: Data type 'str' not recognized",
+  "runtime": {
+    "pandas": "3.1.2",
+    "duckdb": "1.4.2"
+  },
+  "repair_commit": "9367027b9b5d608a3f7ca2bfb1b474da0aeae3a2",
+  "repair": {
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "duckdb": "1.4.2",
+    "column_types": "object-backed strings and explicit float64/int64",
+    "preflight": "synthetic cross-chunk GBIF ID deduplication incl missing IDs, coordinate uncertainty, tie-break order and distinct pair extraction"
+  },
+  "rerun": 51284093795,
+  "preflight_job": 158418632135,
+  "preflight_status": "success",
+  "geometry_job": 158418631693,
+  "geometry_status": "success",
+  "baseline_job": 158418632151,
+  "baseline_status": "success",
+  "baseline_pairs": 1039757,
+  "baseline_islands": 4505,
+  "four_trait_union": 3855,
+  "raw_archive_reassignment_status": "in progress",
+  "full_replay_certified": false
+}
