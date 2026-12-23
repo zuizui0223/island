@@ -1,0 +1,34 @@
+name: Article A regional experimental breeding source audit
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-regional-breeding-audit.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_regional_breeding_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-breeding-expanded-receipt
+          run-id: 51291445548
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/breeding
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_regional_breeding_20261223/audit.py "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/breeding"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-regional-breeding-audit
+          path: ${{ runner.temp }}/receipt/
