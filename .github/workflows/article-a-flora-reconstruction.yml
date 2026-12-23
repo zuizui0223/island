@@ -12,7 +12,31 @@ permissions:
 jobs:
   geometry:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: flora-geometry
+          run-id: 51279290973
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/geometry
+      - run: |
+          python - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"geometry"/"geometry_receipt.json"
+          r=json.loads(p.read_text())
+          assert r["geometry_source_sha256"]=="8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41"
+          assert r["islands"]==8265 and r["historical_observed_ids_match"]==4505 and r["generated_blocks"]==103
+          print("PINNED_GEOMETRY_RECEIPT",r)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-geometry
+          path: ${{ runner.temp }}/geometry/
+          if-no-files-found: error
+  sql-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,17 +44,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -e . duckdb==1.4.2
-      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_20261223/geometry.py "$RUNNER_TEMP/geometry"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: flora-geometry
-          path: |
-            ${{ runner.temp }}/geometry/islands.gpkg
-            ${{ runner.temp }}/geometry/members.csv
-            ${{ runner.temp }}/geometry/block_comparison.csv
-            ${{ runner.temp }}/geometry/geometry_receipt.json
-          if-no-files-found: error
+      - run: pip install pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_20261223/occurrence_sql.py
   baseline-join:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -41,7 +56,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -e . duckdb==1.4.2
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
       - uses: actions/download-artifact@v4
         with:
           name: article-a-source-reconstruction-meyer
@@ -78,7 +93,7 @@ jobs:
           name: flora-baseline-join-receipt
           path: ${{ runner.temp }}/receipt/
   reconstruct:
-    needs: geometry
+    needs: [geometry, sql-preflight]
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -93,7 +108,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -e . duckdb==1.4.2
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
       - uses: actions/download-artifact@v4
         with:
           name: flora-geometry
@@ -116,7 +131,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -e . duckdb==1.4.2
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
       - uses: actions/download-artifact@v4
         with:
           name: article-a-source-reconstruction-meyer

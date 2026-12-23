@@ -4,6 +4,8 @@ Only reference-row indices and aggregate diagnostics leave runner; no novel raw 
 import csv, pathlib, sys, hashlib,json,collections,time
 import pandas as pd,geopandas as gpd, numpy as np, requests,duckdb
 from island_v2.gbif_collect import iter_block_occurrences,assign_occurrences_to_islands
+from occurrence_sql import append_occ, make_winners, smoke
+smoke()
 gdir=pathlib.Path(sys.argv[1]);out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True);shard=int(sys.argv[3]);nshard=int(sys.argv[4])
 ref_path=pathlib.Path("data/v2/staging/gbif/collected/island_species_occurrences.csv.gz")
 ref=pd.read_csv(ref_path,usecols=["island_id","species"],dtype=str).fillna("")
@@ -60,19 +62,9 @@ for row in buckets[shard]:
             if frame.empty:continue
             # Exact original collector's spatial join, not catchment membership.
             a=assign_occurrences_to_islands(frame,subset)
-            a=a.loc[a.island_id.notna(),["gbif_id","island_id","species","coordinate_uncertainty_m"]].copy()
-            if a.empty:continue
-            a["gbif_id"]=a.gbif_id.fillna("").str.strip()
-            a["species"]=a.species.fillna("").str.strip()
-            a["uncertainty"]=pd.to_numeric(a.coordinate_uncertainty_m,errors="coerce")
-            a["seq"]=np.arange(non,non+len(a));non+=len(a)
-            con.register("chunk",a)
-            con.execute("INSERT INTO occ SELECT gbif_id,island_id,species,uncertainty,seq FROM chunk")
-            con.unregister("chunk")
-        # Original collector deduplicates GBIF ID inside each one-block batch:
-        # on-island first, smaller uncertainty, original source order; blank IDs retained.
-        con.execute("""CREATE TABLE winners AS SELECT island_id,species FROM occ
-        QUALIFY gbif_id='' OR row_number() OVER(PARTITION BY gbif_id ORDER BY uncertainty NULLS LAST,seq)=1""")
+            non+=append_occ(con,a,non)
+        # Original one-block batches use on-island-first GBIF ID deduplication.
+        make_winners(con)
         pairs=con.execute("SELECT DISTINCT island_id,species FROM winners WHERE species<>''").df()
         retained=con.execute("SELECT count(*) FROM winners").fetchone()[0]
         merged=pairs.join(ref,on=["island_id","species"])
