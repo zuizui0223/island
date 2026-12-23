@@ -1,0 +1,1 @@
+Original Rodger pollinator-exclusion and Goodwillie CC0 explicit mode-of-selfing records, strict source-state agreement with pinned Razanajatovo. Separate sensitivity uses previously resolved Rodger rows. Independent AusTraits v7.0.0 archive and original mappings for colour and symmetry. No claims of full historical ledger or refitting; outputs source-only and aggregate receipts.
