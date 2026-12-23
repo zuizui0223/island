@@ -24,7 +24,7 @@ for url in ("https://api.figshare.com/v2/file/download/28041726","https://figsha
 # If upstream delivery fails, use only the original checksum-pinned committed source projection.
 # Never call projection-only a raw re-download.
 if raw is not None:
-    actual=pd.read_csv(io.BytesIO(raw),dtype=str).fillna("")
+    actual=pd.read_csv(io.BytesIO(raw),dtype=str,encoding="latin-1").fillna("")
     assert len(actual)==len(snapshot)
     for col in rod.SOURCE_COLUMNS:
         if col=="source_row":continue
