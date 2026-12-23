@@ -73,6 +73,46 @@ if not rows:
             if len(v)==1:rows[i]=next(iter(v.values()))
         receipt["bulk_unique_page_name_recovery"]=len(rows)
     except Exception as e:receipt["bulk_error"]=str(e)[:500]
+# The published datastore cursor was the historical acquisition route.
+# Diagnose its schema and cursor on the first unfiltered response. Use it only
+# if it actually exposes the expected public resource and stable cursor.
+if not rows:
+    try:
+        wanted=set(scaffold.values());bykey=collections.defaultdict(dict)
+        byid={};offset=0;after=None;total=None;seen=set();pages=[]
+        while total is None or offset<total:
+            params={"resource_id":rid,"limit":1000,"fields":",".join(fields)}
+            if after is None:params["offset"]=offset
+            else:params["after"]=json.dumps(after)
+            q=requests.get(api,params=params,timeout=(15,75));q.raise_for_status()
+            j=q.json();assert j.get("success");result=j["result"]
+            if total is None:
+                total=int(result["total"]);assert 100000<=total<=120000,total
+                receipt["cursor_first_schema"]=[{"id":x.get("id"),"type":x.get("type")} for x in result.get("fields",[])]
+                receipt["cursor_total"]=total
+            assert int(result["total"])==total,"resource changed mid-replay"
+            rr=result["records"];assert rr,"empty page before total"
+            for r in rr:
+                i=str(r["_id"]);assert i not in seen,"repeated record ID";seen.add(i)
+                k=(str(r["taxon"]).strip(),"bhl:page:"+str(r["source_id"]).strip())
+                if i in scaffold and k==scaffold[i]:byid[i]=r
+                if k in wanted:
+                    v=tuple(str(r.get(f) or "") for f in fields[3:])
+                    bykey[k][v]=r
+            pages.append({"offset":offset,"n":len(rr),"sha256":digest(q.content)})
+            offset+=len(rr);after=result.get("after")
+            if offset<total:assert after,"original cursor unavailable; stop rather than cross unsupported offsets"
+            if len(pages)%20==0:print("NHM CURSOR",offset,total,flush=True)
+        receipt["cursor_pages"]=pages;receipt["cursor_rows"]=offset
+        receipt["cursor_exact_record_id_matches"]=len(byid)
+        receipt["cursor_exact_page_name_keys"]=len(bykey)
+        receipt["cursor_ambiguous_measurement_keys"]=sum(len(v)>1 for v in bykey.values())
+        rows.update(byid)
+        for i,k in scaffold.items():
+            v=bykey.get(k,{})
+            if i not in rows and len(v)==1:rows[i]=next(iter(v.values()))
+        receipt["cursor_page_name_or_id_recovery"]=len(rows)
+    except Exception as e:receipt["cursor_error"]=str(e)[:500]
 cand={};identity_conflicts=0;numeric_absent=0
 for i,r in rows.items():
     name,page=scaffold[i]
