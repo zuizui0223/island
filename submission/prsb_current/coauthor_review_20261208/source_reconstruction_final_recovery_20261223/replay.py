@@ -30,6 +30,54 @@ class PreparedAssignment:
         a["island_id"]=ids
         return a
 
+
+def partitioned_winners(con, folder, n_bucket=64):
+    """Partition by exact GBIF ID hash; all copies of an ID share a bucket.
+    Hash collisions are harmless because the window still partitions by ID.
+    Blank IDs are not deduplicated. Return distinct pairs and retained row count.
+    """
+    import shutil
+    folder=pathlib.Path(folder)
+    folder.mkdir(exist_ok=True)
+    free=shutil.disk_usage(folder).free
+    print("PARTITION_START",n_bucket,"free_bytes",free,flush=True)
+    con.execute("SET partitioned_write_max_open_files=8")
+    target=str(folder).replace("'","''")
+    con.execute(f"""COPY (SELECT *, hash(gbif_id)%{n_bucket} AS bucket FROM occ)
+        TO '{target}' (FORMAT PARQUET, COMPRESSION ZSTD, PARTITION_BY (bucket), ROW_GROUP_SIZE 16384)""")
+    paths=sorted(folder.glob("bucket=*"))
+    assert paths
+    pairs=set(); retained=0; assigned=0
+    for p in paths:
+        files=str(p/"*.parquet")
+        q=con.read_parquet(files)
+        assigned+=q.aggregate("count(*)").fetchone()[0]
+        # Separate partition materialization bounds memory, preserving original tie ordering.
+        q.create_view("bucket_input",replace=True)
+        con.execute("""CREATE OR REPLACE TEMP TABLE bucket_winners AS
+          SELECT island_id,species FROM bucket_input
+          QUALIFY gbif_id='' OR row_number() OVER(PARTITION BY gbif_id ORDER BY uncertainty NULLS LAST,seq)=1""")
+        retained+=con.execute("SELECT count(*) FROM bucket_winners").fetchone()[0]
+        pairs.update(con.execute("SELECT DISTINCT island_id,species FROM bucket_winners WHERE species<>''").fetchall())
+        con.execute("DROP TABLE bucket_winners")
+        con.execute("DROP VIEW bucket_input")
+        print("PARTITION_DONE",p.name,assigned,retained,len(pairs),flush=True)
+    assert assigned==con.execute("SELECT count(*) FROM occ").fetchone()[0]
+    shutil.rmtree(folder)
+    return pd.DataFrame(sorted(pairs),columns=["island_id","species"]),retained
+
+def partition_smoke(folder):
+    with duckdb.connect() as c:
+        c.execute("CREATE TABLE occ (gbif_id VARCHAR, island_id VARCHAR, species VARCHAR, uncertainty DOUBLE, seq BIGINT)")
+        c.execute("""INSERT INTO occ VALUES ('a','z','X',4,0),('a','a','Y',2,1),
+        ('b','b','Z',NULL,2),('b','a','Q',NULL,3),('','c','K',NULL,4),('','c','K',NULL,5)""")
+        make_winners(c)
+        expected=c.execute("SELECT DISTINCT island_id,species FROM winners").fetchall()
+        n=c.execute("SELECT count(*) FROM winners").fetchone()[0]
+        p,k=partitioned_winners(c,folder,4)
+        assert k==n and set(p.itertuples(index=False,name=None))==set(expected)
+    print("PARTITION_SMOKE_PASS",flush=True)
+
 smoke()
 gdir=pathlib.Path(sys.argv[1]);out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True);shard=int(sys.argv[3]);nshard=int(sys.argv[4])
 ref_path=pathlib.Path("data/v2/staging/gbif/collected/island_species_occurrences.csv.gz")
@@ -50,6 +98,7 @@ islands=gpd.read_file(gdir/"islands.gpkg",layer="islands")
 members=pd.read_csv(gdir/"members.csv",dtype=str)
 comp=pd.read_csv(gdir/"block_comparison.csv").set_index("block_id")
 work=out.parent/("work"+str(shard));work.mkdir(exist_ok=True)
+partition_smoke(work/"partition_smoke")
 all_indices=set(); receipts=[]
 assert shard==0 and nshard==8
 assert [r["key"] for r in buckets[shard]]==["0016725-260623161305970"]
@@ -105,10 +154,9 @@ for row in buckets[shard]:
             non+=append_occ(con,a,non)
         # Original one-block batches use on-island-first GBIF ID deduplication.
         print("DEDUP_START",nsource,nvalid,non,flush=True)
-        make_winners(con)
-        print("DEDUP_COMPLETE",flush=True)
-        pairs=con.execute("SELECT DISTINCT island_id,species FROM winners WHERE species<>''").df()
-        retained=con.execute("SELECT count(*) FROM winners").fetchone()[0]
+        z.unlink(missing_ok=True)  # Free the verified archive before partitioning.
+        pairs,retained=partitioned_winners(con,work/"partitioned",64)
+        print("DEDUP_COMPLETE",retained,len(pairs),flush=True)
         merged=pairs.join(ref,on=["island_id","species"])
         indices=set(merged.reference_index.dropna().astype(int))
         all_indices.update(indices)
