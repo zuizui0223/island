@@ -1,0 +1,43 @@
+name: Article A public ledger treatment comparison
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-public-ledger-treatment-comparison.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_public_comparison_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-species-treatment-receipt
+          run-id: 51227627079
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/bhl
+      - name: Compare to published data
+        run: |
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_public_comparison_20261223
+          python "$d/public_compare.py" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/wang/wang_public_namehash_symmetry.tsv.gz" "$RUNNER_TEMP/bhl/bhl_treatment_candidates.tsv"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-public-ledger-comparison-receipt
+          path: ${{ runner.temp }}/receipt/
+          if-no-files-found: warn
