@@ -20,10 +20,14 @@ def load(work):
             for b in r.iter_content(1024*1024):f.write(b);h.update(b);sha.update(b)
     assert h.hexdigest()==MD5 and archive.stat().st_size==entry["size"]
     with zipfile.ZipFile(archive) as z:
-        names=[n for n in z.namelist() if pathlib.PurePosixPath(n).name.lower() in ("classification.txt","taxon.txt","taxa.txt")]
+        names=[n for n in z.namelist() if pathlib.PurePosixPath(n).name.lower() in ("classification.txt","classification.csv","taxon.txt","taxa.txt")]
         assert len(names)==1,z.namelist()
         with z.open(names[0]) as raw:
-            rdr=csv.DictReader(io.TextIOWrapper(raw,encoding="utf-8-sig"),delimiter="\t")
+            stream=io.TextIOWrapper(raw,encoding="utf-8-sig",newline="")
+            first=stream.readline()
+            import itertools
+            delim="\t" if first.count("\t")>first.count(",") else ","
+            rdr=csv.DictReader(itertools.chain([first],stream),delimiter=delim)
             fields=rdr.fieldnames
             print("WFO schema",fields,flush=True)
             assert {"taxonID","acceptedNameUsageID","taxonRank","taxonomicStatus"}<=set(fields)
