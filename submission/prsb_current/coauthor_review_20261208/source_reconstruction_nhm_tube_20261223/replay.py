@@ -14,9 +14,9 @@ old=[r for r in csv.DictReader(gzip.open(src,"rt")) if r["trait_name"]=="tube_de
 assert len(old)==3148
 scaffold={};expected=collections.defaultdict(set)
 for r in old:
-    m=re.fullmatch(r"nhm:(\d+):tube_depth_class",r["source_record_id"])
+    m=re.fullmatch(r"nhm:([A-Za-z0-9_-]+):tube_depth_class",r["source_record_id"])
     assert m,r["source_record_id"]
-    i=int(m[1]);k=(r["accepted_species"],r["source_lineage"])
+    i=m[1];k=(r["accepted_species"],r["source_lineage"])
     if i in scaffold:assert scaffold[i]==k
     scaffold[i]=k;expected[i].add(r["normalized_value"])
 ids=sorted(scaffold)
@@ -28,7 +28,7 @@ def batch(batch):
         a.update(http=q.status_code,sha256=digest(q.content))
         q.raise_for_status();j=q.json();assert j.get("success")
         rows=j["result"]["records"];a["received"]=len(rows)
-        if not all(int(r["_id"]) in batch for r in rows):raise ValueError("filter returned unexpected IDs")
+        if not all(str(r["_id"]) in batch for r in rows):raise ValueError("filter returned unexpected IDs")
         return a,rows
     except Exception as e:a["error"]=str(e)[:300];return a,[]
 # Probe first so a blocked endpoint does not trigger dozens of redundant requests.
