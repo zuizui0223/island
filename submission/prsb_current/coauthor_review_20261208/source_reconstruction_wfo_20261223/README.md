@@ -1,0 +1,3 @@
+# Historical taxon name replay (development benchmark)
+
+WFO 2025-06 taxonomy-only (CC0; DOI 10.5281/zenodo.15704590, pinned _DwC_backbone_R.zip MD5 ebc2471046bd9c2b7cb252eef87e5982). Resolve only unambiguous species-rank synonym links; keep uncertain homonyms out. No published trait labels used in extraction. Same 512 public-domain-labelled BHL pages; verify OCR hashes against run 51227627079. Compare only to hash-pinned public rights-filtered ledger. This is a development benchmark, not an independent accuracy estimate; no private ledger, causal inference, or model refit. Baseline 479 keys: 29 exact, 38 partial, 1 disjoint, 411 absent. Next: independent page sample and manual attribution audit, if appropriate.
