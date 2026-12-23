@@ -1,0 +1,65 @@
+name: Article A final global flora agreement
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-flora-final-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5
+      - name: Wait for original 103-block replay
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, time, urllib.request
+          url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/51284093795'
+          for i in range(100):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=30) as r: run=json.load(r)
+              print(i,run['status'],run.get('conclusion'),flush=True)
+              if run['status']=='completed':
+                  if run['conclusion']!='success': raise SystemExit('Primary replay did not succeed; do not certify final agreement')
+                  break
+              time.sleep(60)
+          else: raise SystemExit('Primary replay not finished')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flora-shard-*
+          run-id: 51284093795
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/primary
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flora-diagnostic-*
+          run-id: 51290000896
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/diagnostic
+      - run: |
+          python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_diagnostic_20261223/aggregate.py "$RUNNER_TEMP/primary" "$RUNNER_TEMP/diagnostic" "$RUNNER_TEMP/receipt"
+          python - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'receipt/flora_diagnostic_receipt.json'
+          r=json.loads(p.read_text())
+          assert r['original_archive_coverage_complete'] and r['primary_blocks_in_snapshot']==103
+          print('FINAL_STRICT_REFERENCE_FRACTION',r['primary_unique_reference_pairs']/r['reference_pairs'])
+          print('FINAL_DIAGNOSTIC_REFERENCE_FRACTION',r['combined_reference_fraction'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-final-global-agreement
+          path: ${{ runner.temp }}/receipt/
