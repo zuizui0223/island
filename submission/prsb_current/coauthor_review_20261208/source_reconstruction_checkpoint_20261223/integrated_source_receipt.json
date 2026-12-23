@@ -1,0 +1,163 @@
+{
+  "binary_eligible_species": {
+    "autonomous_selfing_capacity": 337,
+    "floral_symmetry": 24530,
+    "self_incompatibility": 2592,
+    "tube_depth_class": 842
+  },
+  "binary_pair_species_overlap": {
+    "autonomous_selfing_capacity + floral_symmetry": 293,
+    "autonomous_selfing_capacity + tube_depth_class": 5,
+    "self_incompatibility + autonomous_selfing_capacity": 140,
+    "self_incompatibility + floral_symmetry": 2346,
+    "self_incompatibility + tube_depth_class": 67,
+    "tube_depth_class + floral_symmetry": 768
+  },
+  "distinct_resolved_species": 24983,
+  "ferrer": "separate aggregate-only audit; omitted from row integration pending redistribution decision",
+  "flora": {
+    "expected_sha256": "6b5006322d15dd87aa3aad3b4dd050d4c6420485521be314ae511f39e05b859a",
+    "path": "work/traitwise/source/fixed/canonical/input/chapter1_status_flora.csv.gz",
+    "status": "missing"
+  },
+  "full_resolved_ledger_reconstructed": false,
+  "inputs": {
+    "meyer": {
+      "matrix_sha256": "d81c39384fe1410593947ef53340ae301d32c025b94b06097dea247c800d19bb",
+      "rows": 2509,
+      "source_sha256": "dbc454103faa2d1677586b5b690b8ccc3e6b1a99fb39cdc0b00181703b4c6b56"
+    },
+    "nhm": {
+      "matrix_sha256": "9d4a4302f6d0ee0e22cdc16f214a3fdcea851a4b15618f10a0c1a0ebab7918ba",
+      "rows": 3148
+    },
+    "raza": {
+      "matrix_sha256": "a620b5a055253f4bb56955f2d7081c6efa76bdfd74b3542682c634207d286e0c",
+      "rows": 920,
+      "source_sha256": "cb17009ae65c4f6cb2d28b21239714782600d0904effa77c5635249d28e62fc0"
+    },
+    "wang": {
+      "matrix_sha256": "7336b8bd48dcf5b396c583c294e01652579b8ca7fe8910d8a351f9447fe7f7c7",
+      "scaffold_rows": 21155
+    },
+    "wang_full": {
+      "additional_candidates": 3387,
+      "matrix_sha256": "b445149b9b3b249870fe4d9749db4fc51e113795cb20a0ffead4865182446e11",
+      "other_source_species_queried": 4537
+    }
+  },
+  "original_models_refit": false,
+  "public_reference_comparison": {
+    "autonomous_selfing_capacity": {
+      "no_candidate": 172,
+      "reference_keys": 172
+    },
+    "autonomous_selfing_capacity:direct": {
+      "no_candidate": 103,
+      "reference_keys": 103
+    },
+    "autonomous_selfing_capacity:other": {
+      "no_candidate": 69,
+      "reference_keys": 69
+    },
+    "floral_symmetry": {
+      "disjoint": 7,
+      "exact": 21157,
+      "no_candidate": 594,
+      "partial": 1,
+      "reference_keys": 21759
+    },
+    "floral_symmetry:direct": {
+      "disjoint": 7,
+      "exact": 21157,
+      "no_candidate": 343,
+      "partial": 1,
+      "reference_keys": 21508
+    },
+    "floral_symmetry:other": {
+      "no_candidate": 251,
+      "reference_keys": 251
+    },
+    "self_incompatibility": {
+      "conflict_excluded": 1,
+      "exact": 1068,
+      "no_candidate": 68,
+      "reference_keys": 1137
+    },
+    "self_incompatibility:direct": {
+      "conflict_excluded": 1,
+      "exact": 1068,
+      "no_candidate": 68,
+      "reference_keys": 1137
+    },
+    "tube_depth_class": {
+      "exact": 732,
+      "no_candidate": 590,
+      "reference_keys": 1322
+    },
+    "tube_depth_class:direct": {
+      "exact": 732,
+      "no_candidate": 355,
+      "reference_keys": 1087
+    },
+    "tube_depth_class:other": {
+      "no_candidate": 235,
+      "reference_keys": 235
+    }
+  },
+  "rule": "Conservative unanimous source-state subset; original full source quality/cultivar/variable and low-confidence cascade not restored. Public reference only post-extraction benchmark, Wang also uses public name scaffold.",
+  "source_candidate_resolution": {
+    "autonomous_selfing_capacity": {
+      "candidate_keys": 476,
+      "single_lineage": 476,
+      "single_state": 476,
+      "state:absent": 258,
+      "state:autonomous": 79,
+      "state:mixed_or_variable": 139,
+      "unanimous_state_set": 476
+    },
+    "floral_symmetry": {
+      "candidate_keys": 24530,
+      "single_lineage": 24530,
+      "single_state": 24530,
+      "state:actinomorphic": 14230,
+      "state:zygomorphic": 10300,
+      "unanimous_state_set": 24530
+    },
+    "self_incompatibility": {
+      "candidate_keys": 2829,
+      "conflicting_lineages": 62,
+      "multiple_lineages": 124,
+      "single_lineage": 2705,
+      "single_state": 2767,
+      "state:SC": 1756,
+      "state:SI": 836,
+      "state:mixed_or_variable": 175,
+      "unanimous_state_set": 2767
+    },
+    "tube_depth_class": {
+      "candidate_keys": 1771,
+      "conflicting_lineages": 87,
+      "multiple_lineages": 575,
+      "single_lineage": 1196,
+      "single_state": 1684,
+      "state:deep": 409,
+      "state:intermediate": 842,
+      "state:shallow": 433,
+      "unanimous_state_set": 1684
+    }
+  },
+  "zenodo_file_inventory": [
+    "README.md",
+    "ZENODO_METADATA.json",
+    "PUBLIC_SUBSET_MANIFEST.json",
+    "CELL_RELEASE_RIGHTS.public.csv.gz",
+    "species_axis_coverage.public.csv.gz",
+    "RELEASE_NOTES.md",
+    "SOURCE_RELEASE_GATE.json",
+    "SOURCE_RIGHTS_POLICY.yml"
+  ],
+  "run_id": 51276489759,
+  "artifact_id": 17637039881,
+  "head_sha": "96b2754079e9ccaf81a3d7cbd53bc0e0278a9c8e"
+}
