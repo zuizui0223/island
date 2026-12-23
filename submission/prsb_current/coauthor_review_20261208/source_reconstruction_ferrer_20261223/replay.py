@@ -11,7 +11,7 @@ def get(u,**kw):
 def text(x):return " ".join(str(x or "").strip().split())
 def digest(x):return hashlib.sha256(x).hexdigest()
 def write(v):(out/"receipt.json").write_text(json.dumps(v,indent=2)+"\n")
-receipt={"doi":"10.1093/aob/mcae056","expected_sha256":"8ef2f5ac99780ca19a5b847442272457634064577f8a12fbb9710f5521e5899","rights":"Oxford Standard Journals Publication Model; research audit only, no raw or row-level redistribution","attempts":[]}
+receipt={"doi":"10.1093/aob/mcae056","expected_sha256":"8ef2f5ac99780ca19a15b847442272457634064577f8a12fbb9710f5521e5899","rights":"Oxford Standard Journals Publication Model; research audit only, no raw or row-level redistribution","attempts":[]}
 try:
     q=get(base,params={"list-type":"2","prefix":"PMC11805948"})
     keys=[v.text for v in ET.fromstring(q.content).findall(".//{*}Contents/{*}Key") if v.text and v.text.lower().endswith("mcae056_suppl_supplementary_data.xlsx")]

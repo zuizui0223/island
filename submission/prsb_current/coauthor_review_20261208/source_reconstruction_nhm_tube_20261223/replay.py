@@ -43,6 +43,36 @@ for a,rr in results:
         i=int(r["_id"])
         if i in rows:assert rows[i]==r
         rows[i]=r
+# If the legacy IDs no longer resolve, obtain the provider's public bulk resource.
+# Only exact species/page joins are allowed, and only one distinct measurement vector.
+if not rows:
+    try:
+        m=requests.get("https://data.nhm.ac.uk/api/3/action/resource_show",params={"id":rid},timeout=(15,60))
+        m.raise_for_status();meta=m.json()["result"];assert meta["id"]==rid
+        url=meta["url"];receipt["current_resource"]={k:meta.get(k) for k in ("id","name","url","last_modified","created","hash","format")}
+        assert url.startswith("https://data.nhm.ac.uk/"),"Unexpected provider host"
+        q=requests.get(url,stream=True,timeout=(20,120));q.raise_for_status()
+        buf=bytearray()
+        for chunk in q.iter_content(1024*1024):
+            buf.extend(chunk)
+            if len(buf)>300_000_000:raise ValueError("bulk resource exceeds size cap")
+        receipt["bulk_download"]={"sha256":digest(buf),"bytes":len(buf),"content_type":q.headers.get("Content-Type")}
+        rr=csv.DictReader(io.StringIO(buf.decode("utf-8-sig",errors="replace")))
+        assert set(fields[1:])<=set(rr.fieldnames or []),rr.fieldnames
+        wanted=set(scaffold.values());bykey=collections.defaultdict(dict);n=0
+        for r in rr:
+            n+=1;k=(str(r["taxon"]).strip(),"bhl:page:"+str(r["source_id"]).strip())
+            if k in wanted:
+                # Dedupe identical structured measurements, not competing vectors.
+                v=tuple(str(r.get(f) or "") for f in fields[3:])
+                bykey[k][v]=r
+        receipt["bulk_rows"]=n;receipt["bulk_exact_page_name_keys"]=len(bykey)
+        receipt["bulk_ambiguous_measurement_keys"]=sum(len(v)>1 for v in bykey.values())
+        for i,k in scaffold.items():
+            v=bykey.get(k,{})
+            if len(v)==1:rows[i]=next(iter(v.values()))
+        receipt["bulk_unique_page_name_recovery"]=len(rows)
+    except Exception as e:receipt["bulk_error"]=str(e)[:500]
 cand={};identity_conflicts=0;numeric_absent=0
 for i,r in rows.items():
     name,page=scaffold[i]
