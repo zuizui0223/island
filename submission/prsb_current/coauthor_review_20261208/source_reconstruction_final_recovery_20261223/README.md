@@ -1,0 +1,1 @@
+Recover only the cancelled large archive; use prepared exact polygons and test against original spatial join on deterministic samples. Reuse successful 102 archive receipts and eight-block diagnostics. Reconcile expanded breeding and AusTraits source candidates, compute broad H1 support but do not claim original final trait ledger or model identity. No raw occurrences uploaded.
