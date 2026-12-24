@@ -3,7 +3,7 @@
 ## Release status
 - The already deposited rights-filtered derivative is recorded at DOI [10.5281/zenodo.22704973](https://doi.org/10.5281/zenodo.22704973), 46,274 resolved species-by-axis cells.
 - The full historical trait ledger was recovered from the owner-only backup: 222,688 resolved of 318,885 possible cells. Four original archive checksums and CRCs passed, as did the locked axis hash; direct-audit rows: 133,421.
-- The arithmetic remainder is 176,414 cells (222,688 − 46,274). It is outside the cleared derivative, not a finding that every cell is legally non-redistributable: source-wise terms/permissions are unresolved or restrictive. The previous count of 176,413 in the preflight notes is an arithmetic discrepancy.
+- The arithmetic remainder is 176,414 cells (222,688 − 46,274). It is outside the cleared derivative, not a finding that every cell is legally non-redistributable: source-wise terms/permissions are unresolved or restrictive. The original SI distinguishes 176,413 cells awaiting source-specific rights review plus one cell awaiting semantic review (176,414 in total); both categories are outside the cleared derivative.
 - Do not publish the full backup, direct audit rows, restricted source snapshots, or row-level derivatives that expose restricted values unless their specific redistribution basis is established. Public availability to read or use for research is not the same as an open redistribution license. A DOI for the full ledger or new software/results deposit has not been minted here.
 
 ## What readers can verify now
