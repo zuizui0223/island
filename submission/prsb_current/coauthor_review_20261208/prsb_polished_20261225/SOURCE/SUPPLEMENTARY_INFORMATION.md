@@ -76,6 +76,8 @@ The scientific trait database contains 106,295 accepted angiosperm species and t
 2. floral structural complexity;
 3. reproductive assurance.
 
+The historical species-batch ChatGPT workflow did not freeze its input evidence or browsing context. The subsequent v2 source-backed extraction protocol separated retrieval, extraction and validation: cached species-direct text was packaged with unresolved trait targets, allowed ontology values and prompt/input hashes. The model returned accepted species, trait, standardized value, source-chunk identifier, evidence quotation and confidence. Validation checked the species, requested trait, allowed value, species-direct chunk, exact quotation and hash agreement. Model-only completion was recorded as inference rather than direct evidence. Structured datasets and source-specific rule-based extractions also supplied candidates. Source lineages were deduplicated, conflicts resolved and evidence tiers retained. The frozen database includes 65,015 validated-Low cells derived from 3,070 genus-by-trait rule lineages; species-level High/Medium evidence takes precedence. The historical provenance audit recovered upstream source lineages for all 3,070 rules, with one semantic mismatch retained. The exact share of the final database attributable to LLM extraction and a complete independent validation of all cells have not been established.
+
 Of 318,885 possible species × axis cells, 222,688 are resolved (69.83%). Species-direct High/Medium evidence forms the Direct-only sensitivity. The primary all-analysis scope additionally admits validated lower-confidence evidence where direct evidence is unavailable. Missing trait information remains missing rather than becoming trait absence.
 
 The full scientific ledger is identified by SHA-256:
@@ -705,4 +707,4 @@ These figures retain the full previous main-figure panels after the main display
 
 
 
-**Figure S9. Data streams, matching and inferential units for H1–H4.** Data streams, matching and inferential units for H1–H4. GSHHG distance and climate covariates, GBIF floras and trait evidence support H1–H2; GloPL experiments and exact-species Direct scores support H3a–b; matched native bee richness supports H4. Arrows represent data integration, not causal mediation. SC, self-compatibility.
+**Figure S9. Trait database construction and analytical workflow.** (a) Source-specific ingestion and evidence-locked large language model (LLM) extraction, validation and harmonisation into the frozen trait database. Historical ChatGPT batch processing and model-only candidates did not by themselves establish species-direct evidence. The six JSONL field names are a schema, not observed values. (b) Analysis-specific inputs, responses and models for H1–H4. Arrows indicate data processing rather than causal relationships.

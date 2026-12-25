@@ -1,37 +1,31 @@
 flowchart TB
-  G["GSHHG 2.3.7 + WorldClim 2.1<br/>Corrected coastline distance, area, climate PCs"]
-  O["GBIF<br/>103 spatial-block downloads<br/>Exact polygon assignment and deduplication"]
-  T["Floral trait evidence<br/>106,295 accepted species<br/>222,688 resolved cells"]
-  I["Island × species table<br/>4,379-flora union, four geographical strata<br/>All, Direct, regional origin sensitivity masks"]
-  P["GloPL<br/>2,969 records; 1,248 sites; 919 publications"]
-  B["Native bee richness<br/>225 geometry-matched units; overlap ≥0.90"]
-  G --> I
-  O --> I
-  T --> I
-  G --> P
-  G --> B
-  I --> H1["H1: 7 binary traits<br/>Beta-binomial logit, regional spatial-cluster inference"]
-  I --> H2["H2: reproductive assurance and accessibility scores<br/>Conditional decomposition; paired tropical depth × symmetry"]
-  P --> H3A["H3a: pollen limitation ~ isolation<br/>Publication-balanced log response ratios"]
-  T --> J["Exact species matches<br/>Direct trait scores, ≥2 informative components"]
-  P --> J
-  J --> H3B["H3b: pollen limitation ~ each trait score<br/>Publication-cluster inference"]
-  I --> H4["H4: open-tube prevalence ~ native bee richness<br/>88 northern midlatitude; 115 tropical islands<br/>Adjust isolation, area, climate, effort, and SC"]
-  B --> H4
-  H1 --> R1["Fig. 2: self-compatibility increases in all 4 regions"]
-  H2 --> R2["Figs. 3–4: accessibility increases in N. high latitudes and tropics; paired tropical reassembly"]
-  H3A --> R3["Fig. 5: pollen limitation increases with isolation; both scores negatively associated"]
-  H3B --> R3
-  H4 --> R4["Fig. 6: northern negative bee–depth association at comparable isolation"]
-  R1 --> C["Two non-exclusive potential routes to reproduction<br/>No demonstrated causal mediation or actual pollination service"]
-  R2 --> C
-  R3 --> C
-  R4 --> C
-  classDef ra fill:#e8f4f1,stroke:#137e75
-  classDef acc fill:#fcf2e8,stroke:#b66c20
-  classDef functional fill:#eef3f6,stroke:#426783
-  classDef context fill:#f1f2f3,stroke:#68777e
-  class H1,R1 ra
-  class H2,R2 acc
-  class H3A,H3B,R3 functional
-  class H4,R4 context
+ subgraph DB["Database construction and evidence controls"]
+   S["Structured published trait datasets"] --> J["Source-specific taxon and field mapping"]
+   F["Floras, monographs and literature"] --> C["Cache species-direct text; gap-only packets; SHA-256"]
+   C --> L["LLM extraction: fixed prompt and ontology; JSONL"]
+   L --> V{"Species, trait, value, chunk, exact quote and hashes valid?"}
+   V -->|No| Q["Reject or leave unresolved"]
+   V -->|Yes| E["Source-backed candidates (not automatically curated)"]
+   P["Historical ChatGPT species batches / model-only completion"] --> N["Unfrozen context / inference: not direct without source evidence"]
+   J --> M["Harmonise taxonomy and ontology; merge source-backed evidence; deduplicate lineage; resolve conflicts"]
+   E --> M
+   M --> D["Species Direct High/Medium prioritised"]
+   M --> G["Validated genus × trait rules: 65,015 Low cells"]
+   M --> U["No eligible evidence: unresolved"]
+   D --> FROZEN["Database 1.0: 106,295 species × 3 axes; 222,688 resolved"]
+   G --> FROZEN
+   U --> FROZEN
+ end
+ O["GBIF 103 downloads: 1,039,757 island–species pairs"] --> I["Recorded island × accepted species"]
+ GEO["GSHHG + WorldClim: corrected distance, area, climate PCs"] --> I
+ FROZEN --> K["Island × species × traits; 4,379-flora union"]
+ I --> K
+ K --> H1["H1: 7 binary traits; regional beta-binomial logit"]
+ K --> H2["H2: conditional accessibility; tropical depth × symmetry"]
+ PL["GloPL: 2,969 records, 1,248 sites, 919 publications"] --> H3a["H3a: pollen limitation ~ distance"]
+ GEO --> H3a
+ PL --> H3b["H3b: pollen limitation ~ scores, publication-cluster inference"]
+ D --> H3b
+ K --> H4["H4: shallow/open prevalence ~ native bee richness; adjust distance, area, climate, effort, SC"]
+ B["Native bees: geometry overlap ≥0.90; 225 matched units"] --> H4
+ H1 --> R1["Fig. 2"]; H2 --> R2["Figs. 3–4"]; H3a --> R3["Fig. 5"]; H3b --> R3; H4 --> R4["Fig. 6"]
