@@ -1,31 +1,31 @@
 flowchart TB
- subgraph DB["Database construction and evidence controls"]
-   S["Structured published trait datasets"] --> J["Source-specific taxon and field mapping"]
-   F["Floras, monographs and literature"] --> C["Cache species-direct text; gap-only packets; SHA-256"]
-   C --> L["LLM extraction: fixed prompt and ontology; JSONL"]
-   L --> V{"Species, trait, value, chunk, exact quote and hashes valid?"}
-   V -->|No| Q["Reject or leave unresolved"]
-   V -->|Yes| E["Source-backed candidates (not automatically curated)"]
-   P["Historical ChatGPT species batches / model-only completion"] --> N["Unfrozen context / inference: not direct without source evidence"]
-   J --> M["Harmonise taxonomy and ontology; merge source-backed evidence; deduplicate lineage; resolve conflicts"]
-   E --> M
-   M --> D["Species Direct High/Medium prioritised"]
-   M --> G["Validated genus × trait rules: 65,015 Low cells"]
-   M --> U["No eligible evidence: unresolved"]
-   D --> FROZEN["Database 1.0: 106,295 species × 3 axes; 222,688 resolved"]
-   G --> FROZEN
-   U --> FROZEN
- end
- O["GBIF 103 downloads: 1,039,757 island–species pairs"] --> I["Recorded island × accepted species"]
- GEO["GSHHG + WorldClim: corrected distance, area, climate PCs"] --> I
- FROZEN --> K["Island × species × traits; 4,379-flora union"]
- I --> K
- K --> H1["H1: 7 binary traits; regional beta-binomial logit"]
- K --> H2["H2: conditional accessibility; tropical depth × symmetry"]
- PL["GloPL: 2,969 records, 1,248 sites, 919 publications"] --> H3a["H3a: pollen limitation ~ distance"]
+ A["115,328 accepted vascular plant names"] --> B["Angiosperm eligibility: 106,295 species × 3 axes"]
+ B --> H["Pass 1: High direct — source papers, floras, structured datasets"]
+ H -->|unresolved| M["Pass 2: Medium direct — species/synonym web descriptions"]
+ B --> S["Expanded source waves and targeted source batches"]
+ H --> E["Evidence extraction: source-table joins and rule-based text extraction"]
+ M --> L["Text/LLM-assisted extraction: frozen source text, prompt and ontology, JSONL with quote"]
+ S --> E
+ S --> L
+ O["Historical ChatGPT batches / model-only candidates"] --> N["Not Direct without source evidence"]
+ E --> V["Taxonomy, trait vocabulary, source context, original lineage deduplication and conflict resolution"]
+ L --> V
+ V --> D["Direct ledger: 134,268 species-trait rows"]
+ D --> C["102,932 Direct species-axis cells: 55,887 High + 47,045 Medium"]
+ D --> G["Pass 3: genus × individual trait inference: historical and validated rules"]
+ G --> GL["119,756 Low cells: 65,015 validated-lineage; 37,409 Wave33 probabilistic; 17,332 Wave34"]
+ V --> U["No eligible evidence: unresolved; no family/global fallback"]
+ C --> F["Frozen DB 1.0: 222,688 resolved; 96,197 unresolved"]
+ GL --> F
+ U --> F
+ I["GBIF 103 downloads: 1,039,757 island–species pairs"] --> K["Accepted-name / island-ID join: 4,379-flora union"]
+ GEO["GSHHG + WorldClim: corrected distance, area, climate PCs"] --> K
+ F --> K
+ K --> H1["H1: seven binary traits, All / Direct"]
+ K --> H2["H2: assurance and accessibility scores, All / Direct, depth × symmetry"]
+ P["GloPL: 2,969 experiments, 1,248 sites, 919 publications"] --> H3a["H3a: pollen limitation ~ isolation"]
+ P --> H3b["H3b: pollen limitation ~ Direct scores"]
+ C --> H3b
  GEO --> H3a
- PL --> H3b["H3b: pollen limitation ~ scores, publication-cluster inference"]
- D --> H3b
- K --> H4["H4: shallow/open prevalence ~ native bee richness; adjust distance, area, climate, effort, SC"]
- B["Native bees: geometry overlap ≥0.90; 225 matched units"] --> H4
- H1 --> R1["Fig. 2"]; H2 --> R2["Figs. 3–4"]; H3a --> R3["Fig. 5"]; H3b --> R3; H4 --> R4["Fig. 6"]
+ K --> H4["H4: shallow/open prevalence ~ bee richness; adjustment for distance and SC"]
+ BE["Native bee polygon matches: 225"] --> H4
