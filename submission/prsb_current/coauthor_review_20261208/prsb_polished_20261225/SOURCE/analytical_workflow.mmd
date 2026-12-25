@@ -7,11 +7,11 @@ flowchart TB
   N --> F["Frozen status roster: 1,039,757 pairs; 4,505 islands; 115,328 names"]
   end
   subgraph TRAIT["Species-trait database"]
-  A["115,328 accepted names → 106,295 eligible angiosperms"]
+  A["Island-derived island_taxa.csv: 115,328 names → 106,295 eligible angiosperms"]
   A --> T["Published trait datasets, floras, literature: structured joins, rules, LLM"]
-  T --> Q["Source-backed LLM route: frozen text, JSONL claim, exact quote and ontology validation"]
+  T --> Q["Source-backed LLM route: frozen species text + ontology → JSONL claim: species, trait, value, quote and confidence"]
   T --> D["Direct evidence from source tables and explicit descriptions"]
-  Q --> H["Resolve taxonomy, source lineages, conflicts and evidence quality"]
+  Q --> H["Validate species, ontology value, exact source quote and hashes; reconcile taxonomy, lineages and conflicts"]
   D --> H
   H --> L["Historical / validated genus-rule inference for unresolved traits"]
   H --> I["Direct: 102,932 species-axis cells"]
@@ -29,7 +29,9 @@ flowchart TB
   U --> H2["H2 Figs. 3–4: access score conditional on reproductive assurance; depth × symmetry"]
   GLO["GloPL experiments: 2,969 records / 1,248 sites"] --> H3a["H3a Fig. 5: pollen limitation ~ isolation"]
   GLO --> H3b["H3b Fig. 5: pollen limitation ~ Direct species scores"]
-  I -->|accepted_species| H3b
-  C --> H3a
+  I --> DS["H2 Direct-only species scores; ≥2 informative components"]
+  DS -->|exact normalised species match| H3b
+  SITE["GloPL site coordinates → corrected continental coastline distance"] --> H3a
+  SITE --> H3b
   U --> H4["H4 Fig. 6: shallow/open prevalence ~ bee richness at fixed isolation"]
   BE["Native bee richness: geometry-matched islands"] -->|island_id| H4
