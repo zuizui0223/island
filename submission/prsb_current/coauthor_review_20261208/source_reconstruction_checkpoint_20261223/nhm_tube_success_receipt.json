@@ -1,0 +1,930 @@
+{
+  "run_id": 51263788879,
+  "doi": "10.5519/p3dm31kc",
+  "resource_id": "cc636680-abfb-4143-9b99-62dcb562f8da",
+  "historical_evidence_sha256": "e392e51671a11438f054d332616a81741bccd6e61c6b000790efef264d36f39a",
+  "historical_staging_rows": 3148,
+  "unique_record_ids": 3148,
+  "source_rule": "original prepare_nhm_adept_bhl_source_package_20260808.py: midpoint <=5 mm shallow; <=20 intermediate; else deep",
+  "provider_license_page": "https://data.nhm.ac.uk/dataset/angiosperm-functional-traits-extracted-from-botanical-descriptions",
+  "current_resource": {
+    "id": "cc636680-abfb-4143-9b99-62dcb562f8da",
+    "name": "bhl.csv",
+    "url": "https://data.nhm.ac.uk/dataset/9d05fda3-e22c-4919-bc29-76dd09cfa903/resource/cc636680-abfb-4143-9b99-62dcb562f8da/download/bhl.csv",
+    "last_modified": "2026-02-13T12:37:16.028650",
+    "created": "2026-02-13T12:37:16.104227",
+    "hash": "",
+    "format": "CSV"
+  },
+  "bulk_error": "403 Client Error: Forbidden for url: https://data.nhm.ac.uk/dataset/9d05fda3-e22c-4919-bc29-76dd09cfa903/resource/cc636680-abfb-4143-9b99-62dcb562f8da/download/bhl.csv",
+  "cursor_first_schema": [
+    {
+      "id": "_id",
+      "type": "string"
+    },
+    {
+      "id": "taxon",
+      "type": "string"
+    },
+    {
+      "id": "life form",
+      "type": "string"
+    },
+    {
+      "id": "habitat",
+      "type": "string"
+    },
+    {
+      "id": "habit",
+      "type": "string"
+    },
+    {
+      "id": "clonality",
+      "type": "string"
+    },
+    {
+      "id": "perennial organ",
+      "type": "string"
+    },
+    {
+      "id": "plant min_ height [m]",
+      "type": "string"
+    },
+    {
+      "id": "plant max_ height [m]",
+      "type": "string"
+    },
+    {
+      "id": "indumentum",
+      "type": "string"
+    },
+    {
+      "id": "spinescence",
+      "type": "string"
+    },
+    {
+      "id": "succulence",
+      "type": "string"
+    },
+    {
+      "id": "leaf arrangement",
+      "type": "string"
+    },
+    {
+      "id": "leaf architecture",
+      "type": "string"
+    },
+    {
+      "id": "leaf position",
+      "type": "string"
+    },
+    {
+      "id": "leaf shape",
+      "type": "string"
+    },
+    {
+      "id": "leaf apex",
+      "type": "string"
+    },
+    {
+      "id": "leaf base",
+      "type": "string"
+    },
+    {
+      "id": "leaf margin",
+      "type": "string"
+    },
+    {
+      "id": "leaf min_ width [cm]",
+      "type": "string"
+    },
+    {
+      "id": "leaf max_ width [cm]",
+      "type": "string"
+    },
+    {
+      "id": "leaf min_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "leaf max_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "bract colour",
+      "type": "string"
+    },
+    {
+      "id": "bracteole colour",
+      "type": "string"
+    },
+    {
+      "id": "inflorescence arrangement",
+      "type": "string"
+    },
+    {
+      "id": "inflorescence orientation",
+      "type": "string"
+    },
+    {
+      "id": "flower sex",
+      "type": "string"
+    },
+    {
+      "id": "flower architecture",
+      "type": "string"
+    },
+    {
+      "id": "flower merosity",
+      "type": "string"
+    },
+    {
+      "id": "flower symmetry",
+      "type": "string"
+    },
+    {
+      "id": "flower shape",
+      "type": "string"
+    },
+    {
+      "id": "flower colour",
+      "type": "string"
+    },
+    {
+      "id": "flower orientation",
+      "type": "string"
+    },
+    {
+      "id": "petal fusion",
+      "type": "string"
+    },
+    {
+      "id": "petal colour",
+      "type": "string"
+    },
+    {
+      "id": "petal min_ width [cm]",
+      "type": "string"
+    },
+    {
+      "id": "petal max_ width [cm]",
+      "type": "string"
+    },
+    {
+      "id": "calyx colour",
+      "type": "string"
+    },
+    {
+      "id": "calyx min_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "calyx max_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "corolla colour",
+      "type": "string"
+    },
+    {
+      "id": "corolla tube min_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "corolla tube max_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "corolla tube lipped",
+      "type": "string"
+    },
+    {
+      "id": "labellum colour",
+      "type": "string"
+    },
+    {
+      "id": "labellum min_ width [cm]",
+      "type": "string"
+    },
+    {
+      "id": "labellum max_ width [cm]",
+      "type": "string"
+    },
+    {
+      "id": "spur min_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "spur max_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "reproduction architecture",
+      "type": "string"
+    },
+    {
+      "id": "reproduction system",
+      "type": "string"
+    },
+    {
+      "id": "stamen number",
+      "type": "number"
+    },
+    {
+      "id": "stamen arrangement",
+      "type": "string"
+    },
+    {
+      "id": "stamenoid number",
+      "type": "object"
+    },
+    {
+      "id": "stamen min_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "stamen max_ length [cm]",
+      "type": "string"
+    },
+    {
+      "id": "staminodium",
+      "type": "object"
+    },
+    {
+      "id": "pollen colour",
+      "type": "string"
+    },
+    {
+      "id": "carpel/ovary number",
+      "type": "number"
+    },
+    {
+      "id": "gynoecium arrangement",
+      "type": "string"
+    },
+    {
+      "id": "heterostyly",
+      "type": "object"
+    },
+    {
+      "id": "pollination",
+      "type": "object"
+    },
+    {
+      "id": "reward",
+      "type": "string"
+    },
+    {
+      "id": "fruit type",
+      "type": "string"
+    },
+    {
+      "id": "fruit structure",
+      "type": "string"
+    },
+    {
+      "id": "fruit dehiscence",
+      "type": "string"
+    },
+    {
+      "id": "fruit shape",
+      "type": "string"
+    },
+    {
+      "id": "fruit colour",
+      "type": "string"
+    },
+    {
+      "id": "seed colour",
+      "type": "string"
+    },
+    {
+      "id": "seeds per fruit min",
+      "type": "number"
+    },
+    {
+      "id": "seeds per fruit max",
+      "type": "number"
+    },
+    {
+      "id": "seeds per fruit min_",
+      "type": "number"
+    },
+    {
+      "id": "seed min_ width [mm]",
+      "type": "string"
+    },
+    {
+      "id": "seed max_ width [mm]",
+      "type": "string"
+    },
+    {
+      "id": "seed min_ length [mm]",
+      "type": "string"
+    },
+    {
+      "id": "seed max_ length [mm]",
+      "type": "string"
+    },
+    {
+      "id": "seed min_ diameter [mm]",
+      "type": "string"
+    },
+    {
+      "id": "seed max_ diameter [mm]",
+      "type": "string"
+    },
+    {
+      "id": "dispersal mode",
+      "type": "string"
+    },
+    {
+      "id": "ploidy level (2n)",
+      "type": "string"
+    },
+    {
+      "id": "root min_ depth [cm]",
+      "type": "string"
+    },
+    {
+      "id": "root max_ depth [cm]",
+      "type": "string"
+    },
+    {
+      "id": "source",
+      "type": "string"
+    },
+    {
+      "id": "source_id",
+      "type": "number"
+    },
+    {
+      "id": "wfo",
+      "type": "string"
+    },
+    {
+      "id": "bhl",
+      "type": "string"
+    }
+  ],
+  "cursor_total": 106433,
+  "cursor_pages": [
+    {
+      "offset": 0,
+      "n": 1000,
+      "sha256": "013e272e32f56616184a24cdf639c5d12092df6c5dd1502e5daf48b45521cdc8"
+    },
+    {
+      "offset": 1000,
+      "n": 1000,
+      "sha256": "deedfca00e72d4cbee0b58913d9ae009c1977bc867906bb56d9afd9db22a951c"
+    },
+    {
+      "offset": 2000,
+      "n": 1000,
+      "sha256": "d90aa0c4aba1f23b044b35583dda5b9c9237bbe29aee87937386e6cb9120ffbd"
+    },
+    {
+      "offset": 3000,
+      "n": 1000,
+      "sha256": "074cd634d561a3d0287d6b3b5577ec2ca4e6d2093eaf95af3c3034b272eec2bc"
+    },
+    {
+      "offset": 4000,
+      "n": 1000,
+      "sha256": "fcc29e09490f522d4d171125d92a18823176dc352e16ff4908da9f76b8f46c20"
+    },
+    {
+      "offset": 5000,
+      "n": 1000,
+      "sha256": "f9862f97188796626b1c6efafa33a077cbc263addd6a72c7479cb6016db7b9ab"
+    },
+    {
+      "offset": 6000,
+      "n": 1000,
+      "sha256": "d543ec823d21f0baee1a82eb46db7c291b9327bee74b0635703199ca0ff19519"
+    },
+    {
+      "offset": 7000,
+      "n": 1000,
+      "sha256": "3cca9738ff191365b71fba9c84b5945c857199ffe83ade3664d21f4c8fa1f760"
+    },
+    {
+      "offset": 8000,
+      "n": 1000,
+      "sha256": "4b4e8a8883e16ea3f896c2c9b7e42c6e4e319439fca848543a57583298002988"
+    },
+    {
+      "offset": 9000,
+      "n": 1000,
+      "sha256": "79ab80e5371816e50fffd0accdb20c33415a291cb5f6ba7b3abc8d7458090a4f"
+    },
+    {
+      "offset": 10000,
+      "n": 1000,
+      "sha256": "b35946856ff6a0088ae7954d01b61010bd4f6eaea2f143a750e1444b0216e411"
+    },
+    {
+      "offset": 11000,
+      "n": 1000,
+      "sha256": "d66b59efbcca1b93744195a427b95f2e8589c18c4cbee451bd307841ddc2c984"
+    },
+    {
+      "offset": 12000,
+      "n": 1000,
+      "sha256": "1085fbfd546e3ae332cca743d8efab77a22f36bf4f3c36584eda77ed9ef22111"
+    },
+    {
+      "offset": 13000,
+      "n": 1000,
+      "sha256": "f344962584dfac82772ca628af9ce3cb390ce4130cd9476262a013161a048cdb"
+    },
+    {
+      "offset": 14000,
+      "n": 1000,
+      "sha256": "c72808b040c2d409784e3bad3d281c16f0dc99b2fb2aff0e2584ad083771cae0"
+    },
+    {
+      "offset": 15000,
+      "n": 1000,
+      "sha256": "b366563fe2adbbb1414ecaf695b8332678917805829402b71df902a02711caa2"
+    },
+    {
+      "offset": 16000,
+      "n": 1000,
+      "sha256": "7d62340609ada324c5b7fa9d62a4e7f2d2d626a81b4e70e2969255b796cf0e02"
+    },
+    {
+      "offset": 17000,
+      "n": 1000,
+      "sha256": "dff09676d28d1cca07d3289d78d19cdf1f09d8c9000b2a1f8758b6c8abf34de6"
+    },
+    {
+      "offset": 18000,
+      "n": 1000,
+      "sha256": "1ef2c551896337e01ffad0f08f7970b3e863ce090d38d19ba07f91a5b501e680"
+    },
+    {
+      "offset": 19000,
+      "n": 1000,
+      "sha256": "eedd3e91a04324803bef9b5658ff849ac04136e4cbd774f8a38dfd7a40e48c45"
+    },
+    {
+      "offset": 20000,
+      "n": 1000,
+      "sha256": "924c29795ffbe5256a19dbe88f1c545b7eae0fd4e50c8f52bc56e2129949f60d"
+    },
+    {
+      "offset": 21000,
+      "n": 1000,
+      "sha256": "324ef82091ce2e823d89282c1860102a1e6d380a25aa432d4c5f7b874f8c81fb"
+    },
+    {
+      "offset": 22000,
+      "n": 1000,
+      "sha256": "0cb1d32cdee6f8f2f0b511890240dfd95c83990cb7eafec8b6ba54d42cc5a6af"
+    },
+    {
+      "offset": 23000,
+      "n": 1000,
+      "sha256": "3234712f0488be23a559198d017e73ead18816bf0fcb813d56cf40e3dc53bd80"
+    },
+    {
+      "offset": 24000,
+      "n": 1000,
+      "sha256": "89847788b24aba30d493d4f74a0ce03fc163570c637cdd0ae9ca267a096a2dfb"
+    },
+    {
+      "offset": 25000,
+      "n": 1000,
+      "sha256": "573b998be0b394b7b4ac4bf12f34b3acf579e679ebaa4b2eef30861f640dc8f3"
+    },
+    {
+      "offset": 26000,
+      "n": 1000,
+      "sha256": "25a8e0888717fc1201935298b4e64cbdef8ba72dacaa3e463e560e9c55429896"
+    },
+    {
+      "offset": 27000,
+      "n": 1000,
+      "sha256": "59f70ee407a6b65d46fa6ca3e54187f263dbedd6aea5010c4a8d045341aae424"
+    },
+    {
+      "offset": 28000,
+      "n": 1000,
+      "sha256": "4642cdd492a044c308a6de79f622760c38cf3ab236d738df40aeccebbc2eeb21"
+    },
+    {
+      "offset": 29000,
+      "n": 1000,
+      "sha256": "f1e09ff0f5ad3aab8a385fab10689973ca16c3bd9f3d40a28e47d463c5252d38"
+    },
+    {
+      "offset": 30000,
+      "n": 1000,
+      "sha256": "766980a0424bad46562bb98f3ac4b00acdf133c5ae216a74cc12c6c38c952c20"
+    },
+    {
+      "offset": 31000,
+      "n": 1000,
+      "sha256": "ab0f3c185760f313a753ff4f1d4f4b65a67a5105db6c79e6fdda9c6739fc3c4f"
+    },
+    {
+      "offset": 32000,
+      "n": 1000,
+      "sha256": "4fbb3767d1465a4c128415f035c119a171b3656bdf0c397fe58509cd1ed50308"
+    },
+    {
+      "offset": 33000,
+      "n": 1000,
+      "sha256": "a5d28260beeb8de9e4dfc489f7ade14d953d6d383d803b41f6bb8277ca2ea043"
+    },
+    {
+      "offset": 34000,
+      "n": 1000,
+      "sha256": "be6b190908be3b3d672810a01867997a8ddff1117441ef1fe7e6de34e527b0d3"
+    },
+    {
+      "offset": 35000,
+      "n": 1000,
+      "sha256": "194d4bd87f479ce8ba5b459e1ba74601a57e3fb54281e82d33a9b965f7b7b701"
+    },
+    {
+      "offset": 36000,
+      "n": 1000,
+      "sha256": "8a2a1e29068b9a8de81bd613c1e3e76c420c13d4a30a04ffe3bbc6c4f987852d"
+    },
+    {
+      "offset": 37000,
+      "n": 1000,
+      "sha256": "ce5f64a2af8b313a09b9a7048685a48970870a835978d83a36bcdb5860fb8f01"
+    },
+    {
+      "offset": 38000,
+      "n": 1000,
+      "sha256": "e649561eb58f51204596f9cedc1d9cdae8ee938741d3c0e4aa0379a68150a2f2"
+    },
+    {
+      "offset": 39000,
+      "n": 1000,
+      "sha256": "50cc752b61472b6e0cc1cf2953a33128b7b48e9c883c7aab555e563e66dcd3b3"
+    },
+    {
+      "offset": 40000,
+      "n": 1000,
+      "sha256": "1c4399a8712fc148ada4a496bbadd709c827279b8b0459686b0351e682b0df5b"
+    },
+    {
+      "offset": 41000,
+      "n": 1000,
+      "sha256": "0488504cf70670f9247cd1e64498f5ae23ef3e41d05d9563619ec752e85fd6a3"
+    },
+    {
+      "offset": 42000,
+      "n": 1000,
+      "sha256": "9f2c0d227d3514f1626a7b52b9f69b74a755553b8b070e0322542ff69bdc18d8"
+    },
+    {
+      "offset": 43000,
+      "n": 1000,
+      "sha256": "f07a9892a0f7a532db5138cfe6f2e35ed82c26cb09aade3ed188b8370247bd4d"
+    },
+    {
+      "offset": 44000,
+      "n": 1000,
+      "sha256": "2e13062c8210fa0c59fea964683b97ba383ed6fa7af72da0447e856486f72596"
+    },
+    {
+      "offset": 45000,
+      "n": 1000,
+      "sha256": "4e53cc387715a6803aa40ce69209c1b5ae924a3792520b654ec723a555bd67b2"
+    },
+    {
+      "offset": 46000,
+      "n": 1000,
+      "sha256": "abcdb07de8221eba6d93da550cb80ada14d1b218b38be392e529eceec2f061ff"
+    },
+    {
+      "offset": 47000,
+      "n": 1000,
+      "sha256": "4e01e88b47e84d319acc169f530d8a987c7066d684dd1b344e95a0b2ca0deac9"
+    },
+    {
+      "offset": 48000,
+      "n": 1000,
+      "sha256": "048c788d626ecd3d0827d89ef71607ae97e4e3f810192717a3371206cc12fadc"
+    },
+    {
+      "offset": 49000,
+      "n": 1000,
+      "sha256": "6ae2f2e9a99a27fab32af0c65c4a8cc0fb77be8f8269bf221a0bea8fd0a81c15"
+    },
+    {
+      "offset": 50000,
+      "n": 1000,
+      "sha256": "6fdf10cf988a5ab691fa791eccb44dbc851cb50fa34e58e27313d7a26b59bfe5"
+    },
+    {
+      "offset": 51000,
+      "n": 1000,
+      "sha256": "edbdcfa409340ed9cef3d42d7d3893cec62f2dc3f8e748d1f02792902ad7403f"
+    },
+    {
+      "offset": 52000,
+      "n": 1000,
+      "sha256": "1ca1f3dc493ca696d95642c6a5bec0a8593ab456245f7dc98bde498c95784b2b"
+    },
+    {
+      "offset": 53000,
+      "n": 1000,
+      "sha256": "70aade273bdcbbe6d6cfc1756714ed63fcc913cc763a59b9792e8700def357c0"
+    },
+    {
+      "offset": 54000,
+      "n": 1000,
+      "sha256": "97376adc85a20b72f52c34c0ec5ec3930c6a9419a1afeab719b88922296f1735"
+    },
+    {
+      "offset": 55000,
+      "n": 1000,
+      "sha256": "39750fc6eb1403fc5680bce6aad3910bd9d2b5cde54bb876c1ed36b4a375a372"
+    },
+    {
+      "offset": 56000,
+      "n": 1000,
+      "sha256": "30e32809a8d6e4b83470e04384d38adb4b5468d95142db42c284abcf2c49c7a1"
+    },
+    {
+      "offset": 57000,
+      "n": 1000,
+      "sha256": "246b8ecc2f63ca9ec6574c5d330652f342a161f98fcc18711d1fa2a482d311a4"
+    },
+    {
+      "offset": 58000,
+      "n": 1000,
+      "sha256": "0cd30858add45d9c9d5c20524889573dd4fde745f5f55752fa0fe5fecbb8f834"
+    },
+    {
+      "offset": 59000,
+      "n": 1000,
+      "sha256": "d404a6b3bdb4ddad776f11038643859a1be0016ae42597ea14a1389857a6e31a"
+    },
+    {
+      "offset": 60000,
+      "n": 1000,
+      "sha256": "3dc6d9bffa849ff06c084b4ae37c2113ee3dc01986e6cf31e3421acd0af3d076"
+    },
+    {
+      "offset": 61000,
+      "n": 1000,
+      "sha256": "689255741e672b9dc02e84a3f553870d9696f595c4e0c1d11a9650b82ff3f57b"
+    },
+    {
+      "offset": 62000,
+      "n": 1000,
+      "sha256": "02bf5d7065b5d07c7e691921429b6e9e4a3d91ab191e6a1383d5a6b7c84000a9"
+    },
+    {
+      "offset": 63000,
+      "n": 1000,
+      "sha256": "efcb17964e97b98a1e6ecf6299dbe9f68f04000f0da36fd3c861c7a09a4527c6"
+    },
+    {
+      "offset": 64000,
+      "n": 1000,
+      "sha256": "4be90f1c7021ca4ba2054b9fdd4d75b4138a6b43b95d075954daf559fea967a1"
+    },
+    {
+      "offset": 65000,
+      "n": 1000,
+      "sha256": "a2604e81df3891e50762e85ad43502050a705935f519bd86abbeb5141d4ff8ea"
+    },
+    {
+      "offset": 66000,
+      "n": 1000,
+      "sha256": "c6d619fad730c48b08de346631f19a60e629e0fd8877d5f8bd2f7d28249922e7"
+    },
+    {
+      "offset": 67000,
+      "n": 1000,
+      "sha256": "3d4eeeb5ffb705fbf98e0e595e61d8ea0f4d67534a409714692576760779eea3"
+    },
+    {
+      "offset": 68000,
+      "n": 1000,
+      "sha256": "64d9db49048b2d166ecb77bbb3cf9bcad794ed54820a13f6b888aefca05d851d"
+    },
+    {
+      "offset": 69000,
+      "n": 1000,
+      "sha256": "f1a8776cd30a02d6d87cc684e668fe33b57c2cbd5cfe2515c62224e2aee7a18e"
+    },
+    {
+      "offset": 70000,
+      "n": 1000,
+      "sha256": "fd7ed39dcd70fe41029f5138bc799a39c75106239cc07f27a294f24a36e26a16"
+    },
+    {
+      "offset": 71000,
+      "n": 1000,
+      "sha256": "a14dc2fa1c1902bad12ab6890b0bfda364c9cee9c25b388e5315e817da286afc"
+    },
+    {
+      "offset": 72000,
+      "n": 1000,
+      "sha256": "e6c5022760dcb8d69a6bccefe4fe96029461a84c599580feb3adf1a40513e081"
+    },
+    {
+      "offset": 73000,
+      "n": 1000,
+      "sha256": "2dc78538f82adf496efa45cc06c7a768e1e3889b92dea3d51c115b1f55872952"
+    },
+    {
+      "offset": 74000,
+      "n": 1000,
+      "sha256": "6757373f38986a3b1d6b47539d47ae8ae413c572d02871b1d7ee3d0d3f543283"
+    },
+    {
+      "offset": 75000,
+      "n": 1000,
+      "sha256": "a7269de187287076e49404ea577a0be0b890fd4343d5fd607632d0913e9dd35f"
+    },
+    {
+      "offset": 76000,
+      "n": 1000,
+      "sha256": "874368abd1220f2c640a1bc10269bce205a8042c80a08f86b7b2d8d9ece323cd"
+    },
+    {
+      "offset": 77000,
+      "n": 1000,
+      "sha256": "a2e5a8bda4bc609477c5c502cda2bb948417bf64f21ad5a7699f87e38830fe8a"
+    },
+    {
+      "offset": 78000,
+      "n": 1000,
+      "sha256": "c243ba6c2e7e78d9e5d5670f8d688985eeeaa025ba1bc239056b82b43ba2ada7"
+    },
+    {
+      "offset": 79000,
+      "n": 1000,
+      "sha256": "eb4b95737bbaf4553bf13d3f916acb46c3393c91807e503a1cc6d4dfc3191ea2"
+    },
+    {
+      "offset": 80000,
+      "n": 1000,
+      "sha256": "b1880d0c4e0359383e944b546224d42c07b1ae6d747aeefe7b91e2422ab0fea5"
+    },
+    {
+      "offset": 81000,
+      "n": 1000,
+      "sha256": "6f8b48ae5efffe188dfd4373ce8658f3046ef756487d759a6bd482404dc8f9ce"
+    },
+    {
+      "offset": 82000,
+      "n": 1000,
+      "sha256": "7296225b2b829c19c7eedcd13a2b28a248c8ad06dd634ff6f77e5d48048b895f"
+    },
+    {
+      "offset": 83000,
+      "n": 1000,
+      "sha256": "0bf639b2b6fa666409f70bfeb165a10c0d5f4d93f16d8924c8168639451deba2"
+    },
+    {
+      "offset": 84000,
+      "n": 1000,
+      "sha256": "ccdef1b66d2704c2fb567408c57a961b5f7e522e093d1720299165e9f3d18bc7"
+    },
+    {
+      "offset": 85000,
+      "n": 1000,
+      "sha256": "9f2c56ba4361a3b6248ca982648f656aa70bc4dacec64a00c12d53a5f9af29da"
+    },
+    {
+      "offset": 86000,
+      "n": 1000,
+      "sha256": "f1c5e63dca1420033034f1a753eb0ddcd3bd0a8c6d7312aa793cb0b75d309349"
+    },
+    {
+      "offset": 87000,
+      "n": 1000,
+      "sha256": "3f71d5b61f68c171b239bea0b21d82f9d07d8f0b13259df8392c7550d08c084d"
+    },
+    {
+      "offset": 88000,
+      "n": 1000,
+      "sha256": "d499c1b63f731de5edb724447af3fc7ce44bcbc5d16ea35bfbacc1f82c996d3b"
+    },
+    {
+      "offset": 89000,
+      "n": 1000,
+      "sha256": "23759c0ad5aa87ac4b223c21c2d5213b5b15d9372280cd873d850e3cf5bcbfa3"
+    },
+    {
+      "offset": 90000,
+      "n": 1000,
+      "sha256": "a7dd1830bd1055b2a8c93e24fe24ffae11917c74891f5166cd4f8c074047f117"
+    },
+    {
+      "offset": 91000,
+      "n": 1000,
+      "sha256": "add20ec99a50a9a9cee6de3afbb87a873be192a8a01bc2edbfaf34a392e6b6a4"
+    },
+    {
+      "offset": 92000,
+      "n": 1000,
+      "sha256": "f094a42454407eb7816eb53c38aa093016b18ce00677cbb64078cdd9ec69cec0"
+    },
+    {
+      "offset": 93000,
+      "n": 1000,
+      "sha256": "e379da13442a5f0f6eea40098daffc7d987318cb7f35b11c6e8c85a6022b2a20"
+    },
+    {
+      "offset": 94000,
+      "n": 1000,
+      "sha256": "308110c53c12e21b0137930a5ca4ab83f03e11477f9ff9f90171d83dd22a5069"
+    },
+    {
+      "offset": 95000,
+      "n": 1000,
+      "sha256": "7c759e895028944f98c99b442346e25b9d074acb5fbdf5569053081fc75b7471"
+    },
+    {
+      "offset": 96000,
+      "n": 1000,
+      "sha256": "0bf2c5290638a57c54b190cd4249d117341a21dd30540b5cb89f3c9dd7e61e0c"
+    },
+    {
+      "offset": 97000,
+      "n": 1000,
+      "sha256": "f94dbcd01a5b16bd546b98af40a87c8223e2c2ef76d074b33e13c3b4f48a43c2"
+    },
+    {
+      "offset": 98000,
+      "n": 1000,
+      "sha256": "433cc1ca23bf5e106d1eb5ada77b8ebb74d35c80d3343ad0e9f795afc64501b4"
+    },
+    {
+      "offset": 99000,
+      "n": 1000,
+      "sha256": "7f7fd8c4b68df8df8593254eea0227808fcff8960c54002ff8386c6de5a7234f"
+    },
+    {
+      "offset": 100000,
+      "n": 1000,
+      "sha256": "3712acf9639ccc0f57bfa458bb0315ab077d2dcea3a25b830ac56ec1b94ff756"
+    },
+    {
+      "offset": 101000,
+      "n": 1000,
+      "sha256": "4b023f9339c7374816a31214f056a720a4e52cd444ec7be962524bbdcd59fc35"
+    },
+    {
+      "offset": 102000,
+      "n": 1000,
+      "sha256": "ebf6b0a7c006f8eade0966411cc808ccc830cc540fda7c29b6169d627e6be58d"
+    },
+    {
+      "offset": 103000,
+      "n": 1000,
+      "sha256": "118918653ed6d3b027b3d34408b43174224e94e64309fab0ada1485d2a1f9571"
+    },
+    {
+      "offset": 104000,
+      "n": 1000,
+      "sha256": "03a13159edf0445feb679c4f7e3348772ed0cd74bee1eadb38b12278c245501d"
+    },
+    {
+      "offset": 105000,
+      "n": 1000,
+      "sha256": "bd19cc37132a4db9feaf6e95f0731042b6cf636aaab51b874e7bdc115baffcb5"
+    },
+    {
+      "offset": 106000,
+      "n": 433,
+      "sha256": "523bfe8cc0c84cca12b7bb08e7eb5a6e85ac26a954703551529c7c17fd5da744"
+    }
+  ],
+  "cursor_rows": 106433,
+  "cursor_exact_record_id_matches": 3148,
+  "cursor_exact_page_name_keys": 3148,
+  "cursor_ambiguous_measurement_keys": 0,
+  "cursor_page_name_or_id_recovery": 3148,
+  "retrieved_records": 3148,
+  "identity_conflicts": 0,
+  "numeric_absent": 0,
+  "staging_comparison": {
+    "eligible": 3148,
+    "exact": 3148
+  },
+  "candidate_states": {
+    "intermediate": 1683,
+    "deep": 736,
+    "shallow": 729
+  },
+  "public_page_species_comparison": {
+    "eligible": 1176,
+    "exact": 1176
+  },
+  "scope": "Archived staging record IDs and species/page keys used only as scaffold. Classification from refreshed public structured measurements. No assertion of historical raw byte equality, no private resolved data or new model fitting."
+}

@@ -1,0 +1,42 @@
+name: Article A species treatment reconstruction
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-species-treatment-reconstruction.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_treatments_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  treatment-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/wang
+      - name: Species treatment extraction
+        run: |
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_treatments_20261223
+          python "$d/segment.py"
+          python "$d/bhl_treatment.py" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/wang/wang_public_namehash_symmetry.tsv.gz"
+      - name: Compare to hash-pinned published subset
+        run: |
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_treatments_20261223
+          python "$d/public_compare.py" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/wang/wang_public_namehash_symmetry.tsv.gz" "$RUNNER_TEMP/receipt/bhl_treatment_candidates.tsv"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-species-treatment-receipt
+          path: ${{ runner.temp }}/receipt/
+          if-no-files-found: warn

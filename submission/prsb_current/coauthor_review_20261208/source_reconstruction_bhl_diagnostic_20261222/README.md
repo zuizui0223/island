@@ -1,0 +1,2 @@
+# BHL diagnostic, fixed same 512 public-domain-labelled pages
+Stage 3 obtained OCR from all 512 pages but exact-name/colour lexical candidates did not overlap any of the 629 frozen direct page/species/colour keys. This diagnostic separates: raw page availability, exact or abbreviated taxon name recognition, page-level explicit flower colour signals, and colour-signal proximity to candidate names. It is not trait attribution; it tests why a simple reconstruction failed, without exporting OCR or frozen mappings. No science input replacement.

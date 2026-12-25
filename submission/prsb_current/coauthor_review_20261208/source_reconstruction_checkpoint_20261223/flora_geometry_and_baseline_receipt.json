@@ -1,0 +1,247 @@
+{
+  "run_id": 51279290973,
+  "head_sha": "8ed90c79426faa0b6a721929566f606f172a60d7",
+  "geometry": {
+    "geometry_source_sha256": "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41",
+    "islands": 8265,
+    "historical_observed_ids_match": 4505,
+    "historical_observed_ids": 4505,
+    "generated_blocks": 103,
+    "original_blocks": 103,
+    "matching_wkt_hash": 24,
+    "matching_query_geometry_hash": 0,
+    "matching_member_count": 103,
+    "original_frozen_artifact_byte_identity_certified": false
+  },
+  "baseline_join": {
+    "mode": "baseline",
+    "reference_raw_sha256": "ae33ad190a3f029bc625525a547b50dee532a0ab4137f98efc3d8f84b6a1216d",
+    "reference_pairs": 1039757,
+    "reference_islands": 4505,
+    "reference_species": 115328,
+    "original_status_flora_row_count": 1039757,
+    "original_status_flora_byte_identity_certified": false,
+    "original_H1_union_islands": 4379,
+    "source_inputs": {
+      "meyer": {
+        "rows": 2509,
+        "matrix_sha256": "d81c39384fe1410593947ef53340ae301d32c025b94b06097dea247c800d19bb",
+        "source_sha256": "dbc454103faa2d1677586b5b690b8ccc3e6b1a99fb39cdc0b00181703b4c6b56"
+      },
+      "raza": {
+        "rows": 920,
+        "matrix_sha256": "a620b5a055253f4bb56955f2d7081c6efa76bdfd74b3542682c634207d286e0c",
+        "source_sha256": "cb17009ae65c4f6cb2d28b21239714782600d0904effa77c5635249d28e62fc0"
+      },
+      "nhm": {
+        "rows": 3148,
+        "matrix_sha256": "9d4a4302f6d0ee0e22cdc16f214a3fdcea851a4b15618f10a0c1a0ebab7918ba"
+      },
+      "wang": {
+        "scaffold_rows": 21155,
+        "matrix_sha256": "7336b8bd48dcf5b396c583c294e01652579b8ca7fe8910d8a351f9447fe7f7c7"
+      },
+      "wang_full": {
+        "matrix_sha256": "b445149b9b3b249870fe4d9749db4fc51e113795cb20a0ffead4865182446e11",
+        "other_source_species_queried": 4537,
+        "additional_candidates": 3387
+      }
+    },
+    "analysis_membership_scope": "public committed collection keys only, original origin status not reconstructed; broad all-observed comparison",
+    "geography_sha256": "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7",
+    "exact_geography_available": true,
+    "trait_coverage": {
+      "self_compatibility": {
+        "species": 2592,
+        "islands_before_covariates": 3400,
+        "island_species_trials": 134172,
+        "positive_trials": 91496
+      },
+      "autonomous_selfing": {
+        "species": 337,
+        "islands_before_covariates": 2611,
+        "island_species_trials": 17301,
+        "positive_trials": 5857
+      },
+      "actinomorphic_symmetry": {
+        "species": 24530,
+        "islands_before_covariates": 3859,
+        "island_species_trials": 250408,
+        "positive_trials": 154856
+      },
+      "shallow_open_tube": {
+        "species": 842,
+        "islands_before_covariates": 2689,
+        "island_species_trials": 26931,
+        "positive_trials": 14057
+      }
+    },
+    "support_by_region": [
+      {
+        "outcome": "self_compatibility",
+        "context": "northern_midlatitude",
+        "reconstructed_islands": 1863,
+        "original_direct_islands": 2031,
+        "reconstructed_trials": 101252,
+        "original_direct_trials": 272631,
+        "reconstructed_clusters": 82,
+        "original_direct_clusters": 85
+      },
+      {
+        "outcome": "self_compatibility",
+        "context": "northern_high_latitude",
+        "reconstructed_islands": 315,
+        "original_direct_islands": 368,
+        "reconstructed_trials": 6069,
+        "original_direct_trials": 18259,
+        "reconstructed_clusters": 58,
+        "original_direct_clusters": 62
+      },
+      {
+        "outcome": "self_compatibility",
+        "context": "tropical",
+        "reconstructed_islands": 1005,
+        "original_direct_islands": 1207,
+        "reconstructed_trials": 20348,
+        "original_direct_trials": 48063,
+        "reconstructed_clusters": 104,
+        "original_direct_clusters": 106
+      },
+      {
+        "outcome": "self_compatibility",
+        "context": "southern_extratropical",
+        "reconstructed_islands": 203,
+        "original_direct_islands": 251,
+        "reconstructed_trials": 6275,
+        "original_direct_trials": 14614,
+        "reconstructed_clusters": 39,
+        "original_direct_clusters": 40
+      },
+      {
+        "outcome": "autonomous_selfing",
+        "context": "northern_midlatitude",
+        "reconstructed_islands": 1556,
+        "original_direct_islands": 1963,
+        "reconstructed_trials": 11633,
+        "original_direct_trials": 166840,
+        "reconstructed_clusters": 80,
+        "original_direct_clusters": 84
+      },
+      {
+        "outcome": "autonomous_selfing",
+        "context": "northern_high_latitude",
+        "reconstructed_islands": 248,
+        "original_direct_islands": 321,
+        "reconstructed_trials": 922,
+        "original_direct_trials": 9243,
+        "reconstructed_clusters": 52,
+        "original_direct_clusters": 58
+      },
+      {
+        "outcome": "autonomous_selfing",
+        "context": "tropical",
+        "reconstructed_islands": 653,
+        "original_direct_islands": 1204,
+        "reconstructed_trials": 3738,
+        "original_direct_trials": 33814,
+        "reconstructed_clusters": 93,
+        "original_direct_clusters": 106
+      },
+      {
+        "outcome": "autonomous_selfing",
+        "context": "southern_extratropical",
+        "reconstructed_islands": 147,
+        "original_direct_islands": 245,
+        "reconstructed_trials": 971,
+        "original_direct_trials": 10608,
+        "reconstructed_clusters": 32,
+        "original_direct_clusters": 40
+      },
+      {
+        "outcome": "actinomorphic_symmetry",
+        "context": "northern_midlatitude",
+        "reconstructed_islands": 1998,
+        "original_direct_islands": 2070,
+        "reconstructed_trials": 150825,
+        "original_direct_trials": 322344,
+        "reconstructed_clusters": 85,
+        "original_direct_clusters": 86
+      },
+      {
+        "outcome": "actinomorphic_symmetry",
+        "context": "northern_high_latitude",
+        "reconstructed_islands": 351,
+        "original_direct_islands": 359,
+        "reconstructed_trials": 9199,
+        "original_direct_trials": 18114,
+        "reconstructed_clusters": 59,
+        "original_direct_clusters": 61
+      },
+      {
+        "outcome": "actinomorphic_symmetry",
+        "context": "tropical",
+        "reconstructed_islands": 1256,
+        "original_direct_islands": 1352,
+        "reconstructed_trials": 75222,
+        "original_direct_trials": 107016,
+        "reconstructed_clusters": 108,
+        "original_direct_clusters": 108
+      },
+      {
+        "outcome": "actinomorphic_symmetry",
+        "context": "southern_extratropical",
+        "reconstructed_islands": 237,
+        "original_direct_islands": 264,
+        "reconstructed_trials": 14671,
+        "original_direct_trials": 22412,
+        "reconstructed_clusters": 40,
+        "original_direct_clusters": 40
+      },
+      {
+        "outcome": "shallow_open_tube",
+        "context": "northern_midlatitude",
+        "reconstructed_islands": 1579,
+        "original_direct_islands": 1796,
+        "reconstructed_trials": 15407,
+        "original_direct_trials": 45262,
+        "reconstructed_clusters": 79,
+        "original_direct_clusters": 83
+      },
+      {
+        "outcome": "shallow_open_tube",
+        "context": "northern_high_latitude",
+        "reconstructed_islands": 121,
+        "original_direct_islands": 200,
+        "reconstructed_trials": 400,
+        "original_direct_trials": 1653,
+        "reconstructed_clusters": 29,
+        "original_direct_clusters": 46
+      },
+      {
+        "outcome": "shallow_open_tube",
+        "context": "tropical",
+        "reconstructed_islands": 843,
+        "original_direct_islands": 1044,
+        "reconstructed_trials": 10017,
+        "original_direct_trials": 22307,
+        "reconstructed_clusters": 98,
+        "original_direct_clusters": 103
+      },
+      {
+        "outcome": "shallow_open_tube",
+        "context": "southern_extratropical",
+        "reconstructed_islands": 136,
+        "original_direct_islands": 194,
+        "reconstructed_trials": 1043,
+        "original_direct_trials": 3735,
+        "reconstructed_clusters": 32,
+        "original_direct_clusters": 36
+      }
+    ],
+    "four_trait_union_after_covariates": 3855,
+    "exact_original_H1_roster_certified": false,
+    "original_model_refit": false
+  },
+  "raw_archive_reassignment_status": "running_or_pending_at_checkpoint",
+  "note": "Actual unique observed island IDs in 1,039,757 archived rows = 4505, not collection_status.json's 4549. Geometry source pin and all observed IDs recovered; 24 WKT hashes only and zero geometry binary hashes, so original block identities require row count/key validation. Baseline trait join is prior committed collection, not independently reassigned archives."
+}

@@ -1,0 +1,7 @@
+# Full GBIF archive replay and reduced-axis H2 results
+
+Verified run 51380181724: all 103 archives retrieved and source row counts matched. Primary recovered 1,038,643/1,039,757 reference pairs (99.8929%). Additional diagnostic across 8 blocks recovered all 1,114 missing reference keys, giving 100% reference-key coverage. The latter uses the archived reference for matching and is not independent recovery. 95/103 exact assignment and retained counts; 24 matching WKT, 79 regenerated membership-count-only geometries. Diagnostic produced 16 outside-reference pair incidences (not unique count). No original status-flora byte identity claim.
+
+Run 51380529036: reduced H2 min2 axes (SC+AF and symmetry+depth) had 305 reproductive and 765 accessibility species; 2,246 common islands before covariate exclusions. Conditional isolation estimates northern midlatitude 0.00947 (p=.670); northern high latitude 0.06974 (p=.0993); tropical 0.08627 (p=.000426; within-four BH q=.00170); southern extratropical -0.00471 (p=.946). Different trait composition from original H2; not full H2 replay. Original high-latitude support is not recovered at nominal p<.05. With the wider min1 sensitivity, tropical p=.136. Thus the reduced-axis result depends on observation rule. 
+
+Final refits use the 103-archive primary reference-key intersection and the full archived reference separately, including the regional reproductive transcription sensitivity and Ferrer. No source-level restricted rows uploaded. No changes to manuscript claims.

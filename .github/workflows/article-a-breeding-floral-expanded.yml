@@ -1,0 +1,52 @@
+name: Article A expanded original breeding and floral sources
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-breeding-floral-expanded.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_breeding_expanded_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  breeding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-raza
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/raza
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_breeding_expanded_20261223/breeding.py "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/raza"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-breeding-expanded-receipt
+          path: ${{ runner.temp }}/receipt/
+  austraits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_breeding_expanded_20261223/austraits.py "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-austraits-source-receipt
+          path: ${{ runner.temp }}/receipt/

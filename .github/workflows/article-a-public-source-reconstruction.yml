@@ -1,0 +1,42 @@
+name: Article A public-source reconstruction audit
+on:
+  push:
+    branches:
+      - review/article-a-regional-pollinator-context-20261221
+    paths:
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_20261222/**
+      - .github/workflows/article-a-public-source-reconstruction.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [doi, public, providers, bhl]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - name: Run audit
+        shell: bash
+        run: |
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_20261222
+          phase=${{ matrix.phase }}
+          if [[ "$phase" == doi || "$phase" == public ]]; then
+            python "$d/audit.py" "$phase" --out "$RUNNER_TEMP/receipt"
+          else
+            python "$d/non_doi_audit.py" "$phase" --out "$RUNNER_TEMP/receipt"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-public-source-${{ matrix.phase }}
+          path: ${{ runner.temp }}/receipt/
+          if-no-files-found: warn
+          retention-days: 30

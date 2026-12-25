@@ -1,0 +1,37 @@
+flowchart TB
+  subgraph GEO["Island and plant occurrence extraction"]
+  G["GSHHG 2.3.7 high-resolution L1 coastlines; ≥5 km²; continental land excluded"] --> B["8,264 corrected island units; regional query blocks"]
+  B --> O["GBIF Tracheophyta SIMPLE_CSV, 103 downloads; coordinates; 2 km query buffer; no year cutoff"]
+  O --> P["Assign points to exact original polygons; global GBIF-ID deduplication"]
+  P --> N["Accepted species names; distinct island_id × accepted_species"]
+  N --> F["Frozen status roster: 1,039,757 pairs; 4,505 islands; 115,328 names"]
+  end
+  subgraph TRAIT["Species-trait database"]
+  A["Island-derived island_taxa.csv: 115,328 names → 106,295 eligible angiosperms"]
+  A --> T["Published trait datasets, floras, literature: structured joins, rules, LLM"]
+  T --> Q["Source-backed LLM route: frozen species text + ontology → JSONL claim: species, trait, value, quote and confidence"]
+  T --> D["Direct evidence from source tables and explicit descriptions"]
+  Q --> H["Validate species, ontology value, exact source quote and hashes; reconcile taxonomy, lineages and conflicts"]
+  D --> H
+  H --> L["Historical / validated genus-rule inference for unresolved traits"]
+  H --> I["Direct: 102,932 species-axis cells"]
+  L --> J["Low: 119,756; 96,197 unresolved"]
+  I --> K["Database 1.0: species × 3 axes; 222,688 resolved"]
+  J --> K
+  K --> S["Classifiable species × individual trait state; All / Direct"]
+  end
+  F --> A
+  F --> M["Many-to-one inner join on accepted_species; one species per island and trait"]
+  S --> M
+  M --> U["Group by island_id: positive count / classifiable count; 4,379-flora analytical union"]
+  C["Corrected distance, island area, climate PCs, geographic stratum, spatial block"] -->|island_id| U
+  U --> H1["H1 Fig. 2: reproductive assurance; seven trait counts; beta-binomial"]
+  U --> H2["H2 Figs. 3–4: access score conditional on reproductive assurance; depth × symmetry"]
+  GLO["GloPL experiments: 2,969 records / 1,248 sites"] --> H3a["H3a Fig. 5: pollen limitation ~ isolation"]
+  GLO --> H3b["H3b Fig. 5: pollen limitation ~ Direct species scores"]
+  I --> DS["H2 Direct-only species scores; ≥2 informative components"]
+  DS -->|exact normalised species match| H3b
+  SITE["GloPL site coordinates → corrected continental coastline distance"] --> H3a
+  SITE --> H3b
+  U --> H4["H4 Fig. 6: Direct shallow/open prevalence ~ native bee richness at fixed isolation"]
+  BE["Native bee richness: geometry-matched islands"] -->|island_id| H4

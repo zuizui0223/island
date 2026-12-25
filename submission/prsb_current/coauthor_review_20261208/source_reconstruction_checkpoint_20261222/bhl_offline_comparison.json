@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "frozen_page_species_colour_keys": 629,
+    "exact_name_detected": 247,
+    "abbreviated_or_exact_name_detected": 381,
+    "any_flower_colour_phrase_on_page": 584,
+    "page_colour_overlaps_resolved_state": 577,
+    "name_and_matching_page_colour": 349,
+    "near_name_colour_overlaps_resolved_state": 225
+  },
+  "scope": "diagnostic associations only, not species-level trait attribution; original resolved values may combine multiple sources"
+}

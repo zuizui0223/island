@@ -1,0 +1,6 @@
+# BHL title-disjoint replay (2026-12-23)
+The second run (51230232171) verified WFO archive checksum and schema but stopped on malformed UTF-8. Decode using surrogateescape; reject rows with invalid identity bytes, count non-key encoding anomalies, retain only unique species-level links. Original file unchanged. A failure uploads the public CC0 taxonomy archive separately to diagnose parser problems without repeating network acquisition.
+ 
+Development: fixed prior 512 pages from 153 BHL title IDs. Holdout: metadata from run 50996551999 (artifact 17520634980); 1,802 eligible public-domain-labelled pages from 306 title IDs not in development; select 512 via title-balanced round-robin, ordering titles and pages by SHA256 of 'article-A-BHL-title-holdout-20261223:' + ID. No trait labels used for sampling or extraction. BHL title separation is not a guarantee of independence of all authors, editions, or species; no extrapolation to all ledger cells.
+
+Both extractors receive identical retrieved OCR bytes. Compare resolved public ledger states with full candidate sets (exact/partial/disjoint/absent). No candidate is treated as confirmed source-level annotation merely because it agrees with a resolved state. Original private data not available; no H1–H4 refit or data availability claim.

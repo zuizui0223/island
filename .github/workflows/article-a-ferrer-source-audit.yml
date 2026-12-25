@@ -1,0 +1,26 @@
+name: Article A Ferrer original workbook audit
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-ferrer-source-audit.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_ferrer_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 openpyxl==3.1.5 beautifulsoup4==4.13.4
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_ferrer_20261223/replay.py "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-ferrer-source-receipt
+          path: ${{ runner.temp }}/receipt/

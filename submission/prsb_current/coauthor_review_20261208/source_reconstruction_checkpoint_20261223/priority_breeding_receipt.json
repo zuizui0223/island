@@ -1,0 +1,155 @@
+{
+  "run_id": 51262816923,
+  "raza": {
+    "source": "raza",
+    "doi": "10.1038/ncomms13313",
+    "licence": "CC-BY-4.0",
+    "source_sha256": "cb17009ae65c4f6cb2d28b21239714782600d0904effa77c5635249d28e62fc0",
+    "source_rows": 1890,
+    "historical_name_audit_sha256": "bb7dedea888a0ca61845fec98f90bd3fea275b72737154b3933d374d92960c6d",
+    "historical_candidate_sha256": "b2c998acf3e90ba7f0c4d36a470903019f35740fecd19c411ba480f148aa41ef",
+    "candidate_keys": 920,
+    "source_candidate_comparison": {
+      "eligible": 920,
+      "exact": 920,
+      "extra_keys": 0
+    },
+    "candidate_state_counts": {
+      "self_incompatibility:SC": 210,
+      "autonomous_selfing_capacity:absent": 258,
+      "self_incompatibility:mixed_or_variable": 234,
+      "autonomous_selfing_capacity:autonomous": 79,
+      "autonomous_selfing_capacity:mixed_or_variable": 139
+    },
+    "public_source_linked": {
+      "extra_keys": 920
+    },
+    "public_same_species_trait_overlap": {
+      "eligible": 4,
+      "disjoint": 1,
+      "exact": 3,
+      "extra_keys": 916
+    },
+    "scope": "Historical names from pinned audit; source-only values; no full resolved private matrix or model refit."
+  },
+  "meyer": {
+    "source": "meyer",
+    "doi": "10.5061/dryad.cc2fqz6hr",
+    "licence": "CC0-1.0",
+    "source_sha256": "dbc454103faa2d1677586b5b690b8ccc3e6b1a99fb39cdc0b00181703b4c6b56",
+    "source_rows": 4324,
+    "historical_name_audit_sha256": "4183141a90d15ac927668f15daec57b00cd49b3b04b1e61ceeb67353b2faf397",
+    "historical_candidate_sha256": "494bb9a6594452c574f1aecbba4a0e965d8f70ef845e0f34cf75e8afcb8e579a",
+    "candidate_keys": 2509,
+    "source_candidate_comparison": {
+      "eligible": 2509,
+      "exact": 2509,
+      "extra_keys": 0
+    },
+    "candidate_state_counts": {
+      "self_incompatibility:SI": 863,
+      "self_incompatibility:SC": 1646
+    },
+    "public_source_linked": {
+      "eligible": 965,
+      "exact": 960,
+      "no_candidate": 5,
+      "extra_keys": 1549
+    },
+    "public_same_species_trait_overlap": {
+      "eligible": 1068,
+      "exact": 1068,
+      "extra_keys": 1441
+    },
+    "scope": "Historical names from pinned audit; source-only values; no full resolved private matrix or model refit."
+  },
+  "inventory_run": 51262333535,
+  "priority_inventory": {
+    "self_incompatibility": {
+      "public_reference_rows": 1137,
+      "source_group_combinations": {
+        "meyer_2026": 836,
+        "latest_public_web": 144,
+        "ferrer_2024_si": 113,
+        "expanded_wave": 27,
+        "expanded_wave|meyer_2026": 7,
+        "three_pass_medium": 4,
+        "latest_public_web|meyer_2026": 2,
+        "meyer_2026|three_pass_medium": 1,
+        "ferrer_2024_si|latest_public_web": 1,
+        "expanded_wave|expanded_wave": 1,
+        "reviewed_restart_20260907": 1
+      },
+      "lineage_doi_counts": {
+        "10.5061/dryad.cc2fqz6hr": 960,
+        "10.5061/dryad.1888": 118
+      },
+      "lineage_prefix_counts": {
+        "doi": 1078,
+        "url": 41,
+        "citation": 33,
+        "dataset": 3
+      },
+      "state_sets": {
+        "[\"SC\"]": 805,
+        "[\"SI\"]": 330,
+        "[\"mixed_or_variable\"]": 2
+      }
+    },
+    "autonomous_selfing_capacity": {
+      "public_reference_rows": 172,
+      "source_group_combinations": {
+        "wave33_validated_probabilistic_genus_low": 69,
+        "expanded_wave": 52,
+        "three_pass_medium": 28,
+        "latest_public_web": 16,
+        "expanded_wave|meyer_2026": 3,
+        "latest_public_web|meyer_2026": 2,
+        "expanded_wave|expanded_wave": 2
+      },
+      "lineage_doi_counts": {
+        "10.5061/dryad.cc2fqz6hr": 5
+      },
+      "lineage_prefix_counts": {
+        "url": 846,
+        "dataset": 85,
+        "doi": 5,
+        "citation": 4
+      },
+      "state_sets": {
+        "[\"absent\"]": 16,
+        "[\"autonomous\"]": 156
+      }
+    },
+    "tube_depth_class": {
+      "public_reference_rows": 1322,
+      "source_group_combinations": {
+        "latest_public_web": 682,
+        "latest_public_web|wang_2023_floral_symmetry": 403,
+        "validated_low_all_evidence": 184,
+        "wave34_trait_specific_validated_low": 47,
+        "validated_low_all_evidence|validated_low_all_evidence": 4,
+        "expanded_wave|latest_public_web": 1,
+        "austraits|latest_public_web": 1
+      },
+      "lineage_doi_counts": {},
+      "lineage_prefix_counts": {
+        "bhl": 1456,
+        "citation": 565,
+        "dataset": 398,
+        "validated-low": 192,
+        "provider_treatment": 36,
+        "url": 1,
+        "origin": 1
+      },
+      "state_sets": {
+        "[\"shallow\"]": 367,
+        "[\"intermediate\"]": 503,
+        "[\"deep\"]": 387,
+        "[\"absent_or_open\"]": 15,
+        "[\"absent_or_open\", \"intermediate\", \"shallow\"]": 47,
+        "[\"absent_or_open\", \"shallow\"]": 3
+      }
+    }
+  }
+}
