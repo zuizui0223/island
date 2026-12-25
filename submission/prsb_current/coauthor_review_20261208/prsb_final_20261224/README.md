@@ -23,3 +23,6 @@ The previous Word package serves as the formatting and image template. [Patch sc
 
 ## Remaining submission gates
 46,274 cells in public subset; 176,414 outside it (176,413 await source-specific rights review, one awaits semantic review). The recovered full database is not publicly redistributed. Formal typeset length, editor-acceptable data access, permanent code DOI, author scientific validation, AI disclosure and author metadata remain to be cleared. Do not submit coauthor-review files unchanged.
+
+
+**25 December update:** [reordered and condensed final coauthor-review package](../prsb_final_20261225/README.md).
