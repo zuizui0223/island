@@ -24,7 +24,7 @@ def save(f,fn):
 def band(a,x,y,w,h,s,c):
  a.add_patch(Rectangle((x,y),w,h,facecolor='#f5f7f8',edgecolor='none'));text(a,x+1.5,y+2.8,s,8.2,True,c=c)
 # Figure 1: geographic-first data dependency and hypothesis-specific inputs.
-f,a=setup(175,190)
+f,a=setup(175,145)
 text(a,4,4,'(a) Recorded island floras',10,True)
 text(a,91,4,'(b) Pollen-addition experiments',10,True)
 text(a,44,39,'4,379 analytical floras',8,True,'center')
@@ -32,70 +32,40 @@ text(a,130,39,'2,969 records; 1,248 sites',8,True,'center')
 for i,(label,col) in enumerate(zip(['N midlat.','N high lat.','Tropics','S extra.'],['#426c9e','#795b96','#15776e','#b16b24'])):
  text(a,5+20*i,43,'●',7,False,c=col);text(a,8+20*i,43,label,6.8)
 text(a,94,43,'●',7,c=grey);text(a,97,43,'996 continental',7);text(a,132,43,'▲',7,c=orange);text(a,135,43,'252 positive distance',7)
-text(a,4,49,'(c) Island-first construction of the plant database',10,True)
-# Chronological acquisition: island polygons -> GBIF points -> roster.
-for x,w,head,body in [
- (4,49,'Island polygons','GSHHG 2.3.7 L1; ≥5 km²\n8,264 corrected units'),
- (63,49,'GBIF plant records','103 regional downloads\nExact point–polygon assignment'),
- (122,49,'Island × species roster','1,039,757 unique pairs\n4,505 islands; 115,328 names')]:
- box(a,x,54,w,16,'','#f0f4f8',blue)
- text(a,x+w/2,58,head,7.7,True,'center',blue)
- text(a,x+w/2,65,body,7.1,False,'center')
-line(a,(53,62),(63,62),c=blue);line(a,(112,62),(122,62),c=blue)
-# The roster is BOTH the input to trait target selection and the later join.
-line(a,(146.5,70),(146.5,74),(44.5,74),(44.5,78),c=blue)
-line(a,(130.5,74),(130.5,78),c=blue)
-box(a,4,78,81,10,'Preserve island × accepted species name','#f0f4f8',blue,7.6,True)
-box(a,90,78,81,10,'Unique names → angiosperm filter: 106,295 species','#edf5f2',teal,7.5,True)
-# Schema illustration for the left stream, with measured example.
-def tbl(x,y,w,labels,rows,c):
- h=4.7;cw=w/len(labels)
- for j,row in enumerate([labels]+rows):
-  for i,val in enumerate(row):
-   xx=x+i*cw;yy=y+j*h;a.add_patch(Rectangle((xx,yy),cw,h,fc='#e7eff4' if j==0 else 'white',ec='#9ba8ad',lw=.45))
-   text(a,xx+cw/2,yy+h/2,val,7.1,j==0,'center',c if j==0 else ink)
-tbl(4,92,81,['island_id','accepted_species'],[['Island i','Species A'],['Island i','Species B'],['Island j','Species A']],blue)
-line(a,(44.5,88),(44.5,92),c=blue)
-# Flow from the roster table along its right edge into the combined dataset.
-line(a,(78,110.8),(78,151),c=blue)
-# Two acquisition routes enter validation independently.
-box(a,90,92,38,11,'Published trait tables\nSpecies-keyed values','#f0f4f8',blue,7.1)
-box(a,133,92,38,11,'Flora / literature\nFrozen text + ontology','#edf5f2',teal,7.1)
-line(a,(130.5,88),(130.5,90),(109,90),(109,92),c=teal)
-line(a,(130.5,90),(152,90),(152,92),c=teal)
-box(a,133,107,38,12,'LLM / rule extraction\nTrait, value, exact quote','#edf5f2',teal,7.1)
-line(a,(152,103),(152,107),c=teal)
-box(a,90,123,81,11,'Validate species, value and evidence; resolve conflicts\nGenus inference for remaining gaps (separate Low tier)','#f5f7f6',teal,7.1)
-line(a,(109,103),(109,123),c=blue);line(a,(152,119),(152,123),c=teal)
-box(a,90,138,81,9,'Species-axis cells: 102,932 Direct + 119,756 Low','#edf5f2',teal,7.5,True)
-line(a,(130.5,134),(130.5,138),c=teal)
-line(a,(130.5,147),(130.5,151),c=teal)
-# A measured calculation example rather than a decorative illustration.
-text(a,4,115,'Example: self-compatibility after joining traits',7.9,True)
-left=4
-for v,c in [(18,teal),(4,orange),(20,'#dce0e2')]:
- w=68*v/42;a.add_patch(Rectangle((left,119),w,6,fc=c,ec='white',lw=.5));text(a,left+w/2,122,str(v),7,True,'center','white' if c!= '#dce0e2' else ink);left+=w
-for x,c,l in [(4,teal,'SC'),(22,orange,'SI'),(39,'#dce0e2','Unclassifiable')]:
- a.add_patch(Rectangle((x,127),2.6,2.6,fc=c,ec='none'));text(a,x+3.7,128.3,l,6.7)
-text(a,4,133,'42 recorded; SC = 18 / 22 = 81.8%',7.5,True)
-box(a,4,137,68,10,'Island covariates: distance, area, climate\nJoin by island_id','#f0f4f8',blue,7.1)
-line(a,(38,147),(38,151),c=blue)
-box(a,4,151,167,12,'Join on accepted_species → count each classifiable species once per island\n4,379-flora H1 union; trait-specific island counts and scores (All / Direct)','#eef4f3',teal,7.8,True)
-# Explicit input per analysis; H3 does not require the island composition join.
-text(a,4,167,'(d) Data inputs to H1–H4',9.2,True)
-for x,head,inputs,out,c,fc in [
- (4,'H1 · Fig. 2','Island trait counts','Seven trait prevalences',teal,'#ecf5f2'),
- (46.5,'H2 · Figs. 3–4','Scores; depth × symmetry','Access | assurance',orange,'#faf2e7'),
- (89,'H3 · Fig. 5','H3a: GloPL + site distance\nH3b: + Direct species scores','Pollen limitation',blue,'#f0f4f8'),
- (131.5,'H4 · Fig. 6','Island tube counts\n+ native bee richness','Open tubes | isolation',grey,'#f4f4f4')]:
- box(a,x,170,39.5,18,'',fc,c,7.1)
- text(a,x+19.75,173,head,7.8,True,'center',c)
- text(a,x+19.75,179,inputs,6.9,False,'center')
- text(a,x+19.75,185,out,6.6,True,'center')
+text(a,4,49,'(c) From island floras to floral traits',10,True)
+for x,head,body in [
+ (4,'Island polygons','GSHHG ≥5 km²\n8,264 units'),
+ (63,'GBIF occurrences','103 downloads\nPoint–polygon join'),
+ (122,'Island × species roster','4,505 islands\n115,328 species names')]:
+ box(a,x,54,49,15,'','#f0f4f8',blue)
+ text(a,x+24.5,58,head,7.8,True,'center',blue)
+ text(a,x+24.5,64,body,7.5,False,'center')
+line(a,(53,61.5),(63,61.5),c=blue);line(a,(112,61.5),(122,61.5),c=blue)
+line(a,(146.5,69),(146.5,73),(83,73),(83,111),c=blue)
+line(a,(130.5,73),(130.5,77),c=blue)
+text(a,77,82,'Retain 1,039,757 island–species pairs',7.8,True,'right',blue)
+box(a,4,92,72,12,'Island covariates\nIsolation, area, climate','#f0f4f8',blue,7.8)
+line(a,(40,104),(40,111),c=blue)
+box(a,90,77,81,8,'106,295 target angiosperms','#edf5f2',teal,8.3,True)
+box(a,90,89,81,10,'Trait tables; flora text → LLM / rules\nValidate species, trait value and source','#edf5f2',teal,7.7)
+line(a,(130.5,85),(130.5,89),c=teal)
+box(a,90,103,81,7,'222,688 resolved cells (Direct + Low)','#edf5f2',teal,7.8,True)
+line(a,(130.5,99),(130.5,103),c=teal)
+line(a,(130.5,110),(130.5,111),c=teal)
+box(a,4,111,167,10,'Join on accepted species name → island trait counts and scores\n4,379 analytical floras (H1 union)','#eef4f3',teal,8.1,True)
+text(a,4,126,'(d) Analysis-specific inputs',9.3,True)
+for x,head,body,c,fc in [
+ (4,'H1 · Fig. 2','Island trait counts\nSeven prevalences',teal,'#ecf5f2'),
+ (46.5,'H2 · Figs. 3–4','Access | assurance\nDepth × symmetry',orange,'#faf2e7'),
+ (89,'H3 · Fig. 5','H3a: GloPL + distance\nH3b: + Direct scores',blue,'#f0f4f8'),
+ (131.5,'H4 · Fig. 6','Island traits + bees\nOpen tubes | isolation',grey,'#f4f4f4')]:
+ box(a,x,129,39.5,14,'',fc,c)
+ text(a,x+19.75,132.5,head,8.2,True,'center',c)
+ text(a,x+19.75,138.3,body,7.4,False,'center')
 f.savefig(O/'skeleton.pdf');plt.close(f)
 d=fitz.open(O/'skeleton.pdf');src=fitz.open(P/'archived_map_source.pdf');p=d[0];W,H=p.rect.width,p.rect.height
 for i,clip in enumerate([fitz.Rect(37,53,316,192),fitz.Rect(37,211,316,352)]):
- p.show_pdf_page(fitz.Rect((4+87*i)/175*W,7/190*H,(84+87*i)/175*W,36/190*H),src,0,clip=clip,keep_proportion=True)
+ p.show_pdf_page(fitz.Rect((4+87*i)/175*W,7/145*H,(84+87*i)/175*W,36/145*H),src,0,clip=clip,keep_proportion=True)
 d.set_metadata({'title':'Global scope and data construction','author':''});d.save(O/'Figure_1.pdf',garbage=4,deflate=True);d.close();(O/'skeleton.pdf').unlink()
 with fitz.open(O/'Figure_1.pdf') as d:d[0].get_pixmap(matrix=fitz.Matrix(450/72,450/72),alpha=False).save(O/'Figure_1.png')
 # Figure S9: actual historical construction plus measured evidence composition.
