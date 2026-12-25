@@ -1,8 +1,8 @@
 # Supplementary information
 
-## Reproductive assurance and floral accessibility as distinct responses to island isolation
+## Reproductive assurance, floral accessibility, pollen limitation and native bee richness across island isolation gradients
 
-Appendices S1–S7 describe the data and core H1–H3 analyses; S8–S9 examine tropical floral reassembly and mainland reference composition; S10–S11 present animal-channel and matched-carrier analyses; S12 documents sources; S13 provides additional methods and sensitivities; S14 examines native bee richness; S15–S17 present tube-depth, plant-assembly and visitor-channel sensitivities. Literature citations refer to the main manuscript. Some archival filenames retain earlier hypothesis labels (former H3 = H3a; former H4 = H3b).
+The supplementary analyses follow four hypotheses: H1, reproductive assurance (S3, S7, S9, S11, S15); H2, floral accessibility and reassembly (S4, S8–S9, S11, S13, S16); H3, pollen limitation across geographic and trait gradients (S5–S6, S8, S13); and H4, native bee richness and floral architecture (S10, S14, S17). S1–S2 describe the shared geography and trait database; S12 documents source acquisition. Appendices can serve more than one hypothesis. Literature citations refer to the main manuscript. Some archival filenames retain earlier hypothesis labels (former H3 = H3a; former H4 = H3b).
 
 The geography correction repaired an exposure mismatch; H3b is a retrospective functional comparison.
 

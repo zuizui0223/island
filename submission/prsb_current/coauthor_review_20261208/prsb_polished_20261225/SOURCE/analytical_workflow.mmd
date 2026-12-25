@@ -25,7 +25,7 @@ flowchart TB
   S --> M
   M --> U["Group by island_id: positive count / classifiable count; 4,379-flora analytical union"]
   C["Corrected distance, island area, climate PCs, geographic stratum, spatial block"] -->|island_id| U
-  U --> H1["H1 Fig. 2: seven trait counts; beta-binomial"]
+  U --> H1["H1 Fig. 2: reproductive assurance; seven trait counts; beta-binomial"]
   U --> H2["H2 Figs. 3–4: access score conditional on reproductive assurance; depth × symmetry"]
   GLO["GloPL experiments: 2,969 records / 1,248 sites"] --> H3a["H3a Fig. 5: pollen limitation ~ isolation"]
   GLO --> H3b["H3b Fig. 5: pollen limitation ~ Direct species scores"]
@@ -33,5 +33,5 @@ flowchart TB
   DS -->|exact normalised species match| H3b
   SITE["GloPL site coordinates → corrected continental coastline distance"] --> H3a
   SITE --> H3b
-  U --> H4["H4 Fig. 6: shallow/open prevalence ~ bee richness at fixed isolation"]
+  U --> H4["H4 Fig. 6: Direct shallow/open prevalence ~ native bee richness at fixed isolation"]
   BE["Native bee richness: geometry-matched islands"] -->|island_id| H4
