@@ -30,3 +30,7 @@ Current official Royal Society author guidelines: https://royalsociety.org/journ
 ## Figure 4c revision
 
 Matched before/after slopes and pointwise 95% spatial-cluster confidence intervals for SC (188 islands) and autonomy (106 islands) exported directly from the frozen FLORAL_AXIS_H2_RESULT.json, all_recorded / pair_carriers. No new model fitting; other non-reproductive covariates and island masks retained. Figure 4c displays slopes in percentage points per tenfold increase in (1 + distance). New aggregate CSV and renderer validated.
+
+## Six-figure narrative audit
+
+All six PNGs embedded in the previous Word document were checked visually and matched the GitHub figure blob hashes. Figure 1 remains the data-linked hypothesis map; Figure 2 remains the H1 baseline; Figure 3 now displays only the focal assurance-adjusted accessibility curves (the reproductive score curves and coefficient estimates remain archived and in Figure S12/Table S3); Figure 4 retains the matched before/after comparison; Figure 5 makes the pollen-addition response and the two score axes explicit; Figure 6 uses the adjusted CI ribbon, with the unadjusted-for-SC fit as a dashed reference. No predictions or inferential tests were changed. The revised main text emphasizes the biological findings, retains evidence-grade and regional qualifications where necessary, and uses the SI for detailed checks. Reviewer data/code remain aggregate replay, not a full raw input refit.
