@@ -1,6 +1,6 @@
 # Main figure captions
 
-**Figure 1. Global scope and analytical workflow.** (a) The 4,379 recorded island floras. (b) GloPL pollen-addition records at 1,248 sites; positive-distance sites are not independently verified islands. (c) Island-derived species targets guide trait acquisition; accepted names link the resulting database back to island floras. (d) Inputs to H1–H4. The detailed evidence workflow is in Figure S9. Arrows indicate processing, not causal relationships.
+**Figure 1. Global scope and analytical workflow.** (a) Recorded island floras (4,379 sites). (b) GloPL pollen-addition experiments at 1,248 sites; positive-distance sites are not independently verified islands. (c) Island-derived species targets guide trait acquisition. The island join supplies H1, H2 and H4, while H3 uses GloPL and, for H3b, Direct species scores without island aggregation. H4 also uses matched native bee richness. Arrows indicate data processing; detailed evidence acquisition is in Figure S9.
 
 **Figure 2. Self-compatibility increases with isolation in all four regions.** Circles show unadjusted equal-island bin means of self-compatible-species prevalence; curves are regional beta-binomial predictions at mean covariates over central 90% distance support, with pointwise 95% spatial-cluster intervals. Regional nominal two-sided P values are shown. Full trait models and sensitivities: Figure S11, Table S2.
 
