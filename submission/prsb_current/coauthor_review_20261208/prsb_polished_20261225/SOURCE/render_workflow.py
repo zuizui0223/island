@@ -6,12 +6,12 @@ from matplotlib.patches import Rectangle, FancyArrowPatch
 import fitz
 P=Path(__file__).resolve().parent
 O=P.parent/'REVIEWER_FILES'/'MAIN_FIGURES' if (P.parent/'REVIEWER_FILES').is_dir() else P.parent/'MAIN_FIGURES'
-plt.rcParams.update({'font.family':'Liberation Sans','font.size':8,'pdf.fonttype':42})
+plt.rcParams.update({'font.family':'Liberation Serif','font.size':8,'pdf.fonttype':42})
 ink='#253440'; blue='#416780'; teal='#19786e'; orange='#a76020'; grey='#6d777d'
 def setup(w,h):
  f=plt.figure(figsize=(w/25.4,h/25.4)); a=f.add_axes([0,0,1,1]); a.set_xlim(0,w);a.set_ylim(h,0);a.axis('off');return f,a
 def text(a,x,y,s,sz=8,b=False,ha='left',c=ink):
- a.text(x,y,s,ha=ha,va='center',fontsize=sz,fontweight='bold' if b else 'normal',color=c,linespacing=1.17)
+ a.text(x,y,s,ha=ha,va='center',fontsize=max(7.8,sz),fontweight='bold' if b else 'normal',color=c,linespacing=1.17)
 def box(a,x,y,w,h,s,fc='white',ec=grey,sz=7.6,b=False):
  a.add_patch(Rectangle((x,y),w,h,facecolor=fc,edgecolor=ec,lw=.7))
  text(a,x+w/2,y+h/2,s,sz,b,'center')
@@ -27,38 +27,38 @@ def band(a,x,y,w,h,s,c):
 f,a=setup(175,174)
 text(a,4,4,'(a) Recorded island floras',10,True)
 text(a,91,4,'(b) Pollen-addition experiments',10,True)
-text(a,44,39,'4,379 analytical floras',8,True,'center')
-text(a,130,39,'2,969 records; 1,248 sites',8,True,'center')
+text(a,44,39,'4 379 analytical floras',8,True,'center')
+text(a,130,39,'2 969 records; 1 248 sites',8,True,'center')
 for i,(label,col) in enumerate(zip(['N midlat.','N high lat.','Tropics','S extra.'],['#426c9e','#795b96','#15776e','#b16b24'])):
  text(a,5+20*i,43,'●',7,False,c=col);text(a,8+20*i,43,label,6.8)
 text(a,94,43,'●',7,c=grey);text(a,97,43,'996 continental',7);text(a,132,43,'▲',7,c=orange);text(a,135,43,'252 positive distance',7)
 text(a,4,49,'(c) How do plants maintain reproduction on isolated islands?',10,True)
 # Island extraction precedes species roster and trait-target selection.
 for x,w,head,body in [
- (4,35,'Island polygons','≥5 km²\n8,264 units'),
+ (4,35,'Island polygons','≥5 km²\n8 264 units'),
  (45,35,'GBIF plants','103 blocks\nExact spatial join'),
- (86,39,'Island × species','4,505 islands\n115,328 names')]:
+ (86,39,'Island × species','4 505 islands\n115 328 names')]:
  box(a,x,54,w,15,'','#f0f4f8',blue)
  text(a,x+w/2,58,head,7.9,True,'center',blue)
  text(a,x+w/2,64,body,7.4,False,'center')
 line(a,(39,61.5),(45,61.5),c=blue);line(a,(80,61.5),(86,61.5),c=blue)
 # The preserved roster provides both island links and the species targets.
 line(a,(105.5,69),(105.5,73),(60,73),(60,121),c=blue)
-text(a,56,79,'1,039,757 island–species',7.3,True,'right',blue)
+text(a,56,79,'1 039 757 island–species',7.3,True,'right',blue)
 text(a,56,83,'pairs retained',7.3,True,'right',blue)
-box(a,66,76,59,10,'106,295 target angiosperms\nUnique island-derived names','#edf5f2',teal,7.5,True)
+box(a,66,76,59,10,'106 295 target angiosperms\nUnique island-derived names','#edf5f2',teal,7.5,True)
 line(a,(95.5,73),(95.5,76),c=blue)
-box(a,66,90,59,13,'Trait tables; flora text → LLM / rules\nExtract and validate trait values\nand source evidence','#edf5f2',teal,7.3)
+box(a,66,90,59,13,'Trait tables and flora text\nLLM / rules → trait values\nand source validation','#edf5f2',teal,7.3)
 line(a,(95.5,86),(95.5,90),c=teal)
 box(a,66,106,59,12,'','#edf5f2',teal)
-text(a,95.5,108.5,'Trait database: 222,688 resolved',7.1,True,'center')
-text(a,95.5,112,'High 55,887 · Medium 47,045',7.0,False,'center')
-text(a,95.5,115.5,'Low 119,756 · Unresolved 96,197',6.8,False,'center')
+text(a,95.5,108.5,'Trait database: 222 688 resolved',7.1,True,'center')
+text(a,95.5,112,'High 55 887 · Medium 47 045',7.0,False,'center')
+text(a,95.5,115.5,'Low 119 756 · Unresolved 96 197',6.8,False,'center')
 line(a,(95.5,103),(95.5,106),c=teal)
 box(a,4,93,51,11,'Island covariates\nIsolation, area, climate','#f0f4f8',blue,7.6)
 line(a,(29.5,104),(29.5,121),c=blue)
 line(a,(95.5,118),(95.5,121),c=teal)
-box(a,4,121,121,11,'Join by accepted species name → island trait counts / scores\n4,379 analytical floras (H1 union)','#eef4f3',teal,7.9,True)
+box(a,4,121,121,11,'Join by accepted species name → island trait counts / scores\n4 379 analytical floras (H1 union)','#eef4f3',teal,7.9,True)
 # GloPL is an independent experiment dataset, not an island-flora outcome.
 box(a,132,54,39,15,'GloPL experiments\nPollen addition vs control\nSite-level isolation','#f0f4f8',blue,7.2,True)
 line(a,(151.5,69),(151.5,74),c=blue)
@@ -82,14 +82,18 @@ line(a,(23.5,132),(23.5,151),c=teal);line(a,(65.5,132),(65.5,151),c=teal)
 text(a,44.5,140,'Two potential responses',7.6,True,'center',ink)
 hypothesis(4,151,39,21,'H1 · Fig. 2','Reproductive assurance','More self-compatibility\nor autonomous selfing\nwith isolation?',teal,'#ecf5f2')
 hypothesis(46,151,39,21,'H2 · Figs. 3–4','Floral accessibility','Greater access with\nisolation, conditional\non assurance?',orange,'#faf2e7')
-hypothesis(89,151,36,21,'H4 · Fig. 6','Pollinator context','Fewer native bees,\nmore shallow/open tubes\nat fixed isolation?',grey,'#f4f4f4')
+hypothesis(89,151,36,21,'H4 · Fig. 6','Pollinator context','Fewer native bees,\nmore open tubes\nat fixed isolation?',grey,'#f4f4f4')
 hypothesis(132,151,39,21,'H3b · Fig. 5','Functional link','Both trait scores linked\nto lower pollen\nlimitation?',blue,'#f0f4f8')
 f.savefig(O/'skeleton.pdf');plt.close(f)
 d=fitz.open(O/'skeleton.pdf');src=fitz.open(P/'archived_map_source.pdf');p=d[0];W,H=p.rect.width,p.rect.height
 for i,clip in enumerate([fitz.Rect(37,53,316,192),fitz.Rect(37,211,316,352)]):
  p.show_pdf_page(fitz.Rect((4+87*i)/175*W,7/174*H,(84+87*i)/175*W,36/174*H),src,0,clip=clip,keep_proportion=True)
 d.set_metadata({'title':'Global scope and hypothesis-specific data dependencies','author':''});d.save(O/'Figure_1.pdf',garbage=4,deflate=True);d.close();(O/'skeleton.pdf').unlink()
-with fitz.open(O/'Figure_1.pdf') as d:d[0].get_pixmap(matrix=fitz.Matrix(450/72,450/72),alpha=False).save(O/'Figure_1.png')
+with fitz.open(O/'Figure_1.pdf') as d:d[0].get_pixmap(dpi=450,alpha=False).save(O/'Figure_1.png')
+
+plt.rcParams.update({'font.family':'Liberation Sans'})
+def text(a,x,y,s,sz=8,b=False,ha='left',c=ink):
+ a.text(x,y,s,ha=ha,va='center',fontsize=sz,fontweight='bold' if b else 'normal',color=c,linespacing=1.17)
 # Figure S9: actual historical construction plus measured evidence composition.
 f,a=setup(175,185)
 text(a,4,4,'(a) Species universe and quality-ordered acquisition',10,True)

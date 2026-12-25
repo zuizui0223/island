@@ -1,0 +1,26 @@
+# First manuscript for supervisor review — 25 December 2026
+
+**Status:** Internal first draft for scientific feedback, not a submission-ready manuscript. No analytical estimates or populations were changed.
+
+## Narrative and claim-evidence checks
+
+- **H1 / Figure 2:** All-evidence self-compatibility coefficients are positive in every region; their nominal two-sided P values are 0.005685, 0.006709, 0.018117 and 0.011233 (Table S2). WCVP-compatible floras also retain all four positive nominal associations. This is a recurring compositional association, not realised selfing or family-wise evidence.
+- **H2 / Figures 3–4:** Region-specific adjusted accessibility (All q = 0.00243 north high latitudes; 0.01913 tropics); complete-three-component Direct sensitivity q = 0.03759 in both. The ordinary Direct tropical q = 0.1267 is retained. Tropical paired depth–symmetry slope 0.02762 (Holm p = 0.0002206); the cross-region contrast is sensitive to joint reweighting and High-only evidence did not reproduce the focal relationship. Distinguishes statistical conditioning from causal pathways.
+- **H3 / Figure 5:** 2,969 records, 1,408 cells, 919 publications; primary distance beta = 0.09191, p = 0.01594. Both score estimates come from the exact H2 Direct predictors (assurance -0.29830, p = 0.00417; accessibility -0.29566, p = 0.02334), separate species cohorts. No equivalence claim. Supplemental-only assurance and H3a sensitivities are not supported. Positive-distance sites are not verified islands.
+- **H4 / Figure 6:** Northern shallow/open endpoint conditional on isolation, then SC (beta -0.047819 / -0.044626, Holm p = 0.041489 / 0.048682). Tropical association and direct regional contrast unsupported. Post-hoc context rather than mediation, effective service or an explanation of all regional responses.
+
+Numerics checked against the anonymous aggregate package (Table S2, S3, S4_complete, S5, S6a, S8a and S14; H4 matched-link panels). The standalone aggregate validation passed. This is a claim/figure audit, not a new raw-data refit.
+
+## Graphics and journal audit
+
+Current official Royal Society author guidelines: https://royalsociety.org/journals/authors/author-guidelines/ ; supplied Proceedings B submission checklist; editorial length change: https://pmc.ncbi.nlm.nih.gov/articles/PMC9811630/ .
+- Word document, anonymised core metadata, six numbered/cited figures with captions; 6 keywords; abstract <200 words. The manuscript word count including references and captions is ~5,300, excluding the later title page. It leaves headroom within the 10,000-word figure-inclusive length estimate; 15 review-layout pages are not the same as published pages.
+- Main separate PNGs: Fig. 1 450 dpi; Figs. 2–6 400 dpi. At the existing embedded width, effective resolution is >400 dpi. Fig. 1 serif labels enlarged to at least 7.8 pt at 175 mm; figure source remains reproducible. Other figures retained frozen predictions, observed bin means (not individually plotted raw records), intervals and distinct line types. Panel-label placement/italics differ slightly across figures; minor house-style polishing can be handled at final production. All complete source figures retained; final rights/credit confirmation remains with authors.
+- Figures 1–6 trace design, H1, H2, H2 paired architecture, H3a/b, H4. SI retains the original quantitative sensitivity details and archived aggregate files.
+
+## Before actual journal submission
+
+1. The supervisor and authors should verify and revise the scientific argument and all AI-assisted text themselves. Current Royal Society AI policy (https://royalsociety.org/journals/ethics-policies/artificial-intelligence/) allows disclosed, author-verified drafting assistance and reproducible code-assisted figures, but not primarily GenAI-generated submitted text. Draft AI disclosure included; final tool/model records and necessary prompts, outputs and verification steps must be supplied, as applicable.
+2. Complete title page (names, affiliations, CRediT, funding, conflicts, acknowledgments), ORCID and reviewer choices; do not invent or place identifying details in anonymous review files.
+3. Resolve data accessibility: the 46,274-cell open derivative cannot refit the entire frozen dataset. The aggregate reviewer package is not a full raw-data replication archive. Complete source-specific rights and anonymous lawful reviewer access, exact accessions, software dependencies and durable data/code deposition before submission; consult the editorial office if necessary. Strict full H1 replay remains incomplete.
+4. Final author check of bibliography and source conditions (not all 173 DOI lineage entries have been independently re-verified for bibliographic/access details in this audit).
