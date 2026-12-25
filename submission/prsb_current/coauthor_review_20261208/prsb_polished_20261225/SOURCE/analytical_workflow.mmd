@@ -1,31 +1,35 @@
 flowchart TB
- A["115,328 accepted vascular plant names"] --> B["Angiosperm eligibility: 106,295 species × 3 axes"]
- B --> H["Pass 1: High direct — source papers, floras, structured datasets"]
- H -->|unresolved| M["Pass 2: Medium direct — species/synonym web descriptions"]
- B --> S["Expanded source waves and targeted source batches"]
- H --> E["Evidence extraction: source-table joins and rule-based text extraction"]
- M --> L["Text/LLM-assisted extraction: frozen source text, prompt and ontology, JSONL with quote"]
- S --> E
- S --> L
- O["Historical ChatGPT batches / model-only candidates"] --> N["Not Direct without source evidence"]
- E --> V["Taxonomy, trait vocabulary, source context, original lineage deduplication and conflict resolution"]
- L --> V
- V --> D["Direct ledger: 134,268 species-trait rows"]
- D --> C["102,932 Direct species-axis cells: 55,887 High + 47,045 Medium"]
- D --> G["Pass 3: genus × individual trait inference: historical and validated rules"]
- G --> GL["119,756 Low cells: 65,015 validated-lineage; 37,409 Wave33 probabilistic; 17,332 Wave34"]
- V --> U["No eligible evidence: unresolved; no family/global fallback"]
- C --> F["Frozen DB 1.0: 222,688 resolved; 96,197 unresolved"]
- GL --> F
- U --> F
- I["GBIF 103 downloads: 1,039,757 island–species pairs"] --> K["Accepted-name / island-ID join: 4,379-flora union"]
- GEO["GSHHG + WorldClim: corrected distance, area, climate PCs"] --> K
- F --> K
- K --> H1["H1: seven binary traits, All / Direct"]
- K --> H2["H2: assurance and accessibility scores, All / Direct, depth × symmetry"]
- P["GloPL: 2,969 experiments, 1,248 sites, 919 publications"] --> H3a["H3a: pollen limitation ~ isolation"]
- P --> H3b["H3b: pollen limitation ~ Direct scores"]
- C --> H3b
- GEO --> H3a
- K --> H4["H4: shallow/open prevalence ~ bee richness; adjustment for distance and SC"]
- BE["Native bee polygon matches: 225"] --> H4
+  subgraph GEO["Island and plant occurrence extraction"]
+  G["GSHHG 2.3.7 high-resolution L1 coastlines; ≥5 km²; continental land excluded"] --> B["8,264 corrected island units; regional query blocks"]
+  B --> O["GBIF Tracheophyta SIMPLE_CSV, 103 downloads; coordinates; 2 km query buffer; no year cutoff"]
+  O --> P["Assign points to exact original polygons; global GBIF-ID deduplication"]
+  P --> N["Accepted species names; distinct island_id × accepted_species"]
+  N --> F["Frozen status roster: 1,039,757 pairs; 4,505 islands; 115,328 names"]
+  end
+  subgraph TRAIT["Species-trait database"]
+  A["115,328 accepted names → 106,295 eligible angiosperms"]
+  A --> T["Published trait datasets, floras, literature: structured joins, rules, LLM"]
+  T --> Q["Source-backed LLM route: frozen text, JSONL claim, exact quote and ontology validation"]
+  T --> D["Direct evidence from source tables and explicit descriptions"]
+  Q --> H["Resolve taxonomy, source lineages, conflicts and evidence quality"]
+  D --> H
+  H --> L["Historical / validated genus-rule inference for unresolved traits"]
+  H --> I["Direct: 102,932 species-axis cells"]
+  L --> J["Low: 119,756; 96,197 unresolved"]
+  I --> K["Database 1.0: species × 3 axes; 222,688 resolved"]
+  J --> K
+  K --> S["Classifiable species × individual trait state; All / Direct"]
+  end
+  F --> A
+  F --> M["Many-to-one inner join on accepted_species; one species per island and trait"]
+  S --> M
+  M --> U["Group by island_id: positive count / classifiable count; 4,379-flora analytical union"]
+  C["Corrected distance, island area, climate PCs, geographic stratum, spatial block"] -->|island_id| U
+  U --> H1["H1 Fig. 2: seven trait counts; beta-binomial"]
+  U --> H2["H2 Figs. 3–4: access score conditional on reproductive assurance; depth × symmetry"]
+  GLO["GloPL experiments: 2,969 records / 1,248 sites"] --> H3a["H3a Fig. 5: pollen limitation ~ isolation"]
+  GLO --> H3b["H3b Fig. 5: pollen limitation ~ Direct species scores"]
+  I -->|accepted_species| H3b
+  C --> H3a
+  U --> H4["H4 Fig. 6: shallow/open prevalence ~ bee richness at fixed isolation"]
+  BE["Native bee richness: geometry-matched islands"] -->|island_id| H4

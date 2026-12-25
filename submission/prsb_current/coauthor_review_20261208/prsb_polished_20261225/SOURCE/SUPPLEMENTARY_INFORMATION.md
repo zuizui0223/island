@@ -70,6 +70,8 @@ The present H1 regressions include island area, climate and spatial-block robust
 ### S2.2 Trait evidence, missingness and floristic origin
 
 
+The acquisition campaign used 103 Tracheophyta SIMPLE_CSV download blocks, with 2-km buffered query geometry simplified at 500 m. Exact original polygons were then used for point assignment (including boundary intersections), not the buffered catchments, and duplicate GBIF identifiers were removed globally. The collection manifest reports 4,549 islands with records; the frozen status roster has 4,505 unique island IDs, 115,328 accepted vascular-plant names and 1,039,757 unique island-by-species pairs. These counts describe different pipeline stages; the difference is not treated as a specific exclusion category. For H1, each classifiable state was joined to the roster on accepted_species with many-to-one validation, then deduplicated per island/species and aggregated to successes and trials; island-level geographical covariates were joined on island_id. The Figure 1 worked example uses pre-covariate aggregate counts, not a fitted effect.
+
 The scientific trait database contains 106,295 accepted angiosperm species and three raw evidence axes:
 
 1. flower colour;
