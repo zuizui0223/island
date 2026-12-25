@@ -23,78 +23,69 @@ def save(f,fn):
  f.savefig(dest/(fn+'.pdf'),metadata={'Author':'','Title':fn});f.savefig(dest/(fn+'.png'),dpi=450);plt.close(f)
 def band(a,x,y,w,h,s,c):
  a.add_patch(Rectangle((x,y),w,h,facecolor='#f5f7f8',edgecolor='none'));text(a,x+1.5,y+2.8,s,8.2,True,c=c)
-# Figure 1: research questions first, geographic coverage second, data pipeline third.
-f,a=setup(175,186)
-text(a,4,4,'(a) How do plants maintain reproduction on isolated islands?',10,True)
-# These links organise predictions; they do not represent fitted causal effects.
-box(a,4,9,167,10,'H3a  Shared constraint: does pollen limitation increase with isolation?','#f0f4f8',blue,8.7,True)
-line(a,(87.5,19),(87.5,21),(44.5,21),(44.5,24),c=grey,arrow=False)
-line(a,(87.5,21),(130.5,21),(130.5,24),c=grey,arrow=False)
-for x,head,body,c,fc in [
- (4,'H1  Reproductive assurance','More isolated floras: more self-compatible\nor autonomously selfing species?',teal,'#ecf5f2'),
- (90,'H2  Floral accessibility','More accessible flowers with isolation,\neven after accounting for assurance?',orange,'#faf2e7')]:
- box(a,x,24,81,15,'',fc,c)
- text(a,x+40.5,28,head,8.6,True,'center',c)
- text(a,x+40.5,34.6,body,7.8,False,'center')
-# Functional association of both routes; pollinator context of the second route.
-line(a,(44.5,39),(44.5,43),c=grey,arrow=False)
-line(a,(111,39),(111,41),(44.5,41),c=grey,arrow=False)
-line(a,(151,39),(151,43),c=grey,arrow=False)
-for x,head,body,c,fc in [
- (4,'H3b  Functional correspondence','Are both trait scores associated with\nlower pollen limitation?',blue,'#f0f4f8'),
- (90,'H4  Pollinator context','Fewer native bee species, more shallow/open\nflowers at comparable isolation?',grey,'#f4f4f4')]:
- box(a,x,43,81,15,'',fc,c)
- text(a,x+40.5,47,head,8.5,True,'center',c)
- text(a,x+40.5,53.6,body,7.8,False,'center')
-text(a,4,62,'(b) Global datasets',10,True)
-text(a,44,66.5,'Recorded island floras',8.2,True,'center')
-text(a,130,66.5,'Pollen-addition experiments (GloPL)',8.2,True,'center')
-# Existing geographic panels embedded below at y=69–94.
-text(a,44,96,'4,379 analytical floras',8,True,'center')
-text(a,130,96,'2,969 records; 1,248 sites',8,True,'center')
+# Figure 1: each hypothesis is attached to the specific data used to test it.
+f,a=setup(175,174)
+text(a,4,4,'(a) Recorded island floras',10,True)
+text(a,91,4,'(b) Pollen-addition experiments',10,True)
+text(a,44,39,'4,379 analytical floras',8,True,'center')
+text(a,130,39,'2,969 records; 1,248 sites',8,True,'center')
 for i,(label,col) in enumerate(zip(['N midlat.','N high lat.','Tropics','S extra.'],['#426c9e','#795b96','#15776e','#b16b24'])):
- text(a,5+20*i,100,'●',7,False,c=col);text(a,8+20*i,100,label,6.8)
-text(a,94,100,'●',7,c=grey);text(a,97,100,'996 continental',7);text(a,132,100,'▲',7,c=orange);text(a,135,100,'252 positive distance',7)
-text(a,4,105,'(c) Data construction and hypothesis tests',10,True)
-# Data lineage in chronological order.
-for x,head,body in [
- (4,'Islands → GBIF records','≥5 km²; 8,264 island units\n103 blocks; exact spatial join'),
- (63,'Island × species list','4,505 islands; 115,328 names\n1,039,757 pairs'),
- (122,'Trait targets','106,295 angiosperms\nDerived from island species')]:
- box(a,x,109,49,14,'','#f0f4f8' if x<122 else '#edf5f2',blue if x<122 else teal)
- text(a,x+24.5,112.8,head,7.9,True,'center',blue if x<122 else teal)
- text(a,x+24.5,118.6,body,7.1,False,'center')
-line(a,(53,116),(63,116),c=blue);line(a,(112,116),(122,116),c=blue)
-# Species list is preserved and independently rejoined with trait data.
-line(a,(87.5,123),(87.5,126),(77,126),(77,150),c=blue)
-box(a,4,130,65,11,'Island covariates\nIsolation, area, climate','#f0f4f8',blue,7.8)
-line(a,(36.5,141),(36.5,150),c=blue)
-box(a,90,127,81,12,'Trait tables; flora text → LLM / rules\nExtract and validate trait values and sources','#edf5f2',teal,7.7)
-line(a,(146.5,123),(146.5,127),c=teal)
-box(a,90,142,81,7,'Trait DB: 222,688 cells (Direct + Low)','#edf5f2',teal,7.8,True)
-line(a,(130.5,139),(130.5,142),c=teal)
-line(a,(107,149),(107,150),c=teal)
-box(a,4,150,119,9,'Join by accepted species name → island traits / scores\n4,379 floras (H1 union)','#eef4f3',teal,7.8,True)
-box(a,132,150,39,9,'GloPL experiments\nSite-level isolation','#f0f4f8',blue,7.2)
-line(a,(151.5,159),(151.5,173),c=blue)
-line(a,(171,145.5),(173.5,145.5),(173.5,178),(171,178),c=teal)
-box(a,90,162,33,7,'Native bee richness','#f4f4f4',grey,7.1,True)
-line(a,(106.5,169),(106.5,173),c=grey)
-line(a,(82,159),(86.5,159),(86.5,171),(106.5,171),(106.5,173),c=teal)
-line(a,(23.5,159),(23.5,173),c=teal);line(a,(65.5,159),(65.5,173),c=teal)
-for x,w,head,body,c,fc in [
- (4,39,'H1 · Fig. 2','Trait prevalences',teal,'#ecf5f2'),
- (46,39,'H2 · Figs. 3–4','Scores; depth × symmetry',orange,'#faf2e7'),
- (90,33,'H4 · Fig. 6','Island traits + bees',grey,'#f4f4f4'),
- (132,39,'H3 · Fig. 5','GloPL + Direct scores (H3b)',blue,'#f0f4f8')]:
- box(a,x,173,w,11,'',fc,c)
- text(a,x+w/2,176,head,8.1,True,'center',c)
- text(a,x+w/2,181,body,6.9,False,'center')
+ text(a,5+20*i,43,'●',7,False,c=col);text(a,8+20*i,43,label,6.8)
+text(a,94,43,'●',7,c=grey);text(a,97,43,'996 continental',7);text(a,132,43,'▲',7,c=orange);text(a,135,43,'252 positive distance',7)
+text(a,4,49,'(c) How do plants maintain reproduction on isolated islands?',10,True)
+# Island extraction precedes species roster and trait-target selection.
+for x,w,head,body in [
+ (4,35,'Island polygons','≥5 km²\n8,264 units'),
+ (45,35,'GBIF plants','103 blocks\nExact spatial join'),
+ (86,39,'Island × species','4,505 islands\n115,328 names')]:
+ box(a,x,54,w,15,'','#f0f4f8',blue)
+ text(a,x+w/2,58,head,7.9,True,'center',blue)
+ text(a,x+w/2,64,body,7.4,False,'center')
+line(a,(39,61.5),(45,61.5),c=blue);line(a,(80,61.5),(86,61.5),c=blue)
+# The preserved roster provides both island links and the species targets.
+line(a,(105.5,69),(105.5,73),(60,73),(60,121),c=blue)
+text(a,56,79,'1,039,757 island–species',7.3,True,'right',blue)
+text(a,56,83,'pairs retained',7.3,True,'right',blue)
+box(a,66,76,59,10,'106,295 target angiosperms\nUnique island-derived names','#edf5f2',teal,7.5,True)
+line(a,(95.5,73),(95.5,76),c=blue)
+box(a,66,90,59,13,'Trait tables; flora text → LLM / rules\nExtract and validate trait values\nand source evidence','#edf5f2',teal,7.3)
+line(a,(95.5,86),(95.5,90),c=teal)
+box(a,66,107,59,10,'Trait database: 222,688 cells\nDirect + Low evidence','#edf5f2',teal,7.6,True)
+line(a,(95.5,103),(95.5,107),c=teal)
+box(a,4,93,51,11,'Island covariates\nIsolation, area, climate','#f0f4f8',blue,7.6)
+line(a,(29.5,104),(29.5,121),c=blue)
+line(a,(95.5,117),(95.5,121),c=teal)
+box(a,4,121,121,11,'Join by accepted species name → island trait counts / scores\n4,379 analytical floras (H1 union)','#eef4f3',teal,7.9,True)
+# GloPL is an independent experiment dataset, not an island-flora outcome.
+box(a,132,54,39,15,'GloPL experiments\nPollen addition vs control\nSite-level isolation','#f0f4f8',blue,7.2,True)
+line(a,(151.5,69),(151.5,74),c=blue)
+# Hypothesis cards are the outputs of the actual data paths.
+def hypothesis(x,y,w,h,head,topic,question,c,fc):
+ box(a,x,y,w,h,'',fc,c)
+ text(a,x+w/2,y+3.3,head,7.7,True,'center',c)
+ text(a,x+w/2,y+7.1,topic,7.4,True,'center',c)
+ text(a,x+w/2,y+13.8,question,7.0,False,'center')
+hypothesis(132,74,39,20,'H3a · Fig. 5','Shared constraint','Does pollen limitation\nincrease with isolation?',blue,'#f0f4f8')
+# H3b uses only the Direct species scores, not island aggregates.
+box(a,132,107,39,10,'Direct assurance +\naccessibility scores','#edf5f2',teal,7.3,True)
+line(a,(125,112),(132,112),c=teal)
+line(a,(151.5,117),(151.5,151),c=teal)
+line(a,(171,61.5),(173.5,61.5),(173.5,161),(171,161),c=blue)
+# H4 is a matched-island analysis using native bee richness, not mediation.
+box(a,89,136,36,10,'Native bee richness\nMatched by island','#f4f4f4',grey,7.2,True)
+line(a,(107,146),(107,151),c=grey)
+line(a,(82,132),(86,132),(86,148),(107,148),(107,151),c=teal)
+line(a,(23.5,132),(23.5,151),c=teal);line(a,(65.5,132),(65.5,151),c=teal)
+text(a,44.5,140,'Two potential responses',7.6,True,'center',ink)
+hypothesis(4,151,39,21,'H1 · Fig. 2','Reproductive assurance','More self-compatibility\nor autonomous selfing\nwith isolation?',teal,'#ecf5f2')
+hypothesis(46,151,39,21,'H2 · Figs. 3–4','Floral accessibility','Greater access with\nisolation, conditional\non assurance?',orange,'#faf2e7')
+hypothesis(89,151,36,21,'H4 · Fig. 6','Pollinator context','Fewer native bees,\nmore shallow/open tubes\nat fixed isolation?',grey,'#f4f4f4')
+hypothesis(132,151,39,21,'H3b · Fig. 5','Functional link','Both trait scores linked\nto lower pollen\nlimitation?',blue,'#f0f4f8')
 f.savefig(O/'skeleton.pdf');plt.close(f)
 d=fitz.open(O/'skeleton.pdf');src=fitz.open(P/'archived_map_source.pdf');p=d[0];W,H=p.rect.width,p.rect.height
 for i,clip in enumerate([fitz.Rect(37,53,316,192),fitz.Rect(37,211,316,352)]):
- p.show_pdf_page(fitz.Rect((4+87*i)/175*W,69/186*H,(84+87*i)/175*W,94/186*H),src,0,clip=clip,keep_proportion=True)
-d.set_metadata({'title':'Study question, hypotheses and data construction','author':''});d.save(O/'Figure_1.pdf',garbage=4,deflate=True);d.close();(O/'skeleton.pdf').unlink()
+ p.show_pdf_page(fitz.Rect((4+87*i)/175*W,7/174*H,(84+87*i)/175*W,36/174*H),src,0,clip=clip,keep_proportion=True)
+d.set_metadata({'title':'Global scope and hypothesis-specific data dependencies','author':''});d.save(O/'Figure_1.pdf',garbage=4,deflate=True);d.close();(O/'skeleton.pdf').unlink()
 with fitz.open(O/'Figure_1.pdf') as d:d[0].get_pixmap(matrix=fitz.Matrix(450/72,450/72),alpha=False).save(O/'Figure_1.png')
 # Figure S9: actual historical construction plus measured evidence composition.
 f,a=setup(175,185)
