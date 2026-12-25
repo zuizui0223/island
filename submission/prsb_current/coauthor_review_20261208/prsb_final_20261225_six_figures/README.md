@@ -1,0 +1,2 @@
+# Article A — PRSB six-figure coauthor review
+This package supersedes the previous five-figure display for review only. Frozen scientific results are unchanged. Figures: 1 global scope; 2 H1; 3 H2; 4 H2 paired tropical architecture; 5 H3a/H3b; 6 H4. All parent companion tables and supplementary displays remain in the 25 December five-figure directory. See PRSB_FORMAT_AND_FIGURE_BENCHMARK.md for policy and data-display limitations.
