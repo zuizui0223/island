@@ -26,3 +26,7 @@ Current official Royal Society author guidelines: https://royalsociety.org/journ
 2. Complete title page (names, affiliations, CRediT, funding, conflicts, acknowledgments), ORCID and reviewer choices; do not invent or place identifying details in anonymous review files.
 3. Resolve data accessibility: the 46,274-cell open derivative cannot refit the entire frozen dataset. The aggregate reviewer package is not a full raw-data replication archive. Complete source-specific rights and anonymous lawful reviewer access, exact accessions, software dependencies and durable data/code deposition before submission; consult the editorial office if necessary. Strict full H1 replay remains incomplete.
 4. Final author check of bibliography and source conditions (not all 173 DOI lineage entries have been independently re-verified for bibliographic/access details in this audit).
+
+## Figure 4c revision
+
+Matched before/after slopes and pointwise 95% spatial-cluster confidence intervals for SC (188 islands) and autonomy (106 islands) exported directly from the frozen FLORAL_AXIS_H2_RESULT.json, all_recorded / pair_carriers. No new model fitting; other non-reproductive covariates and island masks retained. Figure 4c displays slopes in percentage points per tenfold increase in (1 + distance). New aggregate CSV and renderer validated.
