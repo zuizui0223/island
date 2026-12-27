@@ -10,13 +10,13 @@ Keywords: breeding systems, floral architecture, island biogeography, pollen lim
 
 How do plants reproduce when compatible mates and pollinators are scarce? Islands offer a natural setting in which to examine this question. Classic descriptions of island plants combine self-compatibility with inconspicuous, unspecialised flowers [1,2,3]. These traits need not, however, have the same reproductive function. Self-fertilisation can reduce reliance on pollen transfer between plants, while open floral architecture may facilitate pollen transfer by animal visitors. Island floras also reflect the composition of their geographic source pools and ecological filtering [4]. We ask how these reproductive and floral traits vary with isolation, and how they relate to pollen limitation and the pollinator environment.
 
-Baker's law predicts that the capacity for uniparental reproduction facilitates establishment after long-distance dispersal [5,6,7]. Self-compatibility and autofertility are overrepresented on islands, yet previous comparisons found no near–far difference in self-compatibility [8,9]. Breeding system, lifespan, symmetry and arrival opportunity also influence island occurrence [10], and mutualisms shape insular plant diversity [11]. Whether reproductive assurance increases continuously with isolation across different regions remains an open question. We distinguish self-compatibility (the capacity for self-fertilisation), realised mating system and autonomous selfing (pollen transfer without visitors) to test this prediction (H1).
+Baker's law predicts that the capacity for uniparental reproduction facilitates establishment after long-distance dispersal [5,6,7]. Self-compatibility and autofertility are overrepresented on islands, yet previous comparisons found no near–far difference in self-compatibility [8,9]. Breeding system, lifespan, symmetry and arrival opportunity also influence island occurrence [10], and mutualisms shape insular plant diversity [11]. Whether reproductive assurance increases continuously with isolation across different regions remains an open question. We distinguish self-compatibility (the capacity for self-fertilisation), realised mating system and autonomous selfing (pollen transfer without visitors) to test this prediction.
 
-Floral architecture determines how animal visitors can approach rewards and reproductive organs. A flower with accessible organs may benefit from outcross pollen even if it can self-fertilise. Island–mainland comparisons show that flower size does not change uniformly [12,13], and trait combinations vary geographically [14]. The selfing syndrome links reduced floral investment to self-fertilisation [15], whereas pollination syndromes link suites of floral traits to animal visitors [16,17]. The association between self-compatibility and radial symmetry in island occurrence [10] therefore raises a question: does floral accessibility vary with isolation beyond its association with reproductive assurance? We test this across regions and examine how floral symmetry and tube depth change together (H2).
+Floral architecture determines how animal visitors can approach rewards and reproductive organs. A flower with accessible organs may benefit from outcross pollen even if it can self-fertilise. Island–mainland comparisons show that flower size does not change uniformly [12,13], and trait combinations vary geographically [14]. The selfing syndrome links reduced floral investment to self-fertilisation [15], whereas pollination syndromes link suites of floral traits to animal visitors [16,17]. The association between self-compatibility and radial symmetry in island occurrence [10] therefore raises a question: does floral accessibility vary with isolation beyond its association with reproductive assurance? We test this across regions and examine how floral symmetry and tube depth change together.
 
-For either trait dimension to be relevant to reproduction, it should correspond to the reproductive constraint it could alleviate. Pollen-addition experiments quantify the gain from supplemental pollen, integrating limitations in pollen quantity and quality [18,19]. Global analyses of GloPL [20,21] have related pollen limitation to plant traits, pollinator dependence and land use [22,23]. We ask whether pollen limitation increases with distance from continental coastlines, a geographic dimension distinct from position within a species’ range [24] (H3a), and whether the same trait scores used to characterise island floras are associated with lower experimental pollen limitation (H3b).
+For either trait dimension to be relevant to reproduction, it should correspond to the reproductive constraint it could alleviate. Pollen-addition experiments quantify the gain from supplemental pollen, integrating limitations in pollen quantity and quality [18,19]. Global analyses of GloPL [20,21] have related pollen limitation to plant traits, pollinator dependence and land use [22,23]. We ask whether pollen limitation increases with distance from continental coastlines, a geographic dimension distinct from position within a species’ range [24], and whether the same trait scores used to characterise island floras are associated with lower experimental pollen limitation.
 
-Finally, geographic separation does not uniquely determine which pollinators occur on an island. At comparable isolation, islands can differ in native bee richness. We ask whether islands with fewer native bee species have more shallow/open flowers (H4). Together, these four hypotheses (H1–H4) connect the reproductive and floral composition of island floras with experimental pollen limitation and the animal community (figure 1).
+Finally, geographic separation does not uniquely determine which pollinators occur on an island. At comparable isolation, islands can differ in native bee richness. We ask whether islands with fewer native bee species have more shallow/open flowers. Together, these four questions connect the reproductive and floral composition of island floras with experimental pollen limitation and the animal community (figure 1).
 
 ## Materials and Methods
 
@@ -30,7 +30,7 @@ Structured tables were joined by accepted names; narrative descriptions were cod
 
 Remaining gaps were addressed using genus-by-trait inference (Low), including validated rules and historical inference layers; no family-wide or global fallback was used. Missing or unresolved states were retained as missing. The integrated database resolves 222,688 of 318,885 species-axis cells (69.83%) across colour, structure and reproductive assurance: 55,887 High, 47,045 Medium (together 102,932 Direct), and 119,756 Low; 96,197 remain unresolved. We analysed All evidence and repeated key comparisons using Direct evidence (section S2; figure S2).
 
-We joined classifiable species-level trait states back to the retained island roster by accepted name (many-to-one), and joined geographic covariates by island ID. Each species contributed once per island per trait; prevalence was the number of species in the focal state divided by the number classifiable into the two modelled states. The H1 union comprises 4,379 floras, with outcome-specific eligibility (figure 1). H3 joins independent GloPL experiments to site isolation or Direct species scores; H4 joins geometry-matched native bee richness to island traits.
+We joined classifiable species-level trait states back to the retained island roster by accepted name (many-to-one), and joined geographic covariates by island ID. Each species contributed once per island per trait; prevalence was the number of species in the focal state divided by the number classifiable into the two modelled states. The trait-prevalence analysis comprises 4,379 floras, with outcome-specific eligibility (figure 1). We linked independent GloPL experiments to site isolation and Direct species scores, and geometry-matched native bee richness to island traits.
 
 The primary frame comprises recorded floras, including source-backed native and introduced records and records of unresolved origin (83.65%; section S2). It describes contemporary composition rather than native colonisation alone.
 
@@ -46,33 +46,33 @@ We assessed recurrence across four predeclared geographic strata: northern mid-l
 
 For GloPL, isolation was calculated from study-site coordinates against the same continental coastline; sites located on continental land were assigned zero distance.
 
-### H1: reproductive assurance across isolation gradients
+### Reproductive assurance across isolation gradients
 
 We modelled seven trait prevalences separately within each of four regions: self-compatibility (SC versus SI), selfing mating system (predominantly or obligately selfing versus predominantly outcrossing), autonomous selfing (autonomous or delayed versus absent), plain colour (white or green/brown versus yellow/orange, red/pink or blue/purple), generalised form (open radial, brush or composite versus other classified forms), radial versus bilateral symmetry, and shallow/open versus deep tubes. Classification details and fitted outcomes are in section S3. Beta-binomial logit regression used focal-state counts and classifiable-species denominators to accommodate variable island sample sizes and overdispersion, with standardised log isolation, log area and climate PC1–4 as predictors. We required at least 50 islands per outcome. The primary analysis used All evidence and all recorded floras. Spatial-block sandwich standard errors used finite-cluster t (G−1) inference and pointwise 95% intervals. Tests are two-sided, nominal and retrospectively specified (section S3.2).
 
 We repeated the models with WCVP-compatible flora and Direct-only evidence (section S3).
 
-### H2: floral accessibility beyond measured reproductive assurance
+### Floral accessibility and architecture beyond reproductive assurance
 
 We quantified two non-overlapping species-level trait axes. Reproductive assurance (selfing_core) combines SC, predominantly or obligately selfing mating systems, and autonomous or delayed selfing, each with weight 1. Floral accessibility (generalized_accessible) combines generalised form (weight 1), actinomorphy (0.75) and shallow/open tubes (1). Floral attraction and architecture are excluded from the reproductive score; colour is analysed separately because it describes display rather than physical access. For each component, preferred states received +1, opposed states −1 (section S4).
 
-For species i, the score was the weighted mean of its informative component states: Sᵢ = Σⱼ wⱼxᵢⱼ / Σⱼ wⱼ, where both sums include only informative components j, xᵢⱼ is the signed state and wⱼ its fixed weight. Mixed signatures spanning preferred and opposed states, unclassified states and missing values were excluded; at least two components were required. Thus each species score ranges from −1 to 1. Island scores are arithmetic means across unique scored species, with individual species contributing equally. For H3b, the same Direct species score is rescaled as (Sᵢ + 1)/2.
+For species i, the score was the weighted mean of its informative component states: Sᵢ = Σⱼ wⱼxᵢⱼ / Σⱼ wⱼ, where both sums include only informative components j, xᵢⱼ is the signed state and wⱼ its fixed weight. Mixed signatures spanning preferred and opposed states, unclassified states and missing values were excluded; at least two components were required. Thus each species score ranges from −1 to 1. Island scores are arithmetic means across unique scored species, with individual species contributing equally. For the pollen-limitation analysis, the same Direct species score is rescaled as (Sᵢ + 1)/2.
 
 We fitted equal-island linear models of reproductive assurance against isolation, and accessibility against isolation conditional on reproductive assurance, log area and climate PC1–4. Plain-colour prevalence used a beta-binomial model with the same reproductive adjustment. Each regional fit required at least 50 islands. Spatial-block finite-cluster intervals were used, and Benjamini–Hochberg FDR adjustment covered the eight region-by-response tests for accessibility and plain colour within each evidence scope. These conditional models separate the measured trait associations rather than estimate a causal mediation pathway.
 
 We repeated the Direct-only analysis with all three reproductive components informative, and examined colour and architecture combinations separately (section S4).
 
-### H2 extension: paired floral architecture and mainland composition
+#### Paired floral architecture and mainland composition
 
-An exploratory paired-trait comparison estimated the difference in isolation slopes for radial symmetry among species with deep versus shallow/open tubes, using single-state Direct evidence. Each island required at least five species per depth class; equal-island regressions included raw H1 log distance, area, climate, carrier count and documented coverage, with Holm adjustment over eight regional contrast slots (section S4).
+An exploratory paired-trait comparison estimated the difference in isolation slopes for radial symmetry among species with deep versus shallow/open tubes, using single-state Direct evidence. Each island required at least five species per depth class; equal-island regressions included raw log isolation, area, climate, carrier count and documented coverage, with Holm adjustment over eight regional contrast slots (section S4).
 
 For additional context, we compared joint symmetry–depth prevalence with geographic and climatic GIFT [28] mainland floristic pools, decomposing prevalence into marginal products and covariance, including between- and within-genus components (section S4).
 
 We assessed reproductive adjustment on identical island cohorts using whole-flora scores and morphology carriers with observed reproductive traits. Joint genus/geography reweighting, dispersal and life-form comparisons examined alternative assembly explanations [35,36,37] (section S4).
 
-### H3: pollen limitation along isolation and plant trait gradients
+### Pollen limitation along isolation and trait gradients
 
-#### H3a: experimental pollen limitation
+#### Isolation and experimental pollen limitation
 
 We used the version-pinned GloPL database of pollen-supplementation experiments [20,21]. Pollen limitation was represented by the log response ratio of reproduction after supplemental pollen addition to reproduction under natural pollen receipt; positive values therefore indicate that reproduction increases when pollen is added.
 
@@ -80,21 +80,21 @@ Across 2,969 experimental rows (1,408 measurement cells; 1,248 sites; 919 public
 
 Additional models examined the positive-distance gradient, measurement definitions and sensitivity to individual publications (section S5). Positive-distance sites are not independently verified islands.
 
-#### H3b: reproductive assurance and accessibility in relation to pollen limitation
+#### Trait scores and experimental pollen limitation
 
-For the post-hoc trait–pollen-limitation comparison, we matched H2 species to GloPL by exact normalised names (case and underscore/space normalisation).
+For the post-hoc trait–pollen-limitation comparison, we matched scored species to GloPL by exact normalised names (case and underscore/space normalisation).
 
-The two predictors were the Direct-only species scores defined under H2, transformed from weighted concordance (−1 to 1) to soft membership (0 to 1). Higher values represent stronger reproductive assurance or greater morphological accessibility, respectively.
+The two predictors were the Direct-only species scores defined above, transformed from weighted concordance (−1 to 1) to soft membership (0 to 1). Higher values represent stronger reproductive assurance or greater morphological accessibility, respectively.
 
-For each H2 score, we fitted:
+For each trait score, we fitted:
 
-pollen limitation ~ H2 trait score + standardised distance + geographic context + measurement conditions.
+pollen limitation ~ trait score + standardised distance + geographic context + measurement conditions.
 
 Publications again received equal total weight, with publication-cluster robust uncertainty and a two-sided t reference with the number of publications minus one degrees of freedom. Both scores require at least two informative components.
 
 We also evaluated the supported individual reproductive and architecture traits separately; colour was excluded because its isolation association varied geographically.
 
-### H4: native bee richness and floral architecture
+### Native bee richness and floral architecture
 
 We matched published native bee richness of Marshall et al. [29,30] to our floras using mutual polygon overlap ≥0.90 (225 matched units). We compared seven species-Direct single-state trait proportions in the northern-midlatitude and tropical cohorts using equal-island linear models. Predictors were log10(native bee richness + 1), log isolation, log area, four climate PCs and log10(coverage_adj + 0.01), the published coverage/effort covariate. Spatial-block CR1 standard errors used finite-cluster t references. Holm adjustment covered the 14 region-by-trait tests and a separate eight-test family conditioning on SC. This exploratory comparison identified shallow/open tubes as the focal association. For this endpoint, we compared the isolation–richness and marginal versus richness-adjusted isolation–depth slopes on matched cohorts (88 northern islands in 25 blocks; 115 tropical islands in 45 blocks), standardising distance within cohort.
 
@@ -116,7 +116,7 @@ After accounting for reproductive assurance, accessibility increased with isolat
 
 Reproductive-assurance scores increased with isolation in all four regions, whereas colour responses varied geographically (electronic supplementary material, figure S6; section S4).
 
-### Depth-dependent floral reassembly in the tropics (post-hoc)
+#### Depth-dependent floral reassembly in the tropics
 
 In tropical floras, access-related traits changed in opposite directions. Among 257 islands, predicted radial prevalence rose from 59.8% to 74.9% among deep flowers but fell from 88.6% to 82.7% among shallow/open flowers across the central 90% isolation range. The difference in their slopes was 0.02762 (95% spatial-cluster interval 0.01539–0.03985; Holm p = 0.000221; figure 4a,b).
 
@@ -170,7 +170,7 @@ Equally isolated islands need not offer the same opportunities for animal-mediat
 
 ### Scope and outlook
 
-Our assemblage data describe recorded floristic composition, to which colonisation, lineage sorting and local evolution may all contribute. GBIF recording is uneven [41,42]; trait coverage is 69.83%, and island-level origin is unresolved for 83.65% of occurrence pairs. Statistical adjustment and evidence-grade sensitivities therefore complement rather than replace direct ecological observations. H1 uses nominal retrospective tests; H3 compares separate species cohorts, and H4 uses native bee richness as a proxy for the pollinator environment. Simultaneous measurements of effective visits, pollen receipt and reproduction in island populations could establish how the two trait dimensions contribute to reproduction.
+Our assemblage data describe recorded floristic composition, to which colonisation, lineage sorting and local evolution may all contribute. GBIF recording is uneven [41,42]; trait coverage is 69.83%, and island-level origin is unresolved for 83.65% of occurrence pairs. Statistical adjustment and evidence-grade sensitivities therefore complement rather than replace direct ecological observations. The trait-prevalence tests are nominal and retrospective; the pollen-limitation scores use separate species cohorts, and native bee richness is a proxy for the pollinator environment. Simultaneous measurements of effective visits, pollen receipt and reproduction in island populations could establish how the two trait dimensions contribute to reproduction.
 
 ## Conclusion
 
@@ -270,9 +270,9 @@ Original sources and GBIF download identifiers are documented in section S1. The
 
 Generative AI assisted source-text trait extraction, development and review of analysis and figure-generation code, and drafting and substantive editing of the manuscript. The trait extraction and verification workflow is described in Methods and section S2. Final author verification, revision and disclosure of the specific tools and necessary records remain pending.
 
-## Figure 1. Global data and four hypotheses on island plant reproduction
+## Figure 1. Global data and analytical framework for island plant reproduction
 
-(a) Recorded island floras. (b) GloPL pollen-addition experiments (252 positive-distance sites; not an island-only sample). (c) Island-derived plant names guide trait extraction; the resulting database is joined to the island roster. H1 assesses reproductive assurance across isolation gradients; H2 assesses floral accessibility and trait reassembly conditional on reproductive traits. H3a uses GloPL and site isolation; H3b joins Direct scores to GloPL. H4 joins native bee richness to species-Direct island trait proportions. High and Medium form the Direct scope; Low denotes genus inference. Arrows show data joins and processing. See electronic supplementary material, figure S2 for evidence acquisition.
+(a) Recorded island floras. (b) GloPL pollen-addition experiments (252 positive-distance sites; not an island-only sample). (c) Island-derived plant names guide trait extraction; the resulting database is joined to the island roster. Island trait prevalences quantify reproductive assurance across isolation gradients (figure 2); composite scores and joint morphology quantify floral accessibility and reassembly (figures 3–4). Pollen-addition experiments link site isolation and Direct species scores to pollen limitation (figure 5). Matched native bee richness and island trait proportions connect the pollinator community to floral architecture (figure 6). High and Medium form the Direct scope; Low denotes genus inference. Arrows show data joins and processing. See electronic supplementary material, figure S2 for evidence acquisition.
 
 ## Figure 2. Self-compatibility increases with isolation in all four regions
 

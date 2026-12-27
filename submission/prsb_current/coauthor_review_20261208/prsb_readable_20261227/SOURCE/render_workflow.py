@@ -32,7 +32,7 @@ text(a,130,39,'2 969 records; 1 248 sites',8,True,'center')
 for i,(label,col) in enumerate(zip(['N midlat.','N high lat.','Tropics','S extra.'],['#426c9e','#795b96','#15776e','#b16b24'])):
  text(a,5+20*i,43,'●',7,False,c=col);text(a,8+20*i,43,label,6.8)
 text(a,94,43,'●',7,c=grey);text(a,97,43,'996 continental',7);text(a,132,43,'▲',7,c=orange);text(a,135,43,'252 positive distance',7)
-text(a,4,49,'(c) Four hypotheses on plant reproduction across island isolation',10,True)
+text(a,4,49,'(c) Data flow and ecological questions',10,True)
 # Island extraction precedes species roster and trait-target selection.
 for x,w,head,body in [
  (4,35,'Island polygons','≥5 km²\n8 264 units'),
@@ -58,7 +58,7 @@ line(a,(95.5,103),(95.5,106),c=teal)
 box(a,4,93,51,11,'Island covariates\nIsolation, area, climate','#f0f4f8',blue,7.6)
 line(a,(29.5,104),(29.5,121),c=blue)
 line(a,(95.5,118),(95.5,121),c=teal)
-box(a,4,121,121,11,'Join traits by accepted species → island trait counts / means\n4 379 analytical floras (H1 union)','#eef4f3',teal,7.9,True)
+box(a,4,121,121,11,'Join traits by accepted species → island trait counts / means\n4 379 analytical floras','#eef4f3',teal,7.9,True)
 # GloPL is an independent experiment dataset, not an island-flora outcome.
 box(a,132,54,39,15,'GloPL experiments\nPollen addition vs control\nSite-level isolation','#f0f4f8',blue,7.2,True)
 
@@ -82,15 +82,15 @@ line(a,(23.5,132),(23.5,151),c=teal)
 box(a,46,135,39,12,'Weighted species scores\n≥2 traits; island means\nAssurance / access','#faf2e7',orange,7.0)
 line(a,(65.5,132),(65.5,135),c=teal);line(a,(65.5,147),(65.5,151),c=orange)
 
-hypothesis(4,151,39,21,'H1 · Fig. 2','Reproductive assurance','More self-compatibility\nor autonomous selfing\nwith isolation?',teal,'#ecf5f2')
-hypothesis(46,151,39,21,'H2 · Figs. 3–4','Floral accessibility','Access ~ isolation\n+ assurance; depth\n× symmetry contrast?',orange,'#faf2e7')
-hypothesis(88,151,39,21,'H4 · Fig. 6','Native bee richness','Fewer native bees,\nmore open tubes\nat fixed isolation?',grey,'#f4f4f4')
-hypothesis(132,151,39,21,'H3 · Fig. 5','Pollen limitation','Higher with isolation?\nLower with assurance\nand accessibility?',blue,'#f0f4f8')
+hypothesis(4,151,39,21,'Fig. 2','Reproductive assurance','More self-compatibility\nor autonomous selfing\nwith isolation?',teal,'#ecf5f2')
+hypothesis(46,151,39,21,'Figs. 3–4','Floral accessibility','Greater access beyond\nassurance? Depth and\nsymmetry reassembly?',orange,'#faf2e7')
+hypothesis(88,151,39,21,'Fig. 6','Native bee richness','Fewer native bees,\nmore open tubes\nat fixed isolation?',grey,'#f4f4f4')
+hypothesis(132,151,39,21,'Fig. 5','Pollen limitation','Higher with isolation?\nLower with assurance\nand accessibility?',blue,'#f0f4f8')
 f.savefig(O/'skeleton.pdf');plt.close(f)
 d=fitz.open(O/'skeleton.pdf');src=fitz.open(P/'archived_map_source.pdf');p=d[0];W,H=p.rect.width,p.rect.height
 for i,clip in enumerate([fitz.Rect(37,53,316,192),fitz.Rect(37,211,316,352)]):
  p.show_pdf_page(fitz.Rect((4+87*i)/175*W,7/174*H,(84+87*i)/175*W,36/174*H),src,0,clip=clip,keep_proportion=True)
-d.set_metadata({'title':'Global scope and hypothesis-specific data dependencies','author':''});d.save(O/'Figure_1.pdf',garbage=4,deflate=True);d.close();(O/'skeleton.pdf').unlink()
+d.set_metadata({'title':'Global scope and analytical data dependencies','author':''});d.save(O/'Figure_1.pdf',garbage=4,deflate=True);d.close();(O/'skeleton.pdf').unlink()
 with fitz.open(O/'Figure_1.pdf') as d:d[0].get_pixmap(dpi=450,alpha=False).save(O/'Figure_1.png')
 
 plt.rcParams.update({'font.family':'Liberation Sans'})
@@ -132,8 +132,8 @@ text(a,4,163,'Low: 65,015 validated-lineage cells; 37,409 Wave33 probabilistic; 
 text(a,4,169,'(c) Species scores and analytical evidence',9,True)
 box(a,4,173,81,10,'Assurance: SC, mating, autonomy\nWeights 1 / 1 / 1','#edf5f2',teal,7.5)
 box(a,90,173,81,10,'Access: form, symmetry, depth\nWeights 1 / 0.75 / 1','#faf2e7',orange,7.5)
-text(a,87.5,186,'Signed weighted mean (−1 to 1); ≥2 informative traits; H3b rescales to 0–1',7.4,False,'center')
-for x,s,c in [(4,'H1: All / Direct\nIsland counts',teal),(46.5,'H2: All / Direct\nTrait scores',orange),(89,'H3b: Direct only\nH3a: GloPL sites',blue),(131.5,'H4: Direct tube counts\nMatched native bees',grey)]:
+text(a,87.5,186,'Signed weighted mean (−1 to 1); ≥2 informative traits; pollen-limitation models use 0–1',7.4,False,'center')
+for x,s,c in [(4,'Trait prevalences\nAll / Direct',teal),(46.5,'Assurance / access\nAll / Direct scores',orange),(89,'Pollen limitation\nGloPL / Direct scores',blue),(131.5,'Bee richness\nDirect tube counts',grey)]:
  box(a,x,189,39.5,9,s,'white',c,7.4)
-save(f,'Figure_S9')
+save(f,'Figure_S2')
 
