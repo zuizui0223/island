@@ -63,7 +63,7 @@ The island-derived plant species list defines the target universe for trait acqu
 
 GBIF records establish reported presences, not plant abundance or absence. Recorded assemblages are not complete, equal-effort island inventories; islands without usable records are not treated as trait zeros.
 
-Collection effort, taxonomic interest and identification or coordinate uncertainty can affect observed composition [41,42]. Area, climate and spatial-block uncertainty do not correct unequal detection; the direction and size of residual sampling bias are unknown without independent inventories or repeat surveys.
+Collection effort, taxonomic interest and identification or coordinate uncertainty can affect observed composition [42,43]. Area, climate and spatial-block uncertainty do not correct unequal detection; the direction and size of residual sampling bias are unknown without independent inventories or repeat surveys.
 
 Among the 1,039,757 island–species records, 150,531 were source-backed native, 19,442 introduced and 869,784 (83.65%) unresolved. The primary analysis retains all recorded origin states. The WCVP sensitivity is described in S3.1.
 
@@ -174,7 +174,7 @@ Selfing-adjusted accessibility slopes use t(G−1) inference and BH-adjusted q v
 | Tropical | 0.06846 | 0.02494 | 0.007174 | 0.01913 | 0.05249 | 0.02616 | 0.04751 | 0.1267 |
 | Southern extratropical | 0.04929 | 0.03979 | 0.2232 | 0.2977 | 0.05779 | 0.03473 | 0.1046 | 0.2091 |
 
-All eight estimates are positive. FDR support is region dependent. In the primary scope it is strongest in northern high latitudes and the tropics. Tropical Direct-only remains nominally positive but is not FDR-supported.
+All eight estimates are positive; adjusted support is strongest in northern high latitudes and the tropics. Tropical Direct-only is nominally positive but not FDR-supported. See S7 for synthesis.
 
 ### S4.1.1 Complete-three-component sensitivity
 
@@ -483,7 +483,7 @@ Neither three- nor six-guild functional-substitution measures add explanatory su
 
 ## S7.1 Interpretation and data access
 
-The floristic analyses identify recurrent self-compatibility and geographic variation in floral accessibility and joint morphology. Pollen-addition experiments relate the same trait dimensions to current pollen limitation, and native bee richness provides pollinator-community context. These complementary lines of evidence describe contemporary assemblage composition and reproductive associations; they do not distinguish colonisation, lineage sorting and in-situ evolution.
+Across four strata, self-compatibility increases; accessibility support is strongest in northern high latitudes and the tropics (S3, tables S4–S5). Southern extratropical assemblages show a positive composite slope, negative primary shallow/open-tube slope and increased adjusted plain colour; WCVP weakens the depth result. The tropical paired contrast is fitted on 257 islands; northern high-latitude and southern cohorts lack paired-carrier support. The tropical-minus-northern-midlatitude spatial interval excludes zero, but its joint sensitivity range includes zero (table S6). Candidate-mainland contrasts and genus decomposition address assembly (table S9); GloPL associations pool species across regions and bee-richness regional contrasts are unsupported (S5–S6). This links mutualist filtering [11], disharmony [4] and geographic specialisation [41] without identifying causal visitor or demographic processes.
 
 ### Reproducibility and access
 
