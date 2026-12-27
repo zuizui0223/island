@@ -2,7 +2,7 @@
 
 ## Reproductive assurance and floral accessibility as distinct responses to island isolation
 
-Sections S1–S2 describe data construction; S3–S6 correspond to H1–H4; S7 provides data access and the figure gallery. Exhibit numbers (Tables S1–S17 and Figures S1–S14, including archived exhibits) remain stable to match the frozen output files; the section-number crosswalk is in REVIEWER_DATA.zip. The gallery index identifies the section for each figure. Citations follow the main manuscript.
+Sections S1–S2 describe data construction; S3–S6 correspond to H1–H4; S7 provides data access and the figure gallery. Tables S1–S17 and figures S1–S12 follow the order of the current SI. Data tables D1–D9 are supplied electronically rather than printed. The numbering crosswalk in REVIEWER_DATA.zip links current IDs to frozen analysis files. Citations follow the main manuscript.
 
 # S1. Geographic data and study scope
 
@@ -41,7 +41,7 @@ The numerical validation checks the implementation, not metre-scale accuracy of 
 
 ### S1.3.1 GBIF occurrence acquisition
 
-The 103 GBIF spatial-block downloads are documented in Table S12 in the author-side archive (distinct DOIs, keys, submission dates, checksums and counts). Three blocks yielded no retained occurrence rows. The anonymous companion package includes block counts without author-identifying download identifiers. The DOI roster covers the acquisition campaign rather than identifying the contribution of each download to each model row. The species and island counts at successive processing stages are given in S2; original record-level rights and exact row-level reconstruction still require confirmation.
+The 103 GBIF spatial-block downloads are documented in the GBIF provenance ledger in the author-side archive (distinct DOIs, keys, submission dates, checksums and counts). Three blocks yielded no retained occurrence rows. The anonymous companion package includes block counts without author-identifying download identifiers. The DOI roster covers the acquisition campaign rather than identifying the contribution of each download to each model row. The species and island counts at successive processing stages are given in S2; original record-level rights and exact row-level reconstruction still require confirmation.
 
 ### S1.3.2 Geographic and climatic sources
 
@@ -57,7 +57,7 @@ GloPL [20,21], WCVP [26] and GIFT [28] provide external experimental, floristic-
 
 ## S2.1 Island floras and evidence interpretation
 
-The island-derived plant species list defines the target universe for trait acquisition (Figure 1c; Figure S9).
+The island-derived plant species list defines the target universe for trait acquisition (Figure 1c; figure S2).
 
 ### Occurrence-based floras
 
@@ -93,9 +93,9 @@ The primary analysis uses All evidence in recorded island floras. Seven traits a
 
 Two sensitivities use the same model and inference: Direct-only evidence and WCVP regional-native-compatible flora. WCVP compatibility retains source-native records and upgrades unresolved records only when accepted TDWG-L3 native ranges match; introduced records are not overwritten. Regional compatibility does not establish nativity to the focal island.
 
-#### Table S2. Final traitwise H1 results
+#### Data table D2. Final traitwise H1 results
 
-Table S2 in the companion package reports all 112 fits (All/Direct × broad/WCVP × four regions × seven traits), including estimates, finite-cluster intervals and nominal two-sided P values.
+Data table D2 in the companion package reports all 112 fits (All/Direct × broad/WCVP × four regions × seven traits), including estimates, finite-cluster intervals and nominal two-sided P values.
 
 ### H1: recurrent reproductive responses with regional floral differences
 
@@ -107,7 +107,7 @@ WCVP-compatible All evidence supports 10/28 associations, including all four sel
 
 The numerical checks assess recovery of the original model estimates and nominal test decisions, rather than independent biological replication.
 
-Refitting the recovered inputs reproduced all 112 model identities and counts. Strict numerical agreement was obtained for 93 fits; all 111 converged fits retained their original slope signs and nominal decisions. A conditional concentration-boundary sensitivity retained all 112 signs and decisions, with maximum absolute coefficient difference 5.21 × 10⁻⁶. The one initially nonconvergent WCVP All fit for northern-high generalized form remained non-significant (p = 0.05678 versus 0.05731). Full numerical diagnostics are in Tables S2b–c of the complete record; strict replay was not achieved for all fits.
+Refitting the recovered inputs reproduced all 112 model identities and counts. Strict numerical agreement was obtained for 93 fits; all 111 converged fits retained their original slope signs and nominal decisions. A conditional concentration-boundary sensitivity retained all 112 signs and decisions, with maximum absolute coefficient difference 5.21 × 10⁻⁶. The one initially nonconvergent WCVP All fit for northern-high generalized form remained non-significant (p = 0.05678 versus 0.05731). Full numerical diagnostics are in data table D3 and numerical replay diagnostics of the complete record; strict replay was not achieved for all fits.
 
 ## S3.3 Matched-carrier inference
 
@@ -118,6 +118,8 @@ These post-result analyses do not replace H1–H3b. For each of twelve fixed rep
 ## S3.4 Tube-depth denominator sensitivity
 
 Tube-depth categories were also analysed on a common denominator (one-vs-rest beta-binomial slopes per regional SD log isolation; Holm adjustment across six tests per evidence scope).
+
+#### Table S2. Tube-depth sensitivity using a common denominator
 
 | Evidence | Region | Islands | Shallow/open beta / Holm p | Intermediate | Deep |
 | --- | --- | --- | --- | --- | --- |
@@ -134,7 +136,7 @@ The mainland comparison uses the candidate GIFT pools described in S4.3. Each is
 
 Use high/medium species-Direct unambiguous compatibility, mating system and autonomous/delayed selfing states. For the common-carrier SC versus mating-system test, retain the same species with both known reproductive states and colour, form and symmetry recorded. Each island and its nearest-five potential mainland pool is sampled at 20 species, without replacement, in 20 replicates. Each draw supplies both reproductive fractions; subtract source from island and then compare the two differences. Geographic blocks and first-rank source signatures are alternative equal-weight sensitivity groupings.
 
-#### Table S9a. Northern-midlatitude same-carrier reproductive contrasts
+#### Table S3. Northern-midlatitude same-carrier reproductive contrasts
 
 | Origin scope | Islands | SC | Mating-system selfing | Selfing minus SC |
 | --- | --- | --- | --- | --- |
@@ -161,7 +163,7 @@ plain_colour ~ isolation + selfing_core + area + climate
 
 Persistence of an isolation coefficient after adjustment for selfing_core is conditional decomposition, not mediation.
 
-#### Table S3. Selfing-adjusted floral accessibility
+#### Table S4. Selfing-adjusted floral accessibility
 
 Selfing-adjusted accessibility slopes use t(G−1) inference and BH-adjusted q values. The complete All and Direct H2 model tables are in the companion package.
 
@@ -178,6 +180,8 @@ All eight estimates are positive. FDR support is region dependent. In the primar
 
 To assess incomplete measurement of reproductive assurance, we restricted the Direct reproductive score to species with all three components informative. This yielded 564 species and scores for 2,610 islands before covariate filtering.
 
+#### Table S5. Complete-three-component reproductive-score sensitivity
+
 | Region | Complete-score islands | β isolation | SE | P | q |
 | --- | --- | --- | --- | --- | --- |
 | Northern mid-latitude | 1,725 | 0.02296 | 0.01107 | 0.03812 | 0.05082 |
@@ -187,11 +191,11 @@ To assess incomplete measurement of reproductive assurance, we restricted the Di
 
 All four coefficients remain positive. FDR support persists in northern high latitudes and the tropics, and northern mid-latitudes lie immediately above the 0.05 FDR threshold. This weakens a missing-component explanation for H2 but is not a formal errors-in-variables correction.
 
-Reproductive-assurance scores increased with isolation in all four regions, with nominal support in the tropical and southern strata. Selfing-adjusted plain colour increased in southern extratropical floras (Figure S12).
+Reproductive-assurance scores increased with isolation in all four regions, with nominal support in the tropical and southern strata. Selfing-adjusted plain colour increased in southern extratropical floras (figure S6).
 
 ### S4.1.2 Colour and floral architecture
 
-Raw colour, joint colour–architecture and architecture-within-colour models are documented in the complete record (All and Direct; Figures S3–S4). These are descriptive floral states, not measured pollinator identities.
+Raw colour, joint colour–architecture and architecture-within-colour models are documented in the complete record (All and Direct; figures S5 and S7). These are descriptive floral states, not measured pollinator identities.
 
 ## S4.2 Depth-dependent floral symmetry
 
@@ -205,7 +209,7 @@ D_i = p(radial | deep, i) − p(radial | shallow/open, i).
 
 Exclude intermediate depth, asymmetric, unresolved and multistate records; require at least five species in each depth group and at least ten paired carriers. A companion marginal contrast is p(radial) − p(shallow/open) on a common carrier set. Regress these proportions against the raw H1 log-distance transform with area, four climate PCs, log carrier count and documented coverage, using equal island weights and finite spatial-cluster t inference. Require at least 50 islands, 10 blocks and full rank. The eight regional contrast slots include failures in Holm adjustment. The separate tropical-minus-northern-midlatitude contrast family uses matched 5–95% exposure support; it is not a robust demonstrated region interaction. The H1 primary traitwise beta-binomial results are unchanged. High-only, literal-native and n≥30 variants are nested sensitivities.
 
-#### Table S8a. All regional and cross-region pair contrasts
+#### Table S6. All regional and cross-region pair contrasts
 
 The table shows the broad Direct subset with at least ten paired carriers; the complete record indexes all 60 regional and cross-region slots.
 
@@ -229,7 +233,7 @@ The tropical slope is 0.02762 on 257 islands but 0.00970 on the 62 High-only eli
 
 Use the original species-Direct H2 state audit and equal-weight selfing_core definition (at least two informative components); complete-three-component and separate SC and autonomous/delayed capacity sensitivities. The reproductive mean uses either all scored flora or the reproductive-known subset of the morphology carriers. Require at least ten scored reproductive species and the original fit support. Baseline and adjusted slopes use identical islands within each row; the rows are not mutually independent. Figure 4c shows the two carrier comparisons, with original pointwise 95% spatial-cluster intervals for both fits (Table_S8c_matched_before_after.csv); baseline fits retain all non-reproductive covariates. Joint sensitivity reweights both response and reproductive mean with the same genus multipliers; nuisance covariates and cohort remain fixed. Holm over eight score × roster slots per scope.
 
-#### Table S8b. Reproductive conditioning
+#### Table S7. Reproductive conditioning
 
 | Roster / score | Islands | Matched baseline | Adjusted slope | Holm p | Joint sensitivity (adjusted) |
 | --- | --- | --- | --- | --- | --- |
@@ -248,7 +252,7 @@ All 24 slots, including High-only and native sensitivities, are indexed in the c
 
 With the same island cohort and covariates, the difference between the two depth-specific slopes equals the slope of Dᵢ. The unconditioned component tests form a Holm2 family; adjusted components are descriptive. Figure 4 overlays equal-island means within distance bins and fitted predictions at mean nuisance covariates within central 90% exposure support. Displayed slopes and spatial-cluster standard errors reproduce the recovered fits.
 
-#### Table S8c. Depth-specific slopes
+#### Table S8. Depth-specific slopes
 
 | Roster / score | Islands | Radial among deep | Radial among shallow/open | Difference |
 | --- | --- | --- | --- | --- |
@@ -259,11 +263,11 @@ With the same island cohort and covariates, the difference between the two depth
 
 All 12 component/contrast rows with intervals: Table_S8c_depth_specific_components.csv. The deep component is the better-supported contributor. The shallow/open negative unconditioned slope is nominally and Holm2 supported in the spatial model but its joint-weight range crosses zero. The whole-flora min2 and pair-carrier SC deep component remain positive in the joint sensitivity; autonomy-adjusted deep component does not, although the contrast stays positive.
 
-Figure S8. Depth-dependent symmetry response. (a) radial prevalence slopes in the two tube-depth groups. (b) Paired difference. Solid intervals denote 95% spatial-cluster intervals; dashed ranges denote 2.5–97.5% joint genus/geography sensitivity, not confidence intervals. Each row has its own fixed cohort, shared by both components. Slopes are absolute proportions per unit raw H1 log-isolation transform, not the standardized original H1 beta-binomial slopes.
+See figure S8 for the depth-dependent symmetry response and its sensitivity ranges.
 
 ### S4.2.5 Taxonomic composition and geographic transfer
 
-The paired tropical contrast describes present-day floral composition. A fixed-margin decomposition within island and genus reproduced the observed slopes because no eligible genus–evidence stratum had variation in both symmetry and depth; the planned permutation was therefore not estimable. This does not distinguish within-genus change from taxonomic sorting. On the original broad cohort (257 islands, 718 species), geographically held-out genus mixtures improved composition prediction relative to a donor-only prior (Brier gain 0.05087 with non-tropical donors), but reproduced only a small part of the observed isolation slope (0.00397 predicted versus 0.02762 observed). Both donor-supported and unsupported genera contributed to the remaining slope; their relative contributions depended on carrier threshold. High-only and literal-native sensitivities were incomplete or did not reproduce the primary result. Full methods, all slots and Tables S8f–h are provided in the accompanying complete supplementary record.
+The paired tropical contrast describes present-day floral composition. A fixed-margin decomposition within island and genus reproduced the observed slopes because no eligible genus–evidence stratum had variation in both symmetry and depth; the planned permutation was therefore not estimable. This does not distinguish within-genus change from taxonomic sorting. On the original broad cohort (257 islands, 718 species), geographically held-out genus mixtures improved composition prediction relative to a donor-only prior (Brier gain 0.05087 with non-tropical donors), but reproduced only a small part of the observed isolation slope (0.00397 predicted versus 0.02762 observed). Both donor-supported and unsupported genera contributed to the remaining slope; their relative contributions depended on carrier threshold. High-only and literal-native sensitivities were incomplete or did not reproduce the primary result. Full methods, all slots and data tables D4–D6 are provided in the accompanying complete supplementary record.
 
 ## S4.3 Floral composition relative to mainland pools
 
@@ -273,7 +277,7 @@ For exploratory island–mainland contrasts, we use the GBIF occurrence-derived 
 
 With truly paired, single-state symmetry and depth, define the joint frequency J = p(symmetry) p(depth) + covariance, computing the product and covariance within each roster. Island-minus-source covariance is decomposed into between- and within-genus components. The between term depends on genus weights and genus-level marginals; it is not a causal turnover estimate.
 
-#### Table S9b. Joint morphology contrasts (percentage points)
+#### Table S9. Joint morphology contrasts (percentage points)
 
 | Scope / pair | Islands | Joint difference | Covariance difference | Between genera | Within genera |
 | --- | --- | --- | --- | --- | --- |
@@ -289,7 +293,7 @@ Broad joint frequency differences have block intervals [8.958, 13.313] pp (radia
 
 For deep and nondeep categories require at least ten carriers in both groups on target and donor sides. Full 3 × 4 categorical tables retain asymmetric symmetry and intermediate depth where recorded; do not equate these cohorts to S8's two-depth restriction. Source comparisons use disjoint and inclusive pools, geographic and climate filtering and common eligible islands. Block and source group bootstraps and shared genus weights assess sensitivity. For J = d q, with d = P(deep) and q = P(radial | deep), the exact per-island difference is ΔJ = Δd(q_target+q_source)/2 + Δq(d_target+d_source)/2.
 
-#### Table S9c. Climate-disjoint radial-deep factorization
+#### Table S10. Climate-disjoint radial-deep factorization
 
 | Region | Common islands | Joint difference | Depth prevalence term | Conditional symmetry term |
 | --- | --- | --- | --- | --- |
@@ -303,7 +307,7 @@ Conditional radial prevalence among deep carriers exceeds the candidate-source v
 
 We matched published dispersal [35] and life-form [36,37] classifications by normalised binomial name to 270 and 551 of the 718 paired tropical floral carriers, respectively. Models compared the paired symmetry–depth isolation coefficient before and after adjustment on identical island cohorts and covariates. Separate contextual models used nonpaired taxa from candidate geographic or climatic mainland sources. Spatial-block CR1 inference and the original correction families were retained. These follow-up comparisons were specified after observing the S8 result.
 
-#### Table S16a. Matched changes in the tropical floral isolation coefficient
+#### Table S11. Matched changes in the tropical floral isolation coefficient
 
 | Adjustment and original family | Islands / blocks | Matched baseline | Adjusted slope | Change P (as reported) |
 | --- | --- | --- | --- | --- |
@@ -334,7 +338,7 @@ GloPL pollen limitation is the log response ratio of reproduction after suppleme
 
 The corrected analysis contains 2,969 experimental rows, 1,408 publication × coordinate × measurement cells, 1,248 unique sites and 919 publications. Each publication contributes total analysis weight one. Uncertainty is publication-cluster robust.
 
-#### Table S5. H3a pollen-limitation models
+#### Table S12. H3a pollen-limitation models
 
 | Analysis | β distance | SE | Two-sided P | Cells | Publications | Sites |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -344,7 +348,7 @@ The corrected analysis contains 2,969 experimental rows, 1,408 publication × co
 
 The primary and no-zero-constant models support a positive isolation association. Supplemental-only remains positive but unsupported. H3a tests current pollen limitation, not a measured decline in pollinator abundance or visitation.
 
-#### Table S5b. Offshore-gradient robustness
+#### Table S13. Offshore-gradient robustness
 
 Because 996 of 1,248 GloPL sites are continental zero-distance sites, we compared the continuous gradient within positive-distance (offshore) sites against a binary mainland/offshore contrast. Offshore denotes positive corrected coastline distance rather than verified island membership. Distance is restandardized within the restricted cohort; coefficients are not directly comparable in magnitude with the full-sample slope. Tests use finite-publication t inference.
 
@@ -365,9 +369,9 @@ The model is:
 
 pollen limitation ~ H2 score + corrected isolation + geographic context + measurement conditions
 
-Each publication contributes total weight one; uncertainty is publication-cluster robust, with two-sided t P values using publication count minus one degrees of freedom. Refitting the recovered inputs reproduced the six score estimates, standard errors and counts in Table S6a.
+Each publication contributes total weight one; uncertainty is publication-cluster robust, with two-sided t P values using publication count minus one degrees of freedom. Refitting the recovered inputs reproduced the six score estimates, standard errors and counts in table S14.
 
-#### Table S6a. Exact H2-score bridge
+#### Table S14. Exact H2-score bridge
 
 | Trait family / score | Analysis | β trait score | SE | Two-sided P | Species | Publications |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -380,7 +384,7 @@ Each publication contributes total weight one; uncertainty is publication-cluste
 
 Negative coefficients indicate that stronger expression of the island-associated H2 score is associated with lower current experimental pollen limitation.
 
-#### Table S6b. Atomic-trait H3b sensitivities
+#### Table S15. Atomic-trait H3b sensitivities
 
 Primary atomic estimates are reported with finite-publication t inference:
 
@@ -399,13 +403,15 @@ H3b is a post-hoc comparison of contemporary pollen limitation among species wit
 
 The exact-species GloPL morphology bridge was assessed before outcome fitting. Require 50 total species, 30 publications, and at least ten distinct species and five publications per each of the four morphology cells. All four planned panels fail, with 32 global and eight tropical matched species before selfing adjustment. No effect estimated.
 
-All 16 cell-support counts are in the complete record (Table S8e). H3b therefore evaluates the composite scores, not the depth-specific symmetry contrast.
+All 16 cell-support counts are in the complete record. H3b therefore evaluates the composite scores, not the depth-specific symmetry contrast.
 
 ## S5.4 Prospective support and distance-by-trait moderation
 
 A separate prospective H3b validation effort stopped at the support gate before outcome unblinding because the prespecified minimum sample/publication requirements were not met. It is a design/support result, not a biological null.
 
 Two predeclared distance-by-trait moderation families were replayed after correcting site-to-coast distance. None of the estimable interactions met the frozen buffering criterion:
+
+#### Table S16. Distance-by-trait moderation tests
 
 | Frozen family / trait | Corrected distance × trait interaction | SE | Two-sided P | One-sided buffering P | Frozen-rule support |
 | --- | --- | --- | --- | --- | --- |
@@ -426,15 +432,17 @@ On the matched depth cohorts the original two-test isolation–richness family h
 
 ### S6.1.1 Island matching and models
 
-Of 242 planned richness panels, 225 were fitted and 17 lacked sufficient support. The matched-link analysis includes 28 panels and six source-only geographic comparisons (Tables S14a–c).
+Of 242 planned richness panels, 225 were fitted and 17 lacked sufficient support. The matched-link analysis includes 28 panels and six source-only geographic comparisons (data tables D7–D8 and table S17).
 
 Islands were matched by mutual polygon overlap ≥0.90 (225 matched units). Floral outcomes use single-state High/Medium species-direct evidence. Equal-island linear regressions include log₁₀(native bee richness + 1), corrected log isolation, log area, four climate PCs and published effort, log₁₀(coverage_adj + 0.01), with spatial-block CR1 standard errors and finite-cluster t inference. The same depth cohorts contain 88 islands in 25 blocks (northern midlatitudes) and 115 islands in 45 blocks (tropics). The isolation–richness tests form a two-test Holm family; 14 floral/reproductive endpoints and eight separate SC-adjusted floral endpoints form their own Holm families. Northern shallow/open-tube prevalence declines with increasing bee richness before (β = −0.04782, Holm p = 0.041489) and after SC adjustment (β = −0.04463, Holm p = 0.048682); tropical tests and direct regional contrasts have Holm p = 1. Other endpoints lack adjusted support. Figure 6 shows equal-island binned observations and predictions at mean nuisance covariates within central 90% exposure support, with pointwise 95% intervals for SC-adjusted models. The four displayed fits reproduce the recovered estimates.
 
 ### S6.1.2 Matched-link sensitivity panels
 
-Tables S14a–b and H4_MATCHED_LINK_PANELS.json report the 28 sensitivity slots, including two unestimable native tropical comparisons. Panel P values are nominal; the primary multiplicity families are given above.
+Data tables D7 and D8 and H4_MATCHED_LINK_PANELS.json report the 28 sensitivity slots, including two unestimable native tropical comparisons. Panel P values are nominal; the primary multiplicity families are given above.
 
 ### S6.1.3 Source-only geographic checks
+
+#### Table S17. Source-only isolation–bee richness models
 
 | Region | Effort | Islands / blocks | Status | Isolation–richness beta | Nominal p |
 | --- | --- | --- | --- | --- | --- |
@@ -469,7 +477,7 @@ Alternative visitor-channel and network comparisons lack robust support. None of
 
 ## S6.3 Functional-substitution tests
 
-Neither three- nor six-guild functional-substitution measures add explanatory support (21 fits, minimum nominal p = 0.445). Weighting by visitation and single-visit conspecific pollen deposition yields no supported rescue coefficient (18 panels) or blocked cross-validation improvement over geography. Morphological compatibility coverage is sparse (median 1.41–2.39% of exposure-weighted pairs; one island passes the 50% screen). Eleven of 18 morphology panels improve on unrestricted flow, but none improves on geography plus coverage. These analyses do not establish functional substitution; full methods and results are retained in Table S17a and the extended archive.
+Neither three- nor six-guild functional-substitution measures add explanatory support (21 fits, minimum nominal p = 0.445). Weighting by visitation and single-visit conspecific pollen deposition yields no supported rescue coefficient (18 panels) or blocked cross-validation improvement over geography. Morphological compatibility coverage is sparse (median 1.41–2.39% of exposure-weighted pairs; one island passes the 50% screen). Eleven of 18 morphology panels improve on unrestricted flow, but none improves on geography plus coverage. These analyses do not establish functional substitution; full methods and results are retained in data table D9 and the extended archive.
 
 # S7. Interpretation, data access and figures
 
@@ -483,52 +491,52 @@ REVIEWER_DATA.zip provides frozen model tables, 28 H4 panels, figure inputs, ren
 
 ## S7.2 Supplementary figures by hypothesis
 
-The gallery follows the data and hypothesis sequence: geography (Figure S1), trait construction (Figure S9), H1 (Figures S7 and S11), H2 (Figures S3, S12, S4, S8 and S13), H3 (Figures S5 and S6) and H4 (Figure S14). Figures S2 and S10 and their captions are available in REVIEWER_DATA.zip. Figure S11 includes the Direct-only contrasts shown in Figure S2.
+The gallery follows the data and hypothesis sequence: geography (figure S1), trait construction (figure S2), H1 (figures S3–S4), H2 (figures S5–S9), H3 (figures S10–S11) and H4 (figure S12). Two additional historical figures and their captions are retained in REVIEWER_DATA.zip as archived exhibits A1 and A2 (legacy filenames). Figure S4 includes the Direct-only contrasts shown in archived exhibit A1.
 
-## Supplementary Figure S1 | Repaired coastline distances
+## Figure S1. Repaired coastline distances
 
 Distribution of corrected coastline distances (log scale) for the 1,113 islands previously assigned zero distance. The median corrected distance is 0.927 km. See Section S1.
 
-## Supplementary Figure S9 | Trait database construction and analytical workflow
+## Figure S2. Trait database construction and analytical workflow
 
 (a) The island-derived GBIF species roster defines the fixed angiosperm target list before quality-ordered source acquisition, evidence extraction and historical genus inference. The evidence-locked LLM route is one of several extraction routes, and model-only candidates are not Direct without source evidence. (b) Actual composition of the hash-verified Database 1.0 by axis and evidence tier; each bar has a denominator of 106,295 species, and numbers at right denote resolved cells. Low includes historical layers that were not uniformly revalidated in the final integration. (c) Weighted species-score components, minimum-information rule and analysis-specific evidence inputs.
 
-## Supplementary Figure S7 | Relative evidence coverage
+## Figure S3. Relative evidence coverage
 
 Ratio of Direct-only to All-evidence island support for each H1 trait and region; percentages describe coverage rather than effect size or agreement of the fitted coefficients.
 
-## Supplementary Figure S11. Recurrent self-compatibility and variable floral associations
+## Figure S4. Recurrent self-compatibility and variable floral associations
 
-Individual isolation slopes with pointwise 95% t(G−1) intervals for broad and WCVP-compatible flora, in All and Direct-only evidence. Filled symbols indicate nominal two-sided unadjusted P < 0.05; no Holm correction or pooled score is used. Coefficients are standardized within trait, region and scope. Full estimates are in Supplementary Table S2.
+Individual isolation slopes with pointwise 95% t(G−1) intervals for broad and WCVP-compatible flora, in All and Direct-only evidence. Filled symbols indicate nominal two-sided unadjusted P < 0.05; no Holm correction or pooled score is used. Coefficients are standardized within trait, region and scope. Full estimates are in data table D2.
 
-## Supplementary Figure S3 | Selfing-adjusted flower colour
+## Figure S5. Selfing-adjusted flower colour
 
 Cells show the isolation coefficient for each reported colour state in the All-evidence analysis, conditional on the reproductive-assurance score. Positive coefficients indicate increasing prevalence with isolation. One, two and three asterisks denote Benjamini–Hochberg q < 0.05, q < 0.01 and q < 0.001, respectively. Adjustment is within each regional model.
 
-## Supplementary Figure S12. Floral accessibility beyond measured reproductive traits
+## Figure S6. Floral accessibility beyond measured reproductive traits
 
 Regional isolation coefficients for reproductive assurance (selfing_core), generalized accessibility after conditioning on reproductive assurance, and plain colour after the same adjustment. Error bars use finite-cluster t critical values. Panel titles report the finite-cluster BH-adjusted q value for generalized accessibility in the primary all-analysis scope: support is concentrated in northern high latitudes (q = 0.00243) and the tropics (q = 0.01913), not uniformly across regions. H2 is conditional decomposition, not causal mediation or proof of a named pollinator pathway.
 
-## Supplementary Figure S4 | Floral architecture within colour classes
+## Figure S7. Floral architecture within colour classes
 
 Cells show selfing-adjusted isolation coefficients for each architecture state within a colour class in the All-evidence analysis. The 14 eligible combinations are ordered by the smallest regional q, then by the largest absolute coefficient in a tie. The plot allows up to 24 combinations. One, two and three asterisks denote Benjamini–Hochberg q < 0.05, q < 0.01 and q < 0.001, respectively. Adjustment is within each regional model. Guild names are predefined floral trait-pattern labels; they do not identify observed pollinators.
 
-## Figure S8 | Post-hoc tropical symmetry-by-depth response
+## Figure S8. Post-hoc tropical symmetry-by-depth response
 
 (a) Isolation slopes for radial prevalence within deep and shallow/open flowers. (b) Paired difference between the two slopes. All points and solid intervals are the observed model estimates and 95% spatial-cluster intervals; dashed bars are joint genus/geography sensitivity ranges, not confidence intervals. Each row uses a fixed nested cohort; H2 component slopes are descriptive. Absolute proportion per unit raw H1 log distance. High-only and native coverage limitations remain.
 
-## Supplementary Figure S13. Floral reassembly and taxonomic composition
+## Figure S9. Floral reassembly and taxonomic composition
 
-(a) All eight broad Direct reproductive-conditioning slots (Table S8b); open diamonds denote matched unadjusted slopes, filled circles adjusted slopes, solid lines pointwise 95% spatial-cluster intervals and dashed lines joint genus/geography sensitivity ranges (not confidence intervals). Each row uses its own matched island cohort; n is the island count. SC, self-compatibility; autonomy, autonomous/delayed selfing. (b) Between- and within-genus components of the tropical island–candidate-mainland covariance difference (Table S9b); diamonds show their sum, not the total joint-prevalence difference. (c) Climate-disjoint radial–deep joint-prevalence contrasts decomposed into depth and conditional symmetry terms (Table S9c; different cohorts from b). These post-hoc comparisons describe composition, not causal turnover or evolutionary change.
+(a) All eight broad Direct reproductive-conditioning slots (table S7); open diamonds denote matched unadjusted slopes, filled circles adjusted slopes, solid lines pointwise 95% spatial-cluster intervals and dashed lines joint genus/geography sensitivity ranges (not confidence intervals). Each row uses its own matched island cohort; n is the island count. SC, self-compatibility; autonomy, autonomous/delayed selfing. (b) Between- and within-genus components of the tropical island–candidate-mainland covariance difference (table S9); diamonds show their sum, not the total joint-prevalence difference. (c) Climate-disjoint radial–deep joint-prevalence contrasts decomposed into depth and conditional symmetry terms (table S10; different cohorts from b). These post-hoc comparisons describe composition, not causal turnover or evolutionary change.
 
-## Supplementary Figure S5 | Pollen-limitation sensitivity
+## Figure S10. Pollen-limitation sensitivity
 
-Isolation coefficients for the primary GloPL model, the no-zero-constant sensitivity and the supplemental-only sensitivity (H3a; Table S5).
+Isolation coefficients for the primary GloPL model, the no-zero-constant sensitivity and the supplemental-only sensitivity (H3a; table S12).
 
-## Supplementary Figure S6 | Atomic-trait associations with pollen limitation
+## Figure S11. Atomic-trait associations with pollen limitation
 
-Trait-state coefficients for the four estimable primary atomic comparisons in H3b: self-compatibility, autonomous selfing, generalised form and radial symmetry. See Table S6b. These are contemporary associations, not a historical mediation test.
+Trait-state coefficients for the four estimable primary atomic comparisons in H3b: self-compatibility, autonomous selfing, generalised form and radial symmetry. See table S15. These are contemporary associations, not a historical mediation test.
 
-## Supplementary Figure S14. Native bee richness and northern shallow/open-tube prevalence
+## Figure S12. Native bee richness and northern shallow/open-tube prevalence
 
 (A) Native bee richness and isolation on identical depth cohorts; distance is standardised within cohort. (B) Shallow/open-tube prevalence against log10(native bee richness + 1), conditional on distance, area, climate and effort, before and after assemblage self-compatibility adjustment (SC). (C) Marginal and bee-adjusted distance–depth slopes; nominal P values. (D) Descriptive northern genus-reference composition, species loading and residual. Intervals are pointwise spatial-cluster 95% intervals; no inferential intervals on the additive components. Holm families are the original two-test upstream, 14-test endpoint and eight-test SC-conditioned families. Direct regional contrasts unsupported; no mediated effect or measured service. Retrospective comparison.

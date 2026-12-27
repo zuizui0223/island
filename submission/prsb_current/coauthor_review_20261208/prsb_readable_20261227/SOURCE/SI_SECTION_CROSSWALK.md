@@ -1,6 +1,6 @@
 # Supplementary section crosswalk
 
-The current SI uses S1–S7 as thematic **section** identifiers. Table and figure numbers retain their original exhibit identifiers, including identifiers printed on artwork and used in aggregate-table filenames. The earlier full record and archived files were not renumbered. In particular, Table S5 and Section S5 are different objects; consult the explicit Table/Figure/Section label.
+The current SI uses S1–S7 as thematic **section** identifiers. Current printed tables S1–S17 and figures S1–S12 are numbered in SI order; data tables D1–D9 are electronic-only. Earlier full records and frozen filenames retain historical numbering. See SI_EXHIBIT_CROSSWALK.csv for the explicit current-to-legacy map. Table, figure and section numbering are separate namespaces.
 
 | Earlier appendix or subsection | Current section | Topic |
 |---|---|---|
@@ -28,4 +28,4 @@ The current SI uses S1–S7 as thematic **section** identifiers. Table and figur
 | S7 interpretation/access | S7.1 | Interpretation and data access |
 | S18 | S7.2 | Figure gallery ordered by supporting hypothesis |
 
-Figures in the gallery: geographic S1; database S9; H1 S7 and S11 (S2 archived); H2 S3, S12, S4, S8 and S13; H3 S5 and S6; H4 S14. S10 remains an archived conceptual schematic. Main Figures 1–6 and all original supplemental figure artwork are unchanged.
+Figures in the gallery: geographic S1; database S2; H1 S3–S4; H2 S5–S9; H3 S10–S11; H4 S12. The former S2 and S10 are archived exhibits A1 and A2 (legacy filenames and artwork retained). Main figures 1–6 are unchanged; five current SI artworks received number-only title edits.
