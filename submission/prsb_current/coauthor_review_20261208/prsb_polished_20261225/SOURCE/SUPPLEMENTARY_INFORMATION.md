@@ -4,7 +4,7 @@
 
 The supplementary analyses follow four hypotheses: H1, reproductive assurance (S3, S7, S9, S11, S15); H2, floral accessibility and reassembly (S4, S8–S9, S11, S13, S16); H3, pollen limitation across geographic and trait gradients (S5–S6, S8, S13); and H4, native bee richness and floral architecture (S10, S14, S17). S1–S2 describe the shared geography and trait database; S12 documents source acquisition. Appendices can serve more than one hypothesis. Literature citations refer to the main manuscript. Some archival filenames retain earlier hypothesis labels (former H3 = H3a; former H4 = H3b).
 
-The geography correction repaired an exposure mismatch; H3b is a retrospective functional comparison.
+The appendices document the common geographic and species-trait inputs, the model specifications and the sensitivity analyses.
 
 ---
 
@@ -84,7 +84,7 @@ The initial acquisition was organised as three quality-ordered passes over the f
 
 The hash-verified final ledger contains 134,268 species-trait Direct rows, corresponding to 102,932 selected Direct species-axis cells (55,887 High; 47,045 Medium). The 119,756 selected Low cells comprise 65,015 validated-rule lineage cells, 37,409 historical Wave33 probabilistic genus cells and 17,332 historical Wave34 trait-specific genus cells. Rule evaluation used trait-specific support and consensus with species and source-lineage holdouts in the validated-rule route; the historical layers are not equivalent to one uniformly revalidated rule set. The final source-batch integration advanced the recovered 222,375-cell Wave53 baseline by 313 Direct cells, with two corrections and no Low additions or invalidations; complete revalidation of the historical Low layer was deferred. Family and global fallback were excluded. The 96,197 unresolved cells were retained as missing.
 
-Of 318,885 possible species × axis cells, 222,688 are resolved (69.83%). Species-direct High/Medium evidence forms the Direct-only sensitivity. The primary all-analysis scope additionally admits validated lower-confidence evidence where direct evidence is unavailable. Missing trait information remains missing rather than becoming trait absence.
+Of 318,885 possible species × axis cells, 222,688 are resolved (69.83%). Species-direct High/Medium evidence forms the Direct scope. All evidence also includes the selected Low genus-inferred cells, including validated-rule and historical layers described above. Missing information remains missing.
 
 The full scientific ledger is identified by SHA-256:
 
@@ -107,7 +107,7 @@ Supporting documentation:
 
 ### H1: seven separate trait responses
 
-The primary analysis is broad contemporary island flora with All evidence. Each of seven binary traits is fitted separately in each of four regions by beta-binomial logit regression, adjusting for standardized corrected log isolation, log island area and climate PC1–4. Reproduction, colour and structure are labels, not aggregate scores. Spatial-block sandwich standard errors use a finite-cluster t reference with G−1 degrees of freedom and pointwise 95% intervals. All individual p values are two-sided and unadjusted; no Holm correction is applied. The final rule was user-approved after comparison of alternatives on 4 October 2026 and is retrospective, not preregistered. Individual significance does not establish family-wise significance or formal differences between regional slopes.
+The primary analysis uses All evidence in recorded island floras. Seven traits are scored as binary counts: SC versus SI; predominantly_selfing/obligate_selfing versus predominantly_outcrossing; autonomous/delayed versus absent; white/green_brown_inconspicuous versus yellow_orange/red_pink/blue_purple; open_radial/brush_puff/composite_head versus tubular/bell_campanulate/funnel_trumpet/urn_urceolate/bilabiate/salverform/papilionaceous/spurred; actinomorphic versus zygomorphic; and absent_or_open/shallow versus deep. The seven outcomes are modelled separately by region using beta-binomial logit regressions with focal-state counts and classifiable-species denominators, standardised corrected log isolation, log area and climate PC1–4, requiring at least 50 islands per outcome. Spatial-block sandwich standard errors use a finite-cluster t reference (G−1) and pointwise 95% intervals. Tests are two-sided and nominal, with retrospective inference specification. Individual significance does not establish family-wise significance or formal differences between regional slopes.
 
 WCVP regional-native-compatible flora is the sole active origin sensitivity; Direct-only is a separate evidence-quality sensitivity. Both use the identical model and inference rule. WCVP compatibility retains existing source-native records and upgrades unresolved records only under accepted TDWG-L3 native-range compatibility; introduced records are not overwritten. This establishes regional compatibility rather than exact focal-island nativity. H2–H3b and their previously defined functional covariates are unchanged.
 
@@ -153,7 +153,9 @@ This sensitivity evaluates conditional local stationary solutions, not a unique 
 
 H2 separates measured reproductive assurance from additional floral response.
 
-The species-level selfing_core score uses compatibility, mating system and autonomous-selfing capacity only. The generalized_accessible score summarizes generalized floral form, actinomorphy and shallow/open tube.
+The species-level selfing_core score uses compatibility (SC versus SI), mating system (predominantly or obligately selfing versus predominantly outcrossing), and autonomous-selfing capacity (autonomous or delayed versus absent), each with weight 1. The generalized_accessible score uses floral form (open_radial, brush_puff, composite_head versus salverform, tubular, spurred, papilionaceous, bilabiate, urn_urceolate; weight 1), symmetry (actinomorphic versus zygomorphic; 0.75) and tube depth (absent_or_open, shallow versus deep; 1). These preferred and opposed sets are defined in config/chapter1_pr138_pollination_syndromes.yml. Other states, mixed signatures crossing sets and missing states are uninformative. H1 binary counts have their own classification sets.
+
+For each axis, Sᵢ = Σⱼ wⱼxᵢⱼ / Σⱼ wⱼ, with xᵢⱼ = +1 for a preferred and −1 for an opposed state. Both sums are restricted to informative components, and at least two components must be informative. Island scores are arithmetic means across unique scored species; the H3b analysis uses Direct species soft membership (Sᵢ + 1)/2. Continuous models use equal island weights, require at least 50 islands per fit and use spatial-block robust standard errors with finite-cluster t inference. Eight accessibility and plain-colour regional tests per evidence scope are BH-adjusted.
 
 The fitted model family includes:
 
@@ -316,7 +318,7 @@ H3b is explicitly post-hoc functional triangulation. It does not identify histor
 
 ---
 
-# Appendix S7. Inferential boundaries, reproducibility and data availability
+# Appendix S7. Interpretation, sensitivity analyses and data availability
 
 The four hypotheses contain five evidentiary comparisons with distinct observational units.
 
@@ -423,9 +425,9 @@ The exact-species GloPL morphology bridge was assessed before outcome fitting. R
 
 Table S8e: all 16 cell-support rows: `Table_S8e_GloPL_joint_support.csv`; verified support receipt [anonymous reviewer access pending editorial approval]. Original H3b remains the exact-score functional bridge, not evidence of a depth-dependent pollen-limitation mechanism. H3a/H3b share GloPL experiments.
 
-## S8.6 Reproducibility and claim ceiling
+## S8.6 Reproducibility and interpretation
 
-Each receipt records the original successful run/head, artifact ID, reported ZIP SHA256 and anonymous stdout results. Aggregate table assembly checks original receipt identity and numerical schema; no new biological model is fitted. The supplemental results are exploratory, scope-dependent and do not identify evolutionary change, a particular pollinator, approach mechanics, nectar accessibility or historical mediation. All H1–H3b original submission files and selectors are unchanged.
+The receipts identify the original successful run, artifact and checksum. Aggregate table assembly validates identity and numerical schema. The paired comparisons describe present-day floral composition; their interpretation follows Appendix S7. No biological models or original selectors were changed.
 
 ## S8.7 Local genus-margin diagnostic
 
@@ -713,4 +715,4 @@ These figures retain the full previous main-figure panels after the main display
 
 
 
-**Figure S9. Trait database construction and analytical workflow.** (a) The island-derived GBIF species roster defines the fixed angiosperm target list before quality-ordered source acquisition, evidence extraction and historical genus inference. The evidence-locked LLM route is one of several extraction routes, and model-only candidates are not Direct without source evidence. (b) Actual composition of the hash-verified Database 1.0 by axis and evidence tier; each bar has a denominator of 106,295 species, and numbers at right denote resolved cells. Low includes historical layers that were not uniformly revalidated in the final integration. (c) Analysis-specific evidence inputs.
+**Figure S9. Trait database construction and analytical workflow.** (a) The island-derived GBIF species roster defines the fixed angiosperm target list before quality-ordered source acquisition, evidence extraction and historical genus inference. The evidence-locked LLM route is one of several extraction routes, and model-only candidates are not Direct without source evidence. (b) Actual composition of the hash-verified Database 1.0 by axis and evidence tier; each bar has a denominator of 106,295 species, and numbers at right denote resolved cells. Low includes historical layers that were not uniformly revalidated in the final integration. (c) Weighted species-score components, minimum-information rule and analysis-specific evidence inputs.

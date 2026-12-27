@@ -1,4 +1,4 @@
-# First manuscript for supervisor review — 25 December 2026
+# First manuscript for supervisor review — 27 December 2026
 
 **Status:** Internal first draft for scientific feedback, not a submission-ready manuscript. No analytical estimates or populations were changed.
 
@@ -16,7 +16,7 @@ Numerics checked against the anonymous aggregate package (Table S2, S3, S4_compl
 ## Graphics and journal audit
 
 Current official Royal Society author guidelines: https://royalsociety.org/journals/authors/author-guidelines/ ; supplied Proceedings B submission checklist; editorial length change: https://pmc.ncbi.nlm.nih.gov/articles/PMC9811630/ .
-- Word document, anonymised core metadata, six numbered/cited figures with captions; 6 keywords; abstract <200 words. The manuscript word count including references and captions is 5,505, excluding the later title page. It leaves headroom within the 10,000-word figure-inclusive length estimate; 15 review-layout pages are not the same as published pages.
+- Word document, anonymised core metadata, six numbered/cited figures with captions; 6 keywords; abstract <200 words. The manuscript word count including references and captions is 6,181, excluding the later title page. It leaves headroom within the 10,000-word figure-inclusive length estimate; 16 review-layout pages are not the same as published pages.
 - Main separate PNGs: Fig. 1 450 dpi; Figs. 2–6 400 dpi. At the existing embedded width, effective resolution is >400 dpi. Fig. 1 serif labels enlarged to at least 7.8 pt at 175 mm; figure source remains reproducible. Other figures retained frozen predictions, observed bin means (not individually plotted raw records), intervals and distinct line types. Panel letters in Figures 2–3 were moved inside the axes to avoid vertical-label overlap. All complete source figures retained; final rights/credit confirmation remains with authors.
 - Figures 1–6 trace design, H1, H2, H2 paired architecture, H3a/b, H4. SI retains the original quantitative sensitivity details and archived aggregate files.
 
@@ -43,3 +43,7 @@ The title and abstract, four introduction questions, Methods/Results and four Di
 
 ### Answer-led editorial revision
 Title restored without subordinating H1–H4. The abstract reports regional H1 prediction changes (+2.7 to +7.3 percentage points) and tropical paired H2 endpoint predictions (59.8→74.9% deep; 88.6→82.7% shallow/open); ranges correspond to each model’s central 90% distance support. Added four historical and contemporary references, renumbered main and SI citations, and retained all nominal-test and post-hoc design details in the results. No model refitting.
+
+
+### 27 December: Methods and literature positioning
+Expanded the island-targeted evidence acquisition and source-locked LLM route, H1 trait definitions and eligibility, H2 weighted concordance and equal-island models (H3b 0–1 transform), and H3 experimental weighting. Explicit comparisons with Grossenbacher, Razanajatovo, Zell, Trethowan, GloPL studies and Marshall distinguish the current assemblage-level estimands. Figure 1 and Figure S9 clarify the score construction and evidence flow. Condensed repetitive caveats while retaining statistical support, data-access limits and author review requirements. No original model estimates, masks, figure 2–6 plots or sensitivity results changed.
