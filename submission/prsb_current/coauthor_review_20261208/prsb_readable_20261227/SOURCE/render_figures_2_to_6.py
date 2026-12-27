@@ -46,7 +46,7 @@ def legend(f,items,y=.015):
 def key(c,label,ls='-'):return Line2D([0],[0],color=c,ls=ls,lw=1.6,label=label)
 def obs():return Line2D([0],[0],marker='o',color=GRAY,ls='',markerfacecolor='white',markersize=4,label='Observed bin means')
 f,axs=grids(116)
-f.text(.5,.97,'Reproductive assurance across isolation gradients',ha='center',va='top',fontsize=11,weight='bold')
+f.text(.5,.97,'Self-compatibility increases across all four regions',ha='center',va='top',fontsize=11,weight='bold')
 f.subplots_adjust(top=.83)
 for i,(r,ax) in enumerate(zip(REG,axs)):
  p=next(v for v in D['H1'] if v['region']==r)
@@ -56,7 +56,7 @@ for i,(r,ax) in enumerate(zip(REG,axs)):
 common(f,'Distance from continent (km)');legend(f,[obs(),key(TEAL,'Adjusted prediction (95% CI)')])
 save(f,2)
 f,axs=grids(125)
-f.text(.5,.97,'Floral accessibility after accounting for reproductive assurance',ha='center',va='top',fontsize=11,weight='bold')
+f.text(.5,.97,'Regional variation in assurance-adjusted floral accessibility',ha='center',va='top',fontsize=11,weight='bold')
 f.subplots_adjust(top=.83,bottom=.16)
 for i,(r,ax) in enumerate(zip(REG,axs)):
  q=next(v for v in D['H2'] if v['region']==r and v['response']=='generalized_accessible')
@@ -67,7 +67,7 @@ common(f,'Distance from continent (km)')
 legend(f,[obs(),key(OCHRE,'Assurance-adjusted prediction (95% CI)')],.005)
 save(f,3)
 
-f=figure(184);y4=lambda y:(161*y+23)/184;title(f,.04,y4(.975),'(a) Symmetry–isolation slopes differ by tube depth')
+f=figure(184);y4=lambda y:(161*y+23)/184;title(f,.04,y4(.975),'(a) Radial prevalence changes in opposite directions')
 f.text(.04,y4(.933),'257 tropical islands, 718 paired-trait species',fontsize=9)
 ax=f.add_axes([.16,y4(.64),.80,.24*161/184])
 for pp,c,lab in zip(D['F4'][:2],[BLUE,GRAY],['Deep tubes','Shallow / open tubes']):
@@ -78,7 +78,7 @@ title(f,.04,y4(.565),'(b) The gap in radial prevalence narrows with isolation')
 ax=f.add_axes([.16,y4(.345),.80,.16*161/184]);line(ax,D['F4'][2],BLUE)
 distance(ax,(0,8.55),(0,10,100,1000,3000));ax.set_ylim(-40,0);ax.axhline(0,c=GRAY,ls='--',lw=.7)
 ax.set_ylabel('Deep minus shallow\n(percentage points)');ax.set_xlabel('Distance from continent (km; log(1 + distance) axis)')
-title(f,.04,y4(.255),'(c) Floral reassembly persists after reproductive adjustment')
+title(f,.04,y4(.255),'(c) Reassembly persists after reproductive adjustment')
 ax=f.add_axes([.38,.104,.58,.184])
 rr=pd.read_csv(A/'Table_S8c_matched_before_after.csv')
 fac=100*np.log(10)
@@ -109,7 +109,7 @@ for i,(z,c,name) in enumerate(zip(D['H3b'],[TEAL,OCHRE],['Reproductive assurance
 f.text(.04,.035,'Circles: nuisance-adjusted observed bin means; curves: adjusted model predictions.\nNumbers beside points in (b,c): measurement cells. Ratio 1: no gain from extra pollen.',fontsize=8.2)
 save(f,5)
 f=figure(94);H=D['H4']
-f.text(.5,.97,'Native bee richness and floral openness',ha='center',va='top',fontsize=11,weight='bold')
+f.text(.5,.97,'Native bee richness and floral openness by region',ha='center',va='top',fontsize=11,weight='bold')
 for i,(r,lab) in enumerate([('northern_midlatitude','Northern midlatitudes'),('tropical','Tropics')]):
  ax=f.add_axes([.145+.43*i,.24,.35,.53])
  p=next(z for z in H if z['region']==r and not z['sc']);q=next(z for z in H if z['region']==r and z['sc']);ax.plot(p['x'],p['y'],c=GRAY,ls='--',lw=1.6);line(ax,q,OCHRE)

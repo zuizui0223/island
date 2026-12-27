@@ -2,11 +2,11 @@
 
 Dear Editor,
 
-We submit for consideration as a Research Article in Proceedings B our manuscript, “Reproductive assurance and floral accessibility as distinct responses to island isolation”.
+We submit for consideration as a Research Article in Proceedings B our manuscript, “Reproductive assurance increases with island isolation while floral architecture varies across regions”.
 
-Isolation can restrict plant reproduction, yet the floral traits associated with reproduction need not converge on a single selfing syndrome. We examine this question across 4,379 recorded island floras in four geographic regions, combining seven plant traits with pollen-addition experiments and published native bee richness. Self-compatibility increased with isolation in all four regions, whereas accessibility retained a positive association with isolation independently of reproductive assurance in northern high latitudes and the tropics. Both trait scores were associated with lower contemporary pollen limitation. Native bee richness provided additional ecological context for floral accessibility in northern midlatitudes.
+Isolation can restrict plant reproduction, but reproductive and floral traits need not respond uniformly. Across 4,379 recorded island floras in four geographic regions, we combine a species-trait database with pollen-addition experiments and native bee richness. Self-compatibility increased with isolation in all four regions (2.7–7.3 percentage points across fitted gradients). Floral accessibility showed positive isolation associations in northern high latitudes and the tropics after accounting for reproductive assurance. In the tropics, deep and shallow flowers showed opposite changes in radial symmetry. Both reproductive assurance and accessibility scores were associated with lower contemporary pollen limitation, and native bee richness provided additional ecological context for shallow/open flowers in northern midlatitudes.
 
-The main contribution is to distinguish reproductive assurance from another potential route to reproduction under isolation: retaining accessible floral architecture. This brings island biogeography, mating-system ecology and pollination biology together without requiring a universal floral syndrome. We believe this broader biological question is relevant to the readership of Proceedings B.
+Our contribution is to distinguish a geographically recurrent reproductive response from regional variation and reassembly of floral architecture, connecting island biogeography, mating-system ecology and pollination biology. We believe this broader biological question is relevant to the readership of Proceedings B.
 
 [Author to confirm originality, exclusivity, all-author approval, related manuscripts, anonymised data/code access, restrictions and editorial consultation where necessary, and required disclosures before submitting.]
 

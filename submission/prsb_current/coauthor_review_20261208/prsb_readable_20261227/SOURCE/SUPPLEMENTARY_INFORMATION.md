@@ -1,8 +1,8 @@
 # Supplementary information
 
-## Reproductive assurance and floral accessibility as distinct responses to island isolation
+## Reproductive assurance increases with island isolation while floral architecture varies across regions
 
-Sections S1–S2 describe data construction; S3–S6 cover reproductive assurance, floral accessibility, pollen limitation and native bee richness; S7 provides data access and the figure gallery. Tables S1–S17 and figures S1–S12 follow the order of the current SI. Data tables D1–D9 are supplied electronically rather than printed. The numbering crosswalk in REVIEWER_DATA.zip links current IDs to frozen analysis files. Citations follow the main manuscript.
+Sections S1–S2 document the geographic sampling frame, target species and resolved trait-axis evidence. S3 evaluates recurrent reproductive assurance and individual floral responses; S4 develops the regional architecture and tropical reassembly findings. S5 and S6 link the measured trait dimensions to pollen limitation and the pollinator-community context. S7 provides data access and the figure gallery. Tables S1–S17 and figures S1–S12 follow SI order; data tables D1–D9 are electronic. The crosswalk in REVIEWER_DATA.zip links current IDs to frozen files. Citations follow the manuscript.
 
 # S1. Geographic data and study scope
 
@@ -83,7 +83,7 @@ Of 318,885 possible species × axis cells, 222,688 (69.83%) are resolved and 96,
 
 The redistribution-authorized derivative contains 46,274 cells. Of the 176,414 remaining cells used in the scientific ledger, 176,413 await source-specific rights review and one awaits semantic review. See S7 for data access and the complete supplementary record for the ledger checksum and source provenance.
 
-# S3. Reproductive assurance across isolation gradients
+# S3. Recurrent reproductive assurance across isolation gradients
 
 ## S3.1 Trait-specific responses to isolation
 
@@ -97,7 +97,7 @@ Two sensitivities use the same model and inference: Direct-only evidence and WCV
 
 Data table D2 in the companion package reports all 112 fits (All/Direct × broad/WCVP × four regions × seven traits), including estimates, finite-cluster intervals and nominal two-sided P values.
 
-### Recurrent reproductive responses with regional floral differences
+### Recurrent reproductive responses and geographically variable floral traits
 
 Seventeen of 28 primary All-evidence associations meet nominal P < 0.05. Self-compatibility increases with isolation in all four regions (P = 0.00569, 0.00671, 0.01812 and 0.01123, respectively). Selfing mating system increases in northern mid and high latitudes and the tropics; autonomous selfing increases in northern high latitudes and the tropics. Floral associations vary: generalized form increases in northern midlatitudes, the tropics and southern extratropics; radial symmetry increases in northern high latitudes and the tropics; shallow/open tubes increase in northern high latitudes but decrease in southern extratropics; plain colour increases in southern extratropics.
 
@@ -145,7 +145,7 @@ Use high/medium species-Direct unambiguous compatibility, mating system and auto
 
 The geographic-block intervals for the differences of contrasts are [0.04827, 0.09228] (all recorded) and [0.01080, 0.10930] (literal native); the first-source-equal estimates remain positive. SC contrasts depend on origin scope, while mating-system selfing shows positive point estimates in both. Other regions lack adequate common-carrier support. These source-relative contrasts address a different quantity from the trait-prevalence isolation slopes.
 
-# S4. Floral accessibility and trait combinations
+# S4. Regional floral accessibility and trait reassembly
 
 ## S4.1 Reproductive assurance and accessibility scores
 
@@ -197,7 +197,7 @@ Reproductive-assurance scores increased with isolation in all four regions, with
 
 Raw colour, joint colour–architecture and architecture-within-colour models are documented in the complete record (All and Direct; figures S5 and S7). These are descriptive floral states, not measured pollinator identities.
 
-## S4.2 Depth-dependent floral symmetry
+## S4.2 Depth-dependent symmetry and tropical floral reassembly
 
 This exploratory analysis uses the GBIF-derived island flora and species-Direct trait evidence. The GIFT mainland comparison is a separate analysis (Section S4.3).
 
@@ -483,7 +483,7 @@ Neither three- nor six-guild functional-substitution measures add explanatory su
 
 ## S7.1 Interpretation and data access
 
-The floristic analyses describe assemblage composition; pollen-addition experiments link isolation and trait scores to pollen limitation, while native bee richness provides pollinator-community context. Together they compare complementary aspects of island reproduction, without distinguishing colonisation, lineage sorting and in-situ evolution.
+The floristic analyses identify recurrent self-compatibility and geographic variation in floral accessibility and joint morphology. Pollen-addition experiments relate the same trait dimensions to current pollen limitation, and native bee richness provides pollinator-community context. These complementary lines of evidence describe contemporary assemblage composition and reproductive associations; they do not distinguish colonisation, lineage sorting and in-situ evolution.
 
 ### Reproducibility and access
 
@@ -505,7 +505,7 @@ Distribution of corrected coastline distances (log scale) for the 1,113 islands 
 
 Ratio of Direct-only to All-evidence island support for each binary trait and region; percentages describe coverage rather than effect size or agreement of the fitted coefficients.
 
-## Figure S4. Recurrent self-compatibility and variable floral associations
+## Figure S4. Recurrent self-compatibility and geographically variable floral associations
 
 Individual isolation slopes with pointwise 95% t(G−1) intervals for broad and WCVP-compatible flora, in All and Direct-only evidence. Filled symbols indicate nominal two-sided unadjusted P < 0.05; no Holm correction or pooled score is used. Coefficients are standardized within trait, region and scope. Full estimates are in data table D2.
 
@@ -513,7 +513,7 @@ Individual isolation slopes with pointwise 95% t(G−1) intervals for broad and 
 
 Cells show the isolation coefficient for each reported colour state in the All-evidence analysis, conditional on the reproductive-assurance score. Positive coefficients indicate increasing prevalence with isolation. One, two and three asterisks denote Benjamini–Hochberg q < 0.05, q < 0.01 and q < 0.001, respectively. Adjustment is within each regional model.
 
-## Figure S6. Floral accessibility beyond measured reproductive traits
+## Figure S6. Recurrence and geographic variation across reproductive and floral scores
 
 Regional isolation coefficients for reproductive assurance (selfing_core), generalized accessibility after conditioning on reproductive assurance, and plain colour after the same adjustment. Error bars use finite-cluster t critical values. Panel titles report the finite-cluster BH-adjusted q value for generalized accessibility in the primary all-analysis scope: support is concentrated in northern high latitudes (q = 0.00243) and the tropics (q = 0.01913), not uniformly across regions. The accessibility analysis is conditional decomposition, not causal mediation or proof of a named pollinator pathway.
 
@@ -521,7 +521,7 @@ Regional isolation coefficients for reproductive assurance (selfing_core), gener
 
 Cells show selfing-adjusted isolation coefficients for each architecture state within a colour class in the All-evidence analysis. The 14 eligible combinations are ordered by the smallest regional q, then by the largest absolute coefficient in a tie. The plot allows up to 24 combinations. One, two and three asterisks denote Benjamini–Hochberg q < 0.05, q < 0.01 and q < 0.001, respectively. Adjustment is within each regional model. Guild names are predefined floral trait-pattern labels; they do not identify observed pollinators.
 
-## Figure S8. Post-hoc tropical symmetry-by-depth response
+## Figure S8. Tropical floral reassembly: symmetry-by-depth sensitivity
 
 (a) Isolation slopes for radial prevalence within deep and shallow/open flowers. (b) Paired difference between the two slopes. All points and solid intervals are the observed model estimates and 95% spatial-cluster intervals; dashed bars are joint genus/geography sensitivity ranges, not confidence intervals. Each row uses a fixed nested cohort; depth-specific component slopes are descriptive. Absolute proportion per unit raw log isolation. High-only and native coverage limitations remain.
 

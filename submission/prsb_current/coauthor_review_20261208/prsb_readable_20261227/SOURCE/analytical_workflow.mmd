@@ -16,7 +16,7 @@ flowchart TB
   H --> L["Historical / validated genus-rule inference for unresolved traits"]
   H --> I["Direct: 102,932 species-axis cells"]
   L --> J["Low: 119,756; 96,197 unresolved"]
-  I --> K["Database 1.0: species × 3 axes; 222,688 resolved"]
+  I --> K["Database 1.0: species × 3 axes; 222,688 of 318,885 resolved (69.8%)"]
   J --> K
   K --> S["Classifiable species × individual trait state; All / Direct"]
   end
@@ -25,8 +25,8 @@ flowchart TB
   S --> M
   M --> U["Group by island_id: positive count / classifiable count; 4,379-flora analytical union"]
   C["Corrected distance, island area, climate PCs, geographic stratum, spatial block"] -->|island_id| U
-  U --> ASSURANCE["Fig. 2: reproductive assurance; seven trait counts; beta-binomial"]
-  U --> ACCESS["Figs. 3–4: weighted species means (≥2 components); access conditional on assurance; depth × symmetry"]
+  U --> ASSURANCE["Fig. 2: recurrent reproductive assurance; seven trait counts; beta-binomial"]
+  U --> ACCESS["Figs. 3–4: regional floral variation and reassembly; weighted species means (≥2 components); access conditional on assurance; depth × symmetry"]
   GLO["GloPL experiments: 2,969 records / 1,248 sites"] --> LIMIT_DIST["Fig. 5a: pollen limitation ~ isolation"]
   GLO --> LIMIT_TRAITS["Fig. 5b,c: pollen limitation ~ Direct species scores"]
   I --> DS["Direct-only species scores; ≥2 informative components; (S + 1)/2"]
