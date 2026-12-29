@@ -42,7 +42,7 @@ def aggregate(q,r,coverage=.75,native_grid=False,equal=False,band='frag250',clim
         a={'group':group,'geo_coverage':min(area_frac,count_frac),'geo_area_coverage':area_frac,'geo_count_coverage':count_frac,'log_islands':np.log(len(s)),'within_relief':float(np.average(t.relief,weights=w)),'within_fragment':float(np.average(t[band],weights=w))}
         if climate:a['within_climate']=float(np.average(t.climate,weights=w))
         rec.append(a)
-    return pd.DataFrame(rec),{'qualified_geography_islands':int(good.sum()),'geometry_joined':int(z.relief.notna().sum()),'qualified_neighborhoods':len(rec),'coverage_gate':coverage,'native_20cell_grid':native_grid,'equal_island_weights':equal,'fragment_band':band,'climate_included':climate}
+    return pd.DataFrame(rec),{'qualified_geography_islands':int(good.sum()),'geometry_joined':int(z.relief.notna().sum()),'qualified_neighborhoods':len(rec),'coverage_gate':coverage,'native_20cell_grid':native_grid,'equal_island_weights':equal,'fragment_band':band,'climate_included':bool(climate)}
 
 def compare(tab,ys,extra,control):
     xs=list(b.BASE)
@@ -64,7 +64,7 @@ def highres_panel(raw,q,r,T,groups):
     if v.empty:return pd.DataFrame(),{}
     return b.make_panels(raw,v,T)
 
-def island_direct(raw,geo,r,T):
+def island_direct(raw,geo,r,T,include_climate=True):
     """Within-island congener count and functional disparity; no false local climatic niche."""
     cols=['island_id','relief','fragment','climate','max_native_stride','n_dem_cells','n_climate_cells']
     q=geo.merge(r[cols],on='island_id',how='left',validate='one_to_one')
@@ -95,7 +95,7 @@ def island_direct(raw,geo,r,T):
     tab['effort']=np.log1p(tab.island_id.map(eff))
     tab=tab.merge(q[['island_id','group','block','area','inner_gap','outer_gap','bombus','abs_lat']+PC+NEW],on='island_id',validate='many_to_one')
     xs=['area','inner_gap','outer_gap','bombus','abs_lat','effort','coverage']+PC
-    new=[x for x in NEW if tab[x].notna().any()]
+    new=[x for x in (NEW if include_climate else NEW[:2]) if tab[x].notna().any()]
     if len(new)<2:return {'status':'missing terrain inputs'}
     j=tab.dropna(subset=xs+new+['rich_match','functional'])
     b.FOCAL=['area','inner_gap','outer_gap','bombus']
@@ -119,7 +119,7 @@ def main(a):
         ss=pd.read_csv(a.native_status,usecols=['island_id','accepted_species','origin_status']).rename(columns={'accepted_species':'species'})
         if ss.duplicated(['island_id','species']).any():raise ValueError('duplicate status keys')
         status=ss;native_note='Native confirmed rows only; never classify missing/introduced as native.'
-    have_climate=raster.climate.notna().sum()>=100
+    have_climate=bool(raster.climate.notna().sum()>=100)
     extra=NEW if have_climate else NEW[:2]
     out={'sources':'own roster and trait evidence v145; verified GSHHG polygon rasters','status_scope':native_note,'raster_climate_available':bool(have_climate),'own_observed_species':int(raw.species.nunique()),'own_observed_islands':int(raw.island_id.nunique()),'panels':[]}
     for threshold,mode,scope in [(250,'strict','all'),(500,'strict','all'),(250,'reported','all')]+([(250,'strict','native')] if status is not None else []):
@@ -137,8 +137,11 @@ def main(a):
            ('coverage90',.90,False,False,'frag250')]
         # Avoid repeating all sensitivity fits on broad/500 analyses; primary fixed in every panel.
         if threshold!=250 or mode!='strict' or scope!='all':specs=specs[:1]
+        if have_climate:specs.append(('terrain_only',.75,False,False,'frag250'))
         for lab,cov,native,equal,band in specs:
-            m,gs=aggregate(q,raster,cov,native,equal,band,have_climate)
+            climate=have_climate and lab!='terrain_only'
+            extra=NEW if climate else NEW[:2]
+            m,gs=aggregate(q,raster,cov,native,equal,band,climate)
             p={'label':lab,'geographic_support':gs}
             if not m.empty:
                 d=tab.merge(m,on='group',validate='many_to_one')
@@ -162,7 +165,8 @@ def main(a):
             print('PANEL',threshold,mode,scope,lab,gs,flush=True)
         out['panels'].append(rec)
     out['island_level_response']={mode:island_direct(raw,geo,raster,T[mode]) for mode in T}
-    pathlib.Path(a.output).write_text(json.dumps(out,indent=2,allow_nan=False))
+    if have_climate:out['island_level_terrain_only']={mode:island_direct(raw,geo,raster,T[mode],False) for mode in T}
+    pathlib.Path(a.output).write_text(json.dumps(out,indent=2,allow_nan=False,default=lambda v:v.item() if isinstance(v,np.generic) else (_ for _ in ()).throw(TypeError(type(v).__name__))))
     print('MODELS_COMPLETE',[(p['threshold_km'],p['mode'],p['tests'][0]['geographic_support']) for p in out['panels'] if p['tests']],flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser()
