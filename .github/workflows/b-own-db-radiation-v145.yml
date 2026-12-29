@@ -1,0 +1,61 @@
+name: B v145 own DB global diversification screen
+on:
+  push:
+    branches: [analysis/b-own-db-radiation-v145]
+    paths:
+      - 'analysis/b_own_db_radiation_v145/**'
+      - '.github/workflows/b-own-db-radiation-v145.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  global-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install numerical dependencies
+        run: pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+      - name: Run mathematical self-tests
+        run: python analysis/b_own_db_radiation_v145/run.py --selftest
+      - name: Restore and verify frozen own database sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/b145"
+          mkdir -p "$stage/traits" "$stage/status" outputs/b145
+          roster=data/v2/staging/gbif/collected/island_species_occurrences.csv.gz
+          taxa=data/v2/staging/gbif/collected/island_taxa.csv
+          geo=results/geography_20260924/corrected_geography_covariates.csv
+          test "$(git hash-object "$roster")" = d311557334579a7efbef838cc01f927339d16f77
+          test "$(git hash-object "$taxa")" = 5ae92313517118f0dbb29d8863aa2e379ce88747
+          test "$(git hash-object "$geo")" = 04fb3a8e8a1f7fb44b37231cee85b1989a366844
+          gh run download 52406493648 --repo zuizui0223/island --name all-master-trait-ledger-52406493648 --dir "$stage/traits"
+          evidence=$(find "$stage/traits" -name all_species_trait_evidence.csv.gz -type f)
+          channels=$(find "$stage/traits" -name all_species_trait_value_channels.csv.gz -type f)
+          eligibility=$(find "$stage/traits" -name acquisition_status_by_species.csv.gz -type f)
+          echo "ee2ec261342e47f91bd1b41848645e69003ac53c14a24f7786b1eba26ffc9e9e  $evidence" | sha256sum -c
+          echo "3c29ca292fb19c6d85910ad2d495176fd12221c7f4652a8fa4ff5f3244ad4379  $channels" | sha256sum -c
+          echo "2f4f82aa7433f07338e9fbd64a01ba375b269143ecadb92a9d1a3e81b6dd90a8  $eligibility" | sha256sum -c
+          extra=()
+          if gh run download 34232450884 --repo zuizui0223/island --name chapter1-progressive-analysis-34232450884 --dir "$stage/status"; then
+            status=$(find "$stage/status" -name chapter1_status_flora.csv.gz -type f | head -1)
+            if [[ -n "$status" ]] && echo "6b5006322d15dd87aa3aad3b4dd050d4c6420485521be314ae511f39e05b859a  $status" | sha256sum -c; then
+              extra+=(--native-status "$status")
+            fi
+          fi
+          python -u analysis/b_own_db_radiation_v145/run.py --roster "$roster" --taxa "$taxa" --geo "$geo" --evidence "$evidence" --channels "$channels" --eligibility "$eligibility" --output outputs/b145/summary.json "${extra[@]}"
+      - name: Upload anonymous aggregate results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: own-db-radiation-v145-${{ github.run_id }}
+          path: outputs/b145/summary.json
+          if-no-files-found: warn
+          retention-days: 30
