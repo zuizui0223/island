@@ -1,0 +1,106 @@
+{
+  "full_recovery_receipt.json": {
+    "source_universe": 103,
+    "exact_archives": 103,
+    "verified_original_rows": 120388699,
+    "unique_GBIF_records": 43422124,
+    "unique_species_island_cells": 21716129
+  },
+  "centroid_receipt.json": {
+    "format": "authenticated derived centroids, no coordinates or GBIF IDs",
+    "panels": [
+      {
+        "name": "elevation",
+        "unc": 500,
+        "env": [
+          "elevation"
+        ],
+        "member": "elevation_500.csv",
+        "global_unique_cells": 684857,
+        "mean": {
+          "elevation": 209.60273750578588
+        },
+        "sd": {
+          "elevation": 316.7153300723206
+        },
+        "centroids": 170128,
+        "islands": 1577
+      },
+      {
+        "name": "elevation",
+        "unc": 1000,
+        "env": [
+          "elevation"
+        ],
+        "member": "elevation_1000.csv",
+        "global_unique_cells": 746131,
+        "mean": {
+          "elevation": 214.69714165474963
+        },
+        "sd": {
+          "elevation": 321.2996077889126
+        },
+        "centroids": 203590,
+        "islands": 1644
+      },
+      {
+        "name": "climate",
+        "unc": 500,
+        "env": [
+          "clim1",
+          "clim4",
+          "clim12",
+          "clim15"
+        ],
+        "member": "climate_500.csv",
+        "global_unique_cells": 684857,
+        "mean": {
+          "clim1": 11.375866513983972,
+          "clim4": 440.4581602344069,
+          "clim12": 1203.513748125521,
+          "clim15": 31.816580335622643
+        },
+        "sd": {
+          "clim1": 5.6891103446241,
+          "clim4": 169.86376594482485,
+          "clim12": 687.3472340768727,
+          "clim15": 21.102110994701043
+        },
+        "centroids": 170170,
+        "islands": 1581
+      },
+      {
+        "name": "climate",
+        "unc": 1000,
+        "env": [
+          "clim1",
+          "clim4",
+          "clim12",
+          "clim15"
+        ],
+        "member": "climate_1000.csv",
+        "global_unique_cells": 746131,
+        "mean": {
+          "clim1": 11.301448288915052,
+          "clim4": 439.1954299690756,
+          "clim12": 1211.968600688083,
+          "clim15": 31.753050225342253
+        },
+        "sd": {
+          "clim1": 5.7391395189587895,
+          "clim4": 171.29983641412954,
+          "clim12": 690.4871437297684,
+          "clim15": 20.91430594954233
+        },
+        "centroids": 203634,
+        "islands": 1647
+      }
+    ]
+  },
+  "runs": {
+    "geography": 52455864858,
+    "coordinate_recovery": 52517767112
+  },
+  "sealed_artifact_id": 18150250764,
+  "sealed_sha256": "c3c98038d88b77fb0a652880624da0ab4bdee13732d37aacf7c47ea38c7ec1ec"
+}
