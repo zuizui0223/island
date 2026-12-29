@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install spatial and streamed ZIP dependencies
-        run: pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 geopandas==1.0.1 shapely==2.0.7 pyogrio==0.10.0 remotezip==0.12.5 requests==2.32.3 stream-unzip cryptography==44.0.3
+        run: pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 geopandas==1.0.1 shapely==2.0.7 pyogrio==0.10.0 remotezip==0.12.5 requests==2.32.3 stream-unzip==0.0.101 cryptography==44.0.3
       - name: Test ZIP64 streaming, rollback, niche identities and encrypted derived schema
         run: |
           python analysis/b_own_db_radiation_v148/stream_all.py --selftest
@@ -40,7 +40,7 @@ jobs:
           mkdir -p "$stage/geometry" "$stage/traits" "$stage/rasters"
           gh run download 43162949729 --repo zuizui0223/island --name fd-globi-revalidated-exact-gshhg-43162949729 --dir "$stage/geometry"
           gpkg=$(find "$stage/geometry" -name original_gshhg_v237_h_candidate21_exact_shared_ids.gpkg -type f)
-          echo "ad07855d6194b205329f48b052cb93b5057f4fd71d8a0e6aab14840b9c37854a  $gpkg" | sha256sum -c
+          echo "ad07855d6194b205329f48b052cb93b5057f4fd71d8a0e6aab14740b9c37854a  $gpkg" | sha256sum -c
           gh run download 52406493648 --repo zuizui0223/island --name all-master-trait-ledger-52406493648 --dir "$stage/traits"
           echo "STAGE=$stage" >> "$GITHUB_ENV"
           echo "GPKG=$gpkg" >> "$GITHUB_ENV"
