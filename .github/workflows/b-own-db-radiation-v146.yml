@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install pinned spatial dependencies
-        run: pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 geopandas==1.0.1 shapely==2.0.7 pyogrio==0.10.0
+        run: pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 geopandas==1.0.1 shapely==2.0.7 pyogrio==0.10.0 remotezip==0.12.5
       - name: Check terrain fragmentation identities
         run: python analysis/b_own_db_radiation_v146/geography.py --selftest
       - name: Recover exact original island geometries

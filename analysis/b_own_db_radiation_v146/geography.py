@@ -102,8 +102,30 @@ def selftest():
             assert out['n_dem_cells']==0 and 'elev_p90' not in out
     print('PASS: exact polygon raster masking and terrain metric integration')
 
+def raster_contract(ds):
+    """Record metadata and audit no-data even if TIFF lacks a nodata tag."""
+    meta={'crs':str(ds.crs),'count':ds.count,'width':ds.width,'height':ds.height,'resolution':list(ds.res),'bounds':list(ds.bounds),'dtype':ds.dtypes[0],'nodata':float(ds.nodata) if ds.nodata is not None and np.isfinite(ds.nodata) else None,'scale':ds.scales[0],'offset':ds.offsets[0],'mask_flags':[x.name for x in ds.mask_flag_enums[0]]}
+    if ds.crs is None or not ds.crs.is_geographic or ds.count!=1 or ds.width<40000 or ds.height<16000 or abs(ds.res[0]-NATIVE_RES)>1e-5 or abs(ds.res[1]-NATIVE_RES)>1e-5:
+        return None,meta,'not a verified global 30-arcsecond geographic raster'
+    ocean=[(-140,0),(-30,0),(-120,-40),(-155,30)]
+    inland=[(-100,40),(20,25),(120,-25)]
+    ov=list(ds.sample(ocean,indexes=1,masked=True));iv=list(ds.sample(inland,indexes=1,masked=True))
+    meta['ocean_values']=[None if np.ma.is_masked(x[0]) or not np.isfinite(x[0]) else float(x[0]) for x in ov]
+    if not any(not np.ma.is_masked(x[0]) for x in iv):return None,meta,'no inland support'
+    if ds.nodata is not None and all(np.ma.is_masked(x[0]) for x in ov):
+        return {'nodata':float(ds.nodata) if np.isfinite(ds.nodata) else None,'mask':'explicit_nodata' if np.isfinite(ds.nodata) else 'explicit_nan'},meta,None
+    if all(np.ma.is_masked(x[0]) for x in ov) and any(x in meta['mask_flags'] for x in ('per_dataset','alpha')):
+        return {'nodata':None,'mask':'internal_mask'},meta,None
+    # A file lacking a GDAL nodata tag may still encode the integer fill value.
+    # Only accept one identical extreme integer across all remote ocean checks,
+    # never interpret zero (a legitimate climate value) as missing.
+    oo=meta['ocean_values'];dt=np.dtype(ds.dtypes[0])
+    if np.issubdtype(dt,np.integer) and None not in oo and len(set(oo))==1 and oo[0]!=0 and oo[0] in (np.iinfo(dt).min,np.iinfo(dt).max,-32768,32767,65535) and all(float(x[0])!=oo[0] for x in iv if not np.ma.is_masked(x[0])):
+        return {'nodata':float(oo[0]),'mask':'verified_extreme_integer_ocean_fill'},meta,None
+    return None,meta,'missing or inconsistent ocean nodata mask'
+
 def acquire(directory):
-    import rasterio
+    import rasterio,shutil
     directory.mkdir(parents=True,exist_ok=True)
     ledger={}
     zp=directory/'wc2.1_30s_elev.zip'
@@ -113,24 +135,56 @@ def acquire(directory):
         n=[x for x in z.namelist() if x.lower().endswith('.tif')]
         if len(n)!=1:raise ValueError('unexpected elevation archive members')
         dem=directory/'elevation.tif'
-        with z.open(n[0]) as i,dem.open('wb') as o:
-            import shutil
-            shutil.copyfileobj(i,o)
+        with z.open(n[0]) as i,dem.open('wb') as o:shutil.copyfileobj(i,o)
     ledger['elevation']={'url':url,'archive_sha256':sha(zp),'raster_sha256':sha(dem)}
     zp.unlink()
+    contracts={}
     for bio in BIO:
         basename=f'CHELSA_bio{bio}_1981-2010_V.2.1.tif'
-        p=directory/basename
+        p=directory/f'bio{bio}.tif'
         url=fetch([f'{u}/{basename}' for u in CHELSA_ROOTS],p)
         if url:
             try:
-                with rasterio.open(p) as ds:
-                    if ds.crs is None or ds.count!=1 or ds.nodata is None or abs(ds.res[0]-NATIVE_RES)>1e-5:raise ValueError('Unexpected climate raster')
-                ledger[f'bio{bio}']={'url':url,'raster_sha256':sha(p)}
+                with rasterio.open(p) as ds:contract,metadata,error=raster_contract(ds)
+                ledger[f'bio{bio}']={'url':url,'raster_sha256':sha(p),'metadata':metadata,'contract':contract,'error':error}
+                if contract is not None:contracts[str(bio)]=contract
+                else:p.unlink(missing_ok=True)
             except Exception as exc:
-                ledger[f'bio{bio}']={'status':'unreadable','error':str(exc)[:200]};p.unlink(missing_ok=True)
+                ledger[f'bio{bio}']={'url':url,'status':'unreadable','error':str(exc)[:300]};p.unlink(missing_ok=True)
         else:ledger[f'bio{bio}']={'status':'not acquired'}
-    (directory/'raster_source_receipt.json').write_text(json.dumps(ledger,indent=2))
+    if len(contracts)==len(BIO):
+        ledger['climate_provider']='CHELSA_V2.1_1981-2010'
+    else:
+        # A complete alternative product only, not a patchwork of climate normals.
+        # The WorldClim global ZIP is 9.7 GB: request four actual original TIFF
+        # members with HTTP byte ranges, preserving CRC and per-file SHA256.
+        ledger['failed_CHELSA_attempt']={f'bio{k}':ledger.pop(f'bio{k}') for k in BIO}
+        for k in BIO:(directory/f'bio{k}.tif').unlink(missing_ok=True)
+        contracts={}
+        wcurls=['https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_30s_bio.zip','https://biogeo.ucdavis.edu/data/worldclim/v2.1/base/wc2.1_30s_bio.zip']
+        from remotezip import RemoteZip
+        for url in wcurls:
+            trial={}
+            try:
+                with RemoteZip(url,timeout=180,initial_buffer_size=262144) as z:
+                    for k in BIO:
+                        name=f'wc2.1_30s_bio_{k}.tif'
+                        n=[x for x in z.namelist() if pathlib.Path(x).name==name]
+                        if len(n)!=1:raise ValueError(f'{name} not found uniquely in official archive')
+                        p=directory/f'bio{k}.tif'
+                        with z.open(n[0]) as i,p.open('wb') as o:shutil.copyfileobj(i,o,length=2**20)
+                        with rasterio.open(p) as ds:contract,metadata,error=raster_contract(ds)
+                        trial[f'bio{k}']={'url':url,'archive_member':n[0],'zip_crc32':z.getinfo(n[0]).CRC,'raster_sha256':sha(p),'metadata':metadata,'contract':contract,'error':error}
+                        if contract is None:raise ValueError(str(error))
+                        contracts[str(k)]=contract
+                ledger.update(trial);ledger['climate_provider']='WorldClim_2.1_1970-2000';break
+            except Exception as exc:
+                ledger.setdefault('worldclim_attempt_errors',[]).append({'url':url,'error':str(exc)[:400],'completed':trial})
+                contracts={}
+                for k in BIO:(directory/f'bio{k}.tif').unlink(missing_ok=True)
+        if len(contracts)!=len(BIO):ledger['climate_provider']='unavailable'
+    ledger['climate_contracts']=contracts
+    (directory/'raster_source_receipt.json').write_text(json.dumps(ledger,indent=2,allow_nan=False))
     print('RASTER_SOURCES',json.dumps(ledger),flush=True)
 
 def metrics(geom,dem,bios):
@@ -207,12 +261,14 @@ def derive(gpkg,geo,stage,out):
         if dem.crs.to_epsg()!=4326 or abs(dem.res[0]-NATIVE_RES)>1e-6:raise ValueError('invalid WorldClim grid')
         bios=[]
         for b in BIO:
-            p=stage/f'CHELSA_bio{b}_1981-2010_V.2.1.tif'
+            p=stage/f'bio{b}.tif'
             if not p.exists():continue
             ds=stack.enter_context(rasterio.open(p))
             # No interpolation across coastal ocean: nearest cell, nodata preserved.
-            if ds.nodata is None:raise ValueError('climate nodata missing')
-            vrt=stack.enter_context(WarpedVRT(ds,crs=dem.crs,transform=dem.transform,width=dem.width,height=dem.height,resampling=Resampling.nearest,nodata=ds.nodata))
+            contract,metadata,error=raster_contract(ds)
+            if contract is None:raise ValueError('climate source contract failed: '+str(error))
+            opts={'src_nodata':contract['nodata'],'nodata':contract['nodata']} if contract['nodata'] is not None else ({'src_nodata':float('nan'),'nodata':float('nan')} if contract['mask']=='explicit_nan' else {'add_alpha':True})
+            vrt=stack.enter_context(WarpedVRT(ds,crs=dem.crs,transform=dem.transform,width=dem.width,height=dem.height,resampling=Resampling.nearest,**opts))
             bios.append((vrt,ds.scales[0],ds.offsets[0]))
         for idx,r in enumerate(g.itertuples(index=False)):
             result=metrics(r.geometry,dem,bios)
