@@ -87,7 +87,7 @@ def make_panels(roster,geo,T,status=None):
         m=M.loc[grp];available=m.hetero
         all_disp=sqdis(a[PC]);matched=sqdis(b[PC]) if len(b)>=3 else np.nan
         # at least two occupied islands among matched taxa: centroid dispersion can still be zero, valid.
-        r={'group':grp,'genus':gen,'n_all':len(a),'n_match':len(b),'coverage':len(b)/len(a),'effort':np.log1p(total_eff[grp]),'rich_all':np.log(len(a)),'rich_match':np.log(len(b)) if len(b)>=3 else np.nan,'climate_all':all_disp/available if available>1e-10 else np.nan,'climate_match':matched/available if available>1e-10 else np.nan,'climate_raw_match':matched,'functional':(mismatch(b.flower_color)+mismatch(b.flower_shape))/2 if len(b)>=3 else np.nan,'guild_entropy':entropy(g) if g.sum()>=5 else np.nan,'guild_coverage':gcoverage}
+        r={'group':grp,'genus':gen,'n_all':len(a),'n_match':len(b),'coverage':len(b)/len(a),'effort':np.log1p(total_eff[grp]),'rich_all':np.log(len(a)),'rich_match':np.log(len(b)) if len(b)>=3 else np.nan,'climate_all':all_disp/available if available>1e-10 else np.nan,'climate_raw_all':all_disp,'climate_match':matched/available if available>1e-10 else np.nan,'climate_raw_match':matched,'functional':(mismatch(b.flower_color)+mismatch(b.flower_shape))/2 if len(b)>=3 else np.nan,'guild_entropy':entropy(g) if g.sum()>=5 else np.nan,'guild_coverage':gcoverage}
         for col in ('self_incompatibility','mating_system'):
             y=b[col].dropna()
             r[col+'_disparity']=mismatch(y) if len(y)>=3 else np.nan
