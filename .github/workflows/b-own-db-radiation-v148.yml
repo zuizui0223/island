@@ -1,4 +1,4 @@
-name: B v148 full original GBIF replay and direct island niche support
+name: B v148.2 full original replay and bounded-memory environmental centroids
 on:
   push:
     branches: [analysis/b-own-db-radiation-v148]
@@ -27,6 +27,7 @@ jobs:
           python analysis/b_own_db_radiation_v148/stream_all.py --selftest
           python analysis/b_own_db_radiation_v148/seal.py
           python analysis/b_own_db_radiation_v148/compact_niches.py --selftest
+          python analysis/b_own_db_radiation_v148/fast_centroids.py --selftest
           python analysis/b_own_db_radiation_v145/run.py --selftest
           mkdir -p outputs/b148
       - name: Restore verified v147 source inventory
@@ -65,39 +66,36 @@ jobs:
         run: |
           df -h "$STAGE"
           python -u analysis/b_own_db_radiation_v148/stream_all.py --manifest data/v2/staging/gbif/collected/collection_manifest.csv --inventory outputs/b148/archive_inventory.csv --gpkg "$GPKG" --roster data/v2/staging/gbif/collected/island_species_occurrences.csv.gz --eligibility "$ELIGIBILITY" --stage "$STAGE/rasters" --db "$STAGE/full_replay.sqlite" --audit outputs/b148/archive_recovery_audit.json --receipt outputs/b148/full_recovery_receipt.json
-      - name: Restore v146 geographic predictors
-        run: |
-          set -euo pipefail
-          mkdir -p "$STAGE/geographic"
-          source=52455864858
-          if ! gh run download "$source" --repo zuizui0223/island --name "b146-geographic-metrics-$source" --dir "$STAGE/geographic"; then
-            source=52455165511
-            gh run download "$source" --repo zuizui0223/island --name "b146-geographic-metrics-$source" --dir "$STAGE/geographic"
-          fi
-          echo "$source" > outputs/b148/geographic_source_run.txt
-          cp "$STAGE/geographic/geography_receipt.json" outputs/b148/
-      - name: Fit anonymous observed niche response contrasts and encrypt derived centroids for private endemic-status linkage
-        run: |
-          python -u analysis/b_own_db_radiation_v148/compact_niches.py --db "$STAGE/full_replay.sqlite" --gpkg "$GPKG" --stage "$STAGE/rasters" --roster data/v2/staging/gbif/collected/island_species_occurrences.csv.gz --evidence "$EVIDENCE" --channels "$CHANNELS" --eligibility "$ELIGIBILITY" --geo results/geography_20260924/corrected_geography_covariates.csv --raster "$STAGE/geographic/island_raster_metrics.csv.gz" --effort data/v2/staging/gbif/collected/island_observation_effort.csv --output outputs/b148/summary.json --public_key analysis/b_own_db_radiation_v148/recipient_public.pem --sealed outputs/b148/derived_centroids.sealed
-      - name: Confirm full exact archive recovery (partial coverage is not full recovery)
+      - name: Verify all source archives and exact reproduced support before niche fitting
         run: |
           python - <<'PY2'
           import json
           r=json.load(open('outputs/b148/full_recovery_receipt.json'))
           assert r['exact_archives']==103 and r['verified_original_rows']==120388699, r
+          assert r['unique_GBIF_records']==43422124 and r['unique_species_island_cells']==21716129, r
           PY2
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: b148-full-original-niche-results-${{ github.run_id }}
+          name: b1482-verified-recovery-${{ github.run_id }}
           path: |
             outputs/b148/archive_inventory.csv
             outputs/b148/archive_recovery_audit.json
             outputs/b148/full_recovery_receipt.json
             outputs/b148/point_raster_receipt.json
-            outputs/b148/geographic_source_run.txt
-            outputs/b148/geography_receipt.json
-            outputs/b148/summary.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Sample each unique spatial cell once and calculate all species centroids in one SQL pass
+        run: |
+          python -u analysis/b_own_db_radiation_v148/fast_centroids.py --db "$STAGE/full_replay.sqlite" --gpkg "$GPKG" --stage "$STAGE/rasters" --public_key analysis/b_own_db_radiation_v148/recipient_public.pem --sealed outputs/b148/derived_centroids.sealed --receipt outputs/b148/centroid_receipt.json
+          test -s outputs/b148/derived_centroids.sealed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b1482-sealed-centroids-${{ github.run_id }}
+          path: |
+            outputs/b148/full_recovery_receipt.json
+            outputs/b148/point_raster_receipt.json
+            outputs/b148/centroid_receipt.json
             outputs/b148/derived_centroids.sealed
           if-no-files-found: warn
           retention-days: 90
