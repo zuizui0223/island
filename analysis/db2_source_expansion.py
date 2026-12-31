@@ -81,11 +81,19 @@ def run():
     work=P(sys.argv[2]);work.mkdir(parents=True,exist_ok=True)
     root=P(sys.argv[3]);temp=work/"ferrer";temp.mkdir(exist_ok=True)
     masterframe=pd.read_csv("data/v2/staging/gbif/collected/island_taxa.csv",dtype=str).fillna("")
-    names=set(masterframe.accepted_species)-{""};assert len(names)==106295,len(names)
+    # The master includes provisional taxa that were not in DB1.
+    roster=P("data/v2/staging/traits/direct_llm_pilot/20260807_europe_pmc_reproduction_integrated/strict_species_axis_coverage.csv.gz")
+    names=set(pd.read_csv(roster,usecols=["accepted_species"],dtype=str).accepted_species)-{""}
+    assert len(names)==106295,len(names)
+    assert sha(("\n".join(sorted(names))+"\n").encode())=="9bbf8e5428b9bf63328d23cc7089b1e7df347ab45d78a06798ab3bd4cf104eef","fixed name roster differs"
+    assert names<=set(masterframe.accepted_species)
     namegroups=C.defaultdict(set)
     for n in names:namegroups[norm(n)].add(n)
     master={k:next(iter(v)) for k,v in namegroups.items() if len(v)==1}
     nc,providers,extended=candidates(master,work)
+    # Only normalized candidates derived from the explicitly CC-BY NHM public dataset.
+    pd.DataFrame([{"accepted_species":n,"trait_name":t,"state_sets":json.dumps(sorted(v)),"doi":"10.5519/p3dm31kc"} for (n,t),v in sorted(nc.items())]).to_csv(out/"nhm_public_atomic_candidates.csv.gz",index=False,compression="gzip")
+    emit(out/"nhm_census.json",providers)
     # Rebuild cleared reference only; full v1 is owner-only and not uploaded.
     meta=json.loads(fetch("https://zenodo.org/api/records/22704973"))
     ent=next(a for a in meta["files"] if a["key"]=="species_axis_coverage.public.csv.gz")
@@ -115,7 +123,8 @@ def run():
     for a in csv.DictReader(gzip.open(root/"wang_full"/"wang_public_namehash_symmetry.tsv.gz","rt"),delimiter="\t"):
         wang[a["name_sha256"]].add(a["state"])
     other=C.defaultdict(set)
-    for k,v in prior.items():add(other,k,v)
+    for k,v in prior.items():
+        if k[0] in names:add(other,k,v)
     for n in names:
         v=wang.get(namehash(n))
         if v:add(other,(n,"floral_symmetry"),v)

@@ -80,7 +80,7 @@ jobs:
         run: python scripts/article_a_public_bee_match.py --geography results/geography_20260924/corrected_geography_covariates.csv --work "$RUNNER_TEMP/bee" --out "$RUNNER_TEMP/bee_match.csv"
       - name: H1 to H4 using fixed flora and original score/model functions
         run: python -m analysis.db2_refit "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/bee_match.csv"
-      - name: Upload aggregate receipts only
+      - name: Upload aggregate receipts and CC-BY NHM candidate matrix
         if: always()
         uses: actions/upload-artifact@v4
         with:
