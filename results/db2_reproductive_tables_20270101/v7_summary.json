@@ -1,0 +1,260 @@
+{
+  "scope": "v7 recovered v6 + explicit reproductive source candidates; private fixed 106295 species; no change to manuscript primary",
+  "run_ids": [
+    53027640482,
+    53028065957
+  ],
+  "source_match": {
+    "sources": {
+      "Dendrobium_2025_10.48130/tp-0025-0019_GBIF_exact_synonym": {
+        "extracted": 6,
+        "matched": 6,
+        "corroborates_existing_candidate": 3,
+        "new_candidate_key": 1,
+        "different_candidate_state": 2
+      },
+      "Kudo_2022_10.1111/1440-1703.12314_GBIF_exact_synonym": {
+        "extracted": 4,
+        "matched": 4,
+        "corroborates_existing_candidate": 1,
+        "new_candidate_key": 3
+      },
+      "Newstrom_Robertson_2005_10.1080/0028825X.2005.9512943": {
+        "extracted": 43,
+        "matched": 40,
+        "new_candidate_key": 16,
+        "name_unmatched": 3,
+        "corroborates_existing_candidate": 23,
+        "different_candidate_state": 1
+      },
+      "Lord_2015_10.1093/aobpla/plv095": {
+        "extracted": 67,
+        "name_unmatched": 6,
+        "matched": 61,
+        "new_candidate_key": 31,
+        "corroborates_existing_candidate": 27,
+        "different_candidate_state": 3
+      }
+    },
+    "synonym_species_count": 10,
+    "new_source_rows": 120
+  },
+  "lord_supplement": {
+    "doi": "10.1093/aobpla/plv095",
+    "archive_sha256": "a2ca8ff9207c3608c2ca24c5ab3aa7d8ca1df3ab7475ed595a2512ffa636aa78",
+    "table_species_rows": 320,
+    "full_SC": 62,
+    "SI": 6,
+    "partial_SC_excluded": 6,
+    "infraspecific_excluded": 1,
+    "note": "paper abstract/summary reports 321 species / 94 with compatibility data; observed supplement counts retained without extrapolation"
+  },
+  "dryad_files": "metadata succeeded, downloads returned 401; no traits added",
+  "coverage": {
+    "baseline_cells": 222688,
+    "denominator": 318885,
+    "baseline_direct_cells": 102932,
+    "new_source_supported_axis_cells": 9186,
+    "new_axis_by_axis": {
+      "floral_structural_complexity": 9067,
+      "flower_colour": 112,
+      "reproductive_assurance": 7
+    },
+    "candidate_coverage": 0.7271398780124496,
+    "atomic_before": 288211,
+    "atomic_after": 326796,
+    "direct_atomic_before": 133421,
+    "source_augmented_direct_atomic": 180653,
+    "low_axis_with_new_or_matching_source": 21222,
+    "low_axis_all_old_atomic_exactly_matched": 4254,
+    "matching_original_direct_atomic": 69671,
+    "formal_high_medium_upgrade": 0,
+    "quality_note": "New source-supported cells and low concordance are provisional, not historical high/medium promotions or independent field validation. Conflicts preserve original data."
+  },
+  "net_delta": {
+    "atomic_after": 8,
+    "new_source_supported_axis_cells": 0,
+    "matching_original_direct_atomic": 35,
+    "low_axis_with_new_or_matching_source": 0
+  },
+  "priority": {
+    "roster": 106295,
+    "no_reproductive_axis": 57791,
+    "missing_both_SC_and_autonomous": 64348,
+    "no_reproductive_axis_present_on_fixed_islands": 57744,
+    "no_reproductive_axis_island_species_pairs": 246893,
+    "top_1000_missing_reproductive_axis_island_species_pairs": 76043
+  },
+  "private_local_refit": {
+    "scope": "fixed original H1 4379-island union; scope labels distinguish cleared or owner baseline, provisional candidates",
+    "flora_pairs": 1037175,
+    "flora_islands": 4379,
+    "covariate_islands": 8264,
+    "h1_rows": 112,
+    "h2_rows": 32,
+    "h3b_rows": 24,
+    "h4_rows": 24
+  },
+  "h1": [
+    {
+      "region": "northern_midlatitude",
+      "beta": 0.05602138351423024,
+      "p": 0.009011689210455663
+    },
+    {
+      "region": "northern_high_latitude",
+      "beta": 0.13626051136512332,
+      "p": 0.008590163609810835
+    },
+    {
+      "region": "tropical",
+      "beta": 0.12134676052241959,
+      "p": 0.007086943975620058
+    },
+    {
+      "region": "southern_extratropical",
+      "beta": 0.16989824255227742,
+      "p": 0.01574590417527414
+    }
+  ],
+  "h2": [
+    {
+      "region": "northern_midlatitude",
+      "estimate": 0.022134215409182447,
+      "se": 0.010976859731627828,
+      "p": 0.04375364016971478
+    },
+    {
+      "region": "northern_high_latitude",
+      "estimate": 0.11480378838714914,
+      "se": 0.0303911232758127,
+      "p": 0.00015838288543504477
+    },
+    {
+      "region": "tropical",
+      "estimate": 0.05067149146651111,
+      "se": 0.021204950805631576,
+      "p": 0.01686642608073171
+    },
+    {
+      "region": "southern_extratropical",
+      "estimate": 0.05203439860073444,
+      "se": 0.042532438390051976,
+      "p": 0.2211767585914987
+    }
+  ],
+  "h3b": [
+    {
+      "scope": "v7_all",
+      "family": "reproductive",
+      "analysis": "primary",
+      "score_species": 7943,
+      "evaluable": true,
+      "estimate": -0.3147581127563891,
+      "se": 0.09750221101409877,
+      "z": -3.2282151295099886,
+      "two_sided_p": 0.0012456525710729987,
+      "one_sided_negative_p": 0.0006228262855364993,
+      "n_cells": 776,
+      "n_publications": 434,
+      "n_sites": 601,
+      "n_species": 490
+    },
+    {
+      "scope": "v7_all",
+      "family": "accessibility",
+      "analysis": "primary",
+      "score_species": 13471,
+      "evaluable": true,
+      "estimate": -0.38514734507301857,
+      "se": 0.12370084967499431,
+      "z": -3.1135383959361334,
+      "two_sided_p": 0.0018485845526741984,
+      "one_sided_negative_p": 0.0009242922763370992,
+      "n_cells": 304,
+      "n_publications": 171,
+      "n_sites": 248,
+      "n_species": 178
+    },
+    {
+      "scope": "v7_provisional_direct",
+      "family": "reproductive",
+      "analysis": "primary",
+      "score_species": 3053,
+      "evaluable": true,
+      "estimate": -0.3148486065962404,
+      "se": 0.09749267595777637,
+      "z": -3.2294590696494976,
+      "two_sided_p": 0.0012402463307592706,
+      "one_sided_negative_p": 0.0006201231653796353,
+      "n_cells": 774,
+      "n_publications": 434,
+      "n_sites": 601,
+      "n_species": 488
+    },
+    {
+      "scope": "v7_provisional_direct",
+      "family": "accessibility",
+      "analysis": "primary",
+      "score_species": 6425,
+      "evaluable": true,
+      "estimate": -0.38261525312830297,
+      "se": 0.12470365522378872,
+      "z": -3.0681959758250494,
+      "two_sided_p": 0.0021535533607571133,
+      "one_sided_negative_p": 0.0010767766803785567,
+      "n_cells": 300,
+      "n_publications": 167,
+      "n_sites": 244,
+      "n_species": 175
+    }
+  ],
+  "h4": [
+    {
+      "scope": "v7_all",
+      "region": "northern_midlatitude",
+      "sc": true,
+      "common": true,
+      "n": 90,
+      "blocks": 26,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.02789325644252934,
+        "se": 0.015453444017460197,
+        "ci_low": -0.05972022016930341,
+        "ci_high": 0.00393370728424473,
+        "p": 0.08313628496620111
+      },
+      "distance_with_bee": {
+        "beta": 0.0014550316627633276,
+        "se": 0.016617696441059062,
+        "ci_low": -0.03276975481554907,
+        "ci_high": 0.03567981814107572,
+        "p": 0.9309246442493857
+      }
+    },
+    {
+      "scope": "v7_provisional_direct",
+      "region": "northern_midlatitude",
+      "sc": true,
+      "common": true,
+      "n": 89,
+      "blocks": 26,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.04547309819906507,
+        "se": 0.014662862752538986,
+        "ci_low": -0.07567182933164945,
+        "ci_high": -0.0152743670664807,
+        "p": 0.004728242962702371
+      },
+      "distance_with_bee": {
+        "beta": -0.0030120613669230205,
+        "se": 0.016458969634754333,
+        "ci_low": -0.03690994386829543,
+        "ci_high": 0.030885821134449386,
+        "p": 0.8562707347443251
+      }
+    }
+  ]
+}
