@@ -109,10 +109,21 @@ def run():
     emit(out/"nhm_census.json",providers)
     assert any(t=="tube_depth_class" for n,t in nc),"NHM numeric header/units failed"
     # Rebuild cleared reference only; full v1 is owner-only and not uploaded.
-    meta=json.loads(fetch("https://zenodo.org/api/records/22704973"))
-    ent=next(a for a in meta["files"] if a["key"]=="species_axis_coverage.public.csv.gz")
-    b=fetch(ent["links"].get("content") or ent["links"]["self"])
-    assert sha(b)=="5bfe3ff4a7417fc73fff67e67915db2300c0102a6c3af5e09821302aa553da12"
+    import time
+    expected_public="5bfe3ff4a7417fc73fff67e67915db2300c0102a6c3af5e09821302aa553da12"
+    urls=["https://zenodo.org/records/22704973/files/species_axis_coverage.public.csv.gz?download=1","https://zenodo.org/api/records/22704973/files/species_axis_coverage.public.csv.gz/content"]
+    b=None
+    for attempt in range(3):
+        for url in urls:
+            try:
+                raw=fetch(url,headers={"User-Agent":"island-reproducibility/2.0","Accept":"application/octet-stream"})
+                if sha(raw)==expected_public:b=raw;break
+                print("Public reference hash mismatch",url,sha(raw),flush=True)
+            except requests.RequestException as e:print("Public reference fetch",str(e),flush=True)
+        if b is not None:break
+        time.sleep(5*(attempt+1))
+    assert b is not None,"Zenodo reference unavailable or hash mismatch; do not substitute"
+
     public,pc,pcounts=parse_public(b,names);assert len(public)==46274
     states0=singleton(pc)
     # Reuse reviewed public-source replay and exact source prepared Ferrer SC/SI.

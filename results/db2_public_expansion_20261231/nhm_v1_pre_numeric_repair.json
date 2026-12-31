@@ -1,0 +1,56 @@
+{
+  "scope": "NHM-only, exact full DB1 comparator, pending promotion",
+  "baseline_cells": 222688,
+  "denominator": 318885,
+  "traits": {
+    "flower_primary_color": {
+      "candidates": 13651,
+      "provider_conflict": 3067,
+      "partial_agreement": 1494,
+      "exact_agreement": 8794,
+      "disjoint": 285,
+      "new_atomic_trait": 11
+    },
+    "inflorescence_display": {
+      "candidates": 2881,
+      "exact_agreement": 2517,
+      "partial_agreement": 55,
+      "new_atomic_trait": 70,
+      "disjoint": 108,
+      "provider_conflict": 131
+    },
+    "floral_symmetry": {
+      "candidates": 98,
+      "exact_agreement": 69,
+      "new_atomic_trait": 24,
+      "partial_agreement": 2,
+      "disjoint": 3
+    },
+    "floral_form": {
+      "candidates": 492,
+      "new_atomic_trait": 92,
+      "exact_agreement": 348,
+      "disjoint": 41,
+      "partial_agreement": 5,
+      "provider_conflict": 6
+    }
+  },
+  "axis_cells": {
+    "direct_redundancy_or_extension": {
+      "flower_colour": 10269,
+      "floral_structural_complexity": 3116
+    },
+    "low_verify_candidate": {
+      "flower_colour": 19,
+      "floral_structural_complexity": 4
+    },
+    "previously_unresolved": {
+      "flower_colour": 11,
+      "floral_structural_complexity": 2
+    }
+  },
+  "new_axis_candidates": 13,
+  "potential_coverage": 0.6983740219828465,
+  "low_upgrade_candidates": 23,
+  "verified_new_direct_cells": null
+}
