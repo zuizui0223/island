@@ -1,0 +1,104 @@
+{
+  "records": [
+    {
+      "species": "Aeschynanthus acuminatus",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1038/s41598-019-53035-2",
+      "evidence": "Bagged 7 flowers yielded no fruits; hand cross 40% (15 flowers), natural 60%. Small sample, provisional."
+    },
+    {
+      "species": "Aeschynanthus acuminatus",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.1038/s41598-019-53035-2",
+      "evidence": "Hand geitonogamy 18% fruit (11 flowers) versus hand cross 40%; partial compatibility, provisional."
+    },
+    {
+      "species": "Mahonia fortunei",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.1002/ece3.74842",
+      "evidence": "Hand self 29.07% fruit, cross 61.67%; seed number not distinguishable between self and cross. Bagging residual fruit not coded as absence."
+    },
+    {
+      "species": "Edmundoa lindenii",
+      "trait": "self_incompatibility",
+      "state": "SI",
+      "doi": "10.7717/peerj.8836",
+      "evidence": "Author-defined SI in studied population; manual self 4/49 fruits with seeds, cross 127/130. Parthenocarpy reported."
+    },
+    {
+      "species": "Rhododendron arboreum",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.3389/fpls.2024.1355680",
+      "evidence": "Neither unmanipulated bagged nor apomixis treatment set fruit in either flower colour morph."
+    },
+    {
+      "species": "Ardisia gigantifolia",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1186/s12870-026-09643-y",
+      "evidence": "Spontaneous self treatment 0/348 fruit; hand self 3.20%, hand cross 7.29%."
+    },
+    {
+      "species": "Aesculus indica",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.3390/plants13020183",
+      "evidence": "Bagged flower buds and apomixis treatment failed to set fruits; open and emasculated open control did."
+    },
+    {
+      "species": "Corybas geminigibbus",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1186/s12870-022-03816-1",
+      "evidence": "Bagged control 0/15 fruits; hand self 9/10, hand cross 4/10."
+    },
+    {
+      "species": "Physalis gracilis",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1186/s40529-026-00500-7",
+      "evidence": "Three cultivated accessions: autonomous, hand self and agamospermy treatments all zero fruits."
+    },
+    {
+      "species": "Phalaenopsis pulcherrima",
+      "trait": "mating_system",
+      "state": "predominantly_outcrossing",
+      "doi": "10.1186/s12870-019-2179-y",
+      "evidence": "Eight maternal capsules: multilocus outcrossing 1.000 in all sampled maternal plants."
+    },
+    {
+      "species": "Phalaenopsis pulcherrima",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.1186/s12870-019-2179-y",
+      "evidence": "Artificial self fruits 89.2%, cross 90.4%; original SI disagreement retained for adjudication."
+    },
+    {
+      "species": "Linum trigynum",
+      "trait": "mating_system",
+      "state": "predominantly_selfing",
+      "doi": "10.1093/molbev/msae087",
+      "evidence": "Population genomic equilibrium-based effective selfing estimate 0.93; provisional inferred estimate, not parentage measurement."
+    },
+    {
+      "species": "Linum trigynum",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.1093/molbev/msae087",
+      "evidence": "Controlled self pollen tube assays and authors report self compatibility; original SI disagreement not overwritten."
+    },
+    {
+      "species": "Saraca asoca",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1186/s40064-016-3709-9",
+      "evidence": "Individual bagging before anthesis 0/227 fruit; cross 2.43%; 10 trees, 3 years."
+    }
+  ],
+  "status": "reviewed first subset; not all 177 papers",
+  "source_run": 52908268716
+}
