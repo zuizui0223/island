@@ -1,0 +1,24 @@
+name: Article A public pollination experiment acquisition
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/expanded_acquire.py'
+      - '.github/workflows/article-a-public-pollination.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - run: python analysis/article_a_tropical_sc_20261219/expanded_acquire.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-pollination-sources
+          path: public_pollination/

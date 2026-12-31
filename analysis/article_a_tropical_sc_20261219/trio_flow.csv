@@ -1,0 +1,10 @@
+panel,group,source,records,species,islands,matched_species,matched_islands
+known,apidae,101,479748,483,873,30,620
+known,fly,28,83145,746,555,24,363
+known,moth,166,30643,323,604,93,418
+inclusive,apidae,101,505336,611,994,38,715
+inclusive,fly,28,95365,878,656,24,437
+inclusive,moth,166,49175,362,700,95,493
+wild,apidae,101,436634,482,791,29,406
+wild,fly,28,83145,746,555,24,363
+wild,moth,166,30643,323,604,93,418

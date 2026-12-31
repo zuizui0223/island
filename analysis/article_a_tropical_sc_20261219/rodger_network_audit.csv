@@ -1,0 +1,117 @@
+source,study,plant,mainland,taxa,visits,resolved_weight,species_weight,genus_weight,exact_experiments
+WoL,WOL:Barrett & Helenurm 1987,aralia nudicaulis,True,17,66.0,0.9848484848484849,0.19696969696969696,0.030303030303030304,0
+EuPPollNet,EU:14_Dupont,arnica montana,True,16,35.0,1.0,0.37142857142857144,0.0,0
+EuPPollNet,EU:11_Clough,campanula rotundifolia,True,5,6.0,0.8333333333333333,0.3333333333333333,0.0,0
+EuPPollNet,EU:11_Clough,campanula rotundifolia,True,8,26.0,0.9615384615384615,0.07692307692307693,0.0,0
+EuPPollNet,EU:14_Dupont,campanula rotundifolia,True,10,73.0,1.0,0.2602739726027397,0.0,0
+EuPPollNet,EU:20_Hoiss,campanula rotundifolia,True,6,7.0,0.9999999999999998,0.2857142857142857,0.0,0
+WoL,WOL:Barrett & Helenurm 1987,chimaphila umbellata,True,3,70.0,1.0,0.12857142857142856,0.0,0
+EuPPollNet,EU:18_Bartomeus,cistus monspeliensis,True,6,16.0,1.0,0.4375,0.3125,0
+EuPPollNet,EU:18_Bartomeus,cistus monspeliensis,True,5,14.0,1.0,0.2857142857142857,0.35714285714285715,0
+EuPPollNet,EU:1_Bartomeus,cistus monspeliensis,True,7,29.0,1.0,0.0,0.034482758620689655,0
+EuPPollNet,EU:1_Bartomeus,cistus monspeliensis,True,12,33.0,1.0,0.0,0.0,0
+EuPPollNet,EU:1_Bartomeus,cistus monspeliensis,True,13,29.0,0.9655172413793104,0.06896551724137931,0.06896551724137931,0
+EuPPollNet,EU:1_Bartomeus,cistus monspeliensis,True,5,12.0,1.0,0.0,0.0,0
+EuPPollNet,EU:27_Castro,cistus monspeliensis,True,13,85.0,0.988235294117647,0.2235294117647059,0.023529411764705882,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,29,281.0,0.9999999999999999,0.010676156583629894,0.0035587188612099642,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,38,388.0,0.9999999999999998,0.07216494845360824,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,35,160.0,0.9999999999999999,0.03125,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,53,490.0,0.9938775510204082,0.044897959183673466,0.01020408163265306,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,16,80.0,1.0,0.0,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,35,231.0,0.9956709956709958,0.10822510822510822,0.004329004329004329,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,34,240.0,1.0,0.07916666666666666,0.004166666666666667,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,25,174.0,1.0000000000000002,0.022988505747126436,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,39,292.0,1.0,0.17465753424657532,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,39,190.0,1.0000000000000002,0.07894736842105263,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,26,244.0,1.0,0.00819672131147541,0.004098360655737705,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,19,77.0,1.0,0.07792207792207793,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,9,18.0,1.0,0.05555555555555555,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,43,176.0,1.0,0.37499999999999994,0.011363636363636364,0
+EuPPollNet,EU:54_Lazaro,cistus monspeliensis,False,34,156.0,1.0,0.10256410256410257,0.0,0
+WoL,WOL:Bartomeus et al 2008,cistus monspeliensis,True,21,103.0,0.8640776699029125,0.019417475728155338,0.029126213592233007,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,4,13.0,1.0,0.8461538461538463,0.15384615384615385,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,6,87.0,0.9999999999999999,0.8620689655172413,0.04597701149425287,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,2,34.0,1.0,0.8529411764705882,0.0,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,10,15.0,1.0,0.26666666666666666,0.06666666666666667,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,5,10.0,1.0000000000000002,0.0,0.0,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,7,20.0,1.0000000000000002,0.6000000000000001,0.0,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,2,8.0,1.0,0.75,0.0,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,9,29.0,1.0,0.3793103448275862,0.0,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,4,9.0,1.0,0.4444444444444444,0.0,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,7,16.0,1.0,0.375,0.125,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,9,36.0,1.0,0.36111111111111116,0.05555555555555555,0
+EuPPollNet,EU:18_Bartomeus,cistus salviifolius,True,13,100.0,1.0,0.7000000000000001,0.12000000000000001,0
+EuPPollNet,EU:1_Bartomeus,cistus salviifolius,True,16,36.0,0.8333333333333333,0.05555555555555555,0.027777777777777776,0
+EuPPollNet,EU:1_Bartomeus,cistus salviifolius,True,10,21.0,0.9047619047619047,0.047619047619047616,0.0,0
+EuPPollNet,EU:2_Petanidou,cistus salviifolius,False,2,25.0,1.0,0.0,0.0,0
+EuPPollNet,EU:2_Petanidou,cistus salviifolius,False,6,47.0,1.0,0.0,0.0,0
+EuPPollNet,EU:54_Lazaro,cistus salviifolius,False,13,37.0,1.0,0.02702702702702703,0.0,0
+WoL,WOL:Barrett & Helenurm 1987,cornus canadensis,True,65,167.0,0.9820359281437127,0.27544910179640714,0.18562874251497005,0
+EuPPollNet,EU:9_Heleno,crataegus monogyna,True,16,113.0,0.9823008849557524,0.19469026548672566,0.1415929203539823,0
+EuPPollNet,EU:27_Castro,cytisus multiflorus,True,4,64.0,1.0,0.84375,0.015625,0
+EuPPollNet,EU:27_Castro,cytisus multiflorus,True,7,106.0,0.9716981132075472,0.9433962264150944,0.018867924528301886,0
+EuPPollNet,EU:27_Castro,cytisus multiflorus,True,5,49.0,1.0,0.9183673469387755,0.0,0
+EuPPollNet,EU:14_Dupont,epilobium angustifolium,True,9,14.0,0.9999999999999999,0.5714285714285714,0.0,0
+EuPPollNet,EU:14_Dupont,epilobium angustifolium,True,14,57.0,1.0,0.736842105263158,0.0,0
+EuPPollNet,EU:52_Hadrava,epilobium angustifolium,True,2,8.0,1.0,0.875,0.125,0
+WoL,WOL:Kato et al 1993,epilobium angustifolium,False,7,15.0,0.9999999999999999,0.5333333333333333,0.06666666666666667,0
+EuPPollNet,EU:50_Hervias-Parejo,glaucium flavum,False,11,20.0,1.0,0.15000000000000002,0.0,0
+EuPPollNet,EU:50_Hervias-Parejo,glaucium flavum,False,5,6.0,0.9999999999999999,0.16666666666666666,0.0,0
+EuPPollNet,EU:51_Petanidou,glaucium flavum,False,3,5.0,1.0,0.8,0.0,0
+EuPPollNet,EU:51_Petanidou,glaucium flavum,False,15,85.0,1.0,0.1647058823529412,0.011764705882352941,0
+WoL,WOL:Kato 2000,heptapleurum heptaphyllum,False,22,40.0,1.0,0.0,0.175,0
+WoL,WOL:Inoue et al 1990,impatiens noli-tangere,False,3,20.0,1.0,0.9500000000000001,0.0,0
+WoL,WOL:Inoue et al 1990,lindera obtusiloba,False,19,69.0,0.9999999999999998,0.0,0.0,0
+WoL,WOL:Inoue et al 1990,lindera umbellata,False,7,14.0,0.9999999999999999,0.07142857142857142,0.0,0
+WoL,WOL:Barrett & Helenurm 1987,linnaea borealis,True,21,37.0,0.8918918918918919,0.05405405405405406,0.02702702702702703,0
+WoL,WOL:Graham and Weinstein 2018,macleania bullata,True,6,37.0,1.0,0.0,0.0,0
+EuPPollNet,EU:51_Petanidou,medicago arborea,False,2,11.0,1.0,0.0,0.0,0
+WoL,WOL:Kato et al 1993,oxalis acetosella,False,5,29.0,1.0,0.0,0.20689655172413796,0
+WoL,WOL:Graham and Weinstein 2018,palicourea demissa,True,5,13.0,1.0,0.0,0.0,0
+WoL,WOL:Graham and Weinstein 2018,palicourea demissa,True,11,88.0,0.9999999999999999,0.0,0.0,0
+EuPPollNet,EU:9_Heleno,prunus spinosa,True,6,19.0,1.0,0.3684210526315789,0.0,0
+EuPPollNet,EU:10_Vanbergen,ranunculus acris,True,15,33.0,0.9999999999999998,0.21212121212121213,0.030303030303030304,0
+EuPPollNet,EU:10_Vanbergen,ranunculus acris,True,4,6.0,0.9999999999999999,0.0,0.0,0
+EuPPollNet,EU:10_Vanbergen,ranunculus acris,True,17,57.0,1.0,0.10526315789473684,0.0,0
+EuPPollNet,EU:11_Clough,ranunculus acris,True,5,11.0,1.0,0.2727272727272727,0.0,0
+EuPPollNet,EU:11_Clough,ranunculus acris,True,4,6.0,0.9999999999999999,0.0,0.0,0
+EuPPollNet,EU:11_Clough,ranunculus acris,True,2,6.0,1.0,0.16666666666666666,0.0,0
+EuPPollNet,EU:11_Clough,ranunculus acris,True,4,9.0,1.0,0.2222222222222222,0.0,0
+EuPPollNet,EU:11_Clough,ranunculus acris,True,4,6.0,1.0,0.0,0.0,0
+EuPPollNet,EU:20_Hoiss,ranunculus acris,True,4,8.0,1.0,0.75,0.0,0
+EuPPollNet,EU:20_Hoiss,ranunculus acris,True,13,29.0,0.9999999999999998,0.689655172413793,0.034482758620689655,0
+EuPPollNet,EU:20_Hoiss,ranunculus acris,True,12,23.0,0.9999999999999999,0.43478260869565216,0.043478260869565216,0
+EuPPollNet,EU:20_Hoiss,ranunculus acris,True,5,8.0,1.0,0.125,0.0,0
+EuPPollNet,EU:20_Hoiss,ranunculus acris,True,7,8.0,1.0,0.5,0.0,0
+EuPPollNet,EU:20_Hoiss,ranunculus acris,True,10,14.0,0.9999999999999998,0.49999999999999994,0.0,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,2,13.0,1.0,0.0,0.0,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,2,6.0,1.0,0.6666666666666666,0.0,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,11,23.0,0.9565217391304348,0.608695652173913,0.0,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,9,23.0,1.0,0.6956521739130435,0.0,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,5,27.0,1.0,0.07407407407407407,0.0,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,4,5.0,1.0,0.4,0.0,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,16,24.0,0.9583333333333331,0.16666666666666666,0.041666666666666664,0
+EuPPollNet,EU:52_Hadrava,ranunculus acris,True,2,7.0,1.0,0.0,0.0,0
+WoL,WOL:Dicks et al 2002,ranunculus acris,False,12,44.0,1.0,0.38636363636363635,0.11363636363636365,0
+WoL,WOL:Dicks et al 2002,ranunculus acris,False,11,17.0,1.0,0.4117647058823529,0.23529411764705882,0
+WoL,WOL:Lundgren & Olesen 2005,rhododendron tomentosum,False,6,12.0,0.9166666666666669,0.0,0.0,0
+EuPPollNet,EU:2_Petanidou,thymbra capitata,False,20,93.0,1.0,0.43010752688172044,0.0,0
+EuPPollNet,EU:2_Petanidou,thymbra capitata,False,32,287.0,1.0,0.21951219512195122,0.0,0
+EuPPollNet,EU:51_Petanidou,thymbra capitata,False,21,388.0,0.9999999999999999,0.8376288659793815,0.002577319587628866,0
+EuPPollNet,EU:51_Petanidou,thymbra capitata,False,23,1336.0,0.9999999999999999,0.840568862275449,0.0,0
+EuPPollNet,EU:51_Petanidou,thymbra capitata,False,13,482.0,0.9999999999999999,0.9585062240663901,0.0,0
+EuPPollNet,EU:51_Petanidou,thymbra capitata,False,5,6.0,0.9999999999999999,0.3333333333333333,0.0,0
+EuPPollNet,EU:51_Petanidou,thymbra capitata,False,22,64.0,1.0,0.140625,0.0,0
+EuPPollNet,EU:51_Petanidou,thymbra capitata,False,14,43.0,1.0000000000000002,0.41860465116279066,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium myrtillus,True,22,84.0,0.9999999999999999,0.8214285714285714,0.023809523809523808,0
+EuPPollNet,EU:14_Dupont,vaccinium myrtillus,True,9,37.0,1.0,0.43243243243243246,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium myrtillus,True,14,57.0,0.982456140350877,0.05263157894736842,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium myrtillus,True,9,61.0,1.0,0.7704918032786885,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium uliginosum,True,18,95.0,1.0,0.8,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium uliginosum,True,18,143.0,0.986013986013986,0.8881118881118881,0.006993006993006993,0
+EuPPollNet,EU:14_Dupont,vaccinium uliginosum,True,29,143.0,0.9999999999999999,0.32167832167832167,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium uliginosum,True,12,73.0,0.9726027397260273,0.8630136986301369,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium vitis-idaea,True,20,328.0,1.0,0.9908536585365855,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium vitis-idaea,True,12,125.0,1.0,0.9680000000000001,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium vitis-idaea,True,10,46.0,1.0,0.8695652173913042,0.0,0
+EuPPollNet,EU:14_Dupont,vaccinium vitis-idaea,True,16,76.0,1.0,0.763157894736842,0.0,0

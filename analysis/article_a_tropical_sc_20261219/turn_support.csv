@@ -1,0 +1,5 @@
+km,roster,islands,island_only,raw_replacements,raw_loss_islands,mean_raw_loss,matched_replacement_islands,matched_gain_islands,mainland_incidences,shared_incidences
+500,north56,50,0,0,46,4.18,43,17,392,183
+500,expanded,104,0,0,100,4.75,93,42,808,314
+1000,north56,50,0,0,48,4.4,47,12,403,183
+1000,expanded,106,0,0,104,5.0754716981132075,99,36,855,317

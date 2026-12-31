@@ -1,0 +1,53 @@
+name: Article A H4 empirical species panel
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/h4eff_species*'
+      - '.github/workflows/article-a-h4-empirical-species.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: h4-paired-effectiveness-public
+          run-id: '50679182858'
+          github-token: ${{ github.token }}
+          path: analysis/article_a_tropical_sc_20261219/h4eff_data
+      - working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          echo 'e28ebe99e0dfb27b73fbe6638e568bf98fa95b92c920e1d3d981e8eaea27519a  h4eff_data/PageNicholson2021_SVE-visit-regression_data.csv' | sha256sum -c
+          python -m py_compile h4eff_species_panel.py
+          python h4eff_species_replay.py
+          python h4eff_redundancy.py
+          python - <<'PY'
+          import pandas as pd
+          m=pd.read_csv('h4eff_morinda_results.csv').set_index('mode')
+          assert abs(m.loc['matched','pi_eff_n']-3.0245009)<1e-5
+          a=pd.read_csv('h4eff_redundancy_study.csv')
+          assert a.region.eq('north').sum()==9 and a.region.eq('tropical').sum()==0
+          print('Direct measured-guild results reproduced; tropical macro support remains insufficient.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4-empirical-species-panel
+          path: |
+            analysis/article_a_tropical_sc_20261219/h4eff_species_results.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_species_support.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_redundancy_study.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_redundancy_contrast.csv
+            analysis/article_a_tropical_sc_20261219/h4eff_morinda_results.csv
+            analysis/article_a_tropical_sc_20261219/H4_EMPIRICAL_SPECIES_PANEL.md

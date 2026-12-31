@@ -1,3 +1,19 @@
+# Article A — 21 December 2026 functional-substitution H4 revision
+
+[Main text](MANUSCRIPT.md) · [Supporting information](SUPPLEMENTARY_INFORMATION.md) · [editorial and aggregate check](verify_s17_integration.py)
+
+H4 is reframed as a channel-dependent ecological hypothesis: the available effective alternatives and source plant dependence, rather than visitor loss alone, may determine the floral response to isolation. The abstract, H4 question, methods/results/discussion, scope and conclusion connect the northern bee-richness association, regional network overlap and matched Japanese pollen-delivery contrast to the macro mechanism tests. Appendix S17.4.7–S17.4.9 integrates the 348/311-island regional tests, matched three/six-guild comparison, 187 source dependence interactions and 623 paired empirical records with the direct-support failure and separately labeled transfer analyses. All prior H1–H3 result paragraphs, original H4 result paragraphs, primary families, figures, reference list and S1–S16 are retained; no new biological fit, rights clearance or Word/PDF render. This is an AI-assisted Markdown coauthor draft, requiring independent author scientific/prose review and data/reviewer access before submission. PR #388 remains open.
+
+---
+
+# Article A — 20 December 2026 integrated H1–H4 reading revision
+
+[Main text](MANUSCRIPT.md) · [Supporting information](SUPPLEMENTARY_INFORMATION.md) · [revision verification](verify_s17_integration.py)
+
+This Markdown revision retains the original H1–H4, primary models, title, six figure panels and frozen selectors. It integrates the 19–20 December developmental work in the existing four hypotheses; Appendix S17 provides scope, quantitative results and relative links to the committed analysis code and tables. The emphasis is recurrent reproductive capacity versus contingent floral reassembly, with H3 as functional context and H4 as the test of specific pollinator explanations. No additional biological fitting or new rights clearance is claimed; no new Word/PDF has been rendered. The 18 December reading package remains a prior version, not this revision. The changes await author review and are not a submission or a merge authorization.
+
+---
+
 # Article A — 18 December 2026 coauthor revision
 
 [Main text](MANUSCRIPT.md) · [Supporting information, Appendix S3.1](SUPPLEMENTARY_INFORMATION.md) · [Table S2c](Table_S2c_H1_replay.csv) · [Aggregate check](verify_h1_replay.py)
@@ -89,4 +105,5 @@ The actual log also confirmed **Poppenwimer T. 2022 LifeForm Trait Database, ver
 The branch manuscript now formally cites the exact LifeForm v1 dataset in addition to the associated 2023 paper and uses the exact Zenodo title and creator list. References 35 → 37 → 38 across the review revisions; 38 contiguous numbers, first-use order and main/SI cross-references verified. Methods, Results, abstract, conclusion and Data Availability are unchanged from the preceding revision; SI changes only citation indices. New manuscript blob `7a1a0aa65ad36215bc4a5556f4e88f47c37ea38a`, SI blob `88f320b67794d98161c4fb04e91b74bbe8900a6f`. The successful CLI execution was on the pre-citation-update text; the changes after that run were citation-only and checked separately. [Receipt](PUBLIC_METADATA_AND_CLI_RECEIPT_20261209.json).
 
 Do not interpret the verified external deposit licences as permission to publish the full compiled plant database or protected model inputs. The journal-specific length rule, data-provider decisions, editor-approved reviewer access, strict H1 replay, human scientific review and author approval remain open. General Royal Society guidance still requires first-submission Word, dataset DOI references, and journal-specific length confirmation. No Word/PDF rebuild or external correspondence.
+
 

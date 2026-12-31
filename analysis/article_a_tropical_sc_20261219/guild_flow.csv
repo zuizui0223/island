@@ -1,0 +1,11 @@
+scope,group,species,islands,records,positive_species
+all,matched,69,128,710,55
+all,bee_only,8,62,88,5
+all,mixed,40,120,456,34
+all,bee_hover,30,96,297,25
+all,bee_only_ge2,1,34,34,1
+direct,matched,69,128,710,55
+direct,bee_only,8,62,88,5
+direct,mixed,40,120,456,34
+direct,bee_hover,30,96,297,25
+direct,bee_only_ge2,1,34,34,1

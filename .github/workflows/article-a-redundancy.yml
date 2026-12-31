@@ -1,0 +1,38 @@
+name: Article A detection-adjusted redundancy versus complete loss
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/redundancy*'
+      - 'analysis/article_a_tropical_sc_20261219/red_*.npz'
+      - '.github/workflows/article-a-redundancy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Refit paired models and pool detection uncertainty
+        working-directory: analysis/article_a_tropical_sc_20261219
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python -m py_compile redundancy_panel.py redundancy_fit.py redundancy_replay.py
+          python redundancy_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redundancy-comparison
+          path: |
+            analysis/article_a_tropical_sc_20261219/redundancy_results.csv
+            analysis/article_a_tropical_sc_20261219/redundancy_cv.csv
+            analysis/article_a_tropical_sc_20261219/redundancy_support.csv

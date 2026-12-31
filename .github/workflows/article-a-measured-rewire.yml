@@ -1,0 +1,85 @@
+name: Article A measured pollen and visitor substitution
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/hiraiwa_rewire*'
+      - 'analysis/article_a_tropical_sc_20261219/rewire_*'
+      - '.github/workflows/article-a-measured-rewire.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measured-pollen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - name: Download pinned original Figshare study data
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          mkdir -p hiraiwa
+          curl -fsSL --retry 3 https://ndownloader.figshare.com/files/44120978 -o hiraiwa/code.R
+          curl -fsSL --retry 3 https://ndownloader.figshare.com/files/44120981 -o hiraiwa/data_main.csv
+          curl -fsSL --retry 3 https://ndownloader.figshare.com/files/44120984 -o hiraiwa/data_pollen.csv
+          curl -fsSL --retry 3 https://ndownloader.figshare.com/files/44120987 -o hiraiwa/data_sp_plant.csv
+          curl -fsSL --retry 3 https://ndownloader.figshare.com/files/44120990 -o hiraiwa/data_sp_pollinator.csv
+      - name: Run complete matched-species analysis on public source rows
+        working-directory: analysis/article_a_tropical_sc_20261219
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python hiraiwa_rewire.py hiraiwa
+          python - <<'PY'
+          import pandas as pd
+          a=pd.read_csv('hiraiwa_rewire_support.csv').set_index('tag')
+          assert (int(a.loc['all_pollen','cells']),int(a.loc['common_pollen_z','cells']))==(119,88)
+          d=pd.read_csv('hiraiwa_rewire_results.csv')
+          x=d[(d.tag=='paired_pollen_z_minus_visit')&(d.term=='ixdepth')].iloc[0]
+          assert abs(x.estimate+1.126569)<.0001 and abs(x.p-.013790)<.0001
+          print('Paired contrast verified:',x.estimate,x.p)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-pollen-visit-comparison
+          path: |
+            analysis/article_a_tropical_sc_20261219/hiraiwa_rewire_support.csv
+            analysis/article_a_tropical_sc_20261219/hiraiwa_rewire_results.csv
+            analysis/article_a_tropical_sc_20261219/H4_REWIRE.md
+  network-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - name: Fetch original EuPPollNet and Web of Life data
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          ROOT=https://raw.githubusercontent.com/joseblanuza/EuPPollNet/806744c52d1ef7b64b756ad9ea68f20a7de2da9f/Data/3_Final_data
+          curl -fsSL --retry 3 "$ROOT/Interaction_data.csv.gz" -o rodger_eupp.csv.gz
+          curl -fsSL --retry 3 "$ROOT/Metadata.csv" -o rodger_eupp_metadata.csv
+          curl -fsSL --retry 3 'https://www.web-of-life.es/download/everything/' -o mainland_wol.zip
+      - name: Rebuild matched public networks and equal-record draws
+        working-directory: analysis/article_a_tropical_sc_20261219
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python rewire_pairs.py
+          python rewire_network_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matched-visitor-screen
+          path: analysis/article_a_tropical_sc_20261219/rewire_network_summary.csv

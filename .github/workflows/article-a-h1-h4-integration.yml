@@ -1,0 +1,26 @@
+name: Article A H1-H4 manuscript integration
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'submission/prsb_current/coauthor_review_20261208/**'
+      - '.github/workflows/article-a-h1-h4-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial-and-aggregate-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            submission/prsb_current/coauthor_review_20261208
+            analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify retained results, H1-H4 structure and linked extension statistics
+        run: python submission/prsb_current/coauthor_review_20261208/verify_s17_integration.py

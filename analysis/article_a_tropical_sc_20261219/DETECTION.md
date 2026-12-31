@@ -1,0 +1,31 @@
+# Annual repeated records and depth-specific potential reach on 276 islands
+
+The prespecified 500 km panel contains 276 northern islands and 34 spatial blocks. All have records from the three focal families on both the island and mainland. Keep the earlier plant pool and exclude documented introduced plants. The primary result is a −0.177 percentage-point excess of shallow species per 10 percentage points of expected unavailability, interval [−0.539, 0.186], pooled P=.3281 and WP P=.2654. The numerical-depth response gives −0.335 [−0.867, 0.197], pooled P=.2093. There is little support for positive enrichment.
+
+## Repeated detections
+
+Use the 2010–2021 GBIF records screened as in NESTING.md. For every island and family use each species recorded on the corresponding mainland or island. Fit family-specific pooled occupancy and annual detection from the mainland candidate species histories. Occupancy is logistic in standardized log1p of source record count. Encounter rate is exponential-linear in that same covariate. Annual detection is one minus exp(−rate × log1p of family record count in the island-year). Years without records have zero effort. A positive history establishes presence under an assumption of no false positives. Zero histories use the mixture of true absence and nondetection across the observed years. Positive island-only species remain present. Fit a weak normal penalty on coefficients and draw 500 parameter vectors with approximate inverse-Hessian covariance.
+
+For a species missed in all years, update occupancy conditional on its zero history. At each integer depth from 1 to 100 mm, multiply posterior absence probabilities across species whose drawn mouthpart lengths reach that depth, using shared length draws from FD504 and VANISH. A recorded reaching species gives zero probability of total absence. Halve/double the fitted encounter rates in the posterior update as a detection sensitivity. This is conditional on the fitted candidate pool and working occupancy independence; unrecorded mainland taxa and other visitor families are omitted. Survey effort is opportunistic family record count, and the assumption of closure across twelve years is strong. Cross-island and cross-species dependence in fitted detection parameters is not fully modeled. These are model-based probabilities, not verified true absences.
+
+Hold out 2019–2021 while fitting on 2010–2018. For previously undetected mainland candidates with later family records, predicted versus observed later detection fractions were .032 vs .039 (Apidae), .024 vs .025 (Syrphidae), .079 vs .093 (Sphingidae). This is a test of later record prediction, not a direct validation of latent occupancy.
+
+## Numeric depth inputs
+
+The Natural History Museum [plant-traits data](https://github.com/NaturalHistoryMuseum/plant-traits/tree/4843c22bb2fc91018d9828dcddebf067c83b1097/output/raw/ocr-traits) provide literature-extracted corolla tube min/max measurements in cm. They are automated extractions, with uncertain measurement definitions, and individual primary measurements have not been verified. Require both numeric endpoints in cm, ordered bounds, exact binomials, and midpoint 1–100 mm. Of eligible globally classified plant species, 2,094 have numeric values and 392 of the direct deep class provide a fixed reference distribution (median 32.5 mm, IQR 25.3–45). Average the probability of no reaching species over this same reference distribution in all islands to avoid using observed island flower composition as a predictor. The primary response has 1,685 plant species. Separately compute the WP expectation and shallow share using only the numeric subset, with shallow defined as <10 mm (1,546 plants in the island panel); 10 mm is an operational threshold.
+
+The public [alpine bumblebee study](https://doi.org/10.5061/dryad.rr4xgxdkw) species means preview supplies 26 numeric flower depths; 11 are at least 10 mm. Only six measured species occur in the eligible island flora (89 incidences on 68 islands). Thus direct measured species coverage is insufficient for the requested full 276-island species-specific analysis. Ten means overlap the literature-extracted dataset and have mean absolute discrepancy 3.355 mm. The actual study means provide an independent fixed reach reference as a sensitivity; it gives mean unavailable probability .00215 and zero islands above .5. This reference is alpine and shallow relative to the global deep class. It cannot substitute for measured depth coverage on all 276 islands.
+
+## Regression
+
+Follow VANISH for plant phylogenetic clade nulls, covariates and the dependence kernel, keeping candidate islands fixed. Regress plant excess on unavailable probability ×10, so coefficients are percentage points per 0.1 probability. Covariates include size, isolation, climate, richness and effort, family shares, trait coverage and plant count and gap. Pool slopes and full HC3 scalar variances over draws with between-draw variance and t(33). WP P compares pooled slope to 9,999 coherent label permutations conditional on fixed reference distribution. The two dependence corrections are exploratory. No adjustment for multiple sensitivity tests. Negative nominal associations occur in several alternate clade settings and do not demonstrate causation. At fixed 20 mm the mean model probability is .00487, no island exceeds .5, and estimates are imprecise.
+
+## Reproduction
+
+After VANISH inputs, download the NHM combined.csv from the above commit as nhm_depth.csv (SHA256 embedded) and request https://datadryad.org/data_file/preview/4196815?resource_id=378787 with X-Requested-With: XMLHttpRequest and Referer set to the dataset page, saving as alpine_measure.html. Run with OPENBLAS_NUM_THREADS=1:
+
+    python detection_panel.py
+    python detect_fit.py /path/to/archive
+    python detect_replay.py
+
+GitHub Actions reconstructs all 14 pooled estimates and intervals from anonymized draw-level slope/variance summaries and uploads detect_results.csv. Raw records, the annual fit, imputation, and plant label permutations are run locally; WP probabilities are saved as aggregates. Direct individual-scale measured depths for the wider roster remain a data gap.

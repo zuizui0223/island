@@ -1,0 +1,47 @@
+name: Article A H4 macro regional functional loss
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/macro_h4_*'
+      - '.github/workflows/article-a-h4-macro.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macro-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - name: Refit regional models from anonymized aggregate matrices
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          python -m py_compile macro_h4_panel.py macro_h4_fit.py macro_h4_replay.py
+          for a in macro_h4_*.npz.part00; do cat "${a%.part00}".part* > "${a%.part00}"; done
+          cp macro_h4_results.csv expected_macro_h4_results.csv
+          OPENBLAS_NUM_THREADS=1 python macro_h4_replay.py
+          python - <<'PY'
+          import pandas as pd,numpy as np
+          x=pd.read_csv('macro_h4_results.csv');y=pd.read_csv('expected_macro_h4_results.csv')
+          assert x[['tag','endpoint','term']].equals(y[['tag','endpoint','term']])
+          assert np.allclose(x.iloc[:,3:],y.iloc[:,3:],rtol=1e-5,atol=1e-6,equal_nan=True)
+          s=pd.read_csv('macro_h4_models.csv').set_index('tag').loc['primary']
+          assert (s.islands,s.north,s.tropical,s.family_island_rows)==(348,306,42,606)
+          print('All regional contrasts reproduced, including 500 posterior draws.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H4-macro-regional-comparison
+          path: |
+            analysis/article_a_tropical_sc_20261219/macro_h4_results.csv
+            analysis/article_a_tropical_sc_20261219/macro_h4_models.csv
+            analysis/article_a_tropical_sc_20261219/macro_h4_support.csv
+            analysis/article_a_tropical_sc_20261219/H4_MACRO.md

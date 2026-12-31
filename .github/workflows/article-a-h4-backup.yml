@@ -1,0 +1,87 @@
+name: Article A H4 alternative pollinator macro comparison
+on:
+  push:
+    branches: [review/article-a-tropical-sc-20261219]
+    paths:
+      - 'analysis/article_a_tropical_sc_20261219/h4_backup_*'
+      - '.github/workflows/article-a-h4-backup.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  network-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - name: Fetch original public interaction networks
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          ROOT=https://raw.githubusercontent.com/joseblanuza/EuPPollNet/806744c52d1ef7b64b756ad9ea68f20a7de2da9f/Data/3_Final_data
+          curl -fsSL --retry 3 "$ROOT/Interaction_data.csv.gz" -o rodger_eupp.csv.gz
+          curl -fsSL --retry 3 "$ROOT/Metadata.csv" -o rodger_eupp_metadata.csv
+          curl -fsSL --retry 3 'https://www.web-of-life.es/download/everything/' -o mainland_wol.zip
+      - name: Rebuild conditional backup and study-level contrasts
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          cp h4_backup_network_results.csv expected_network.csv
+          OPENBLAS_NUM_THREADS=1 python h4_backup_networks.py
+          python h4_backup_network_test.py
+          python - <<'PY'
+          import pandas as pd,numpy as np
+          x=pd.read_csv('h4_backup_network_results.csv');y=pd.read_csv('expected_network.csv')
+          assert x[['tag','metric']].equals(y[['tag','metric']])
+          assert np.allclose(x.iloc[:,2:],y.iloc[:,2:],rtol=1e-5,atol=1e-6,equal_nan=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alternative-guild-network-comparison
+          path: |
+            analysis/article_a_tropical_sc_20261219/h4_backup_network_support.csv
+            analysis/article_a_tropical_sc_20261219/h4_backup_network_results.csv
+  macro-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: analysis/article_a_tropical_sc_20261219
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3
+      - name: Refit source backup moderation and joint floral diversity models
+        working-directory: analysis/article_a_tropical_sc_20261219
+        run: |
+          python -m py_compile h4_backup_source.py h4_backup_fit.py h4_backup_diversity.py
+          for a in h4_backup_fit_*.npz.part00; do cat "${a%.part00}".part* > "${a%.part00}"; done
+          cp h4_backup_results.csv expected_backup.csv
+          OPENBLAS_NUM_THREADS=1 python h4_backup_replay.py
+          python - <<'PY'
+          import pandas as pd,numpy as np
+          x=pd.read_csv('h4_backup_results.csv');y=pd.read_csv('expected_backup.csv')
+          assert x[['tag','endpoint','term']].equals(y[['tag','endpoint','term']])
+          assert np.allclose(x.iloc[:,3:],y.iloc[:,3:],rtol=1e-5,atol=1e-6,equal_nan=True)
+          s=pd.read_csv('h4_backup_models.csv').set_index('tag').loc['primary']
+          assert (s.islands,s.north,s.tropical)==(311,285,26)
+          s=pd.read_csv('h4_backup_diversity_models.csv').set_index('tag').loc['diversity']
+          assert (s.islands,s.north,s.tropical)==(305,279,26)
+          print('All macro backup and joint diversity contrasts independently refit.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-alternative-guild-moderation
+          path: |
+            analysis/article_a_tropical_sc_20261219/h4_backup_results.csv
+            analysis/article_a_tropical_sc_20261219/h4_backup_models.csv
+            analysis/article_a_tropical_sc_20261219/h4_backup_diversity_models.csv
+            analysis/article_a_tropical_sc_20261219/h4_backup_source_support.csv
+            analysis/article_a_tropical_sc_20261219/H4_BACKUP.md
