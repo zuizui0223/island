@@ -1,0 +1,32 @@
+name: DB2 targeted OA full text
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-targeted-reproductive-fulltext.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python scripts/db2_targeted_reproductive_fulltext.py config/db2_targeted_reproductive_species_20261231.txt "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/work"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/owner"
+          tar -cf "$RUNNER_TEMP/targeted.tar" -C "$RUNNER_TEMP/work" .
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/targeted.tar" -out "$RUNNER_TEMP/owner/targeted.cms" -outform DER config/db2_owner_replay_public_cert.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-targeted-fulltext-receipt
+          path: ${{ runner.temp }}/receipt
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-targeted-fulltext-owner
+          path: ${{ runner.temp }}/owner
+          retention-days: 7
