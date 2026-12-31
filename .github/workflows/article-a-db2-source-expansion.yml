@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -e . pandas==2.2.3 numpy==2.3.5 openpyxl
-      - run: python -m compileall -q analysis/db2_source_expansion.py analysis/db2_refit.py analysis/db2_web_discovery.py
+      - run: python -m compileall -q analysis/db2_source_expansion.py analysis/db2_refit.py analysis/db2_web_discovery.py scripts/db2_pmc_s3_recovery.py scripts/article_a_public_bee_match.py
       - uses: actions/download-artifact@v4
         with:
           name: article-a-source-reconstruction-meyer
@@ -80,7 +80,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/previous-db2
       - name: Recover first 120 targeted PMC articles through OA S3 and integrate curated trials
-        run: python scripts/db2_pmc_s3_recovery "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/previous-db2/reproductive_web_discovery.json"
+        run: python scripts/db2_pmc_s3_recovery.py "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/previous-db2/reproductive_web_discovery.json"
       - name: Package encrypted owner-only replay inputs; private key never in repository
         run: |
           mkdir -p "$RUNNER_TEMP/db2-owner"
