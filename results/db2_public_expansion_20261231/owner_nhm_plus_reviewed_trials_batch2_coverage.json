@@ -1,0 +1,91 @@
+{
+  "baseline_cells": 222688,
+  "denominator": 318885,
+  "baseline_direct_cells": 102932,
+  "new_source_supported_axis_cells": 15,
+  "new_axis_by_axis": {
+    "flower_colour": 11,
+    "reproductive_assurance": 2,
+    "floral_structural_complexity": 2
+  },
+  "candidate_coverage": 0.6983802938363359,
+  "atomic_before": 288211,
+  "atomic_after": 288525,
+  "direct_atomic_before": 133421,
+  "source_augmented_direct_atomic": 133746,
+  "low_axis_with_new_or_matching_source": 15,
+  "low_axis_all_old_atomic_exactly_matched": 10,
+  "matching_original_direct_atomic": 15698,
+  "formal_high_medium_upgrade": 0,
+  "quality_note": "New source-supported cells and low concordance are provisional, not historical high/medium promotions or independent field validation. Conflicts preserve original data.",
+  "counts": {
+    "flower_primary_color": {
+      "candidate_keys": 13651,
+      "conflict_between_sources": 3067,
+      "partial_concordance": 1494,
+      "exact_concordance": 8794,
+      "disagreement_original_retained": 285,
+      "new_atomic_source_supported": 11
+    },
+    "source:NHM": {
+      "conflict_between_sources": 3379,
+      "exact_concordance": 15708,
+      "partial_concordance": 1556,
+      "disagreement_original_retained": 440,
+      "new_atomic_source_supported": 311
+    },
+    "tube_depth_class": {
+      "candidate_keys": 4272,
+      "exact_concordance": 3980,
+      "new_atomic_source_supported": 114,
+      "conflict_between_sources": 175,
+      "disagreement_original_retained": 3
+    },
+    "inflorescence_display": {
+      "candidate_keys": 2881,
+      "exact_concordance": 2517,
+      "partial_concordance": 55,
+      "new_atomic_source_supported": 70,
+      "disagreement_original_retained": 108,
+      "conflict_between_sources": 131
+    },
+    "floral_symmetry": {
+      "candidate_keys": 98,
+      "exact_concordance": 69,
+      "new_atomic_source_supported": 24,
+      "partial_concordance": 2,
+      "disagreement_original_retained": 3
+    },
+    "floral_form": {
+      "candidate_keys": 492,
+      "new_atomic_source_supported": 92,
+      "exact_concordance": 348,
+      "disagreement_original_retained": 41,
+      "partial_concordance": 5,
+      "conflict_between_sources": 6
+    },
+    "autonomous_selfing_capacity": {
+      "candidate_keys": 2,
+      "new_atomic_source_supported": 1,
+      "exact_concordance": 1
+    },
+    "source:reviewed DOI 10.1186/s40064-016-3709-9": {
+      "new_atomic_source_supported": 1
+    },
+    "self_incompatibility": {
+      "candidate_keys": 1,
+      "new_atomic_source_supported": 1
+    },
+    "source:reviewed DOI 10.1002/ece3.9836": {
+      "new_atomic_source_supported": 1,
+      "exact_concordance": 1
+    },
+    "mating_system": {
+      "candidate_keys": 1,
+      "new_atomic_source_supported": 1
+    },
+    "source:reviewed DOI 10.3390/ijms27188176": {
+      "new_atomic_source_supported": 1
+    }
+  }
+}
