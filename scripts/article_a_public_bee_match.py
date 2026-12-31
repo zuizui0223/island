@@ -4,11 +4,19 @@ import marshall_bee_richness_bridge as b
 p=argparse.ArgumentParser()
 p.add_argument('--geography',type=pathlib.Path,required=True);p.add_argument('--work',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);a=p.parse_args()
 a.work.mkdir(parents=True,exist_ok=True)
-r=requests.get(b.URL,timeout=(30,60));r.raise_for_status();j=r.json()
-assert j["doi"]==b.DOI and str(j["id"])=="23222636"
+import time
 z=a.work/"Data.zip"
-b.get({x["key"]:x for x in j["files"]}["Data.zip"]["links"]["self"],z,300_000_000)
-assert b.digest(z)==b.DATA_SHA
+urls=["https://zenodo.org/records/23222636/files/Data.zip?download=1","https://zenodo.org/api/records/23222636/files/Data.zip/content"]
+for attempt in range(2):
+    for url in urls:
+        try:
+            b.get(url,z,300_000_000)
+            if b.digest(z)==b.DATA_SHA:break
+        except (requests.RequestException,ValueError) as e:print("Bee data retry",str(e),flush=True)
+        z.unlink(missing_ok=True)
+    if z.exists() and b.digest(z)==b.DATA_SHA:break
+    time.sleep(3)
+assert z.exists() and b.digest(z)==b.DATA_SHA,"Exact original Marshall source unavailable; no substitute"
 b.extract(z,a.work/"data");root=a.work/"data"/"Data"
 g=gpd.read_file(root/"islands.shp")
 c,_=b.read_public_csv(root/"islandspecieslist.csv");m,_=b.read_public_csv(root/"model_table.csv")
