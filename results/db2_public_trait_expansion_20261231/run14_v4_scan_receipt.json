@@ -1,0 +1,87 @@
+{
+  "record": "20027402",
+  "doi": "10.5281/zenodo.20027402",
+  "source_file": "ro-crate.zip",
+  "policy": "High-confidence corpus labels; curated regional species treatments only; exact binomial and treatment heading; Wikipedia/PDF OCR excluded; no inferred reproductive traits; candidates subject to roster and DB2 conflict reconciliation.",
+  "version": "4.0",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "access_right": "open",
+  "url": "https://zenodo.org/api/records/20027402/files/ro-crate.zip/content",
+  "expected_size": 384336595,
+  "checksum": "md5:e2b6abdf52669faf552654484cfa4fe9",
+  "downloaded_bytes": 384336595,
+  "sha256": "0a41705f7b4c2068f9079178169383f9cdd719676cec7a923947f636873e87dd",
+  "md5": "e2b6abdf52669faf552654484cfa4fe9",
+  "label_counts": {
+    "High": 194070,
+    "Medium": 132092,
+    "Low": 19100
+  },
+  "status": "retrieved_and_scanned",
+  "counts": {
+    "web_text_files": 252455
+  },
+  "regions": {
+    "Wikipedia": {
+      "files": 122047
+    },
+    "webUSA": {
+      "files": 13382,
+      "valid_treatments": 10826,
+      "not_high": 2456,
+      "files_with_candidates": 1666,
+      "no_valid_treatment": 43,
+      "bad_name_or_size": 57
+    },
+    "webRussia": {
+      "files": 25427,
+      "no_valid_treatment": 2302,
+      "not_high": 13263,
+      "valid_treatments": 9684,
+      "files_with_candidates": 9140,
+      "bad_name_or_size": 178
+    },
+    "webPakistan": {
+      "files": 9890,
+      "valid_treatments": 3852,
+      "not_high": 5922,
+      "files_with_candidates": 1035,
+      "no_valid_treatment": 69,
+      "bad_name_or_size": 47
+    },
+    "webMarocco": {
+      "files": 1109
+    },
+    "webChina": {
+      "files": 32575,
+      "not_high": 32540,
+      "valid_treatments": 35
+    },
+    "webBrazil": {
+      "files": 33967,
+      "not_high": 16848,
+      "valid_treatments": 17114,
+      "files_with_candidates": 1880,
+      "bad_name_or_size": 5
+    },
+    "webAustralia": {
+      "files": 14058,
+      "valid_treatments": 12828,
+      "files_with_candidates": 2270,
+      "not_high": 1230
+    }
+  },
+  "confirmed_species": 50794,
+  "candidate_species": 15522,
+  "candidate_rows": 23516,
+  "by_trait": {
+    "floral_form": 1028,
+    "flower_primary_color": 10759,
+    "flower_size_class": 1847,
+    "floral_symmetry": 9633,
+    "self_incompatibility": 4,
+    "tube_depth_class": 245
+  }
+}
