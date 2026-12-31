@@ -1,0 +1,60 @@
+{
+  "18863867": {
+    "record": "18863867",
+    "url": "https://zenodo.org/api/records/18863867",
+    "http_status": 200,
+    "title": "large text collection about world-wide Flora taxonomic and morphological descriptions",
+    "version": "3.0",
+    "access_right": "open",
+    "embargo_date": "2026-12-31",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "files": [
+      {
+        "key": "Flore_PdfFileSpecies.zip",
+        "size": 127379148,
+        "checksum": "md5:f585fa5477c5fe880af0bebeff18b360"
+      },
+      {
+        "key": "Flore_PdfFileOCR.zip",
+        "size": 124330230,
+        "checksum": "md5:9549fd138b37b56107ba784439f115b7"
+      },
+      {
+        "key": "ConfidenceLabel.tsv",
+        "size": 20906489,
+        "checksum": "md5:41b790b6e751774c2ed23a2079774ae0"
+      },
+      {
+        "key": "Flore_WebFileSpecies.zip",
+        "size": 301988721,
+        "checksum": "md5:a5b331aa8433c42789b95d93e5bf3d3d"
+      },
+      {
+        "key": "ro-crate-metadata.json",
+        "size": 245381800,
+        "checksum": "md5:0404e7a2d226cc90c36a17614ecb01a4"
+      }
+    ]
+  },
+  "20027402": {
+    "record": "20027402",
+    "url": "https://zenodo.org/api/records/20027402",
+    "http_status": 200,
+    "title": "large text collection about world-wide Flora taxonomic and morphological descriptions",
+    "version": "4.0",
+    "access_right": "open",
+    "embargo_date": null,
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "files": [
+      {
+        "key": "ro-crate.zip",
+        "size": 384336595,
+        "checksum": "md5:e2b6abdf52669faf552654484cfa4fe9"
+      }
+    ]
+  }
+}
