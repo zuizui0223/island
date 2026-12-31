@@ -1,0 +1,13 @@
+{
+  "queue": 1082,
+  "retrieval": {
+    "s3_retrieved": 1080,
+    "s3_no_article_xml": 2
+  },
+  "strict_rows": 2,
+  "strict_species": 2,
+  "review_rows": 1173,
+  "review_species": 161,
+  "review_papers": 177,
+  "status": "quantitative_candidates_require_review_before_merge"
+}
