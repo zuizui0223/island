@@ -1,0 +1,62 @@
+[
+  {
+    "species": "Zelkova serrata",
+    "trait": "mating_system",
+    "values": [
+      "predominantly_outcrossing"
+    ],
+    "source": "Oyama_2018_genetic_outcrossing",
+    "source_taxon_id": "PMC5998749",
+    "source_link": "https://doi.org/10.1016/j.dib.2018.04.101",
+    "fragment": "Fig. 3: multilocus outcrossing estimates approximately 1 for single and shoot seeds; 150 seeds from two maternal trees; no inference of self-incompatibility.",
+    "measurement": null
+  },
+  {
+    "species": "Stictocardia tiliifolia",
+    "trait": "self_incompatibility",
+    "values": [
+      "SI"
+    ],
+    "source": "Aswani_Sabu_2012_reported_SI",
+    "source_taxon_id": "Int J Plant Reprod Biol 4:5-8",
+    "source_link": "https://www.researchgate.net/publication/299429947_Pollination_Biology_of_Stictocardia_tiliifolia_Desr_Hall_f_Convolvulaceae",
+    "fragment": "Authors report self-incompatibility based on failure of pollen germination on receptive stigmas; attempted cross donors possibly clonal, so provisional author classification rather than confirmed genetic mechanism.",
+    "measurement": null
+  },
+  {
+    "species": "Jacquemontia sandwicensis",
+    "trait": "self_incompatibility",
+    "values": [
+      "SC"
+    ],
+    "source": "Shay_Drake_2018_controlled_pollination",
+    "source_taxon_id": "10.2984/72.4.8",
+    "source_link": "https://doi.org/10.2984/72.4.8",
+    "fragment": "Hand self-pollination yielded reproductive output comparable to hand cross-pollination in lab and field; author classifies as self-compatible.",
+    "measurement": null
+  },
+  {
+    "species": "Jacquemontia sandwicensis",
+    "trait": "autonomous_selfing_capacity",
+    "values": [
+      "autonomous"
+    ],
+    "source": "Shay_Drake_2018_controlled_pollination",
+    "source_taxon_id": "10.2984/72.4.8",
+    "source_link": "https://doi.org/10.2984/72.4.8",
+    "fragment": "Bagged flowers without manipulation produced fruit and seeds in both experiments, lower than facilitated pollination in lab; field wind may facilitate within-flower pollination.",
+    "measurement": null
+  },
+  {
+    "species": "Distimake macrocalyx",
+    "trait": "self_incompatibility",
+    "values": [
+      "SC"
+    ],
+    "source": "Raimundez_Urrutia_2008_controlled_pollination",
+    "source_taxon_id": "10.3159/08-RA-027.1",
+    "source_link": "https://doi.org/10.3159/08-RA-027.1",
+    "fragment": "Original Merremia macrocalyx: experimental self-to-cross fruit set ratio 0.85; partial self-compatibility reported.",
+    "measurement": null
+  }
+]
