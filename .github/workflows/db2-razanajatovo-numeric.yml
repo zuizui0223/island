@@ -1,0 +1,31 @@
+name: DB2 Razanajatovo quantitative supplement
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-razanajatovo-numeric.yml']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve pinned publisher supplement
+        run: |
+          mkdir -p "$RUNNER_TEMP/raw" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/owner"
+          url='https://static-content.springer.com/esm/art%3A10.1038%2Fncomms13313/MediaObjects/41467_2016_BFncomms13313_MOESM1062_ESM.xlsx'
+          curl -fL --max-time 75 --retry 1 "$url" -o "$RUNNER_TEMP/raw/razanajatovo_2016.xlsx"
+          echo 'cb17009ae65c4f6cb2d28b21239714782600d0904effa77c5635249d28e62fc0  '"$RUNNER_TEMP/raw/razanajatovo_2016.xlsx" | sha256sum --check
+          sha256sum "$RUNNER_TEMP/raw/razanajatovo_2016.xlsx" > "$RUNNER_TEMP/receipt/sha256.txt"
+          tar -cf "$RUNNER_TEMP/raw.tar" -C "$RUNNER_TEMP/raw" .
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/raw.tar" -out "$RUNNER_TEMP/owner/razanajatovo.cms" -outform DER config/db2_owner_replay_public_cert.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-razanajatovo-owner-source
+          path: ${{ runner.temp }}/owner
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-razanajatovo-source-receipt
+          path: ${{ runner.temp }}/receipt
+          retention-days: 90
