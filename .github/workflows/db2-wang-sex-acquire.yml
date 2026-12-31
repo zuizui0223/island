@@ -1,0 +1,32 @@
+name: DB2 Wang sexual systems public archive
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: [.github/workflows/db2-wang-sex-acquire.yml, scripts/db2_wang_sex_acquire.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 requests
+      - run: python scripts/db2_wang_sex_acquire.py "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/work"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/owner"
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/work/SplistWithSexSyst.csv" -out "$RUNNER_TEMP/owner/wang.cms" -outform DER config/db2_owner_replay_public_cert.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-wang-sex-owner-${{ github.run_id }}
+          path: ${{ runner.temp }}/owner
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-wang-sex-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/receipt
+          retention-days: 90
