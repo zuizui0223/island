@@ -1,0 +1,33 @@
+name: DB2 flora v5 stratified source scan
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-flora-corpus-scan-v5.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python scripts/db2_flora_corpus_scan_v5.py "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/work"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/owner"
+          tar -cf "$RUNNER_TEMP/flora-v5.tar" -C "$RUNNER_TEMP/work" .
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/flora-v5.tar" -out "$RUNNER_TEMP/owner/flora-v5.cms" -outform DER config/db2_owner_replay_public_20270101.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-flora-v5-receipt
+          path: ${{ runner.temp }}/receipt
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-flora-v5-owner
+          path: ${{ runner.temp }}/owner
+          retention-days: 14
