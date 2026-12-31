@@ -1,0 +1,88 @@
+{
+  "raw_candidate_rows": 870,
+  "excluded_before_matching": {
+    "variable_colour_context": 338,
+    "sex_or_floret_context": 15
+  },
+  "roster_species": 106295,
+  "exact_matched_rows": 345,
+  "exact_matched_species": 249,
+  "numeric_records": {
+    "tube_depth_class": 13,
+    "flower_size_class": 59
+  },
+  "numeric_species": {
+    "tube_depth_class": 12,
+    "flower_size_class": 48
+  },
+  "new_atomic_keys": 24,
+  "new_atomic_species": 24,
+  "new_by_trait": {
+    "floral_form": 7,
+    "tube_depth_class": 6,
+    "flower_size_class": 9,
+    "flower_primary_color": 2
+  },
+  "new_original_blank_axis_cells": 5,
+  "new_blank_axis_by_axis": {
+    "floral_structural_complexity": 3,
+    "flower_colour": 2
+  },
+  "existing_overlap": {
+    "flower_primary_color": 179,
+    "tube_depth_class": 2,
+    "floral_form": 9,
+    "flower_size_class": 20,
+    "floral_symmetry": 4
+  },
+  "other_dispositions": {
+    "existing_atomic_exact_agreement": 113,
+    "existing_atomic_disagreement": 101,
+    "conflicting_flora_records": 9
+  },
+  "source_read": {
+    "POWO_FWTA": {
+      "matched_rows": 71
+    },
+    "POWO_FZ": {
+      "matched_rows": 92,
+      "numeric_records": 19
+    },
+    "POWO_Cayman": {
+      "matched_rows": 28,
+      "numeric_records": 12
+    },
+    "POWO_FTEA": {
+      "matched_rows": 91,
+      "numeric_records": 20
+    },
+    "POWO_FIQ": {
+      "matched_rows": 6,
+      "numeric_records": 2
+    },
+    "POWO_FSOM": {
+      "matched_rows": 38,
+      "numeric_records": 10
+    },
+    "POWO_SCG": {
+      "numeric_records": 5,
+      "matched_rows": 9
+    },
+    "POWO_KBu": {
+      "matched_rows": 10,
+      "numeric_records": 4
+    }
+  },
+  "source_new_keys": {
+    "POWO_FZ": 10,
+    "POWO_Cayman": 3,
+    "POWO_SCG": 3,
+    "POWO_FTEA": 3,
+    "POWO_KBu": 3,
+    "POWO_FSOM": 3
+  },
+  "new_island_species_pairs": 627,
+  "new_species_islands": 384,
+  "original_blank_axis_species_islands": 83,
+  "policy": "Explicit species descriptions; entire observed measurement range must lie in one existing class; conflicting source states not promoted; only missing atomic keys augmented; numeric ranges retained separately; no automated historical confidence promotion."
+}
