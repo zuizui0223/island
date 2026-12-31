@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "species": "Fritillaria persica",
+      "doi": "10.1002/ece3.71265",
+      "assays": [
+        {
+          "treatment": "manual_self",
+          "fruit_count": 3,
+          "flower_count": 30
+        },
+        {
+          "treatment": "spontaneous_autogamy",
+          "fruit_count": 1,
+          "flower_count": 29
+        },
+        {
+          "treatment": "supplemental_pollination",
+          "fruit_count": 25,
+          "flower_count": 35
+        },
+        {
+          "treatment": "control",
+          "fruit_count": 28,
+          "flower_count": 35
+        }
+      ],
+      "scope": "Rosh population; lower flower position; position-specific response",
+      "binary_trait_status": "not assigned; partial compatibility and infrequent autonomous fruit set require position/population-specific interpretation"
+    }
+  ],
+  "note": "Separate quantitative observations, excluded from binary primary candidate merge."
+}
