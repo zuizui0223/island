@@ -1,0 +1,217 @@
+{
+  "baseline_cells": 222688,
+  "denominator": 318885,
+  "baseline_direct_cells": 102932,
+  "new_source_supported_axis_cells": 9124,
+  "new_axis_by_axis": {
+    "floral_structural_complexity": 9032,
+    "reproductive_assurance": 79,
+    "flower_colour": 13
+  },
+  "candidate_coverage": 0.7269454505542751,
+  "atomic_before": 288211,
+  "atomic_after": 326222,
+  "direct_atomic_before": 133421,
+  "source_augmented_direct_atomic": 179648,
+  "low_axis_with_new_or_matching_source": 20716,
+  "low_axis_all_old_atomic_exactly_matched": 4011,
+  "matching_original_direct_atomic": 68579,
+  "formal_high_medium_upgrade": 0,
+  "quality_note": "New source-supported cells and low concordance are provisional, not historical high/medium promotions or independent field validation. Conflicts preserve original data.",
+  "counts": {
+    "floral_symmetry": {
+      "candidate_keys": 77598,
+      "exact_concordance": 39063,
+      "new_atomic_source_supported": 36920,
+      "disagreement_original_retained": 1328,
+      "conflict_between_sources": 88,
+      "partial_concordance": 199
+    },
+    "source:public": {
+      "exact_concordance": 46205,
+      "conflict_between_sources": 2152
+    },
+    "source:other_public": {
+      "exact_concordance": 44709,
+      "new_atomic_source_supported": 37407,
+      "disagreement_original_retained": 1701,
+      "conflict_between_sources": 250,
+      "partial_concordance": 222
+    },
+    "floral_form": {
+      "candidate_keys": 1821,
+      "new_atomic_source_supported": 99,
+      "exact_concordance": 1670,
+      "disagreement_original_retained": 41,
+      "partial_concordance": 5,
+      "conflict_between_sources": 6
+    },
+    "source:flora_explicit_POWO_KBu": {
+      "new_atomic_source_supported": 3
+    },
+    "self_incompatibility": {
+      "candidate_keys": 4400,
+      "exact_concordance": 3549,
+      "new_atomic_source_supported": 521,
+      "disagreement_original_retained": 275,
+      "partial_concordance": 23,
+      "conflict_between_sources": 32
+    },
+    "flower_primary_color": {
+      "candidate_keys": 24514,
+      "conflict_between_sources": 3247,
+      "exact_concordance": 19655,
+      "partial_concordance": 1361,
+      "disagreement_original_retained": 238,
+      "new_atomic_source_supported": 13
+    },
+    "source:NHM": {
+      "conflict_between_sources": 3586,
+      "exact_concordance": 15692,
+      "partial_concordance": 1421,
+      "disagreement_original_retained": 390,
+      "new_atomic_source_supported": 305
+    },
+    "tube_depth_class": {
+      "candidate_keys": 4654,
+      "exact_concordance": 4338,
+      "new_atomic_source_supported": 138,
+      "conflict_between_sources": 176,
+      "disagreement_original_retained": 2
+    },
+    "source:Lanuza_2023_raw_species_level": {
+      "new_atomic_source_supported": 256,
+      "exact_concordance": 281,
+      "disagreement_original_retained": 77,
+      "partial_concordance": 14,
+      "conflict_between_sources": 41
+    },
+    "inflorescence_display": {
+      "candidate_keys": 6810,
+      "exact_concordance": 6446,
+      "partial_concordance": 54,
+      "new_atomic_source_supported": 70,
+      "disagreement_original_retained": 107,
+      "conflict_between_sources": 133
+    },
+    "autonomous_selfing_capacity": {
+      "candidate_keys": 1092,
+      "disagreement_original_retained": 120,
+      "exact_concordance": 679,
+      "conflict_between_sources": 60,
+      "new_atomic_source_supported": 226,
+      "partial_concordance": 7
+    },
+    "flower_size_class": {
+      "candidate_keys": 1186,
+      "exact_concordance": 1177,
+      "new_atomic_source_supported": 9
+    },
+    "mating_system": {
+      "candidate_keys": 301,
+      "disagreement_original_retained": 45,
+      "exact_concordance": 218,
+      "partial_concordance": 15,
+      "new_atomic_source_supported": 15,
+      "conflict_between_sources": 8
+    },
+    "source:quantitative_Goodwillie_2005": {
+      "disagreement_original_retained": 32,
+      "exact_concordance": 133,
+      "new_atomic_source_supported": 3,
+      "partial_concordance": 6,
+      "conflict_between_sources": 1
+    },
+    "source:quantitative_Meyer:Moeller et al 2017": {
+      "disagreement_original_retained": 38,
+      "exact_concordance": 191,
+      "partial_concordance": 13,
+      "new_atomic_source_supported": 2,
+      "conflict_between_sources": 3
+    },
+    "source:quantitative_Meyer:Prior and Busch": {
+      "exact_concordance": 19,
+      "disagreement_original_retained": 6,
+      "new_atomic_source_supported": 1,
+      "conflict_between_sources": 2,
+      "partial_concordance": 1
+    },
+    "source:quantitative_Meyer:Whitehead et al": {
+      "exact_concordance": 24,
+      "disagreement_original_retained": 6,
+      "new_atomic_source_supported": 2,
+      "conflict_between_sources": 2,
+      "partial_concordance": 1
+    },
+    "source:new_source_POWO_scoped_FSOM": {
+      "new_atomic_source_supported": 5
+    },
+    "source:PMC_context_reviewed": {
+      "new_atomic_source_supported": 11,
+      "exact_concordance": 1,
+      "disagreement_original_retained": 1,
+      "conflict_between_sources": 1
+    },
+    "source:PMC_context_reviewed_batch2": {
+      "disagreement_original_retained": 1,
+      "new_atomic_source_supported": 9,
+      "exact_concordance": 3,
+      "conflict_between_sources": 1
+    },
+    "source:targeted_species_review_20261231": {
+      "new_atomic_source_supported": 20
+    },
+    "source:new_source_POWO_scoped_FZ": {
+      "new_atomic_source_supported": 11
+    },
+    "source:new_source_POWO_scoped_FTEA": {
+      "new_atomic_source_supported": 4
+    },
+    "source:flora_explicit_POWO_FZ": {
+      "new_atomic_source_supported": 10
+    },
+    "source:flora_explicit_POWO_FTEA": {
+      "new_atomic_source_supported": 3
+    },
+    "source:flora_explicit_POWO_Cayman": {
+      "new_atomic_source_supported": 3
+    },
+    "source:new_source_Raimundez_Urrutia_2008_controlled_pollination": {
+      "new_atomic_source_supported": 1
+    },
+    "source:PMC_reviewed_experiment": {
+      "exact_concordance": 1,
+      "new_atomic_source_supported": 4,
+      "disagreement_original_retained": 1,
+      "conflict_between_sources": 1
+    },
+    "source:reviewed DOI 10.1002/ece3.9836": {
+      "exact_concordance": 1,
+      "new_atomic_source_supported": 1
+    },
+    "source:new_PMC_explicit": {
+      "exact_concordance": 1
+    },
+    "source:flora_explicit_POWO_SCG": {
+      "new_atomic_source_supported": 3
+    },
+    "source:new_source_Shay_Drake_2018_controlled_pollination": {
+      "new_atomic_source_supported": 2
+    },
+    "source:reviewed DOI 10.3390/ijms27188176": {
+      "new_atomic_source_supported": 1
+    },
+    "source:flora_explicit_POWO_FSOM": {
+      "new_atomic_source_supported": 3
+    },
+    "source:reviewed DOI 10.1186/s40064-016-3709-9": {
+      "new_atomic_source_supported": 1
+    },
+    "source:new_source_Aswani_Sabu_2012_reported_SI": {
+      "new_atomic_source_supported": 1
+    },
+    "source:new_source_Oyama_2018_genetic_outcrossing": {
+      "new_atomic_source_supported": 1
+    }
+  }
+}
