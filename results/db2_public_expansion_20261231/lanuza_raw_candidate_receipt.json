@@ -1,0 +1,22 @@
+{
+  "source_doi": "10.5281/zenodo.6705621",
+  "raw_rows": 2768,
+  "raw_unique_named_species": 1565,
+  "matched_fixed_species": 1080,
+  "core_source_rows": 739,
+  "core_atomic_keys": 669,
+  "core_candidate_species": 477,
+  "per_trait": {
+    "self_incompatibility": 430,
+    "autonomous_selfing_capacity": 239
+  },
+  "conflicting_keys": 1,
+  "extended_records": 1164,
+  "stats": {
+    "named_rows": 1705,
+    "matched_rows": 1176,
+    "partial_rows_retained_separately": 86,
+    "quantitative_missing_or_inconsistent": 14
+  },
+  "policy": "Only exact accepted species, original species-level flag, cited source; SC/SI explicit, autonomous measured and category-consistent. No imputed/cross-species labels; partial and sex system remain extended, not comparable coverage."
+}
