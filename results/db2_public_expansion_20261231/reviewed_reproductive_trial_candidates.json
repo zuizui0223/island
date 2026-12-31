@@ -1,0 +1,31 @@
+{
+  "schema": "reviewed reproductive experiment candidates",
+  "records": [
+    {
+      "species": "Saraca asoca",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1186/s40064-016-3709-9",
+      "evidence_type": "bagging experiment",
+      "sample_size": 227,
+      "fruit_set": 0,
+      "scope": "study population; no fruit on individually bagged flowers",
+      "quality": "source-supported candidate",
+      "SC": "not assigned from this experiment"
+    }
+  ],
+  "excluded": [
+    {
+      "species": "Rhododendron platypodum",
+      "reason": "not in exact DB1 roster"
+    },
+    {
+      "species": "Rhododendron nymphaeoides",
+      "reason": "not in exact DB1 roster"
+    },
+    {
+      "species": "Julbernardia paniculata",
+      "reason": "not in exact DB1 roster"
+    }
+  ]
+}
