@@ -1,0 +1,66 @@
+{
+  "excluded_or_separate": [
+    {
+      "species": "Praxelis clematidea",
+      "doi": "10.1093/aobpla/plab007",
+      "reason": "Bagged and emasculated seed set >90%; apomixis evidence, not sexual selfing."
+    },
+    {
+      "species": "Monochasma savatieri",
+      "doi": "10.3390/plants14050715",
+      "reason": "Reported outcrossing rate derived from fruiting-treatment formula, not realized genetic mating rate."
+    }
+  ],
+  "scope": "Targeted review of quantitative candidates; original DB retained on conflict; cultivated evidence provisional.",
+  "records": [
+    {
+      "species": "Monochasma savatieri",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.3390/plants14050715",
+      "evidence": "Hand self 29/34 fruits; hand cross 27/30; cultivated experiment."
+    },
+    {
+      "species": "Monochasma savatieri",
+      "trait": "autonomous_selfing_capacity",
+      "state": "autonomous",
+      "doi": "10.3390/plants14050715",
+      "evidence": "Individual bagging 23/30 fruits; emasculated bagged 0/30; cultivated experiment."
+    },
+    {
+      "species": "Mucuna macrocarpa",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1002/ece3.5201",
+      "evidence": "Bagged 66 inflorescences (746 flowers) zero fruit; opened 131 inflorescences 68.7% fruit."
+    },
+    {
+      "species": "Parkia biglobosa",
+      "trait": "mating_system",
+      "state": "predominantly_outcrossing",
+      "doi": "10.1002/ajb2.1504",
+      "evidence": "Microsatellite estimates: selfing below 1% in each of four populations."
+    },
+    {
+      "species": "Scopolia carniolica",
+      "trait": "self_incompatibility",
+      "state": "SI",
+      "doi": "10.1038/s41598-025-29571-5",
+      "evidence": "Within-flower hand self produced no seeds; cross produced viable progeny. External source disagrees; keep original."
+    },
+    {
+      "species": "Scopolia carniolica",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1038/s41598-025-29571-5",
+      "evidence": "Spontaneous self treatment no fruit or seed. Original disagreement flagged, not overwritten."
+    },
+    {
+      "species": "Echium wildpretii",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.1371/journal.pone.0047415",
+      "evidence": "Hand self and hand cross similar seed set; corroborates old value."
+    }
+  ]
+}
