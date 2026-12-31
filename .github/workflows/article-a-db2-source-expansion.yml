@@ -1,0 +1,90 @@
+name: DB2 public-source expansion and Article A H1-H4 candidate refit
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths:
+      - '.github/workflows/article-a-db2-source-expansion.yml'
+      - 'analysis/db2_*'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: db2-public-expansion-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 openpyxl
+      - run: python -m compileall -q analysis/db2_source_expansion.py analysis/db2_refit.py analysis/db2_web_discovery.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-meyer
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/db2-inputs/meyer
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-raza
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/db2-inputs/raza
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-nhm-tube-depth-reconstruction
+          run-id: 51263788879
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/db2-inputs/nhm
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-derived-public-symmetry
+          run-id: 51256529290
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/db2-inputs/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/db2-inputs/wang_full
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-breeding-expanded-receipt
+          run-id: 51291445548
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/db2-inputs/breeding
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-austraits-source-receipt
+          run-id: 51291445548
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/db2-inputs/austraits
+      - name: Full pinned NHM corpus, original public derivative and reproductive sources
+        run: python -m analysis.db2_source_expansion "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/db2-inputs"
+      - name: Additional reproductive literature discovery
+        continue-on-error: true
+        run: python -m analysis.db2_web_discovery "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work"
+      - name: Rebuild public native bee island match
+        run: python scripts/article_a_public_bee_match.py --geography results/geography_20260924/corrected_geography_covariates.csv --work "$RUNNER_TEMP/bee" --out "$RUNNER_TEMP/bee_match.csv"
+      - name: H1 to H4 using fixed flora and original score/model functions
+        run: python -m analysis.db2_refit "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/bee_match.csv"
+      - name: Upload aggregate receipts only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db2-public-expansion-${{ github.run_id }}
+          path: ${{ runner.temp }}/db2-receipt/
+          if-no-files-found: warn
+          retention-days: 90
