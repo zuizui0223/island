@@ -1,0 +1,522 @@
+{
+  "run": 47978952677,
+  "artifact": 16131437274,
+  "outer_sha256": "44789acf850dbbd8f995fbf0b31cc56c565b1dc1a186fa18d80cfbc6c938a150",
+  "inner_receipt_sha256": "6b865cbb2fddf5d8b126fb2e69ed82cb613046fcd594397e12c66ab54a85077c",
+  "actual_zip_crc_pass": true,
+  "results": {
+    "article_doi": "10.1002/ajb2.16351",
+    "by_source_population": [
+      {
+        "anonymous_source_index": 1,
+        "autonomy": "low",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 9.142857142857142,
+            "n_populations": 7,
+            "n_sites": 4,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 46.142857142857146,
+            "supplemented_mean_seeds": 55.285714285714285,
+            "visits_per_flower_mean": 0.4390309106
+          },
+          "small": {
+            "control_mean_seeds": 30.249659863945578,
+            "n_populations": 7,
+            "n_sites": 7,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 27.440816326530612,
+            "supplemented_mean_seeds": 57.69047619047619,
+            "visits_per_flower_mean": 0.4409407424
+          }
+        }
+      },
+      {
+        "anonymous_source_index": 2,
+        "autonomy": "low",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 11.75,
+            "n_populations": 8,
+            "n_sites": 4,
+            "n_source_populations": 1,
+            "n_visit_matched": 6,
+            "supplement_minus_control": 22.875,
+            "supplemented_mean_seeds": 34.625,
+            "visits_per_flower_mean": 0.8106661855
+          },
+          "small": {
+            "control_mean_seeds": 11.866666666666667,
+            "n_populations": 5,
+            "n_sites": 5,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 22.179999999999996,
+            "supplemented_mean_seeds": 34.04666666666667,
+            "visits_per_flower_mean": 0.5711175538000001
+          }
+        }
+      },
+      {
+        "anonymous_source_index": 1,
+        "autonomy": "high",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 22.714285714285715,
+            "n_populations": 7,
+            "n_sites": 5,
+            "n_source_populations": 1,
+            "n_visit_matched": 7,
+            "supplement_minus_control": 41.142857142857146,
+            "supplemented_mean_seeds": 63.857142857142854,
+            "visits_per_flower_mean": 1.7517456744285715
+          },
+          "small": {
+            "control_mean_seeds": 29.516666666666666,
+            "n_populations": 5,
+            "n_sites": 3,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 35.561904761904756,
+            "supplemented_mean_seeds": 65.07857142857142,
+            "visits_per_flower_mean": 0.3275484066
+          }
+        }
+      },
+      {
+        "anonymous_source_index": 2,
+        "autonomy": "high",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 44.75,
+            "n_populations": 8,
+            "n_sites": 7,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 32.25,
+            "supplemented_mean_seeds": 77,
+            "visits_per_flower_mean": 0.7755555556
+          },
+          "small": {
+            "control_mean_seeds": 42.70333333333333,
+            "n_populations": 5,
+            "n_sites": 5,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 26.006666666666664,
+            "supplemented_mean_seeds": 68.71,
+            "visits_per_flower_mean": 0.2784395664
+          }
+        }
+      }
+    ],
+    "common_seed_visit_by_source": [
+      {
+        "anonymous_source_index": 1,
+        "autonomy": "low",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 11.2,
+            "n_populations": 5,
+            "n_sites": 3,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 51,
+            "supplemented_mean_seeds": 62.2,
+            "total_visits_mean": 4.2,
+            "visits_per_flower_mean": 0.4390309106
+          },
+          "small": {
+            "control_mean_seeds": 38.94952380952381,
+            "n_populations": 5,
+            "n_sites": 5,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 29.783809523809524,
+            "supplemented_mean_seeds": 68.73333333333333,
+            "total_visits_mean": 40.4,
+            "visits_per_flower_mean": 0.4409407424
+          }
+        }
+      },
+      {
+        "anonymous_source_index": 2,
+        "autonomy": "low",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 14.833333333333334,
+            "n_populations": 6,
+            "n_sites": 3,
+            "n_source_populations": 1,
+            "n_visit_matched": 6,
+            "supplement_minus_control": 21.166666666666668,
+            "supplemented_mean_seeds": 36,
+            "total_visits_mean": 7.5,
+            "visits_per_flower_mean": 0.8106661855
+          },
+          "small": {
+            "control_mean_seeds": 11.866666666666667,
+            "n_populations": 5,
+            "n_sites": 5,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 22.179999999999996,
+            "supplemented_mean_seeds": 34.04666666666667,
+            "total_visits_mean": 43,
+            "visits_per_flower_mean": 0.5711175538000001
+          }
+        }
+      },
+      {
+        "anonymous_source_index": 1,
+        "autonomy": "high",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 22.714285714285715,
+            "n_populations": 7,
+            "n_sites": 5,
+            "n_source_populations": 1,
+            "n_visit_matched": 7,
+            "supplement_minus_control": 41.142857142857146,
+            "supplemented_mean_seeds": 63.857142857142854,
+            "total_visits_mean": 13.428571428571429,
+            "visits_per_flower_mean": 1.7517456744285715
+          },
+          "small": {
+            "control_mean_seeds": 29.516666666666666,
+            "n_populations": 5,
+            "n_sites": 3,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 35.561904761904756,
+            "supplemented_mean_seeds": 65.07857142857142,
+            "total_visits_mean": 25.6,
+            "visits_per_flower_mean": 0.3275484066
+          }
+        }
+      },
+      {
+        "anonymous_source_index": 2,
+        "autonomy": "high",
+        "size_cells": {
+          "single": {
+            "control_mean_seeds": 65.4,
+            "n_populations": 5,
+            "n_sites": 4,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 22.4,
+            "supplemented_mean_seeds": 87.8,
+            "total_visits_mean": 6.8,
+            "visits_per_flower_mean": 0.7755555556
+          },
+          "small": {
+            "control_mean_seeds": 42.70333333333333,
+            "n_populations": 5,
+            "n_sites": 5,
+            "n_source_populations": 1,
+            "n_visit_matched": 5,
+            "supplement_minus_control": 26.006666666666664,
+            "supplemented_mean_seeds": 68.71,
+            "total_visits_mean": 20,
+            "visits_per_flower_mean": 0.2784395664
+          }
+        }
+      }
+    ],
+    "common_seed_visit_group_means": {
+      "high_single": {
+        "control_mean_seeds": 40.5,
+        "n_populations": 12,
+        "n_sites": 7,
+        "n_source_populations": 2,
+        "n_visit_matched": 12,
+        "supplement_minus_control": 33.333333333333336,
+        "supplemented_mean_seeds": 73.83333333333333,
+        "total_visits_mean": 10.666666666666666,
+        "visits_per_flower_mean": 1.3449997915833334
+      },
+      "high_small": {
+        "control_mean_seeds": 36.11,
+        "n_populations": 10,
+        "n_sites": 6,
+        "n_source_populations": 2,
+        "n_visit_matched": 10,
+        "supplement_minus_control": 30.784285714285712,
+        "supplemented_mean_seeds": 66.89428571428572,
+        "total_visits_mean": 22.8,
+        "visits_per_flower_mean": 0.30299398650000003
+      },
+      "low_single": {
+        "control_mean_seeds": 13.181818181818182,
+        "n_populations": 11,
+        "n_sites": 5,
+        "n_source_populations": 2,
+        "n_visit_matched": 11,
+        "supplement_minus_control": 34.72727272727273,
+        "supplemented_mean_seeds": 47.90909090909091,
+        "total_visits_mean": 6,
+        "visits_per_flower_mean": 0.6417410605454545
+      },
+      "low_small": {
+        "control_mean_seeds": 25.40809523809524,
+        "n_populations": 10,
+        "n_sites": 7,
+        "n_source_populations": 2,
+        "n_visit_matched": 10,
+        "supplement_minus_control": 25.98190476190476,
+        "supplemented_mean_seeds": 51.39,
+        "total_visits_mean": 41.7,
+        "visits_per_flower_mean": 0.5060291481
+      }
+    },
+    "common_seed_visit_n": 43,
+    "common_seed_visit_size_differences": {
+      "control_mean_seeds": {
+        "high_single_minus_small": 4.390000000000001,
+        "low_single_minus_small": -12.226277056277057
+      },
+      "supplement_minus_control": {
+        "high_single_minus_small": 2.5490476190476237,
+        "low_single_minus_small": 8.745367965367965
+      },
+      "supplemented_mean_seeds": {
+        "high_single_minus_small": 6.939047619047614,
+        "low_single_minus_small": -3.480909090909094
+      },
+      "total_visits_mean": {
+        "high_single_minus_small": -12.133333333333335,
+        "low_single_minus_small": -35.7
+      },
+      "visits_per_flower_mean": {
+        "high_single_minus_small": 1.0420058050833334,
+        "low_single_minus_small": 0.13571191244545455
+      }
+    },
+    "common_seed_visit_source_equal_means": {
+      "high_single": {
+        "control_mean_seeds": 44.057142857142864,
+        "supplement_minus_control": 31.771428571428572,
+        "supplemented_mean_seeds": 75.82857142857142,
+        "total_visits_mean": 10.114285714285714,
+        "visits_per_flower_mean": 1.2636506150142859
+      },
+      "high_small": {
+        "control_mean_seeds": 36.11,
+        "supplement_minus_control": 30.78428571428571,
+        "supplemented_mean_seeds": 66.8942857142857,
+        "total_visits_mean": 22.8,
+        "visits_per_flower_mean": 0.3029939865
+      },
+      "low_single": {
+        "control_mean_seeds": 13.016666666666666,
+        "supplement_minus_control": 36.083333333333336,
+        "supplemented_mean_seeds": 49.1,
+        "total_visits_mean": 5.85,
+        "visits_per_flower_mean": 0.62484854805
+      },
+      "low_small": {
+        "control_mean_seeds": 25.40809523809524,
+        "supplement_minus_control": 25.981904761904758,
+        "supplemented_mean_seeds": 51.39,
+        "total_visits_mean": 41.7,
+        "visits_per_flower_mean": 0.5060291481
+      }
+    },
+    "common_seed_visit_source_equal_size_differences": {
+      "control_mean_seeds": {
+        "high_single_minus_small": 7.947142857142865,
+        "low_single_minus_small": -12.391428571428573
+      },
+      "supplement_minus_control": {
+        "high_single_minus_small": 0.9871428571428638,
+        "low_single_minus_small": 10.101428571428578
+      },
+      "supplemented_mean_seeds": {
+        "high_single_minus_small": 8.934285714285721,
+        "low_single_minus_small": -2.289999999999999
+      },
+      "total_visits_mean": {
+        "high_single_minus_small": -12.685714285714287,
+        "low_single_minus_small": -35.85
+      },
+      "visits_per_flower_mean": {
+        "high_single_minus_small": 0.9606566285142859,
+        "low_single_minus_small": 0.11881939995000002
+      }
+    },
+    "descriptive_contrasts": {
+      "control_mean_seeds": {
+        "high_single_minus_small": -1.6433333333333309,
+        "low_minus_high_difference_of_differences": -10.413412698412701,
+        "low_single_minus_small": -12.056746031746032
+      },
+      "supplement_minus_control": {
+        "high_single_minus_small": 5.6157142857142865,
+        "low_minus_high_difference_of_differences": 2.8688095238095244,
+        "low_single_minus_small": 8.484523809523811
+      },
+      "supplemented_mean_seeds": {
+        "high_single_minus_small": 3.972380952380945,
+        "low_minus_high_difference_of_differences": -7.544603174603168,
+        "low_single_minus_small": -3.572222222222223
+      },
+      "visits_per_flower_mean": {
+        "high_single_minus_small": 1.0420058050833334,
+        "low_minus_high_difference_of_differences": -0.9062938926378789,
+        "low_single_minus_small": 0.13571191244545455
+      }
+    },
+    "group_means": {
+      "high_single": {
+        "control_mean_seeds": 34.46666666666667,
+        "n_populations": 15,
+        "n_sites": 8,
+        "n_source_populations": 2,
+        "n_visit_matched": 12,
+        "supplement_minus_control": 36.4,
+        "supplemented_mean_seeds": 70.86666666666666,
+        "visits_per_flower_mean": 1.3449997915833334
+      },
+      "high_small": {
+        "control_mean_seeds": 36.11,
+        "n_populations": 10,
+        "n_sites": 6,
+        "n_source_populations": 2,
+        "n_visit_matched": 10,
+        "supplement_minus_control": 30.784285714285712,
+        "supplemented_mean_seeds": 66.89428571428572,
+        "visits_per_flower_mean": 0.30299398650000003
+      },
+      "low_single": {
+        "control_mean_seeds": 10.533333333333333,
+        "n_populations": 15,
+        "n_sites": 6,
+        "n_source_populations": 2,
+        "n_visit_matched": 11,
+        "supplement_minus_control": 33.733333333333334,
+        "supplemented_mean_seeds": 44.266666666666666,
+        "visits_per_flower_mean": 0.6417410605454545
+      },
+      "low_small": {
+        "control_mean_seeds": 22.590079365079365,
+        "n_populations": 12,
+        "n_sites": 8,
+        "n_source_populations": 2,
+        "n_visit_matched": 10,
+        "supplement_minus_control": 25.248809523809523,
+        "supplemented_mean_seeds": 47.83888888888889,
+        "visits_per_flower_mean": 0.5060291481
+      }
+    },
+    "independent_replication": false,
+    "inferential_model_fit": false,
+    "island_experiment": false,
+    "license": "CC BY 4.0",
+    "previous_complete_arm_aggregate_replayed": true,
+    "raw_category_inventory": {
+      "autonomy": [
+        "high",
+        "low"
+      ],
+      "size": [
+        "single",
+        "small"
+      ],
+      "treatment": [
+        "C",
+        "S"
+      ]
+    },
+    "resolved_fields": {
+      "seed": {
+        "autonomy": "autonomy",
+        "pop": "experimental.population",
+        "seed": "seednumber",
+        "site": "site",
+        "size": "size",
+        "source": "source.population",
+        "treatment": "treatment"
+      },
+      "visit": {
+        "autonomy": "autonomy",
+        "pop": "experimental.population",
+        "site": "site",
+        "size": "size",
+        "source": "source population",
+        "totalvisits": "total.poll.visits",
+        "visits": "visits.per.flower"
+      }
+    },
+    "scientific_selector_changed": false,
+    "source_doi": "10.5281/zenodo.10814705",
+    "source_files": [
+      {
+        "filename": "PLdataindividual.csv",
+        "header": [
+          "source.population",
+          "autonomy",
+          "individual",
+          "experimental.population",
+          "site",
+          "size",
+          "date.initiated",
+          "dayfromstartofexperiment",
+          "treatment",
+          "seednumber"
+        ],
+        "md5": "b84fa5c83513dbe75c0bf7840d1c74aa",
+        "n_rows": 237,
+        "sha256": "8a2a38a6552126273a83873e317ee68e1472231e19a8090436006736e30053c3"
+      },
+      {
+        "filename": "pollinator.csv",
+        "header": [
+          "experimental.population",
+          "site",
+          "start.date",
+          "end.date",
+          "source population",
+          "autonomy",
+          "size",
+          "number of plants",
+          "flowers day 1",
+          "males day 1",
+          "flowers day 2",
+          "males day 2",
+          "flowers day 3",
+          "males day 3",
+          "flowers day 4",
+          "males day 4 ",
+          "day.1.poll.date",
+          "day.1.poll.time",
+          "sb.day.1",
+          "mb.day.1",
+          "bb.day.1",
+          "day.2.poll.date",
+          "day.2.poll.time",
+          "day.2.sb",
+          "day.2.mb",
+          "day.2.bb",
+          "total.poll.visits",
+          "visits.per.flower"
+        ],
+        "md5": "81e0deaa78a6a97e1211484cb9d0d3b3",
+        "n_rows": 56,
+        "sha256": "51101f4705b436cd75d21643910bb1fd611df4e71701918e0dcec24c07b009d5"
+      }
+    ],
+    "status": "descriptive_reanalysis",
+    "support": {
+      "experimental_populations": 53,
+      "incomplete_populations": 1,
+      "missing_seed_rows": 0,
+      "nonmissing_arm_groups": 105,
+      "paired_complete_populations": 52,
+      "unpaired_arm_groups": 1,
+      "visitor_populations": 56
+    }
+  }
+}

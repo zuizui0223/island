@@ -1,0 +1,28 @@
+name: Rodger public metadata opaque join keys
+on:
+  push:
+    branches: [analysis/last-pollination-function-source-preflight-20261208]
+    paths:
+      - 'scripts/last_pollination_function_rodger_metadata_keys.py'
+      - '.github/workflows/last-pollination-function-rodger-metadata-keys.yml'
+permissions:
+  contents: read
+jobs:
+  public-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/last_pollination_function_rodger_metadata_keys.py --out "$RUNNER_TEMP/rodger-keys.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rodger-public-metadata-keys-${{ github.run_id }}
+          path: ${{ runner.temp }}/rodger-keys.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/rodger-keys.json"

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-08",
+  "source_run": 47972276128,
+  "source_artifact": 16127833197,
+  "artifact_sha256": "72489e91aa946af5e52c890a2db842b21494d0f2fae8ffebe24fd8377919663f",
+  "receipt_sha256": "a153b4c81bc2f30a39a20bea8b0de095047459fc7be93b8802ab76f24867822c",
+  "crc_pass": true,
+  "strict_candidates": {
+    "pairs": 75,
+    "plant_strings": 54,
+    "study_keys": 30,
+    "study_keys_missing_doi": 4,
+    "emasculation_flags": {
+      "yes": 10,
+      "no": 39,
+      "na": 26
+    },
+    "additional_treatment_flag": 28
+  },
+  "verified_exclusion": {
+    "original_doi": "10.5109/16110",
+    "rodger_zero_based_indices": [
+      109,
+      110
+    ],
+    "glopl_zero_based_indices": [
+      1593,
+      1594
+    ],
+    "reason": "Hand cross-pollination on initially bagged and emasculated flowers is not unbagged natural-plus-supplement treatment."
+  },
+  "upper_bound_remaining": {
+    "pairs": 73,
+    "plant_strings": 53,
+    "study_keys": 29
+  },
+  "required": {
+    "plant_strings": 50,
+    "independent_publications": 30
+  },
+  "passed": false,
+  "remaining_candidates_adjudicated": false,
+  "biological_fit": false,
+  "candidate_outcomes_parsed": false,
+  "geographic_gate_remains_closed": true,
+  "selector_changed": false,
+  "decision": "Stop fixed strict cohort; no post-support expansion."
+}
