@@ -1,0 +1,303 @@
+{
+  "lanuza_2023": {
+    "doi": "10.5281/zenodo.6705621",
+    "status": "retrieved",
+    "requested_url": "https://raw.githubusercontent.com/JoseBSL/Reproductive-traits/v.1.0.1/Data/Trait_data_raw/Trait_data_final.xlsx",
+    "bytes": 1298042,
+    "sha256": "2d1d33d6b929bd4e80e2d469a213c3b710d74d47d7ff302e0e55fef6d4b9703c",
+    "schema": {
+      "sheets": {
+        "Final_Data": [
+          2769,
+          76
+        ]
+      }
+    }
+  },
+  "wang_sex_2021": {
+    "doi": "10.5061/dryad.s1rn8pk7n",
+    "status": "not_retrieved",
+    "failures": [
+      {
+        "url": "https://datadryad.org/api/v2/files/835904/download",
+        "error": "HTTPError",
+        "status": 401,
+        "message": "401 Client Error: Unauthorized for url: https://datadryad.org/api/v2/files/835904/download"
+      },
+      {
+        "url": "https://datadryad.org/downloads/file_stream/835904",
+        "error": "HTTPError",
+        "status": 403,
+        "message": "403 Client Error: Forbidden for url: https://datadryad.org/downloads/file_stream/835904"
+      }
+    ]
+  },
+  "moeller_2018": {
+    "doi": "10.5061/dryad.577q1",
+    "status": "not_retrieved",
+    "failures": [
+      {
+        "url": "https://datadryad.org/api/v2/files/30086/download",
+        "error": "HTTPError",
+        "status": 401,
+        "message": "401 Client Error: Unauthorized for url: https://datadryad.org/api/v2/files/30086/download"
+      },
+      {
+        "url": "https://datadryad.org/downloads/file_stream/30086",
+        "error": "HTTPError",
+        "status": 403,
+        "message": "403 Client Error: Forbidden for url: https://datadryad.org/downloads/file_stream/30086"
+      }
+    ]
+  },
+  "grossenbacher_2015": {
+    "doi": "10.5061/dryad.hv117",
+    "status": "not_retrieved",
+    "failures": [
+      {
+        "url": "https://datadryad.org/api/v2/files/2659/download",
+        "error": "HTTPError",
+        "status": 401,
+        "message": "401 Client Error: Unauthorized for url: https://datadryad.org/api/v2/files/2659/download"
+      },
+      {
+        "url": "https://datadryad.org/downloads/file_stream/2659",
+        "error": "HTTPError",
+        "status": 403,
+        "message": "403 Client Error: Forbidden for url: https://datadryad.org/downloads/file_stream/2659"
+      }
+    ]
+  },
+  "GIFT_metadata": {
+    "status": "retrieved",
+    "version_response": [
+      {
+        "ID": 1,
+        "version": "1.0",
+        "description": "2018-08-08: Data included in and workflows used to assemble GIFT 1.0 are described in detail in: Weigelt, P., K\u00f6nig, C. & Kreft, H. (2020) GIFT \u2013 A Global Inventory of Floras and Traits for macroecology and biogeography. Journal of Biogeography, 47, 16-43. doi: 10.1111/jbi.13623",
+        "taxonomy": "The Plant List 1.1 and resources used by TNRS at the time",
+        "phylogeny": null,
+        "overlap": "gaptani (version: okt2005, ID_column: UNITID); glonaf (version: 2017-06-12; ID_column: OBJIDsic); gmba (version: 1.0, ID_column: rownames)\r\n"
+      },
+      {
+        "ID": 2,
+        "version": "2.0",
+        "description": "2019-09-01: New checklist and trait data included for Europe, the Mediterranean, temperate Asia, Panama, Japan, Java, New Zealand, Easter Island and the Torres Strait Islands. Updated workflows to document biases in the distribution of trait data; Updated taxonomic trait derivation; Final trait values and agreement scores for trait values from several resources are now calculated separately including and excluding restricted resources.",
+        "taxonomy": "The Plant List 1.1 and resources used by TNRS at the time",
+        "phylogeny": null,
+        "overlap": "gaptani (version: okt2005, ID_column: UNITID); glonaf (version: 2017-06-12; ID_column: OBJIDsic); gmba (version: 1.0, ID_column: rownames)"
+      },
+      {
+        "ID": 3,
+        "version": "2.1",
+        "description": "2021-05-21: New checklists and traits included for the Americas, Crimea, Madagascar, Arabian peninsula, Laos, Bhutan, India, China, Sunda-Sahul shelf, Tonga, Canary Islands, West Africa and for ferns and palms globally. Large categorical trait data included from Try.",
+        "taxonomy": "The Plant List 1.1 and resources used by TNRS at the time",
+        "phylogeny": null,
+        "overlap": "gaptani (version: okt2005, ID_column: UNITID); glonaf (version: 2017-06-12; ID_column: OBJIDsic); gmba (version: 1.0, ID_column: rownames)"
+      },
+      {
+        "ID": 4,
+        "version": "2.2",
+        "description": "2022-05-30: New checklists (with a focus on endemic species) and traits for various oceanic archipelagos (Cook Islands, Madeira, Arctic Islands, Cayman Islands, Comores, Juan Fernandez, Palau, Galapagos, Frisian Islands, Antilles, Japan, Mayotte, Fiji, Taiwan, etc.) and various mainland regions (Equatorial Guinea and the entire former USSR in sub-regions).",
+        "taxonomy": "The Plant List 1.1 and resources used by TNRS at the time",
+        "phylogeny": null,
+        "overlap": "gaptani (version: okt2005, ID_column: UNITID); glonaf (version: 2017-06-12; ID_column: OBJIDsic); gmba (version: 1.0, ID_column: rownames)"
+      },
+      {
+        "ID": 5,
+        "version": "3.0",
+        "description": "2023-06-30: New data and updated workflows as described in: Denelle, P., Weigelt, P. & Kreft, H. (2023) GIFT - an R package to access the Global Inventory of Floras and Traits. BioRxiv, doi: 10.1101/2023.06.27.546704. Updated workflows include: (1) New taxonomic name standardization based on WCVP; (2) More statistics on species level trait aggregation; (3) Updated extraction of raster layer values per GIFT region and new raster resources; (4) Updated phylogeny.",
+        "taxonomy": "World Checklist of Vascular Plants (WCVP, v9) and resources used by TNRS at the time",
+        "phylogeny": "Phylogeny built using U.PhyloMaker R-package (Jin & Qian, 2022) based on the GBOTB megatree from Smith & Brown (2018) and Zanne et al. (2014), standardized according to WCVP.",
+        "overlap": "gaptani (version: okt2005, ID_column: UNITID); glonaf (version: 2021-07-02; ID_column: OBJIDsic); gmba (version: 1.2, ID_column: rownames)"
+      },
+      {
+        "ID": 6,
+        "version": "3.1",
+        "description": "2023-11-11: New checklist data for Mongolia and Farasan Archipelago and correction of seed traits for Hawaii (ref 16; units).",
+        "taxonomy": "World Checklist of Vascular Plants (WCVP, v9) and resources used by TNRS at the time",
+        "phylogeny": "Phylogeny built using U.PhyloMaker R-package (Jin & Qian, 2022) based on the GBOTB megatree from Smith & Brown (2018) and Zanne et al. (2014), standardized according to WCVP.",
+        "overlap": "gaptani (version: okt2005, ID_column: UNITID); glonaf (version: 2021-07-02; ID_column: OBJIDsic); gmba (version: 2.0, ID_column: GMBA_V2_ID)"
+      },
+      {
+        "ID": 7,
+        "version": "3.2",
+        "description": "2024-06-13: New oceanic archipelago trait data and global parasitism information",
+        "taxonomy": "World Checklist of Vascular Plants (WCVP, v9) and resources used by TNRS at the time",
+        "phylogeny": "Phylogeny built using U.PhyloMaker R-package (Jin & Qian, 2022) based on the GBOTB megatree from Smith & Brown (2018) and Zanne et al. (2014), standardized according to WCVP.",
+        "overlap": "gaptani (version: okt2005, ID_column: UNITID); glonaf (version: 2021-07-02; ID_column: OBJIDsic); gmba (version: 2.0, ID_column: GMBA_V2_ID)"
+      }
+    ],
+    "query_url": "https://gift.uni-goettingen.de/api/extended/index.php?query=traits_meta",
+    "relevant_traits": [
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.1",
+        "Trait1": "Self fertilization",
+        "Lvl3": "3.1.1",
+        "Trait2": "Self_fertilization_1",
+        "Units": "present, absent",
+        "type": "categorical",
+        "comment": null,
+        "count": 3650
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.21",
+        "Trait1": "Flower colour ",
+        "Lvl3": "3.21.1",
+        "Trait2": "Flower_colour",
+        "Units": "red, pink, blue, yellow, orange, green, white, violet, black, grey, brown, other",
+        "type": "categorical",
+        "comment": "combinations possible",
+        "count": 1810
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.25",
+        "Trait1": "Flower length",
+        "Lvl3": "3.25.1",
+        "Trait2": "Flower_length_min",
+        "Units": "cm",
+        "type": "numeric",
+        "comment": null,
+        "count": 1776
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.25",
+        "Trait1": "Flower length",
+        "Lvl3": "3.25.2",
+        "Trait2": "Flower_length_max",
+        "Units": "cm",
+        "type": "numeric",
+        "comment": null,
+        "count": 1918
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.26",
+        "Trait1": "Flower width",
+        "Lvl3": "3.26.1",
+        "Trait2": "Flower_width_min",
+        "Units": "cm",
+        "type": "numeric",
+        "comment": null,
+        "count": 330
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.26",
+        "Trait1": "Flower width",
+        "Lvl3": "3.26.2",
+        "Trait2": "Flower_width_max",
+        "Units": "cm",
+        "type": "numeric",
+        "comment": null,
+        "count": 453
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.4",
+        "Trait1": "Reproduction sexual",
+        "Lvl3": "3.4.1",
+        "Trait2": "Reproduction_sexual_1",
+        "Units": "dioecious, monoecious, bisexual",
+        "type": "categorical",
+        "comment": "see list of synonyms: http://en.wikipedia.org/wiki/Plant_reproductive_morphology#Terminology; monoecious in narrow sense; bisexual = hermaphrodite (flowers)\r\n",
+        "count": 2977
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.5",
+        "Trait1": "Reproduction asexual",
+        "Lvl3": "3.5.1",
+        "Trait2": "Reproduction_asexual_1",
+        "Units": "present, absent",
+        "type": "categorical",
+        "comment": null,
+        "count": 3027
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.5",
+        "Trait1": "Reproduction asexual",
+        "Lvl3": "3.5.2",
+        "Trait2": "Reproduction_asexual_2",
+        "Units": "above-ground, below-ground",
+        "type": "categorical",
+        "comment": "above-ground relates to apomixis/agamospermy, below-ground relates to stolons, rhizomes, tubers, etc.",
+        "count": 10
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.6",
+        "Trait1": "Pollination syndrome",
+        "Lvl3": "3.6.1",
+        "Trait2": "Pollination_syndrome_1",
+        "Units": "biotic, abiotic",
+        "type": "categorical",
+        "comment": "",
+        "count": 5971
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.6",
+        "Trait1": "Pollination syndrome",
+        "Lvl3": "3.6.2",
+        "Trait2": "Pollination_syndrome_2",
+        "Units": "wind, water, insect, bird, bat, other",
+        "type": "categorical",
+        "comment": "Combinations possible",
+        "count": 5938
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.6",
+        "Trait1": "Pollination syndrome",
+        "Lvl3": "3.6.3",
+        "Trait2": "Pollination_syndrome_3",
+        "Units": "wind, water, bee, beetle, ant, butterfly, moth, fly, insect, bird, bat, other",
+        "type": "categorical",
+        "comment": "Combinations possible, add new categories if necessary [but set connections]",
+        "count": 4035
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.7",
+        "Trait1": "Flowering time",
+        "Lvl3": "3.7.1",
+        "Trait2": "Flowering_start",
+        "Units": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec, variable",
+        "type": "categorical",
+        "comment": null,
+        "count": 19582
+      },
+      {
+        "Lvl1": "3",
+        "Category": "Reproduction",
+        "Lvl2": "3.7",
+        "Trait1": "Flowering time",
+        "Lvl3": "3.7.2",
+        "Trait2": "Flowering_end",
+        "Units": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec, variable",
+        "type": "categorical",
+        "comment": null,
+        "count": 19351
+      }
+    ]
+  }
+}
