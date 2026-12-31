@@ -1,0 +1,17 @@
+{
+  "source_doi": "10.5061/dryad.s1rn8pk7n",
+  "source_md5": "ed60b0c9f548173b1c92cd4d3e44741f",
+  "source_rows": 72459,
+  "source_unique_names": 72459,
+  "source_conflicting_names": 0,
+  "matched_rows": 24979,
+  "matched_fixed_species": 24979,
+  "matched_unambiguous_species": 24979,
+  "matched_conflicting_species": 0,
+  "unambiguous_groups": {
+    "hermaphroditism": 18523,
+    "dioecy": 2250,
+    "monoecy": 4206
+  },
+  "policy": "Published grouped sexual systems: dioecy includes gynodioecy, androdioecy and polygamodioecy, monoecy includes mixed flower types. No deduction of SI, autonomous self-pollination or mating rates; separate extended trait."
+}
