@@ -1,0 +1,23 @@
+name: DB2 large flora corpus availability
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-large-flora-availability.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python scripts/db2_large_flora_availability.py "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-large-flora-availability
+          path: ${{ runner.temp }}/receipt
+          retention-days: 90
