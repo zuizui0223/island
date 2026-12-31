@@ -1,0 +1,185 @@
+{
+  "sources": {
+    "POWO_compiled": {
+      "revision": "734a3e2d1e7d874b90a76a0f37d0f5226e48bfd5",
+      "descriptions": {
+        "url": "https://raw.githubusercontent.com/Flora-of-the-World/FotW-POWO-distribution/734a3e2d1e7d874b90a76a0f37d0f5226e48bfd5/fotw_powo_descriptions_long.csv",
+        "bytes": 26050248,
+        "sha256": "4879bd1e5b87adda9f5e76cd17f7e5cd9780ddbf847338aa691ef5b196b5655b"
+      },
+      "fields": [
+        "taxonID",
+        "scientificName",
+        "accepted_ipni_id",
+        "accepted_name",
+        "source_code",
+        "description_kind",
+        "item_index",
+        "description_text",
+        "description_citation",
+        "from_synonym"
+      ],
+      "status": "retrieved",
+      "description_rows": 75825,
+      "kinds": {
+        "morphologyReproductiveFlowerAndroeciumStamen": 1569,
+        "morphologyReproductiveFlowerGynoeciumStyle": 333,
+        "morphologyReproductiveFlower": 3189,
+        "morphologyReproductiveFlowerCorolla": 2139,
+        "morphologyReproductiveFlowerAndroeciumStaminode": 56,
+        "morphologyReproductiveFlowerGynoeciumOvary": 694,
+        "morphologyReproductiveFlowerCalyx": 2083,
+        "morphologyReproductiveFlowerGynoeciumPistil": 778,
+        "morphologyReproductiveFlowerFloret": 174,
+        "morphologyReproductiveFlowerGynoeciumStigma": 97,
+        "morphologyReproductiveFlowerPedicelAndOvary": 14,
+        "morphologyReproductiveFlowerAndroeciumStamenAnther": 184,
+        "morphologyReproductiveFlowerLabellum": 67,
+        "morphologyReproductiveFlowerNectary": 33,
+        "morphologyReproductiveFlowerAndroeciumStamenFilament": 114,
+        "morphologyReproductiveFlowerDisc": 268,
+        "morphologyReproductiveFlowerCorona": 96,
+        "morphologyReproductiveFlowerPollinarium": 9,
+        "morphologyReproductiveFlowerPedicelAndPeduncle": 4,
+        "morphologyReproductiveFlowerPollinium": 22,
+        "morphologyReproductiveFlowerColumn": 68,
+        "morphologyReproductiveFlowerOperculum": 2,
+        "morphologyReproductiveFlowerHypanthium": 56,
+        "morphologyReproductiveFlowerAndrogynophore": 23,
+        "morphologyReproductiveFlowerLimen": 1,
+        "morphologyReproductiveFlowerGynophore": 19,
+        "morphologyReproductiveFlowerPerianth": 190,
+        "morphologyReproductiveFlowerGynoeciumCarpel": 104,
+        "morphologyReproductiveFlowerGynostegium": 17,
+        "morphologyReproductiveFlowerPedicel": 139,
+        "morphologyReproductiveFlowerTepal": 83,
+        "morphologyReproductiveFlowerReceptacle": 124,
+        "morphologyReproductiveFlowerAndroecium": 54,
+        "morphologyReproductiveFlowerGynoecium": 28,
+        "morphologyReproductiveFlowerAndrophore": 3,
+        "morphologyReproductiveFlowerGynoeciumStylopodium": 10,
+        "morphologyReproductiveFlowerRostellum": 6,
+        "morphologyReproductiveFlowerSpur": 21,
+        "morphologyReproductiveFlowerGynoeciumOvaryOvule": 22,
+        "morphologyReproductiveFlowerPollen": 20,
+        "morphologyReproductiveFlowerGynoeciumOvaryPlacenta": 7,
+        "morphologyReproductiveFlowerEpicalyx": 30,
+        "morphologyReproductiveFlowerPresenter": 16,
+        "morphologyReproductiveFlowerAndroeciumStamenAndStyle": 6,
+        "morphologyReproductiveFlowerLodicule": 1,
+        "morphologyReproductiveFlowerCleistogene": 2,
+        "morphologyReproductiveFlowerGynoeciumPistillode": 17,
+        "morphologyReproductiveFlowerCarpophore": 6,
+        "morphologyReproductiveFlowerGynostemium": 1
+      },
+      "eligible_species": 3049,
+      "candidate_rows": 870
+    },
+    "Brazil_IPT": {
+      "archive": {
+        "url": "https://ipt.jbrj.gov.br/jbrj/archive.do?r=lista_especies_flora_brasil",
+        "bytes": 20448576,
+        "sha256": "c4d5ce2d72bb4522de913ef1077ab1e6b79f9e971dff63971948f580a006d2c6"
+      },
+      "tables": [
+        {
+          "type": "http://rs.tdwg.org/dwc/terms/Taxon",
+          "fields": [
+            "taxonID",
+            "acceptedNameUsageID",
+            "parentNameUsageID",
+            "originalNameUsageID",
+            "scientificName",
+            "acceptedNameUsage",
+            "parentNameUsage",
+            "namePublishedIn",
+            "namePublishedInYear",
+            "higherClassification",
+            "kingdom",
+            "phylum",
+            "class",
+            "order",
+            "family",
+            "genus",
+            "specificEpithet",
+            "infraspecificEpithet",
+            "taxonRank",
+            "scientificNameAuthorship",
+            "taxonomicStatus",
+            "nomenclaturalStatus",
+            "modified",
+            "bibliographicCitation",
+            "references"
+          ]
+        },
+        {
+          "type": "http://rs.gbif.org/terms/1.0/Distribution",
+          "fields": [
+            "locationID",
+            "countryCode",
+            "establishmentMeans",
+            "occurrenceRemarks"
+          ]
+        },
+        {
+          "type": "http://rs.gbif.org/terms/1.0/Reference",
+          "fields": [
+            "identifier",
+            "bibliographicCitation",
+            "title",
+            "creator",
+            "date",
+            "type"
+          ]
+        },
+        {
+          "type": "http://rs.gbif.org/terms/1.0/VernacularName",
+          "fields": [
+            "vernacularName",
+            "language",
+            "locality"
+          ]
+        },
+        {
+          "type": "http://rs.tdwg.org/dwc/terms/ResourceRelationship",
+          "fields": [
+            "relatedResourceID",
+            "relationshipOfResource"
+          ]
+        },
+        {
+          "type": "http://rs.gbif.org/terms/1.0/SpeciesProfile",
+          "fields": [
+            "lifeForm",
+            "habitat"
+          ]
+        },
+        {
+          "type": "http://rs.gbif.org/terms/1.0/TypesAndSpecimen",
+          "fields": [
+            "typeStatus",
+            "collectionCode",
+            "catalogNumber",
+            "locality",
+            "recordedBy",
+            "source"
+          ]
+        }
+      ],
+      "species_ids": 0,
+      "status": "retrieved",
+      "description_rows": 0,
+      "candidate_rows": 0
+    }
+  },
+  "candidate_rows": 870,
+  "candidate_species": 577,
+  "by_trait": {
+    "flower_primary_color": 703,
+    "tube_depth_class": 23,
+    "flower_size_class": 107,
+    "floral_form": 32,
+    "floral_symmetry": 5
+  },
+  "candidate_sha256": "ba9e55aed5cbe8e32bbb0da9f7b2e039053647268b0147e206894432b10a1b20"
+}
