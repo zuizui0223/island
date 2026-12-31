@@ -1,0 +1,83 @@
+{
+  "raw_candidate_rows": 123,
+  "excluded_before_matching": {
+    "variable_colour_context": 4
+  },
+  "roster_species": 106295,
+  "exact_matched_rows": 84,
+  "exact_matched_species": 58,
+  "numeric_records": {
+    "tube_depth_class": 71
+  },
+  "numeric_species": {
+    "tube_depth_class": 48
+  },
+  "new_atomic_keys": 23,
+  "new_atomic_species": 22,
+  "new_by_trait": {
+    "tube_depth_class": 18,
+    "mating_system": 1,
+    "self_incompatibility": 3,
+    "autonomous_selfing_capacity": 1
+  },
+  "new_original_blank_axis_cells": 3,
+  "new_blank_axis_by_axis": {
+    "reproductive_assurance": 3
+  },
+  "existing_overlap": {
+    "tube_depth_class": 11,
+    "flower_primary_color": 6,
+    "floral_form": 1
+  },
+  "other_dispositions": {
+    "range_crosses_class_boundary": 19,
+    "existing_atomic_exact_agreement": 15,
+    "existing_atomic_disagreement": 3
+  },
+  "source_read": {
+    "POWO_scoped_FZ": {
+      "numeric_records": 37,
+      "matched_rows": 37
+    },
+    "POWO_scoped_FTEA": {
+      "numeric_records": 13,
+      "matched_rows": 13
+    },
+    "POWO_scoped_FSOM": {
+      "numeric_records": 20,
+      "matched_rows": 20
+    },
+    "POWO_scoped_FWTA": {
+      "matched_rows": 8
+    },
+    "POWO_scoped_KBu": {
+      "numeric_records": 1,
+      "matched_rows": 1
+    },
+    "Oyama_2018_genetic_outcrossing": {
+      "matched_rows": 1
+    },
+    "Aswani_Sabu_2012_reported_SI": {
+      "matched_rows": 1
+    },
+    "Shay_Drake_2018_controlled_pollination": {
+      "matched_rows": 2
+    },
+    "Raimundez_Urrutia_2008_controlled_pollination": {
+      "matched_rows": 1
+    }
+  },
+  "source_new_keys": {
+    "POWO_scoped_FSOM": 5,
+    "POWO_scoped_FZ": 11,
+    "POWO_scoped_FTEA": 4,
+    "Oyama_2018_genetic_outcrossing": 1,
+    "Aswani_Sabu_2012_reported_SI": 1,
+    "Shay_Drake_2018_controlled_pollination": 2,
+    "Raimundez_Urrutia_2008_controlled_pollination": 1
+  },
+  "new_island_species_pairs": 339,
+  "new_species_islands": 212,
+  "original_blank_axis_species_islands": 116,
+  "policy": "Explicit species descriptions; entire observed measurement range must lie in one existing class; conflicting source states not promoted; only missing atomic keys augmented; numeric ranges retained separately; no automated historical confidence promotion."
+}
