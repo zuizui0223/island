@@ -1,0 +1,1586 @@
+[
+  {
+    "scope": "original_all",
+    "context": "northern_midlatitude",
+    "conditional": false,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 1888,
+    "n_clusters": 84,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.3306895566744277,
+        "se": 0.01229890012915814,
+        "p": 3.055877039633602e-159
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.022140504969802306,
+        "se": 0.01244627305683665,
+        "p": 0.0752584001067752
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.000606733931826059,
+        "se": 0.007744546239314491,
+        "p": 0.9375549109352257
+      },
+      "z_climate_pc1": {
+        "estimate": -0.058673454635933306,
+        "se": 0.011664413669923306,
+        "p": 4.901610878740063e-07
+      },
+      "z_climate_pc2": {
+        "estimate": -0.011208079803088689,
+        "se": 0.01549561558966457,
+        "p": 0.4694915873666335
+      },
+      "z_climate_pc3": {
+        "estimate": -0.0016525000278212625,
+        "se": 0.012015470461915423,
+        "p": 0.8906110674290877
+      },
+      "z_climate_pc4": {
+        "estimate": 0.03687442695991915,
+        "se": 0.009564269250849728,
+        "p": 0.0001155236019855334
+      }
+    }
+  },
+  {
+    "scope": "original_all",
+    "context": "northern_midlatitude",
+    "conditional": true,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 1888,
+    "n_clusters": 84,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.3306895566744277,
+        "se": 0.012598769949185748,
+        "p": 7.58008250945755e-152
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.020675947053354207,
+        "se": 0.012807946065359113,
+        "p": 0.10646102069666305
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.002723341176186512,
+        "se": 0.007956236841538773,
+        "p": 0.732132578357328
+      },
+      "z_climate_pc1": {
+        "estimate": -0.06968566052663026,
+        "se": 0.012431267775555968,
+        "p": 2.074435957391424e-08
+      },
+      "z_climate_pc2": {
+        "estimate": -0.02066019354335506,
+        "se": 0.017775800645713036,
+        "p": 0.2451277793772913
+      },
+      "z_climate_pc3": {
+        "estimate": -0.00459210951461785,
+        "se": 0.012547679639985388,
+        "p": 0.7143853683931334
+      },
+      "z_climate_pc4": {
+        "estimate": 0.04154463958765896,
+        "se": 0.009893224827687402,
+        "p": 2.6773893929158194e-05
+      },
+      "z_reproductive": {
+        "estimate": 0.03734273499323573,
+        "se": 0.016333699630599895,
+        "p": 0.022240302226068563
+      }
+    }
+  },
+  {
+    "scope": "original_all",
+    "context": "northern_high_latitude",
+    "conditional": false,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 316,
+    "n_clusters": 59,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6470273456425073,
+        "se": 0.01604810927051533,
+        "p": 0.0
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.1272353113456188,
+        "se": 0.03336150634336084,
+        "p": 0.0001368263267609407
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.014231280102765427,
+        "se": 0.02306708524467371,
+        "p": 0.53726650873281
+      },
+      "z_climate_pc1": {
+        "estimate": -0.18718228466642672,
+        "se": 0.03079420825724796,
+        "p": 1.2131960298505458e-09
+      },
+      "z_climate_pc2": {
+        "estimate": -0.13440547830986357,
+        "se": 0.043672478756513526,
+        "p": 0.0020868991868799682
+      },
+      "z_climate_pc3": {
+        "estimate": -0.15813029758478647,
+        "se": 0.0358942390734644,
+        "p": 1.055642012629243e-05
+      },
+      "z_climate_pc4": {
+        "estimate": -0.0059304096570600776,
+        "se": 0.021475168560467814,
+        "p": 0.7824313616474089
+      }
+    }
+  },
+  {
+    "scope": "original_all",
+    "context": "northern_high_latitude",
+    "conditional": true,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 316,
+    "n_clusters": 59,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6470273456425073,
+        "se": 0.015838558026268823,
+        "p": 0.0
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.12556934613987014,
+        "se": 0.03389568660414603,
+        "p": 0.00021173971219385252
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.013523319764662091,
+        "se": 0.023007399062347993,
+        "p": 0.5566790729993262
+      },
+      "z_climate_pc1": {
+        "estimate": -0.18756629356411672,
+        "se": 0.03137986558828198,
+        "p": 2.2689178662392646e-09
+      },
+      "z_climate_pc2": {
+        "estimate": -0.1303652216410739,
+        "se": 0.043414125577029644,
+        "p": 0.0026748214712138704
+      },
+      "z_climate_pc3": {
+        "estimate": -0.15493837365004545,
+        "se": 0.03619008886324938,
+        "p": 1.8585668364986612e-05
+      },
+      "z_climate_pc4": {
+        "estimate": -0.00331024021401477,
+        "se": 0.021180771661077322,
+        "p": 0.8758082559604125
+      },
+      "z_reproductive": {
+        "estimate": 0.0145145204832106,
+        "se": 0.024074458498570754,
+        "p": 0.5465744020247826
+      }
+    }
+  },
+  {
+    "scope": "original_all",
+    "context": "tropical",
+    "conditional": false,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 977,
+    "n_clusters": 102,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.10326472578580728,
+        "se": 0.020722619362522232,
+        "p": 6.254485249238193e-07
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.06066438927427568,
+        "se": 0.024539488800553354,
+        "p": 0.013431705265811885
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.023368511083802366,
+        "se": 0.013019606265724015,
+        "p": 0.07267428759003079
+      },
+      "z_climate_pc1": {
+        "estimate": -0.08809651209805798,
+        "se": 0.05176870773895207,
+        "p": 0.08880545384751044
+      },
+      "z_climate_pc2": {
+        "estimate": 0.025995629173359274,
+        "se": 0.04648826161272769,
+        "p": 0.5760341391784439
+      },
+      "z_climate_pc3": {
+        "estimate": -0.005130613819271173,
+        "se": 0.023664361447316373,
+        "p": 0.8283582754406272
+      },
+      "z_climate_pc4": {
+        "estimate": 0.06798081199149336,
+        "se": 0.028342078896519574,
+        "p": 0.016458672343808902
+      }
+    }
+  },
+  {
+    "scope": "original_all",
+    "context": "tropical",
+    "conditional": true,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 977,
+    "n_clusters": 102,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.1032647257858073,
+        "se": 0.02054414244810798,
+        "p": 4.995639672939699e-07
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.06845961255967428,
+        "se": 0.024944561324080752,
+        "p": 0.006060860253191468
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.015913356866983537,
+        "se": 0.013770681341622848,
+        "p": 0.24784607074542336
+      },
+      "z_climate_pc1": {
+        "estimate": -0.09983997184899156,
+        "se": 0.050587895161070914,
+        "p": 0.04842791419234284
+      },
+      "z_climate_pc2": {
+        "estimate": 0.025249759104250626,
+        "se": 0.045056546381919575,
+        "p": 0.5752055644214765
+      },
+      "z_climate_pc3": {
+        "estimate": -0.010291886680731766,
+        "se": 0.022587752230652926,
+        "p": 0.648648770671836
+      },
+      "z_climate_pc4": {
+        "estimate": 0.07050175374060598,
+        "se": 0.02876831351015209,
+        "p": 0.014258908571452957
+      },
+      "z_reproductive": {
+        "estimate": -0.0458127381159493,
+        "se": 0.02052122605660029,
+        "p": 0.02558482770809256
+      }
+    }
+  },
+  {
+    "scope": "original_all",
+    "context": "southern_extratropical",
+    "conditional": false,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 221,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.3482026043735643,
+        "se": 0.025565735719931613,
+        "p": 3.050111201919645e-42
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.05335891021511881,
+        "se": 0.039254046332581526,
+        "p": 0.17404440259151527
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.007507894159554106,
+        "se": 0.030438019682097268,
+        "p": 0.8051700375568911
+      },
+      "z_climate_pc1": {
+        "estimate": -0.13300488922762113,
+        "se": 0.026736125992995755,
+        "p": 6.534014411343078e-07
+      },
+      "z_climate_pc2": {
+        "estimate": 0.03885224213462607,
+        "se": 0.04278600273317257,
+        "p": 0.3638467138532709
+      },
+      "z_climate_pc3": {
+        "estimate": 0.012218005807809615,
+        "se": 0.023288330151679127,
+        "p": 0.5998329885652861
+      },
+      "z_climate_pc4": {
+        "estimate": 0.041283099103582285,
+        "se": 0.03539276398612958,
+        "p": 0.24344157809231837
+      }
+    }
+  },
+  {
+    "scope": "original_all",
+    "context": "southern_extratropical",
+    "conditional": true,
+    "n_score_species_reproductive": 7537,
+    "n_score_species_accessibility": 8446,
+    "status": "fit",
+    "n_islands": 221,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.3482026043735643,
+        "se": 0.025782181296791978,
+        "p": 1.4502158966205873e-41
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.049288489087021686,
+        "se": 0.039789516891800866,
+        "p": 0.21544531087038538
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.01009259349061975,
+        "se": 0.029260536888568098,
+        "p": 0.7301532526922374
+      },
+      "z_climate_pc1": {
+        "estimate": -0.13434842623869964,
+        "se": 0.027170277406411272,
+        "p": 7.626761632444524e-07
+      },
+      "z_climate_pc2": {
+        "estimate": 0.030596861310150124,
+        "se": 0.04598254077168013,
+        "p": 0.505793590808914
+      },
+      "z_climate_pc3": {
+        "estimate": 0.0106060532262803,
+        "se": 0.02306650183527777,
+        "p": 0.6456574279288091
+      },
+      "z_climate_pc4": {
+        "estimate": 0.041993615973643546,
+        "se": 0.03611383505678756,
+        "p": 0.24490561650945797
+      },
+      "z_reproductive": {
+        "estimate": 0.017027288537121127,
+        "se": 0.02816851784596558,
+        "p": 0.5455249664056524
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "northern_midlatitude",
+    "conditional": false,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 1919,
+    "n_clusters": 85,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.34666463806081715,
+        "se": 0.010557464616880056,
+        "p": 1.8062134454518163e-236
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.02097884652351159,
+        "se": 0.01115802773076534,
+        "p": 0.060086652505015124
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.0033300795748618375,
+        "se": 0.006912923630007473,
+        "p": 0.6300063049273261
+      },
+      "z_climate_pc1": {
+        "estimate": -0.06051694958968815,
+        "se": 0.010019895634254825,
+        "p": 1.5442147000849835e-09
+      },
+      "z_climate_pc2": {
+        "estimate": -0.017840652299767442,
+        "se": 0.012466388360029529,
+        "p": 0.15240146724705883
+      },
+      "z_climate_pc3": {
+        "estimate": -0.009386763944149959,
+        "se": 0.010327137001238385,
+        "p": 0.3633809782148445
+      },
+      "z_climate_pc4": {
+        "estimate": 0.027685662185560542,
+        "se": 0.00810422269707665,
+        "p": 0.0006350111191780769
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "northern_midlatitude",
+    "conditional": true,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 1919,
+    "n_clusters": 85,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.34666463806081715,
+        "se": 0.010963706314711667,
+        "p": 2.0052048524017252e-219
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.018537203638058122,
+        "se": 0.011281292885056424,
+        "p": 0.10034553536688856
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.0022695133088891884,
+        "se": 0.007202697728360078,
+        "p": 0.752691710089868
+      },
+      "z_climate_pc1": {
+        "estimate": -0.06952628505568467,
+        "se": 0.01023117022848918,
+        "p": 1.0791060604963512e-11
+      },
+      "z_climate_pc2": {
+        "estimate": -0.028726081229035378,
+        "se": 0.014308043769158837,
+        "p": 0.044676505277644295
+      },
+      "z_climate_pc3": {
+        "estimate": -0.012029543385938294,
+        "se": 0.010914578419903107,
+        "p": 0.2703948410214125
+      },
+      "z_climate_pc4": {
+        "estimate": 0.031349373773697405,
+        "se": 0.008595276257997131,
+        "p": 0.00026503171504811896
+      },
+      "z_reproductive": {
+        "estimate": 0.040998980920814665,
+        "se": 0.014290292688129681,
+        "p": 0.00411759846441183
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "northern_high_latitude",
+    "conditional": false,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 325,
+    "n_clusters": 59,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6668623513470674,
+        "se": 0.014457332766100457,
+        "p": 0.0
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.11263120218773863,
+        "se": 0.02991266504055006,
+        "p": 0.00016632598476449637
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.0007295243012684441,
+        "se": 0.019845717959927237,
+        "p": 0.9706765402504811
+      },
+      "z_climate_pc1": {
+        "estimate": -0.172066536617893,
+        "se": 0.02777976676709518,
+        "p": 5.867417301766571e-10
+      },
+      "z_climate_pc2": {
+        "estimate": -0.09097818250188028,
+        "se": 0.03865088677090992,
+        "p": 0.018580375137392736
+      },
+      "z_climate_pc3": {
+        "estimate": -0.11788160187624679,
+        "se": 0.028963438390051416,
+        "p": 4.701029772654813e-05
+      },
+      "z_climate_pc4": {
+        "estimate": -0.02712540832991986,
+        "se": 0.02106791378278336,
+        "p": 0.19791231000137588
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "northern_high_latitude",
+    "conditional": true,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 325,
+    "n_clusters": 59,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6668623513470674,
+        "se": 0.014458114746396524,
+        "p": 0.0
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.11112531682919392,
+        "se": 0.031402357215178166,
+        "p": 0.0004020154761680352
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.00030804384715275087,
+        "se": 0.02005761847564667,
+        "p": 0.9877466126739313
+      },
+      "z_climate_pc1": {
+        "estimate": -0.1716203052126729,
+        "se": 0.027679171076815497,
+        "p": 5.634087709577965e-10
+      },
+      "z_climate_pc2": {
+        "estimate": -0.08949176237825143,
+        "se": 0.03887176996798888,
+        "p": 0.02132219426439455
+      },
+      "z_climate_pc3": {
+        "estimate": -0.11671607993072729,
+        "se": 0.02966831714990855,
+        "p": 8.353299626744307e-05
+      },
+      "z_climate_pc4": {
+        "estimate": -0.026163348754937837,
+        "se": 0.02089348048063625,
+        "p": 0.2104877116665525
+      },
+      "z_reproductive": {
+        "estimate": 0.008878707300332458,
+        "se": 0.021541675015241075,
+        "p": 0.6802190734377807
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "tropical",
+    "conditional": false,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 1053,
+    "n_clusters": 103,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.10017049702732628,
+        "se": 0.016112370328201894,
+        "p": 5.067716631234065e-10
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.04346885509533932,
+        "se": 0.02181993029770202,
+        "p": 0.04635319002710571
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.011212986598213168,
+        "se": 0.012750360528810196,
+        "p": 0.37917084833608444
+      },
+      "z_climate_pc1": {
+        "estimate": -0.05644729702486078,
+        "se": 0.041268948710158786,
+        "p": 0.1713775026163421
+      },
+      "z_climate_pc2": {
+        "estimate": 0.029214851223636082,
+        "se": 0.03703885527973998,
+        "p": 0.4302509707798455
+      },
+      "z_climate_pc3": {
+        "estimate": -0.010745086253043948,
+        "se": 0.020146575025389014,
+        "p": 0.5937943980169095
+      },
+      "z_climate_pc4": {
+        "estimate": 0.03897156256837565,
+        "se": 0.022602552556318302,
+        "p": 0.08466981636612331
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "tropical",
+    "conditional": true,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 1053,
+    "n_clusters": 103,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.10017049702732628,
+        "se": 0.01610921689137984,
+        "p": 5.02857588350683e-10
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.047535646279395036,
+        "se": 0.022206108282072663,
+        "p": 0.032301762525237365
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.006908046919747559,
+        "se": 0.013307297839622614,
+        "p": 0.6036790290189255
+      },
+      "z_climate_pc1": {
+        "estimate": -0.06625399887862592,
+        "se": 0.04251356905891002,
+        "p": 0.1191337042054903
+      },
+      "z_climate_pc2": {
+        "estimate": 0.02669981788116679,
+        "se": 0.03793785085067378,
+        "p": 0.4815711499268927
+      },
+      "z_climate_pc3": {
+        "estimate": -0.015722500660281948,
+        "se": 0.020355591309766413,
+        "p": 0.4398821516668849
+      },
+      "z_climate_pc4": {
+        "estimate": 0.04184555370765589,
+        "se": 0.023880022233282193,
+        "p": 0.0797179846143772
+      },
+      "z_reproductive": {
+        "estimate": -0.03659148220420441,
+        "se": 0.01662872821242598,
+        "p": 0.027771585815369596
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "southern_extratropical",
+    "conditional": false,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 229,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.36758730368317666,
+        "se": 0.02812502914117871,
+        "p": 4.9021706441895485e-39
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.05339316389807477,
+        "se": 0.03984296835373066,
+        "p": 0.18021608321853028
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.003246353998934693,
+        "se": 0.02922982216370142,
+        "p": 0.9115663275855704
+      },
+      "z_climate_pc1": {
+        "estimate": -0.11089863007212658,
+        "se": 0.03181112182979556,
+        "p": 0.0004900095833362064
+      },
+      "z_climate_pc2": {
+        "estimate": 0.058477000326822424,
+        "se": 0.03837040344258291,
+        "p": 0.12750542038315227
+      },
+      "z_climate_pc3": {
+        "estimate": 0.008507368461612817,
+        "se": 0.022133323447526686,
+        "p": 0.7007048040679741
+      },
+      "z_climate_pc4": {
+        "estimate": 0.027063634875601573,
+        "se": 0.03382752865815774,
+        "p": 0.4236831889347825
+      }
+    }
+  },
+  {
+    "scope": "db2_all_source_candidate",
+    "context": "southern_extratropical",
+    "conditional": true,
+    "n_score_species_reproductive": 8035,
+    "n_score_species_accessibility": 13274,
+    "status": "fit",
+    "n_islands": 229,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.36758730368317666,
+        "se": 0.027654924137820686,
+        "p": 2.5784215737187193e-40
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.048361266158832024,
+        "se": 0.04249291836035626,
+        "p": 0.25507798362675016
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.00047267703802814624,
+        "se": 0.027519010103655286,
+        "p": 0.9862959036055001
+      },
+      "z_climate_pc1": {
+        "estimate": -0.11278864245874205,
+        "se": 0.030973140911061018,
+        "p": 0.0002710558311693411
+      },
+      "z_climate_pc2": {
+        "estimate": 0.04587498146468008,
+        "se": 0.04720282787329104,
+        "p": 0.331115551408741
+      },
+      "z_climate_pc3": {
+        "estimate": 0.006192894130406008,
+        "se": 0.02098560912340506,
+        "p": 0.7679160017373984
+      },
+      "z_climate_pc4": {
+        "estimate": 0.02905396049532544,
+        "se": 0.034662212429102744,
+        "p": 0.40191686364125034
+      },
+      "z_reproductive": {
+        "estimate": 0.025934739337947158,
+        "se": 0.034536545495375194,
+        "p": 0.4526911035082608
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "northern_midlatitude",
+    "conditional": false,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 1860,
+    "n_clusters": 83,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.3053339540746821,
+        "se": 0.010251628556146598,
+        "p": 6.305867026320472e-195
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.020572125998970993,
+        "se": 0.010890437341715752,
+        "p": 0.0588907230779174
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.007839472533305539,
+        "se": 0.007737804119392082,
+        "p": 0.31099368542103123
+      },
+      "z_climate_pc1": {
+        "estimate": -0.06960912544661554,
+        "se": 0.010205579219999704,
+        "p": 9.06022086640478e-12
+      },
+      "z_climate_pc2": {
+        "estimate": -0.01970018674342347,
+        "se": 0.010623568174161189,
+        "p": 0.0636840820907665
+      },
+      "z_climate_pc3": {
+        "estimate": -0.004472856949193982,
+        "se": 0.0090455949146704,
+        "p": 0.6209679163894897
+      },
+      "z_climate_pc4": {
+        "estimate": 0.027429530330574454,
+        "se": 0.009223372225107381,
+        "p": 0.0029402595856219925
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "northern_midlatitude",
+    "conditional": true,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 1860,
+    "n_clusters": 83,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.30533395407468217,
+        "se": 0.010361398796931922,
+        "p": 7.314676574028807e-191
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.01715021185410713,
+        "se": 0.011443382086501913,
+        "p": 0.13395113378044576
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.007579153281013674,
+        "se": 0.007798972105883243,
+        "p": 0.33114289815012843
+      },
+      "z_climate_pc1": {
+        "estimate": -0.07787953082416015,
+        "se": 0.010379911361123947,
+        "p": 6.241686510034043e-14
+      },
+      "z_climate_pc2": {
+        "estimate": -0.029233991998212472,
+        "se": 0.012839261985158348,
+        "p": 0.02279091216013722
+      },
+      "z_climate_pc3": {
+        "estimate": -0.005793511020979341,
+        "se": 0.00968676750935307,
+        "p": 0.5497831719316922
+      },
+      "z_climate_pc4": {
+        "estimate": 0.030567641317670115,
+        "se": 0.008771864604647014,
+        "p": 0.0004926209470198895
+      },
+      "z_reproductive": {
+        "estimate": 0.037763594631590985,
+        "se": 0.015582619062374207,
+        "p": 0.015374150680159493
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "northern_high_latitude",
+    "conditional": false,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 301,
+    "n_clusters": 56,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6088850958209382,
+        "se": 0.01970455579950229,
+        "p": 1.1679030792657733e-209
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.11912747003231364,
+        "se": 0.03684856483563658,
+        "p": 0.0012254342058038484
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.004547532297837716,
+        "se": 0.028835853954374956,
+        "p": 0.8746899722656674
+      },
+      "z_climate_pc1": {
+        "estimate": -0.19220415455612858,
+        "se": 0.03526999546622841,
+        "p": 5.050909291936196e-08
+      },
+      "z_climate_pc2": {
+        "estimate": -0.1722394172526093,
+        "se": 0.0459642717765843,
+        "p": 0.00017878698081366543
+      },
+      "z_climate_pc3": {
+        "estimate": -0.18819379550364793,
+        "se": 0.03872950168792929,
+        "p": 1.1787023446230667e-06
+      },
+      "z_climate_pc4": {
+        "estimate": -0.01870130051523832,
+        "se": 0.025236302920399852,
+        "p": 0.45866460829804506
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "northern_high_latitude",
+    "conditional": true,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 301,
+    "n_clusters": 56,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6088850958209382,
+        "se": 0.019468823645927832,
+        "p": 1.0248724702059436e-214
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.11656638715478451,
+        "se": 0.03716253182444895,
+        "p": 0.0017088165764435458
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.006896092364311435,
+        "se": 0.02902225993153493,
+        "p": 0.812180568741753
+      },
+      "z_climate_pc1": {
+        "estimate": -0.19010156211691337,
+        "se": 0.03531830542285172,
+        "p": 7.344932515442182e-08
+      },
+      "z_climate_pc2": {
+        "estimate": -0.1676722708833533,
+        "se": 0.046153790121412464,
+        "p": 0.00028024972533304855
+      },
+      "z_climate_pc3": {
+        "estimate": -0.18427958834805086,
+        "se": 0.03954981801522263,
+        "p": 3.170869882141284e-06
+      },
+      "z_climate_pc4": {
+        "estimate": -0.015474497867171288,
+        "se": 0.02509272065780096,
+        "p": 0.5374374315083881
+      },
+      "z_reproductive": {
+        "estimate": 0.020227487897283496,
+        "se": 0.025650685312722188,
+        "p": 0.430360476443908
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "tropical",
+    "conditional": false,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 928,
+    "n_clusters": 102,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.05265370463734259,
+        "se": 0.021821561551085885,
+        "p": 0.015825248221288397
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.05821025534547989,
+        "se": 0.02682752722453812,
+        "p": 0.03002232024859207
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.02349228349453989,
+        "se": 0.013140228012815678,
+        "p": 0.0738060227480697
+      },
+      "z_climate_pc1": {
+        "estimate": -0.050567882549835255,
+        "se": 0.055377622609118035,
+        "p": 0.361165494361653
+      },
+      "z_climate_pc2": {
+        "estimate": 0.0353761792724376,
+        "se": 0.05338670159848411,
+        "p": 0.5075609616268763
+      },
+      "z_climate_pc3": {
+        "estimate": 0.008057241064889847,
+        "se": 0.026332071965496237,
+        "p": 0.7596154298154691
+      },
+      "z_climate_pc4": {
+        "estimate": 0.05341464468311341,
+        "se": 0.03130138005583687,
+        "p": 0.08792192279544828
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "tropical",
+    "conditional": true,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 928,
+    "n_clusters": 102,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.0526537046373426,
+        "se": 0.021399054230674987,
+        "p": 0.013871951192622719
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.05248765173701503,
+        "se": 0.026162487369013013,
+        "p": 0.044832999725051746
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.02592414367769806,
+        "se": 0.013706685370303558,
+        "p": 0.058577596459108455
+      },
+      "z_climate_pc1": {
+        "estimate": -0.04533882417635529,
+        "se": 0.053316022140224725,
+        "p": 0.3951144223965932
+      },
+      "z_climate_pc2": {
+        "estimate": 0.04005100697384983,
+        "se": 0.052211087870910784,
+        "p": 0.44302341162919684
+      },
+      "z_climate_pc3": {
+        "estimate": 0.010957478433284932,
+        "se": 0.025690017269067777,
+        "p": 0.6697240925839554
+      },
+      "z_climate_pc4": {
+        "estimate": 0.04921600553608343,
+        "se": 0.030596976094023613,
+        "p": 0.10772021273932336
+      },
+      "z_reproductive": {
+        "estimate": 0.023882658701370182,
+        "se": 0.02034008630178324,
+        "p": 0.24032812959111494
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "southern_extratropical",
+    "conditional": false,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 208,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.2443523025644405,
+        "se": 0.031819116502070026,
+        "p": 1.5981271598808725e-14
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.09070967768572931,
+        "se": 0.03676903642161522,
+        "p": 0.013624554729275588
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.020489741021193705,
+        "se": 0.03541954285893112,
+        "p": 0.5629354492600731
+      },
+      "z_climate_pc1": {
+        "estimate": -0.12286602931704044,
+        "se": 0.02409158357637418,
+        "p": 3.397314711965261e-07
+      },
+      "z_climate_pc2": {
+        "estimate": 0.07404014248705126,
+        "se": 0.02973843788584477,
+        "p": 0.012784668459243394
+      },
+      "z_climate_pc3": {
+        "estimate": -0.02663424756168413,
+        "se": 0.03669668036795324,
+        "p": 0.4679647794776588
+      },
+      "z_climate_pc4": {
+        "estimate": 0.05699137606198075,
+        "se": 0.032250889139490896,
+        "p": 0.07720717406709227
+      }
+    }
+  },
+  {
+    "scope": "original_direct",
+    "context": "southern_extratropical",
+    "conditional": true,
+    "n_score_species_reproductive": 2651,
+    "n_score_species_accessibility": 3389,
+    "status": "fit",
+    "n_islands": 208,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.2443523025644405,
+        "se": 0.02664290244059233,
+        "p": 4.6698223285062135e-20
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.05779366985604181,
+        "se": 0.034731222427114704,
+        "p": 0.09610716045186424
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.009944400931956525,
+        "se": 0.03056992401948455,
+        "p": 0.7449539157933869
+      },
+      "z_climate_pc1": {
+        "estimate": -0.1387283243094759,
+        "se": 0.023278865075305636,
+        "p": 2.531487051350898e-09
+      },
+      "z_climate_pc2": {
+        "estimate": 0.019669219800057123,
+        "se": 0.024936306935080494,
+        "p": 0.4302415475398893
+      },
+      "z_climate_pc3": {
+        "estimate": -0.0480526843343773,
+        "se": 0.038081182358629145,
+        "p": 0.20700329224422442
+      },
+      "z_climate_pc4": {
+        "estimate": 0.06992904550927653,
+        "se": 0.027831009889768256,
+        "p": 0.011983475968917067
+      },
+      "z_reproductive": {
+        "estimate": 0.1222660014460134,
+        "se": 0.030610153458279887,
+        "p": 6.488686866851959e-05
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "northern_midlatitude",
+    "conditional": false,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 1896,
+    "n_clusters": 84,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.32778629617622124,
+        "se": 0.00924110628461528,
+        "p": 1.4033031857467365e-275
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.01880739028398712,
+        "se": 0.010006713610611541,
+        "p": 0.06017936105111534
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.008986625717743058,
+        "se": 0.007136873351949082,
+        "p": 0.2079644367720794
+      },
+      "z_climate_pc1": {
+        "estimate": -0.06859752465679786,
+        "se": 0.009255588305805645,
+        "p": 1.2490607976424817e-13
+      },
+      "z_climate_pc2": {
+        "estimate": -0.02362580983624707,
+        "se": 0.009622908961803327,
+        "p": 0.014082072765607818
+      },
+      "z_climate_pc3": {
+        "estimate": -0.009974825730667042,
+        "se": 0.008835799537646469,
+        "p": 0.2589356455084152
+      },
+      "z_climate_pc4": {
+        "estimate": 0.016440608668835767,
+        "se": 0.008368619051241298,
+        "p": 0.04946581628378175
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "northern_midlatitude",
+    "conditional": true,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 1896,
+    "n_clusters": 84,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.32778629617622124,
+        "se": 0.009702464967280331,
+        "p": 3.409264836616234e-250
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.014404252872213032,
+        "se": 0.010294581528923567,
+        "p": 0.16175085007670365
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.009899569436071952,
+        "se": 0.007234579873052809,
+        "p": 0.1711968357280471
+      },
+      "z_climate_pc1": {
+        "estimate": -0.07386386328315639,
+        "se": 0.00922753371820225,
+        "p": 1.1973463397673897e-15
+      },
+      "z_climate_pc2": {
+        "estimate": -0.03388432497349839,
+        "se": 0.01181025079088675,
+        "p": 0.004116929396530963
+      },
+      "z_climate_pc3": {
+        "estimate": -0.01122846458644531,
+        "se": 0.009560894517442258,
+        "p": 0.24022856144201082
+      },
+      "z_climate_pc4": {
+        "estimate": 0.017969008099666804,
+        "se": 0.008337921966323414,
+        "p": 0.031154455714730904
+      },
+      "z_reproductive": {
+        "estimate": 0.040186064525862875,
+        "se": 0.013579875587387729,
+        "p": 0.003084022448104607
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "northern_high_latitude",
+    "conditional": false,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 306,
+    "n_clusters": 56,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6300877069953376,
+        "se": 0.015113923740593423,
+        "p": 0.0
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.0980659007701722,
+        "se": 0.03045291358818353,
+        "p": 0.0012808023204229026
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.018237372292220368,
+        "se": 0.021998446660124942,
+        "p": 0.40708743021293975
+      },
+      "z_climate_pc1": {
+        "estimate": -0.18280333833459944,
+        "se": 0.03011147731425484,
+        "p": 1.2720667160932744e-09
+      },
+      "z_climate_pc2": {
+        "estimate": -0.13558923943445955,
+        "se": 0.036646251955926946,
+        "p": 0.0002156433514960087
+      },
+      "z_climate_pc3": {
+        "estimate": -0.15164069565689195,
+        "se": 0.030426783290648463,
+        "p": 6.235077673587367e-07
+      },
+      "z_climate_pc4": {
+        "estimate": -0.033407150537975175,
+        "se": 0.02104350013128868,
+        "p": 0.11239305827413316
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "northern_high_latitude",
+    "conditional": true,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 306,
+    "n_clusters": 56,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.6300877069953376,
+        "se": 0.01497180672886073,
+        "p": 0.0
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.09343017455333621,
+        "se": 0.032013500953151704,
+        "p": 0.0035176315050844463
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.021093922185757456,
+        "se": 0.02237123081156073,
+        "p": 0.3457300277555997
+      },
+      "z_climate_pc1": {
+        "estimate": -0.17912325634303622,
+        "se": 0.029474352043002656,
+        "p": 1.2225460261505289e-09
+      },
+      "z_climate_pc2": {
+        "estimate": -0.13414115815766525,
+        "se": 0.03681219449295956,
+        "p": 0.000268503687444501
+      },
+      "z_climate_pc3": {
+        "estimate": -0.15020830590797438,
+        "se": 0.03045881351284068,
+        "p": 8.159141793789646e-07
+      },
+      "z_climate_pc4": {
+        "estimate": -0.03079811577702423,
+        "se": 0.020264408567574724,
+        "p": 0.12855792880250827
+      },
+      "z_reproductive": {
+        "estimate": 0.023774596460422213,
+        "se": 0.023633818418727238,
+        "p": 0.31443643048477715
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "tropical",
+    "conditional": false,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 1007,
+    "n_clusters": 103,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.06617828519476457,
+        "se": 0.016199398567273714,
+        "p": 4.40329876685606e-05
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.05136268056819144,
+        "se": 0.023597805458042118,
+        "p": 0.029511383398741903
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.01708199290454816,
+        "se": 0.012206604863908217,
+        "p": 0.1616913467851305
+      },
+      "z_climate_pc1": {
+        "estimate": -0.04899365595098737,
+        "se": 0.04039706122821103,
+        "p": 0.22520534789206748
+      },
+      "z_climate_pc2": {
+        "estimate": 0.026869401792689738,
+        "se": 0.035146600592549815,
+        "p": 0.44457229191529163
+      },
+      "z_climate_pc3": {
+        "estimate": -0.014064037940759586,
+        "se": 0.020207728866347033,
+        "p": 0.48644560678741905
+      },
+      "z_climate_pc4": {
+        "estimate": 0.037486775697523914,
+        "se": 0.02458965670362364,
+        "p": 0.12738543990993334
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "tropical",
+    "conditional": true,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 1007,
+    "n_clusters": 103,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.06617828519476458,
+        "se": 0.016073761125601157,
+        "p": 3.835657727633973e-05
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.05012138308458713,
+        "se": 0.023617995910912792,
+        "p": 0.033823533417483176
+      },
+      "z_log_island_area_km2": {
+        "estimate": 0.017486610030102302,
+        "se": 0.012429537016360548,
+        "p": 0.15946910752673876
+      },
+      "z_climate_pc1": {
+        "estimate": -0.04747575375243545,
+        "se": 0.040157938291363514,
+        "p": 0.23711608817590524
+      },
+      "z_climate_pc2": {
+        "estimate": 0.02871868994896151,
+        "se": 0.03544485055465314,
+        "p": 0.41780461519354317
+      },
+      "z_climate_pc3": {
+        "estimate": -0.013201212174608906,
+        "se": 0.020173108948225393,
+        "p": 0.5128563796483019
+      },
+      "z_climate_pc4": {
+        "estimate": 0.03647396086178023,
+        "se": 0.024520368375001694,
+        "p": 0.13688374065086206
+      },
+      "z_reproductive": {
+        "estimate": 0.007654161986720783,
+        "se": 0.017506382139075224,
+        "p": 0.661950912394306
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "southern_extratropical",
+    "conditional": false,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 217,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.27476946509584693,
+        "se": 0.030822222915921894,
+        "p": 4.893400521020142e-19
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.09565704251679708,
+        "se": 0.03575320323983654,
+        "p": 0.007462193744181805
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.03260496603714752,
+        "se": 0.02981813567467276,
+        "p": 0.2741914789569787
+      },
+      "z_climate_pc1": {
+        "estimate": -0.07745813688825806,
+        "se": 0.03279664476466284,
+        "p": 0.01818791452286595
+      },
+      "z_climate_pc2": {
+        "estimate": 0.0872044854112238,
+        "se": 0.029592656023198872,
+        "p": 0.0032105109414373033
+      },
+      "z_climate_pc3": {
+        "estimate": -0.0018157826816545212,
+        "se": 0.024928247991370986,
+        "p": 0.9419331496542974
+      },
+      "z_climate_pc4": {
+        "estimate": 0.031180109419377176,
+        "se": 0.0304164592145678,
+        "p": 0.3053129486202078
+      }
+    }
+  },
+  {
+    "scope": "db2_direct_plus_provisional_source",
+    "context": "southern_extratropical",
+    "conditional": true,
+    "n_score_species_reproductive": 3139,
+    "n_score_species_accessibility": 6252,
+    "status": "fit",
+    "n_islands": 217,
+    "n_clusters": 38,
+    "coefficients": {
+      "intercept": {
+        "estimate": 0.27476946509584693,
+        "se": 0.024493850092998346,
+        "p": 3.3310086596797714e-29
+      },
+      "z_log_distance_to_continent_km": {
+        "estimate": 0.06340551556590361,
+        "se": 0.03221113132656292,
+        "p": 0.04901801785227483
+      },
+      "z_log_island_area_km2": {
+        "estimate": -0.02537007642754646,
+        "se": 0.02437011949329932,
+        "p": 0.2978606552067945
+      },
+      "z_climate_pc1": {
+        "estimate": -0.0893586734737787,
+        "se": 0.021654233014657083,
+        "p": 3.6814263470386794e-05
+      },
+      "z_climate_pc2": {
+        "estimate": 0.02706485462599786,
+        "se": 0.028239369956707033,
+        "p": 0.33785676745008075
+      },
+      "z_climate_pc3": {
+        "estimate": -0.019049580748045573,
+        "se": 0.02395792729923662,
+        "p": 0.42653997282930295
+      },
+      "z_climate_pc4": {
+        "estimate": 0.043234292716271806,
+        "se": 0.023483098063728364,
+        "p": 0.06560964556341846
+      },
+      "z_reproductive": {
+        "estimate": 0.1287917341610705,
+        "se": 0.032304134332891005,
+        "p": 6.695635993925951e-05
+      }
+    }
+  }
+]
