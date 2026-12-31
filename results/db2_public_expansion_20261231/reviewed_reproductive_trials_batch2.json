@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "species": "Euphorbia fischeriana",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.1002/ece3.9836",
+      "assay": "hand self and cross",
+      "self_seed_set_pct": 36.64,
+      "cross_seed_set_pct": 50,
+      "scope": "study population"
+    },
+    {
+      "species": "Euphorbia fischeriana",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1002/ece3.9836",
+      "assay": "bagging",
+      "seed_set_pct": 0,
+      "scope": "study population"
+    },
+    {
+      "species": "Rhynchostylis gigantea",
+      "trait": "mating_system",
+      "state": "mixed_mating",
+      "doi": "10.3390/ijms27188176",
+      "assay": "genetic parentage",
+      "selfed_capsules": 4,
+      "resolved_capsules": 9,
+      "scope": "post-germination surviving capsules; provisional only, not fertilization-stage rate",
+      "notes": "not autonomous selfing or full SC"
+    }
+  ],
+  "quality": "source-supported candidates; retain uncertain population-specific results separately"
+}
