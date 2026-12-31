@@ -1,0 +1,44 @@
+name: DB2 full PMC reproductive evidence triage
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-full-pmc-triage.yml','scripts/db2_full_pmc_repro_triage.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 requests
+      - run: python -m py_compile scripts/db2_full_pmc_repro_triage.py scripts/db2_pmc_s3_recovery.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: db2-public-expansion-52888259377
+          run-id: 52888259377
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/queue
+      - run: python scripts/db2_full_pmc_repro_triage.py "$RUNNER_TEMP/queue/reproductive_web_discovery.json" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/work"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/owner"
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/work/full_pmc_candidates.json" -out "$RUNNER_TEMP/owner/full_pmc_candidates.cms" -outform DER config/db2_owner_replay_public_cert.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-quantitative-pmc-owner-${{ github.run_id }}
+          path: ${{ runner.temp }}/owner/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-quantitative-pmc-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/receipt/
+          if-no-files-found: warn
+          retention-days: 90
