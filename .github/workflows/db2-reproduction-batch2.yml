@@ -1,0 +1,32 @@
+name: DB2 reproductive literature batch 2
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-reproduction-batch2.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/db2_reproduction_batch2.py config/db2_reproduction_targets_batch2.txt "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/work"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/owner"
+          tar -cf "$RUNNER_TEMP/repro2.tar" -C "$RUNNER_TEMP/work" .
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/repro2.tar" -out "$RUNNER_TEMP/owner/repro2.cms" -outform DER config/db2_owner_replay_public_cert.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-repro2-source-receipt
+          path: ${{ runner.temp }}/receipt
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-repro2-owner-source
+          path: ${{ runner.temp }}/owner
+          retention-days: 7
