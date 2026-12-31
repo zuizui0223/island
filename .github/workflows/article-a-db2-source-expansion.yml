@@ -79,18 +79,15 @@ jobs:
           run-id: 52888259377
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/previous-db2
-      - name: Extract explicit reproductive evidence from full-text PMC queue
-        run: python -m analysis.db2_web_extract "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/previous-db2/reproductive_web_discovery.json"
-      - name: Rebuild public native bee island match
-        run: python scripts/article_a_public_bee_match.py --geography results/geography_20260924/corrected_geography_covariates.csv --work "$RUNNER_TEMP/bee" --out "$RUNNER_TEMP/bee_match.csv"
+      - name: Recover first 120 targeted PMC articles through OA S3 and integrate curated trials
+        run: python scripts/db2_pmc_s3_recovery "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/previous-db2/reproductive_web_discovery.json"
       - name: Package encrypted owner-only replay inputs; private key never in repository
         run: |
           mkdir -p "$RUNNER_TEMP/db2-owner"
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/idiv-biodiversity/pollen-limitation-data-descriptor/abbe193770981b2c61713e75a0f01e004bdded8e/Output/GloPL.csv" -o "$RUNNER_TEMP/db2-work/GloPL.csv"
           echo "264ca8c2237f126b3c209fcba039e19b291324ddf6e7a96992dc8235a55984de  $RUNNER_TEMP/db2-work/GloPL.csv" | sha256sum -c -
-          cp "$RUNNER_TEMP/bee_match.csv" "$RUNNER_TEMP/db2-work/bee_match.csv"
           tar -czf "$RUNNER_TEMP/db2-owner-inputs.tar.gz" src config analysis/db2_refit.py analysis/db2_owner_reconcile.py data/v2/staging/gbif/collected/island_species_occurrences.csv.gz results/geography_20260924/corrected_geography_covariates.csv results/geography_20260924/glopl_corrected_site_distances.csv results/geography_20260924/h3_corrected_effect_rows.csv.gz results/geography_20260924/h3_original_corrected_comparison.json
-          tar -czf "$RUNNER_TEMP/db2-source-inputs.tar.gz" -C "$RUNNER_TEMP/db2-work" source_sets_web.json web_evidence.json states.json baseline_states.json GloPL.csv bee_match.csv nhm_extended_measurements.csv.gz
+          tar -czf "$RUNNER_TEMP/db2-source-inputs.tar.gz" -C "$RUNNER_TEMP/db2-work" source_sets_web.json web_evidence.json states.json baseline_states.json GloPL.csv nhm_extended_measurements.csv.gz
           tar -cf "$RUNNER_TEMP/db2-bundle.tar" -C "$RUNNER_TEMP" db2-owner-inputs.tar.gz db2-source-inputs.tar.gz
           openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/db2-bundle.tar" -out "$RUNNER_TEMP/db2-owner/replay.cms" -outform DER config/db2_owner_replay_public_cert.pem
       - uses: actions/upload-artifact@v4
@@ -98,8 +95,37 @@ jobs:
           name: db2-owner-encrypted-replay-${{ github.run_id }}
           path: ${{ runner.temp }}/db2-owner/
           retention-days: 7
+      - name: Rebuild public native bee island match
+        id: bee
+        continue-on-error: true
+        run: python scripts/article_a_public_bee_match.py --geography results/geography_20260924/corrected_geography_covariates.csv --work "$RUNNER_TEMP/bee" --out "$RUNNER_TEMP/bee_match.csv"
+      - name: Encrypt separately recovered public bee match
+        if: steps.bee.outcome == 'success'
+        run: |
+          mkdir -p "$RUNNER_TEMP/db2-bee"
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/bee_match.csv" -out "$RUNNER_TEMP/db2-bee/bee.cms" -outform DER config/db2_owner_replay_public_cert.pem
+      - uses: actions/upload-artifact@v4
+        if: steps.bee.outcome == 'success'
+        with:
+          name: db2-owner-bee-match-${{ github.run_id }}
+          path: ${{ runner.temp }}/db2-bee/
+          retention-days: 7
       - name: H1 to H4 using fixed flora and original score/model functions
-        run: python -m analysis.db2_refit "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/bee_match.csv"
+        run: |
+          if [[ ! -s "$RUNNER_TEMP/bee_match.csv" ]]; then
+            python - <<'PY'
+          from pathlib import Path
+          p=Path("analysis/db2_refit.py")
+          s=p.read_text()
+          marker='match=pd.read_csv(sys.argv[3]'
+          assert marker in s
+          s=s[:s.index(marker)]+'''dump("h4.json", {"status":"unavailable_exact_bee_source"})
+          dump("refit_status.json", {"scope":"fixed 4379 islands; H1-H3 complete, H4 unavailable exact bee source","flora_islands":flora.island_id.nunique()})
+          '''
+          p.write_text(s)
+          PY
+          fi
+          python -m analysis.db2_refit "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/bee_match.csv"
       - name: Upload aggregate receipts and CC-BY NHM candidate matrix
         if: always()
         uses: actions/upload-artifact@v4
