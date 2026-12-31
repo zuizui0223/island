@@ -1,0 +1,133 @@
+{
+  "record": "20027402",
+  "doi": "10.5281/zenodo.20027402",
+  "source_file": "ro-crate.zip",
+  "policy": "High and Medium corpus labels retained separately; curated regional species treatments only; exact binomial and treatment heading; Wikipedia/PDF OCR excluded; no inferred reproductive traits; candidates subject to roster and DB2 conflict reconciliation.",
+  "version": "4.0",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "access_right": "open",
+  "url": "https://zenodo.org/api/records/20027402/files/ro-crate.zip/content",
+  "expected_size": 384336595,
+  "checksum": "md5:e2b6abdf52669faf552654484cfa4fe9",
+  "downloaded_bytes": 384336595,
+  "sha256": "0a41705f7b4c2068f9079178169383f9cdd719676cec7a923947f636873e87dd",
+  "md5": "e2b6abdf52669faf552654484cfa4fe9",
+  "label_counts": {
+    "High": 194070,
+    "Medium": 132092,
+    "Low": 19100
+  },
+  "status": "retrieved_and_scanned",
+  "counts": {
+    "web_text_files": 252455
+  },
+  "regions": {
+    "Wikipedia": {
+      "files": 122047
+    },
+    "webUSA": {
+      "files": 13382,
+      "label_High": 10926,
+      "valid_treatments": 13211,
+      "valid_High": 10826,
+      "label_Medium": 2402,
+      "valid_Medium": 2385,
+      "files_with_candidates": 1940,
+      "not_high_or_medium": 54,
+      "no_valid_treatment": 55,
+      "bad_name_or_size": 62
+    },
+    "webRussia": {
+      "files": 25427,
+      "label_High": 12164,
+      "no_valid_treatment": 3547,
+      "label_Medium": 13263,
+      "valid_treatments": 21131,
+      "valid_Medium": 11447,
+      "files_with_candidates": 18761,
+      "valid_High": 9684,
+      "bad_name_or_size": 749
+    },
+    "webPakistan": {
+      "files": 9890,
+      "label_High": 3968,
+      "valid_treatments": 4662,
+      "valid_High": 3852,
+      "label_Medium": 4634,
+      "no_valid_treatment": 3826,
+      "files_with_candidates": 1142,
+      "valid_Medium": 810,
+      "not_high_or_medium": 1288,
+      "bad_name_or_size": 114
+    },
+    "webMarocco": {
+      "files": 1109
+    },
+    "webChina": {
+      "files": 32575,
+      "label_Medium": 30812,
+      "valid_treatments": 30614,
+      "valid_Medium": 30579,
+      "files_with_candidates": 7295,
+      "no_valid_treatment": 58,
+      "not_high_or_medium": 1728,
+      "bad_name_or_size": 175,
+      "label_High": 35,
+      "valid_High": 35
+    },
+    "webBrazil": {
+      "files": 33967,
+      "not_high_or_medium": 1460,
+      "label_High": 17119,
+      "valid_treatments": 32499,
+      "valid_High": 17114,
+      "label_Medium": 15388,
+      "valid_Medium": 15385,
+      "files_with_candidates": 3601,
+      "bad_name_or_size": 8
+    },
+    "webAustralia": {
+      "files": 14058,
+      "label_High": 12828,
+      "valid_treatments": 14058,
+      "valid_High": 12828,
+      "files_with_candidates": 2565,
+      "label_Medium": 1230,
+      "valid_Medium": 1230
+    }
+  },
+  "confirmed_species": 104754,
+  "candidate_species": 33665,
+  "candidate_rows": 45169,
+  "by_confidence": {
+    "High": 23516,
+    "Medium": 21653
+  },
+  "by_confidence_trait": {
+    "High": {
+      "floral_form": 1028,
+      "flower_primary_color": 10759,
+      "flower_size_class": 1847,
+      "floral_symmetry": 9633,
+      "self_incompatibility": 4,
+      "tube_depth_class": 245
+    },
+    "Medium": {
+      "flower_primary_color": 10443,
+      "floral_form": 1473,
+      "flower_size_class": 274,
+      "floral_symmetry": 9446,
+      "tube_depth_class": 17
+    }
+  },
+  "by_trait": {
+    "floral_form": 2501,
+    "flower_primary_color": 21202,
+    "flower_size_class": 2121,
+    "floral_symmetry": 19079,
+    "self_incompatibility": 4,
+    "tube_depth_class": 262
+  }
+}
