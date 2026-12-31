@@ -33,7 +33,7 @@ if (raw/'razanajatovo_2016.xlsx').exists():
     assert len(d)==1890
     for i,r in d.iterrows():
         for c in ['Self-compatibility_index_FS','Self-compatibility_index_SFL','Autofertility_index_FS','Autofertility_index_SFL']:
-            add('Razanajatovo_2016',r.Species,c,r[c],i+2,r.Data_source,elig=False)
+            add('Razanajatovo_2016',r.Species.replace('_',' '),c,r[c],i+2,r.Data_source,elig=False)
 d=pd.read_csv(raw/'mixed_mating_outcrossing_rate_database_normalized.csv',dtype=str).fillna('')
 for _,r in d.iterrows():
     if r['PopType (0=natural, 1= experimental, 2=seed orchard, 3=agricultural)']=='0':
