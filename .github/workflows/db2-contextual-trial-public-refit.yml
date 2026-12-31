@@ -1,4 +1,4 @@
-name: DB2 contextual trial public refit
+name: DB2 contextual trial and Lanuza public refit
 on:
   push:
     branches: [analysis/db2-public-trait-expansion-20261231]
@@ -72,6 +72,11 @@ jobs:
         run: python -m analysis.db2_source_expansion "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/db2-inputs"
       - name: Integrate reviewed trial evidence
         run: python scripts/db2_pmc_s3_recovery.py "$RUNNER_TEMP/db2-receipt" "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/previous-db2/reproductive_web_discovery.json"
+      - name: Acquire pinned Lanuza raw reproductive data
+        run: |
+          curl --fail --location --retry 2 "https://raw.githubusercontent.com/JoseBSL/Reproductive-traits/v.1.0.1/Data/Trait_data_raw/Trait_data_final.xlsx" -o "$RUNNER_TEMP/lanuza.xlsx"
+          python scripts/db2_lanuza_raw_candidates.py "$RUNNER_TEMP/lanuza.xlsx" data/v2/staging/traits/direct_llm_pilot/20260807_europe_pmc_reproduction_integrated/strict_species_axis_coverage.csv.gz "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/db2-receipt"
+          python scripts/db2_merge_new_candidates.py "$RUNNER_TEMP/db2-work" "$RUNNER_TEMP/db2-work/lanuza_candidates.json"
       - name: Rebuild public native-bee island match
         run: python scripts/article_a_public_bee_match.py --geography results/geography_20260924/corrected_geography_covariates.csv --work "$RUNNER_TEMP/bee" --out "$RUNNER_TEMP/bee_match.csv"
       - name: Refit H1 to H4 on fixed 4379-island flora; public-source scope only
