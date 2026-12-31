@@ -1,0 +1,104 @@
+{
+  "records": [
+    {
+      "species": "Anemone pavonina",
+      "trait": "autonomous_selfing_capacity",
+      "state": "autonomous",
+      "doi": "10.1002/ajb2.70189",
+      "evidence": "Bagged seed set about 3%; cross 78%; low but nonzero, consistent with original Rodger positive-capacity rule."
+    },
+    {
+      "species": "Fritillaria persica",
+      "trait": "autonomous_selfing_capacity",
+      "state": "autonomous",
+      "doi": "10.1002/ece3.71265",
+      "evidence": "One of 29 spontaneous self treatments produced a fruit with 59 seeds; rare capacity, not high autofertility."
+    },
+    {
+      "species": "Dactylorhiza maculata",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1002/ece3.6884",
+      "evidence": "No fruits in bagged treatment; supplemental pollination increased seeds per flower."
+    },
+    {
+      "species": "Anemone coronaria",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.3390/plants9030397",
+      "evidence": "Exclusion of both animal and wind pollination: zero fruits for all three color morphs, 20 flowers each."
+    },
+    {
+      "species": "Coelogyne prolifera",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1002/ece3.72843",
+      "evidence": "Bagging 0/50 fruits from 20 plants; hand cross 90.17%."
+    },
+    {
+      "species": "Coelogyne prolifera",
+      "trait": "self_incompatibility",
+      "state": "SI",
+      "doi": "10.1002/ece3.72843",
+      "evidence": "Manual self 0/100 fruits; hand cross 90.17%; 10 cross plants."
+    },
+    {
+      "species": "Pyracantha angustifolia",
+      "trait": "autonomous_selfing_capacity",
+      "state": "autonomous",
+      "doi": "10.3390/plants12061308",
+      "evidence": "Bagged branches mean fruit yield 0.66, open 0.91; both treatments had five seeds per fruit; branch-level exclusion, provisional."
+    },
+    {
+      "species": "Solanum sisymbriifolium",
+      "trait": "autonomous_selfing_capacity",
+      "state": "autonomous",
+      "doi": "10.3390/biology14070865",
+      "evidence": "Pollinator exclusion 45% fruit, 20.06 seeds per flower; no artificial pollen applied."
+    },
+    {
+      "species": "Solanum sisymbriifolium",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.3390/biology14070865",
+      "evidence": "Fruit/seed sets similar for manual self and cross; author states fully self-compatible. Existing variable label retained."
+    },
+    {
+      "species": "Ambrosia artemisiifolia",
+      "trait": "mating_system",
+      "state": "predominantly_outcrossing",
+      "doi": "10.1371/journal.pone.0031935",
+      "evidence": "Microsatellite outcrossing 0.928\u20131.000 in Chinese populations and 1.000 native North America; original mixed label retained."
+    },
+    {
+      "species": "Asimina triloba",
+      "trait": "self_incompatibility",
+      "state": "SI",
+      "doi": "10.1186/s12870-025-07681-6",
+      "evidence": "Late-acting SI demonstrated by early fruit and later fruit abscission and gene expression."
+    },
+    {
+      "species": "Euphorbia fischeriana",
+      "trait": "autonomous_selfing_capacity",
+      "state": "absent",
+      "doi": "10.1002/ece3.9836",
+      "evidence": "Bagging produced no seeds; manual outcross seed set 50%, manual self 36.64%."
+    },
+    {
+      "species": "Euphorbia fischeriana",
+      "trait": "self_incompatibility",
+      "state": "SC",
+      "doi": "10.1002/ece3.9836",
+      "evidence": "Manual self seed set 36.64%, outcross 50.00%; reproductive capacity present."
+    },
+    {
+      "species": "Mahonia fortunei",
+      "trait": "autonomous_selfing_capacity",
+      "state": "autonomous",
+      "doi": "10.1002/ece3.74842",
+      "evidence": "Bagged flowers 3.21% fruit with lower but nonzero seed number; low capacity, not evidence for high autofertility."
+    }
+  ],
+  "source_run": 52908268716,
+  "policy": "positive measured autonomous capacity even low, as original binary code; do not replace disagreement"
+}
