@@ -27,9 +27,9 @@ def assertions(text,names):
 def pmc_s3(pmc):
     from urllib.parse import quote
     base="https://pmc-oa-opendata.s3.amazonaws.com/"
-    r=requests.get(base,params={"list-type":"2","prefix":pmc+"."},timeout=(8,15));r.raise_for_status()
+    r=requests.get(base,params={"list-type":"2","prefix":pmc},timeout=(8,15));r.raise_for_status()
     keys=[x.text for x in ET.fromstring(r.content).findall(".//{*}Contents/{*}Key") if x.text]
-    keys=[k for k in keys if re.fullmatch(r"PMC\d+(?:\.\d+)?\.(?:nxml|xml)",k.rsplit("/",1)[-1],re.I)]
+    keys=[k for k in keys if re.fullmatch(re.escape(pmc)+r"(?:\.\d+)?\.(?:nxml|xml)",k.rsplit("/",1)[-1],re.I)]
     if not keys:return None,"s3_no_article_xml"
     # OA bucket versioned object; choose latest available article XML.
     k=sorted(keys,key=lambda x:tuple(int(v) for v in re.findall(r"\d+",x)),reverse=True)[0]
