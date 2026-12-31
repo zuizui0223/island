@@ -40,6 +40,19 @@ def parse_public(b,master):
 def coverage(states):
     cells={(n,AX[t]) for (n,t),v in states.items() if t in AX and v}
     return {"n_axis_cells":len(cells),"rate_fixed_denominator":len(cells)/318885,"axes":dict(C.Counter(a for n,a in cells)),"atomic_trait_species":dict(C.Counter(t for n,t in states)),"species":len({n for n,t in states})}
+def parse_cm(text):
+    """NHM Git CSV uses period, not underscore, and explicit cm units."""
+    x=str(text or "").strip()
+    if not x:return []
+    pieces=re.split(r"\s*[,;|]\s*",x)
+    out=[]
+    for piece in pieces:
+        m=re.fullmatch(r"(\d+(?:\.\d+)?)(?:\s*(cm|mm|m))?",piece,re.I)
+        if not m:return None
+        v=float(m[1])*{"cm":10,"mm":1,"m":1000}[(m[2] or "cm").lower()]
+        if not 0<=v<=1000:return None
+        out.append(v)
+    return out
 def candidates(master,work):
     c=C.defaultdict(set);reports={};extra=[];raw_fields=["flower orientation","petal fusion","reproduction system","flower sex","flower architecture","spur min_ length [cm]","spur max_ length [cm]"]
     for file,pin in PINS.items():
@@ -53,18 +66,18 @@ def candidates(master,work):
             matched.add(n)
             if file=="combined.csv":continue # census; provider rows preserve independence
             row["taxon"]=n
+            for field in ("corolla tube min","corolla tube max","spur min","spur max"):
+                row[field+"_ length [cm]"]=row.get(field+". length [cm]",row.get(field+"_ length [cm]",""))
             for a in _extract_record(row):
                 t=a["trait_name"];v=set(a["normalized_value"].split("|"))
                 if t=="tube_depth_class":
                     # Numeric source syntax only; reject negatives, exponents and ambiguous ranges.
                     vals=[]
                     for f in ("corolla tube min_ length [cm]","corolla tube max_ length [cm]"):
-                        x=str(row.get(f) or "").strip()
-                        if not x:continue
-                        if not re.fullmatch(r"\d+(?:\.\d+)?(?:\s*[;,|]\s*\d+(?:\.\d+)?)*",x):
-                            vals=[];break
-                        vals.extend(float(y)*10 for y in re.findall(r"\d+(?:\.\d+)?",x))
-                    if not vals or min(vals)<0 or max(vals)>1000:continue
+                        xs=parse_cm(row.get(f))
+                        if xs is None:vals=[];break
+                        vals.extend(xs)
+                    if not vals:continue
                     m=float(np.mean(vals));v={"shallow" if m<=5 else "intermediate" if m<=20 else "deep"}
                     extra.append((n,file,str(row.get("source_id") or row.get("wfo") or ""),"tube_length_mm",json.dumps(vals)))
                 add(local,(n,t),v);add(c,(n,t),v)
@@ -94,6 +107,7 @@ def run():
     # Only normalized candidates derived from the explicitly CC-BY NHM public dataset.
     pd.DataFrame([{"accepted_species":n,"trait_name":t,"state_sets":json.dumps(sorted(v)),"doi":"10.5519/p3dm31kc"} for (n,t),v in sorted(nc.items())]).to_csv(out/"nhm_public_atomic_candidates.csv.gz",index=False,compression="gzip")
     emit(out/"nhm_census.json",providers)
+    assert any(t=="tube_depth_class" for n,t in nc),"NHM numeric header/units failed"
     # Rebuild cleared reference only; full v1 is owner-only and not uploaded.
     meta=json.loads(fetch("https://zenodo.org/api/records/22704973"))
     ent=next(a for a in meta["files"] if a["key"]=="species_axis_coverage.public.csv.gz")
@@ -152,6 +166,8 @@ def run():
     for c in (pc,other,nc):
         for k,v in c.items():allc[k].update(v)
     states=singleton(allc)
+    # Source-only sets, including disagreements, retained for encrypted owner comparison.
+    emit(work/"source_sets.json", [{"species":n,"trait":t,"sets":sorted(v),"sources": [label for label,cc in [("public",pc),("NHM",nc),("other_public",other)] if (n,t) in cc]} for (n,t),v in sorted(allc.items())])
     publickeys={(n,a):q for n,a,q in zip(public.accepted_species,public.axis,public.quality)}
     proposal=coverage(states);basecov=coverage(states0)
     newaxes={(n,AX[t]) for n,t in states if t in AX}

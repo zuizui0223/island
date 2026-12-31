@@ -15,15 +15,25 @@ assert hashlib.sha256(reference.read_bytes()).hexdigest()=="ae33ad190a3f029bc625
 assert hashlib.sha256(geo.read_bytes()).hexdigest()=="08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7"
 flora=pd.read_csv(reference,usecols=["island_id","species"],dtype=str).rename(columns={"species":"accepted_species"})
 assert len(flora)==1039757 and not flora.duplicated().any()
+roster=pathlib.Path("config/db2_frozen_h1_islands.txt").read_bytes()
+assert hashlib.sha256(roster).hexdigest()=="0bed2b646dc80785ca0e74dfdfcba117164cc4bd0bf5b6d8b2f70f945d38b91c"
+ids=set(roster.decode().splitlines());assert len(ids)==4379
+flora=flora[flora.island_id.isin(ids)].copy();assert flora.island_id.nunique()==4379
 g=pd.read_csv(geo,dtype={"island_id":str})
 print("FIXED_FLORA",flora.island_id.nunique(),len(g),flush=True)
-audits={k:pd.DataFrame(json.loads((temp/f"{v}.json").read_text())) for k,v in [("public_reference","baseline_states"),("expanded_candidate","states")]}
+pairs=[("public_reference","baseline_states"),("expanded_candidate","states")]
+if (temp/"owner_scopes.json").exists():pairs=json.loads((temp/"owner_scopes.json").read_text())
+audits={k:pd.DataFrame(json.loads((temp/f"{v}.json").read_text())) for k,v in pairs}
 c1=yaml.safe_load(open("config/chapter1_h1_final_traitwise_t_20261004.yml"))
 c2=yaml.safe_load(open("config/chapter1_v14_h2_decomposition.yml"))
 sy=yaml.safe_load(open("config/chapter1_pr138_pollination_syndromes.yml"))
 def binary(a,trait,pos,neg):
     records=a[a.trait_name.eq(trait)]
-    return {n:int(v in pos) for n,v in zip(records.accepted_species,records.canonical_signature) if v in pos or v in neg}
+    result={}
+    for n,v in zip(records.accepted_species,records.canonical_signature):
+        st={x.strip() for x in str(v).split("|") if x.strip()}
+        if st and (st<=pos or st<=neg):result[n]=int(st<=pos)
+    return result
 def h1(a,scope):
     results=[]
     for outcome,spec in c1["broad_outcomes"].items():
@@ -64,7 +74,8 @@ from island_v2.chapter1_v14_h4_family_bridge import aggregate_family_cells,fit_g
 from island_v2.chapter1_v14_h4_exact_h2_score_bridge import _name_key
 URL="https://raw.githubusercontent.com/idiv-biodiversity/pollen-limitation-data-descriptor/abbe193770981b2c61713e75a0f01e004bdded8e/Output/GloPL.csv"
 SHA="264ca8c2237f126b3c209fcba039e19b291324ddf6e7a96992dc8235a55984de"
-p=temp/"GloPL.csv";p.write_bytes(fetch(URL))
+p=temp/"GloPL.csv"
+if not p.exists():p.write_bytes(fetch(URL))
 assert hashlib.sha256(p.read_bytes()).hexdigest()==SHA
 cfg=gd.load_config(pathlib.Path("config/chapter1_h5_glopl_global_distance_v1.yml"))
 meta=gd.read_preflight_metadata(p,cfg)
@@ -117,6 +128,7 @@ for scope,a in audits.items():
 dump("h3.json",{"h3a":fit,"h3b":h3r,"scope":"All eligible GloPL rows, minimum two informative traits, not original parent-restricted roster"})
 match=pd.read_csv(sys.argv[3],dtype={"island_id":str}).merge(g,on="island_id",validate="one_to_one")
 assert len(match)==225
+match=match[match.island_id.isin(ids)].copy()
 COV=["log_distance_to_continent_km","log_island_area_km2","climate_pc1","climate_pc2","climate_pc3","climate_pc4"]
 def fit(X,y,groups):
     H=np.linalg.pinv(X.T@X);b=np.linalg.lstsq(X,y,rcond=None)[0];e=y-X@b
@@ -152,4 +164,4 @@ for scope,a in audits.items():
             result.update(status="fit",bee_given_distance=coef(b,V,-1,G),distance_with_bee=coef(b,V,1,G))
             results.append(result)
 dump("h4.json",results)
-dump("refit_status.json",{"scope":"source-expanded candidate vs rights-cleared baseline; not full v1 replacement","flora_pairs":len(flora),"flora_islands":flora.island_id.nunique(),"covariate_islands":int(g.island_id.nunique()),"h1_rows":len(h1r),"h2_rows":len(h2r),"h3b_rows":len(h3r),"h4_rows":len(results)})
+dump("refit_status.json",{"scope":"fixed original H1 4379-island union; scope labels distinguish cleared or owner baseline, provisional candidates","flora_pairs":len(flora),"flora_islands":flora.island_id.nunique(),"covariate_islands":int(g.island_id.nunique()),"h1_rows":len(h1r),"h2_rows":len(h2r),"h3b_rows":len(h3r),"h4_rows":len(results)})
