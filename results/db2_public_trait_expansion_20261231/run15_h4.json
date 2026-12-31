@@ -1,0 +1,830 @@
+[
+  {
+    "scope": "recovered_base_all",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": false,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.029841733781385906,
+      "se": 0.015016334023212187,
+      "ci_low": -0.06076845262321243,
+      "ci_high": 0.001084985060440618,
+      "p": 0.057951404852084644
+    },
+    "distance_with_bee": {
+      "beta": -3.187122678612736e-05,
+      "se": 0.015777544322087746,
+      "ci_low": -0.032526332025899725,
+      "ci_high": 0.03246258957232747,
+      "p": 0.9984042776159003
+    }
+  },
+  {
+    "scope": "recovered_base_all",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": true,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.029841733781385906,
+      "se": 0.015016334023212187,
+      "ci_low": -0.06076845262321243,
+      "ci_high": 0.001084985060440618,
+      "p": 0.057951404852084644
+    },
+    "distance_with_bee": {
+      "beta": -3.187122678612736e-05,
+      "se": 0.015777544322087746,
+      "ci_low": -0.032526332025899725,
+      "ci_high": 0.03246258957232747,
+      "p": 0.9984042776159003
+    }
+  },
+  {
+    "scope": "recovered_base_all",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "common": true,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.027890485683727557,
+      "se": 0.0154356768465654,
+      "ci_low": -0.05968085723707044,
+      "ci_high": 0.0038998858696153264,
+      "p": 0.08283175957173106
+    },
+    "distance_with_bee": {
+      "beta": 0.0013966223524502913,
+      "se": 0.0165822492403933,
+      "ci_low": -0.032755159249503785,
+      "ci_high": 0.03554840395440437,
+      "p": 0.9335492120384038
+    }
+  },
+  {
+    "scope": "recovered_base_all",
+    "region": "tropical",
+    "sc": false,
+    "common": false,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.03340936711737942,
+      "se": 0.030638442931148074,
+      "ci_low": -0.09515709153226098,
+      "ci_high": 0.02833835729750215,
+      "p": 0.2814554018003912
+    },
+    "distance_with_bee": {
+      "beta": -0.003393539004760207,
+      "se": 0.014151693003516286,
+      "ci_low": -0.0319144022075296,
+      "ci_high": 0.02512732419800919,
+      "p": 0.8116009711980612
+    }
+  },
+  {
+    "scope": "recovered_base_all",
+    "region": "tropical",
+    "sc": false,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.03340936711737942,
+      "se": 0.030638442931148074,
+      "ci_low": -0.09515709153226098,
+      "ci_high": 0.02833835729750215,
+      "p": 0.2814554018003912
+    },
+    "distance_with_bee": {
+      "beta": -0.003393539004760207,
+      "se": 0.014151693003516286,
+      "ci_low": -0.0319144022075296,
+      "ci_high": 0.02512732419800919,
+      "p": 0.8116009711980612
+    }
+  },
+  {
+    "scope": "recovered_base_all",
+    "region": "tropical",
+    "sc": true,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.0214082017195867,
+      "se": 0.028275957561837487,
+      "ci_low": -0.07839464972606192,
+      "ci_high": 0.03557824628688851,
+      "p": 0.453015391475892
+    },
+    "distance_with_bee": {
+      "beta": -0.0024781243472111313,
+      "se": 0.014345281344797371,
+      "ci_low": -0.03138913921578878,
+      "ci_high": 0.02643289052136652,
+      "p": 0.863641402781348
+    }
+  },
+  {
+    "scope": "recovered_base_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": false,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.04654462855231222,
+      "se": 0.012765265195083406,
+      "ci_low": -0.07283518435770633,
+      "ci_high": -0.02025407274691811,
+      "p": 0.0012215789306309584
+    },
+    "distance_with_bee": {
+      "beta": -0.003745162591917414,
+      "se": 0.015320969356082674,
+      "ci_low": -0.03529928964632154,
+      "ci_high": 0.027808964462486714,
+      "p": 0.8088799174516325
+    }
+  },
+  {
+    "scope": "recovered_base_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": true,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.04654462855231222,
+      "se": 0.012765265195083406,
+      "ci_low": -0.07283518435770633,
+      "ci_high": -0.02025407274691811,
+      "p": 0.0012215789306309584
+    },
+    "distance_with_bee": {
+      "beta": -0.003745162591917414,
+      "se": 0.015320969356082674,
+      "ci_low": -0.03529928964632154,
+      "ci_high": 0.027808964462486714,
+      "p": 0.8088799174516325
+    }
+  },
+  {
+    "scope": "recovered_base_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "common": true,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.045359924934999046,
+      "se": 0.014650148790036158,
+      "ci_low": -0.07553247117165059,
+      "ci_high": -0.01518737869834751,
+      "p": 0.004786369442341963
+    },
+    "distance_with_bee": {
+      "beta": -0.00302357183164211,
+      "se": 0.01641452259012049,
+      "ci_low": -0.03682991393103517,
+      "ci_high": 0.03078277026775095,
+      "p": 0.855341763105559
+    }
+  },
+  {
+    "scope": "recovered_base_provisional_direct",
+    "region": "tropical",
+    "sc": false,
+    "common": false,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.019228053845823653,
+      "se": 0.03008889132983351,
+      "ci_low": -0.0798682297829322,
+      "ci_high": 0.04141212209128489,
+      "p": 0.526108816605895
+    },
+    "distance_with_bee": {
+      "beta": -0.004410355509521194,
+      "se": 0.014681313363549605,
+      "ci_low": -0.033998598412666975,
+      "ci_high": 0.025177887393624587,
+      "p": 0.7652822787118658
+    }
+  },
+  {
+    "scope": "recovered_base_provisional_direct",
+    "region": "tropical",
+    "sc": false,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.019228053845823653,
+      "se": 0.03008889132983351,
+      "ci_low": -0.0798682297829322,
+      "ci_high": 0.04141212209128489,
+      "p": 0.526108816605895
+    },
+    "distance_with_bee": {
+      "beta": -0.004410355509521194,
+      "se": 0.014681313363549605,
+      "ci_low": -0.033998598412666975,
+      "ci_high": 0.025177887393624587,
+      "p": 0.7652822787118658
+    }
+  },
+  {
+    "scope": "recovered_base_provisional_direct",
+    "region": "tropical",
+    "sc": true,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.0031012409568902063,
+      "se": 0.027289808618580543,
+      "ci_low": -0.05810023635955339,
+      "ci_high": 0.05189775444577298,
+      "p": 0.9100393413110048
+    },
+    "distance_with_bee": {
+      "beta": -0.0035708610569607424,
+      "se": 0.014133734447390136,
+      "ci_low": -0.032055531168029665,
+      "ci_high": 0.024913809054108182,
+      "p": 0.8017167556710552
+    }
+  },
+  {
+    "scope": "flora_high_all",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": false,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.029841733781385906,
+      "se": 0.015016334023212187,
+      "ci_low": -0.06076845262321243,
+      "ci_high": 0.001084985060440618,
+      "p": 0.057951404852084644
+    },
+    "distance_with_bee": {
+      "beta": -3.187122678612736e-05,
+      "se": 0.015777544322087746,
+      "ci_low": -0.032526332025899725,
+      "ci_high": 0.03246258957232747,
+      "p": 0.9984042776159003
+    }
+  },
+  {
+    "scope": "flora_high_all",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": true,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.029841733781385906,
+      "se": 0.015016334023212187,
+      "ci_low": -0.06076845262321243,
+      "ci_high": 0.001084985060440618,
+      "p": 0.057951404852084644
+    },
+    "distance_with_bee": {
+      "beta": -3.187122678612736e-05,
+      "se": 0.015777544322087746,
+      "ci_low": -0.032526332025899725,
+      "ci_high": 0.03246258957232747,
+      "p": 0.9984042776159003
+    }
+  },
+  {
+    "scope": "flora_high_all",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "common": true,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.027890485683727557,
+      "se": 0.0154356768465654,
+      "ci_low": -0.05968085723707044,
+      "ci_high": 0.0038998858696153264,
+      "p": 0.08283175957173106
+    },
+    "distance_with_bee": {
+      "beta": 0.0013966223524502913,
+      "se": 0.0165822492403933,
+      "ci_low": -0.032755159249503785,
+      "ci_high": 0.03554840395440437,
+      "p": 0.9335492120384038
+    }
+  },
+  {
+    "scope": "flora_high_all",
+    "region": "tropical",
+    "sc": false,
+    "common": false,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.03337397938864957,
+      "se": 0.03064662658333931,
+      "ci_low": -0.09513819687079789,
+      "ci_high": 0.02839023809349874,
+      "p": 0.28208546418098324
+    },
+    "distance_with_bee": {
+      "beta": -0.003383582147039127,
+      "se": 0.014149724394075379,
+      "ci_low": -0.03190047787817457,
+      "ci_high": 0.02513331358409632,
+      "p": 0.8121174185365172
+    }
+  },
+  {
+    "scope": "flora_high_all",
+    "region": "tropical",
+    "sc": false,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.03337397938864957,
+      "se": 0.03064662658333931,
+      "ci_low": -0.09513819687079789,
+      "ci_high": 0.02839023809349874,
+      "p": 0.28208546418098324
+    },
+    "distance_with_bee": {
+      "beta": -0.003383582147039127,
+      "se": 0.014149724394075379,
+      "ci_low": -0.03190047787817457,
+      "ci_high": 0.02513331358409632,
+      "p": 0.8121174185365172
+    }
+  },
+  {
+    "scope": "flora_high_all",
+    "region": "tropical",
+    "sc": true,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.021363309700439145,
+      "se": 0.02828319654005329,
+      "ci_low": -0.0783643469088826,
+      "ci_high": 0.0356377275080043,
+      "p": 0.4540720975615736
+    },
+    "distance_with_bee": {
+      "beta": -0.002467442529332427,
+      "se": 0.014343328598155906,
+      "ci_low": -0.03137452189564776,
+      "ci_high": 0.02643963683698291,
+      "p": 0.8642049548522097
+    }
+  },
+  {
+    "scope": "flora_high_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": false,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.04654462855231222,
+      "se": 0.012765265195083406,
+      "ci_low": -0.07283518435770633,
+      "ci_high": -0.02025407274691811,
+      "p": 0.0012215789306309584
+    },
+    "distance_with_bee": {
+      "beta": -0.003745162591917414,
+      "se": 0.015320969356082674,
+      "ci_low": -0.03529928964632154,
+      "ci_high": 0.027808964462486714,
+      "p": 0.8088799174516325
+    }
+  },
+  {
+    "scope": "flora_high_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": true,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.04654462855231222,
+      "se": 0.012765265195083406,
+      "ci_low": -0.07283518435770633,
+      "ci_high": -0.02025407274691811,
+      "p": 0.0012215789306309584
+    },
+    "distance_with_bee": {
+      "beta": -0.003745162591917414,
+      "se": 0.015320969356082674,
+      "ci_low": -0.03529928964632154,
+      "ci_high": 0.027808964462486714,
+      "p": 0.8088799174516325
+    }
+  },
+  {
+    "scope": "flora_high_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "common": true,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.045359924934999046,
+      "se": 0.014650148790036158,
+      "ci_low": -0.07553247117165059,
+      "ci_high": -0.01518737869834751,
+      "p": 0.004786369442341963
+    },
+    "distance_with_bee": {
+      "beta": -0.00302357183164211,
+      "se": 0.01641452259012049,
+      "ci_low": -0.03682991393103517,
+      "ci_high": 0.03078277026775095,
+      "p": 0.855341763105559
+    }
+  },
+  {
+    "scope": "flora_high_provisional_direct",
+    "region": "tropical",
+    "sc": false,
+    "common": false,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.019188715986731022,
+      "se": 0.0300958690564319,
+      "ci_low": -0.0798429546077693,
+      "ci_high": 0.041465522634307264,
+      "p": 0.5270471115908194
+    },
+    "distance_with_bee": {
+      "beta": -0.0043992872245507755,
+      "se": 0.014679037714765274,
+      "ci_low": -0.03398294385892579,
+      "ci_high": 0.02518436940982424,
+      "p": 0.7658183143677051
+    }
+  },
+  {
+    "scope": "flora_high_provisional_direct",
+    "region": "tropical",
+    "sc": false,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.019188715986731022,
+      "se": 0.0300958690564319,
+      "ci_low": -0.0798429546077693,
+      "ci_high": 0.041465522634307264,
+      "p": 0.5270471115908194
+    },
+    "distance_with_bee": {
+      "beta": -0.0043992872245507755,
+      "se": 0.014679037714765274,
+      "ci_low": -0.03398294385892579,
+      "ci_high": 0.02518436940982424,
+      "p": 0.7658183143677051
+    }
+  },
+  {
+    "scope": "flora_high_provisional_direct",
+    "region": "tropical",
+    "sc": true,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.003051388663651896,
+      "se": 0.02729375144849162,
+      "ci_low": -0.05805833031786942,
+      "ci_high": 0.05195555299056562,
+      "p": 0.9114919852957576
+    },
+    "distance_with_bee": {
+      "beta": -0.0035592454345096764,
+      "se": 0.014131142679408635,
+      "ci_low": -0.0320386921804282,
+      "ci_high": 0.02492020131140885,
+      "p": 0.8023124401396914
+    }
+  },
+  {
+    "scope": "flora_high_medium_all",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": false,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.029798744450291056,
+      "se": 0.01500189416889562,
+      "ci_low": -0.06069572385545647,
+      "ci_high": 0.0010982349548743567,
+      "p": 0.058063316870283946
+    },
+    "distance_with_bee": {
+      "beta": 5.204270583017423e-05,
+      "se": 0.0157922033073399,
+      "ci_low": -0.03247260883855448,
+      "ci_high": 0.03257669425021483,
+      "p": 0.9973967576720448
+    }
+  },
+  {
+    "scope": "flora_high_medium_all",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": true,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.029798744450291056,
+      "se": 0.01500189416889562,
+      "ci_low": -0.06069572385545647,
+      "ci_high": 0.0010982349548743567,
+      "p": 0.058063316870283946
+    },
+    "distance_with_bee": {
+      "beta": 5.204270583017423e-05,
+      "se": 0.0157922033073399,
+      "ci_low": -0.03247260883855448,
+      "ci_high": 0.03257669425021483,
+      "p": 0.9973967576720448
+    }
+  },
+  {
+    "scope": "flora_high_medium_all",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "common": true,
+    "n": 90,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.027908454435231926,
+      "se": 0.015460150553593097,
+      "ci_low": -0.05974923053172714,
+      "ci_high": 0.00393232166126329,
+      "p": 0.08310414475342019
+    },
+    "distance_with_bee": {
+      "beta": 0.001435909346185725,
+      "se": 0.016613426878441463,
+      "ci_low": -0.032780083803312335,
+      "ci_high": 0.035651902495683785,
+      "p": 0.9318126098706454
+    }
+  },
+  {
+    "scope": "flora_high_medium_all",
+    "region": "tropical",
+    "sc": false,
+    "common": false,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.03337397938864957,
+      "se": 0.03064662658333931,
+      "ci_low": -0.09513819687079789,
+      "ci_high": 0.02839023809349874,
+      "p": 0.28208546418098324
+    },
+    "distance_with_bee": {
+      "beta": -0.003383582147039127,
+      "se": 0.014149724394075379,
+      "ci_low": -0.03190047787817457,
+      "ci_high": 0.02513331358409632,
+      "p": 0.8121174185365172
+    }
+  },
+  {
+    "scope": "flora_high_medium_all",
+    "region": "tropical",
+    "sc": false,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.03337397938864957,
+      "se": 0.03064662658333931,
+      "ci_low": -0.09513819687079789,
+      "ci_high": 0.02839023809349874,
+      "p": 0.28208546418098324
+    },
+    "distance_with_bee": {
+      "beta": -0.003383582147039127,
+      "se": 0.014149724394075379,
+      "ci_low": -0.03190047787817457,
+      "ci_high": 0.02513331358409632,
+      "p": 0.8121174185365172
+    }
+  },
+  {
+    "scope": "flora_high_medium_all",
+    "region": "tropical",
+    "sc": true,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.021363309700439145,
+      "se": 0.02828319654005329,
+      "ci_low": -0.0783643469088826,
+      "ci_high": 0.0356377275080043,
+      "p": 0.4540720975615736
+    },
+    "distance_with_bee": {
+      "beta": -0.002467442529332427,
+      "se": 0.014343328598155906,
+      "ci_low": -0.03137452189564776,
+      "ci_high": 0.02643963683698291,
+      "p": 0.8642049548522097
+    }
+  },
+  {
+    "scope": "flora_high_medium_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": false,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.0464874355755247,
+      "se": 0.012738135859424161,
+      "ci_low": -0.07272211746821801,
+      "ci_high": -0.020252753682831384,
+      "p": 0.0012114968343188183
+    },
+    "distance_with_bee": {
+      "beta": -0.003633090066776422,
+      "se": 0.015333321483870122,
+      "ci_low": -0.03521265680456733,
+      "ci_high": 0.027946476671014485,
+      "p": 0.8146334936450612
+    }
+  },
+  {
+    "scope": "flora_high_medium_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "common": true,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.0464874355755247,
+      "se": 0.012738135859424161,
+      "ci_low": -0.07272211746821801,
+      "ci_high": -0.020252753682831384,
+      "p": 0.0012114968343188183
+    },
+    "distance_with_bee": {
+      "beta": -0.003633090066776422,
+      "se": 0.015333321483870122,
+      "ci_low": -0.03521265680456733,
+      "ci_high": 0.027946476671014485,
+      "p": 0.8146334936450612
+    }
+  },
+  {
+    "scope": "flora_high_medium_provisional_direct",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "common": true,
+    "n": 89,
+    "blocks": 26,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.04548868708665963,
+      "se": 0.014665706253957151,
+      "ci_low": -0.07569327452003952,
+      "ci_high": -0.015284099653279738,
+      "p": 0.004722946026906426
+    },
+    "distance_with_bee": {
+      "beta": -0.0030247626582398665,
+      "se": 0.01645213944439787,
+      "ci_low": -0.03690857811925049,
+      "ci_high": 0.030859052802770758,
+      "p": 0.8556124775816847
+    }
+  },
+  {
+    "scope": "flora_high_medium_provisional_direct",
+    "region": "tropical",
+    "sc": false,
+    "common": false,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.019188715986731022,
+      "se": 0.0300958690564319,
+      "ci_low": -0.0798429546077693,
+      "ci_high": 0.041465522634307264,
+      "p": 0.5270471115908194
+    },
+    "distance_with_bee": {
+      "beta": -0.0043992872245507755,
+      "se": 0.014679037714765274,
+      "ci_low": -0.03398294385892579,
+      "ci_high": 0.02518436940982424,
+      "p": 0.7658183143677051
+    }
+  },
+  {
+    "scope": "flora_high_medium_provisional_direct",
+    "region": "tropical",
+    "sc": false,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.019188715986731022,
+      "se": 0.0300958690564319,
+      "ci_low": -0.0798429546077693,
+      "ci_high": 0.041465522634307264,
+      "p": 0.5270471115908194
+    },
+    "distance_with_bee": {
+      "beta": -0.0043992872245507755,
+      "se": 0.014679037714765274,
+      "ci_low": -0.03398294385892579,
+      "ci_high": 0.02518436940982424,
+      "p": 0.7658183143677051
+    }
+  },
+  {
+    "scope": "flora_high_medium_provisional_direct",
+    "region": "tropical",
+    "sc": true,
+    "common": true,
+    "n": 115,
+    "blocks": 45,
+    "status": "fit",
+    "bee_given_distance": {
+      "beta": -0.003051388663651896,
+      "se": 0.02729375144849162,
+      "ci_low": -0.05805833031786942,
+      "ci_high": 0.05195555299056562,
+      "p": 0.9114919852957576
+    },
+    "distance_with_bee": {
+      "beta": -0.0035592454345096764,
+      "se": 0.014131142679408635,
+      "ci_low": -0.0320386921804282,
+      "ci_high": 0.02492020131140885,
+      "p": 0.8023124401396914
+    }
+  }
+]
