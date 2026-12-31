@@ -1,0 +1,40 @@
+name: DB2 PMC contextual reproductive evidence
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: [.github/workflows/db2-pmc-context-triage.yml, scripts/db2_pmc_context_triage.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 requests
+      - run: python -m py_compile scripts/db2_pmc_context_triage.py scripts/db2_pmc_s3_recovery.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: db2-public-expansion-52888259377
+          run-id: 52888259377
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/queue
+      - run: python scripts/db2_pmc_context_triage.py "$RUNNER_TEMP/queue/reproductive_web_discovery.json" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/work"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/owner"
+          openssl cms -encrypt -binary -aes256 -in "$RUNNER_TEMP/work/full_pmc_candidates.json" -out "$RUNNER_TEMP/owner/full_pmc_candidates.cms" -outform DER config/db2_owner_replay_public_cert.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-context-pmc-owner-${{ github.run_id }}
+          path: ${{ runner.temp }}/owner
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-context-pmc-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/receipt
+          retention-days: 90
