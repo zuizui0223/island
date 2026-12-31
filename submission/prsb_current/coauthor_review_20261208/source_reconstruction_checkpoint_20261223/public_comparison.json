@@ -1,0 +1,59 @@
+{
+  "public_subset_doi": "10.5281/zenodo.22704973",
+  "expected_sha256": "5bfe3ff4a7417fc73fff67e67915db2300c0102a6c3af5e09821302aa553da12",
+  "full_ledger_rebuilt": false,
+  "scope": "Published rights-filtered cells only; source-lineage membership at axis level, not certified source-level attribution or independent scientific model refit.",
+  "received_sha256": "5bfe3ff4a7417fc73fff67e67915db2300c0102a6c3af5e09821302aa553da12",
+  "public_cells": 46274,
+  "wang_linked_symmetry": {
+    "eligible": 21155,
+    "exact_state_set": 21136,
+    "no_candidate": 12,
+    "partial_overlap": 1,
+    "disjoint": 6
+  },
+  "other_source_symmetry": {
+    "eligible": 604,
+    "exact_state_set": 326,
+    "no_candidate": 244,
+    "disjoint": 33,
+    "partial_overlap": 1
+  },
+  "bhl_linked_public_cells": {
+    "eligible": 479,
+    "exact_state_set": 29,
+    "partial_overlap": 38,
+    "no_candidate": 411,
+    "disjoint": 1
+  },
+  "bhl_by_trait": {
+    "flower_primary_color": {
+      "eligible": 464,
+      "exact_state_set": 29,
+      "partial_overlap": 38,
+      "no_candidate": 396,
+      "disjoint": 1
+    },
+    "floral_symmetry": {
+      "eligible": 13,
+      "no_candidate": 13
+    },
+    "floral_form": {
+      "eligible": 2,
+      "no_candidate": 2
+    }
+  },
+  "bhl_by_quality": {
+    "high": {
+      "eligible": 447,
+      "exact_state_set": 29,
+      "partial_overlap": 38,
+      "no_candidate": 379,
+      "disjoint": 1
+    },
+    "low": {
+      "eligible": 32,
+      "no_candidate": 32
+    }
+  }
+}

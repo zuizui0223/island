@@ -1,0 +1,56 @@
+name: Article A WFO historical names replay
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-wfo-name-replay.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_wfo_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-species-treatment-receipt
+          run-id: 51227627079
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/previous
+      - name: Re-extract from pinned BHL pages
+        run: |
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_wfo_20261223
+          python "$d/syn_segments.py"
+          python "$d/bhl_wfo.py" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/wang/wang_public_namehash_symmetry.tsv.gz"
+      - name: Verify page bytes against previous extraction
+        run: |
+          python -c 'import json,sys; get=lambda p:{r["page_id"]:r["ocr_sha256"] for r in json.load(open(p))}; a,b=map(get,sys.argv[1:]); assert len(a)==len(b)==512 and all(a.values()) and a==b; print("Exact OCR bytes unchanged: 512/512")' "$RUNNER_TEMP/previous/bhl_treatment_receipts.json" "$RUNNER_TEMP/receipt/bhl_treatment_receipts.json"
+      - name: Compare to hash-pinned published subset
+        run: |
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_wfo_20261223
+          python "$d/public_compare.py" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/wang/wang_public_namehash_symmetry.tsv.gz" "$RUNNER_TEMP/receipt/bhl_treatment_candidates.tsv"
+          python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "error" not in d,d; assert d["bhl_linked_public_cells"]["eligible"]==479' "$RUNNER_TEMP/receipt/public_comparison.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-wfo-replay-receipt
+          path: |
+            ${{ runner.temp }}/receipt/*.json
+            ${{ runner.temp }}/receipt/*.tsv
+          if-no-files-found: warn

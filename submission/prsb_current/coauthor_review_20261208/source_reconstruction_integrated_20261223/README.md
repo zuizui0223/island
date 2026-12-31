@@ -1,0 +1,5 @@
+# Integrated original-source reconstruction — 2026-12-23
+
+Source-only candidate merge for SC, autonomy, depth and symmetry. Prior pinned source-specific artifacts are inputs, not the frozen final ledger. The original trait audit resolves the highest-quality lineages and uses explicit variable/cultivar evidence; without all lineages and those metadata this integration is a stricter unanimous-state subset, not a replay of the final selection. No Ferrer row-level data, no new restricted data release; only aggregate receipt emitted.
+
+The exact island roster (SHA256 6b5006322d15dd87aa3aad3b4dd050d4c6420485521be314ae511f39e05b859a) is absent from the current checkout. Historical run 34232450884 has no remaining downloadable artifacts, as do 32559322028 and 37093097826. If supplied at the original path and hash verified, report matched island coverage. Do not infer a roster from the species list or substitute GBIF snapshots. No fit until proper inputs are reconstructed and compared. Public derivative is a separate, partial benchmark, not a full reproduction denominator.

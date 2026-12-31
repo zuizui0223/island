@@ -1,0 +1,26 @@
+from pathlib import Path
+from docx import Document
+from PIL import Image
+import re
+P=Path(__file__).resolve().parent.parent
+main='The compilation used a quality-ordered acquisition strategy: High species/synonym-direct evidence from literature, floras and structured datasets, Medium direct descriptions for unresolved tasks, and trait-specific genus inference for remaining gaps. Expanded source waves supplemented the initial passes. Structured joins, rule-based text extraction and a source-backed large language model (LLM) extraction route were used, with original-source provenance, ontology and conflict checks. The final database comprised 55,887 High, 47,045 Medium and 119,756 historical or validated genus-Low species-axis cells; 96,197 remained unresolved. Only Direct evidence was used for H3b (Appendix S2, Figure S9).'
+si='The initial acquisition was organised as three quality-ordered passes over the fixed 106,295-species angiosperm universe: High species/synonym-direct literature, flora and structured database evidence; Medium direct web descriptions for unresolved tasks; and genus-by-individual-trait inference for remaining gaps. Expanded waves, targeted reacquisition and bulk source integrations augmented these passes. Source-backed and model-only records were kept distinct; evidence-locked LLM extraction used frozen species-direct text, versioned prompts, ontology values, and JSONL claims containing species, trait, value, chunk identifier, quotation and confidence. Validation checked the species, requested trait, allowed value, source scope, verbatim quotation and hashes. Source-lineage deduplication and conflict resolution preceded analysis-tier selection. The historical species-batch ChatGPT context was not frozen; the LLM-specific share of final cells is not identifiable from source groups.'
+si2='The hash-verified final ledger contains 134,268 species-trait Direct rows, corresponding to 102,932 selected Direct species-axis cells (55,887 High; 47,045 Medium). The 119,756 selected Low cells comprise 65,015 validated-rule lineage cells, 37,409 historical Wave33 probabilistic genus cells and 17,332 historical Wave34 trait-specific genus cells. Rule evaluation used trait-specific support and consensus with species and source-lineage holdouts in the validated-rule route; the historical layers are not equivalent to one uniformly revalidated rule set. The final source-batch integration advanced the recovered 222,375-cell Wave53 baseline by 313 Direct cells, with two corrections and no Low additions or invalidations; complete revalidation of the historical Low layer was deferred. Family and global fallback were excluded. The 96,197 unresolved cells were retained as missing.'
+cap1='(a) Recorded island-flora coverage (4,379 analytical floras; 8,264 geographic units). (b) GloPL pollen-addition experiments: 1,248 sites and 2,969 records from 919 publications; positive-distance sites are not independently verified islands. (c) Quality-ordered trait acquisition, evidence tiers, and analysis-specific data joins for H1–H4. Database 1.0 contains 222,688 resolved cells, of which 102,932 are Direct and 119,756 Low. Arrows indicate data flow, not causal relationships. SC, self-compatibility; PCs, principal components.'
+cap9='(a) Quality-ordered source acquisition, evidence extraction and historical genus inference. The evidence-locked LLM route is one of several extraction routes, and model-only candidates are not Direct without source evidence. (b) Actual composition of the hash-verified Database 1.0 by axis and evidence tier; each bar has a denominator of 106,295 species, and numbers at right denote resolved cells. Low includes historical layers that were not uniformly revalidated in the final integration. (c) Analysis-specific evidence inputs.'
+def replace_image(d,i,p):
+ sh=d.inline_shapes[i];r=sh._inline.graphic.graphicData.pic.blipFill.blip.embed;d.part.related_parts[r]._blob=p.read_bytes();im=Image.open(p);sh.height=round(sh.width*im.height/im.width)
+for name,i,fig,cap in [('01_Manuscript',0,'Figure_1',cap1),('02_Supplementary_information',8,'Figure_S9',cap9)]:
+ d=Document(P/(name+'.docx'));ps=d.paragraphs
+ for j,p in enumerate(ps):
+  if i==0 and 'Trait compilation included large language model' in p.text:
+   old=p.text.split('Trait compilation included large language model')[0].strip();p.text=old+' '+main
+  if i==0 and p.text.startswith('Figure 1.'):ps[j+1].text=cap
+  if i==8 and p.text.startswith('The historical species-batch ChatGPT workflow'):p.text=si;p.insert_paragraph_before(si2,style=p.style)
+  if i==8 and p.text.startswith('Supplementary Figure S9'):ps[j+1].text=cap
+ replace_image(d,i,P/'MAIN_FIGURES'/(fig+'.png'));d.save(P/(name+'.docx'))
+for fn in ['MANUSCRIPT.md','CAPTIONS.md']:
+ p=P/fn;s=p.read_text();s=re.sub(r'(\*\*Figure 1\.[^\n]*?\*\*)[^\n]*',lambda m:m.group(1)+' '+cap1,s,count=1)
+ if fn=='MANUSCRIPT.md':s=re.sub(r'Trait compilation included large language model[^\n]*',main,s,count=1)
+ p.write_text(s)
+p=P/'SUPPLEMENTARY_INFORMATION.md';s=p.read_text();s=re.sub(r'The historical species-batch ChatGPT workflow[^\n]*',si+'\n\n'+si2,s,count=1);s=re.sub(r'\*\*Figure S9\.[^\n]*','**Figure S9. Trait database construction and analytical workflow.** '+cap9,s);p.write_text(s)

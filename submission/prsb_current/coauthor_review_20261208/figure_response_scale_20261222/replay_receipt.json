@@ -1,0 +1,21 @@
+{
+  "H1_union": 4379,
+  "H2_score_config_sha": "38c8fab5afaa4abcfce40c95a342a08c4873549acf5646a53624f53715f9a2c5",
+  "F4_gate": {
+    "passed": false,
+    "candidate_n": 224,
+    "candidate_species": 670,
+    "expected_n": 257,
+    "expected_species": 718,
+    "reason": "reconciled snapshot ledger differs from original single-state source; no original absolute predictions exported"
+  },
+  "F4_release_sensitivity": {
+    "n": 255,
+    "species": 713,
+    "blocks": 66,
+    "original_exact": false
+  },
+  "flora_sha": "6b5006322d15dd87aa3aad3b4dd050d4c6420485521be314ae511f39e05b859a",
+  "geography_sha": "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7",
+  "direct_snapshot_sha": "d7d6a0372ce7f3ebe958047a222ae0504f01564e364f93bab360273235c6661b"
+}

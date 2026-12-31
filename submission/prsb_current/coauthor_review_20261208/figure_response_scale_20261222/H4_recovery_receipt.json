@@ -1,0 +1,98 @@
+[
+  {
+    "ledger": "direct_species_trait_ledger.csv.gz",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "n": 89,
+    "expected_n": 88,
+    "beta": -0.050071126999728266,
+    "expected_beta": -0.04781855328022963,
+    "upstream": -0.23400170764121694,
+    "expected_upstream": -0.19973154365771476,
+    "pass": false
+  },
+  {
+    "ledger": "direct_species_trait_ledger.csv.gz",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "n": 89,
+    "expected_n": 88,
+    "beta": -0.04875083449346706,
+    "expected_beta": -0.04462615732306176,
+    "upstream": -0.25155961710660685,
+    "expected_upstream": -0.2220195395259775,
+    "pass": false
+  },
+  {
+    "ledger": "direct_species_trait_ledger.csv.gz",
+    "region": "tropical",
+    "sc": false,
+    "n": 115,
+    "expected_n": 115,
+    "beta": -0.01610378493534473,
+    "expected_beta": -0.01606439235826471,
+    "upstream": -0.10621023169201935,
+    "expected_upstream": -0.10621023169201918,
+    "pass": false
+  },
+  {
+    "ledger": "direct_species_trait_ledger.csv.gz",
+    "region": "tropical",
+    "sc": true,
+    "n": 115,
+    "expected_n": 115,
+    "beta": -0.0003996552397886802,
+    "expected_beta": -0.0006617605438549931,
+    "upstream": -0.1033576085355595,
+    "expected_upstream": -0.10341009560021533,
+    "pass": false
+  },
+  {
+    "ledger": "chapter1_trait_ledger_direct_only.csv.gz",
+    "region": "northern_midlatitude",
+    "sc": false,
+    "n": 89,
+    "expected_n": 88,
+    "beta": -0.050027647782375916,
+    "expected_beta": -0.04781855328022963,
+    "upstream": -0.23400170764121694,
+    "expected_upstream": -0.19973154365771476,
+    "pass": false
+  },
+  {
+    "ledger": "chapter1_trait_ledger_direct_only.csv.gz",
+    "region": "northern_midlatitude",
+    "sc": true,
+    "n": 89,
+    "expected_n": 88,
+    "beta": -0.050178187416532426,
+    "expected_beta": -0.04462615732306176,
+    "upstream": -0.247153167242378,
+    "expected_upstream": -0.2220195395259775,
+    "pass": false
+  },
+  {
+    "ledger": "chapter1_trait_ledger_direct_only.csv.gz",
+    "region": "tropical",
+    "sc": false,
+    "n": 115,
+    "expected_n": 115,
+    "beta": -0.016678371735359084,
+    "expected_beta": -0.01606439235826471,
+    "upstream": -0.10621023169201935,
+    "expected_upstream": -0.10621023169201918,
+    "pass": false
+  },
+  {
+    "ledger": "chapter1_trait_ledger_direct_only.csv.gz",
+    "region": "tropical",
+    "sc": true,
+    "n": 115,
+    "expected_n": 115,
+    "beta": -0.002072271008416667,
+    "expected_beta": -0.0006617605438549931,
+    "upstream": -0.10677353755979735,
+    "expected_upstream": -0.10341009560021533,
+    "pass": false
+  }
+]

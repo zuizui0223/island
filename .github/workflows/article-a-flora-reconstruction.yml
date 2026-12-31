@@ -1,0 +1,173 @@
+name: Article A original GBIF flora reconstruction
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-flora-reconstruction.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: flora-geometry
+          run-id: 51279290973
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/geometry
+      - run: |
+          python - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"geometry"/"geometry_receipt.json"
+          r=json.loads(p.read_text())
+          assert r["geometry_source_sha256"]=="8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41"
+          assert r["islands"]==8265 and r["historical_observed_ids_match"]==4505 and r["generated_blocks"]==103
+          print("PINNED_GEOMETRY_RECEIPT",r)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-geometry
+          path: ${{ runner.temp }}/geometry/
+          if-no-files-found: error
+  sql-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_20261223/occurrence_sql.py
+  baseline-join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-meyer
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/meyer
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-raza
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/raza
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-nhm-tube-depth-reconstruction
+          run-id: 51263788879
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/nhm
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-derived-public-symmetry
+          run-id: 51256529290
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang_full
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_20261223/join.py baseline "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/traits"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-baseline-join-receipt
+          path: ${{ runner.temp }}/receipt/
+  reconstruct:
+    needs: [geometry, sql-preflight]
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: flora-geometry
+          path: ${{ runner.temp }}/geometry
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_20261223/replay.py "$RUNNER_TEMP/geometry" "$RUNNER_TEMP/shard" ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flora-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard/
+          if-no-files-found: warn
+  final-join:
+    needs: reconstruct
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-meyer
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/meyer
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-raza
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/raza
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-nhm-tube-depth-reconstruction
+          run-id: 51263788879
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/nhm
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-derived-public-symmetry
+          run-id: 51256529290
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang_full
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flora-shard-*
+          path: ${{ runner.temp }}/shards
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_20261223/join.py replay "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/traits" "$RUNNER_TEMP/shards"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-reconstruction-final-receipt
+          path: ${{ runner.temp }}/receipt/

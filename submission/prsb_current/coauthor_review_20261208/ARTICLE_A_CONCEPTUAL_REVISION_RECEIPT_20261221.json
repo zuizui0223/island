@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-21",
+  "editorial_parent_commit": "b56bd381462caf6106e24a4f92b7049c97695620",
+  "parent_manuscript_blob": "6d6d3c6332d3738867d1dec65dea3bb4b83b9fc4",
+  "parent_supplement_blob": "5a6738cfe65875f45991b9fe9e2e0c55b7238426",
+  "conceptual_source": "ARTICLE_A_IZU_CORE_CONCEPT_BRIDGE_20261221.md",
+  "title": "Reproductive assurance without a universal floral syndrome across the world's islands",
+  "abstract_whitespace_words": 183,
+  "checks": {
+    "methods_and_results_nonheading_lines_identical": true,
+    "references_and_data_availability_byte_identical": true,
+    "supplement_body_unchanged": true
+  },
+  "outputs": "Markdown revision only; previous rendered Word/PDF and ZIP are historical; regenerate before sharing.",
+  "scientific_boundary": "No new model fits or results. H3a/b retain pollen-addition analyses; new H4 retains visitor context and replacement tests. Izu-core A/M/I are conceptual dimensions, not empirical trait proxies, no unpublished model results inserted."
+}

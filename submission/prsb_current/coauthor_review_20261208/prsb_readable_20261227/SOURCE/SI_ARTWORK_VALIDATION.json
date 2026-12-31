@@ -1,0 +1,80 @@
+{
+  "prior_numbering_checks": [
+    {
+      "old": "S7",
+      "current": "S3",
+      "changed_y": [
+        18,
+        45
+      ],
+      "original_sha256": "b96df8cadd9c662567bdb9403052524e1dc728743a97b29cdf28445083d6f415",
+      "current_sha256": "627d9ce2002aaba926ae8f3326a356165dffd50e98a7dab7838d4299f08da0d3"
+    },
+    {
+      "old": "S3",
+      "current": "S5",
+      "changed_y": [
+        18,
+        45
+      ],
+      "original_sha256": "a584521c5dc81ecb6beb34647bc26c0ff034a6cf26e0024d5eeef09863acb366",
+      "current_sha256": "6cad2c0cda2a410aa8bebac03a8f20a08600c499a92f5f1f4ae32aaaa93aa75e"
+    },
+    {
+      "old": "S4",
+      "current": "S7",
+      "changed_y": [
+        18,
+        45
+      ],
+      "original_sha256": "dec2effe74566c0c06cd028ee378c9ee2ccfc045377dae605ed51d64cc189099",
+      "current_sha256": "577d7466db36343b780c0a970bc9be12b201be45bdc15dfe1f3b1accff848d37"
+    },
+    {
+      "old": "S5",
+      "current": "S10",
+      "changed_y": [
+        22,
+        53
+      ],
+      "original_sha256": "bf5483c26df94022f5728bc4bbeb0df0fe09e2685b3ee685607c53a16539ef44",
+      "current_sha256": "829ccd8c80392d71db89b65a921f9730b7b5a5fa0483450212479479e9196f8e"
+    },
+    {
+      "old": "S6",
+      "current": "S11",
+      "changed_y": [
+        22,
+        52
+      ],
+      "original_sha256": "35745d31394e9c9acdee4f9afcbcdd4fce952bd31965ae12f4b8515eeee26a18",
+      "current_sha256": "2a6df234f6d8a6b999b72d2eb4e331c89a7d4f79ec5a38798a442b7faa5a5a85"
+    }
+  ],
+  "current_display_label_revision": [
+    {
+      "figure": "S2",
+      "previous_sha256": "2f14fcc6012c98d6c289b65e23159b2f97dacc54accc7e649055233a6d024a4e",
+      "current_sha256": "b55c11c5fe127304aa846a652d21323f7acd35925f34f2caa027ff752e2d743c",
+      "scope": "workflow labels regenerated from original source; evidence counts unchanged"
+    },
+    {
+      "figure": "S8",
+      "previous_sha256": "2c661069242e3669f12f0bd22bdc1a50d3bcefcbfe9feb1e6f4801b50755e42a",
+      "current_sha256": "a4477dafcfbd3e78d267833a889c46b1605797fe900c4b0062d2a3ebf079208b",
+      "scope": "text-only edit; pixels outside designated labels unchanged"
+    },
+    {
+      "figure": "S10",
+      "previous_sha256": "829ccd8c80392d71db89b65a921f9730b7b5a5fa0483450212479479e9196f8e",
+      "current_sha256": "1ed5c70fd154fc1ab85cd9f4c486453b0e1092288fc024df6dbae7d77d3ee6ff",
+      "scope": "text-only edit; pixels outside designated labels unchanged"
+    },
+    {
+      "figure": "S11",
+      "previous_sha256": "2a6df234f6d8a6b999b72d2eb4e331c89a7d4f79ec5a38798a442b7faa5a5a85",
+      "current_sha256": "794d92e3a11c2031130e8eb3588f204ad5e18497c64a55d69e707b4af22b2db7",
+      "scope": "text-only edit; pixels outside designated labels unchanged"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Article A source replay phase 3
+
+The original scientific freeze and private ledger remain unchanged. Phase 1 matched all 18,581 BHL pages to 1,401 items and 660 titles. BHL rights metadata identify 13,053 pages as explicitly public domain/not in copyright, 3,229 with a recorded CC licence but not marked PD, 2,299 other/undetermined. This is a provider-labelled screening, not a legal adjudication. Current OCR is not necessarily identical to the historical OCR used in coding.
+
+- PMC: Europe PMC supplementaryFiles returned HTTP 500. Use NCBI's official open-data AWS service (https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/), list the exact accession prefix, locate publisher Data S2, compare SHA256 before extracting rows. Hash normalized names so private canonical comparisons can be performed offline; no private records are sent to the workflow.
+- BHL: deterministic SHA256 sample of 512 pages from 13,053 provider-marked PD pages. Official BHL S3 (https://github.com/gbhl/bhl-open-data) lists exact page key prefixes, then reads OCR. Emit page IDs, file hashes, lexical candidate name hashes/colour states only; no OCR text, no private lineage crosswalk. Candidate rules require nearby explicit floral context; they are an exploratory retrieval/coding check, not verified evidence.
+- GBIF: stream exact 103 pre-existing archives, in four size-balanced shards including the large archive (>11GB) in its own shard. Compare original archive SHA256; no new GBIF occurrence request or transfer of raw records to artifacts.
+- Compare source-derived candidate name/state hashes offline against private frozen ledger (no uploading private mappings), distinguishing exact match from missing names or variant states. No full reconstruction or H1–H4 refit is implied.

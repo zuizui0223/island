@@ -1,0 +1,12 @@
+{
+  "sample": 512,
+  "eligible_pd_pages": 13053,
+  "selection": "SHA256 deterministic sample across PD pages",
+  "statuses": {
+    "ocr_retrieved": 512
+  },
+  "pages_with_candidates": 449,
+  "diagnostic_features": 22530,
+  "pages_with_explicit_flower_colour": 453,
+  "canonical_traits_reconstructed": false
+}

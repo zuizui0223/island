@@ -1,0 +1,12 @@
+{
+  "provider_groups": 226,
+  "host_probes": 46,
+  "host_http_responses": 42,
+  "efloras_public_treatment_ids": 7164,
+  "efloras_flora_ids": {
+    "1": 2259,
+    "2": 4905
+  },
+  "efloras_text_or_version_verified": false,
+  "full_non_doi_bibliography_verified": false
+}

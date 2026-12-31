@@ -1,0 +1,28 @@
+{
+  "gbif_requested": 103,
+  "gbif_identity_matched": 103,
+  "gbif_reported_row_counts_matched": 103,
+  "gbif_five_preselected_hash_matches": 5,
+  "gbif_full_reconstruction": false,
+  "gshhg_exact_archive_match": true,
+  "dryad_exact_explicit_versions": 2,
+  "dryad_file_checksums_matched": 0,
+  "zenodo_records_identity_matched": 2,
+  "zenodo_subset_table_counts": [
+    {
+      "file": "species_axis_coverage.public.csv.gz",
+      "columns": [
+        "accepted_species",
+        "axis",
+        "trait_composition",
+        "trait_names",
+        "source_groups",
+        "source_lineages",
+        "quality"
+      ],
+      "rows": 46274
+    }
+  ],
+  "canonical_trait_ledger_rebuilt": false,
+  "H1_H4_refitted": false
+}

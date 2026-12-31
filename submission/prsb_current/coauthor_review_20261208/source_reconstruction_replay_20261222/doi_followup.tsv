@@ -1,0 +1,11 @@
+original_token	status	evidence_url	notes
+10.1038/sj.hdy.6882660	publisher_bibliography_confirmed	https://www.nature.com/articles/6882660	Husband and Gurney (1998), Heredity 80:173–179; publisher currently cites 10.1046/j.1365-2540.1998.00266.x (candidate alias, do not replace until original citation checked); rights unverified
+10.11519/jfsc.131.0_790	publisher_exact_DOI	https://www.jstage.jst.go.jp/article/jfsc/131/0/131_790/_article/-char/ja/	Conference abstract; rights unverified
+10.11833/j.issn.2095-0756.20250150	publisher_exact_DOI	https://zlxb.zafu.edu.cn/article/doi/10.11833/j.issn.2095-0756.20250150	Hu et al. (2025), 42:1184–1191; rights unverified
+10.11931/guihaia.gxzw202104043	unresolved		No verified publisher match
+10.20798/wildlifeconsjp.4.1_49	publisher_exact_DOI	https://www.jstage.jst.go.jp/article/wildlifeconsjp/4/1/4_KJ00003136398/_article/-char/ja/	Konno et al. (1999), 4:49–58; free to read does not establish reuse rights
+10.20956/ijas.v9i1.2718	publisher_exact_DOI	https://pasca.unhas.ac.id/ojs/index.php/ijas/article/view/2718	Putri et al. (2021); rights unverified
+10.24941/ijcr.45982.09.2023	publisher_exact_DOI	https://www.journalcra.com/sites/default/files/issue-pdf/45982.pdf	Swamy (2023), 15:25839–25864; rights unverified
+10.3372/wi.29.2908:Aeonium_appendiculatum	parent_DOI_candidate	https://worldfloraonline.org/taxon/wfo-0000521606	Parent DOI 10.3372/wi.29.2908; appended taxon string is not verified DOI; do not silently change lineage
+10.4462/annbotrm-13285	candidate_not_verified	https://rosa.uniroma1.it/rosa04/annali_di_botanica/article/view/13753	Related title found; publisher DOI 10.4462/annbotrm-13753 differs; original identifier not verified
+10.69085/jbb20172129	unresolved		No verified publisher match

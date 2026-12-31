@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-21",
+  "filename": "Island_A_regional_pollinator_H4_20261221.zip",
+  "sha256": "425b4191553c8599f3d3b774cd7637bbb11defa9ec05facd207aee2492f5c9ac",
+  "files": 47,
+  "bytes": 7127872,
+  "source_blobs": {
+    "MANUSCRIPT.md": "6d6d3c6332d3738867d1dec65dea3bb4b83b9fc4",
+    "SUPPLEMENTARY_INFORMATION.md": "5a6738cfe65875f45991b9fe9e2e0c55b7238426"
+  },
+  "source_metadata_audit": "38 existing references matched DOI order against 2026-12-10 metadata audit; no metadata discrepancy flags; not a fresh primary full-text review",
+  "pinned_analysis_links_read_back": 13,
+  "supplement_source_register": "S17.7",
+  "limitations": "Primary-study provenance of compiled rows and rights/reviewer-access review remain open; not a complete raw-data replication",
+  "export": {
+    "main": {
+      "replacements": 10,
+      "new_paragraphs": 1,
+      "old_tables_preserved": 0,
+      "tables_after": 0,
+      "figures_preserved": 6,
+      "embedded_media_unchanged": 7
+    },
+    "si": {
+      "replacements": 1,
+      "new_paragraphs": 38,
+      "old_tables_preserved": 23,
+      "tables_after": 24,
+      "figures_preserved": 10,
+      "embedded_media_unchanged": 14
+    }
+  },
+  "pdf_pages": {
+    "main": 18,
+    "supplement": 40
+  },
+  "pdf_bounds_and_date_check": "pass",
+  "visual_check": "whole-document overview, targeted S17 review; no independent human proof"
+}

@@ -1,0 +1,18 @@
+{
+  "sample": 512,
+  "statuses": {
+    "ocr_retrieved": 512
+  },
+  "pages_with_candidates": 135,
+  "candidates_by_trait": {
+    "floral_form": 16,
+    "flower_primary_color": 250
+  },
+  "boundaries": {
+    "full": 535,
+    "unresolved": 1292,
+    "abbreviated": 25,
+    "oversize": 1
+  },
+  "canonical_traits_reconstructed": false
+}

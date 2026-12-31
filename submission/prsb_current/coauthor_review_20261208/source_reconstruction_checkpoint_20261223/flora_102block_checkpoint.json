@@ -1,0 +1,29 @@
+{
+  "primary_run": 51284093795,
+  "complete_shards": 7,
+  "complete_blocks": 102,
+  "source_rows_replayed": 34320689,
+  "source_row_match_blocks": 102,
+  "exact_assignment_count_match_blocks": 94,
+  "retained_count_match_blocks": 94,
+  "sum_matched_island_species_pair_incidences": 968344,
+  "sum_new_pair_incidences": 0,
+  "pending_archive": {
+    "key": "0016725-260623161305970",
+    "source_rows": 86068010,
+    "zip_bytes": 11360827752,
+    "original_on_island_rows": 82744533
+  },
+  "diagnostic_run": 51290000896,
+  "diagnostic_blocks": [
+    "0014558-260623161305970",
+    "0017205-260623161305970",
+    "0016967-260623161305970",
+    "0013847-260623161305970",
+    "0014220-260623161305970",
+    "0016300-260623161305970",
+    "0017588-260623161305970",
+    "0013894-260623161305970"
+  ],
+  "note": "Sum of per-block known key counts, not global unique count. All-islands diagnostic is separate from strict replay, and filters to existing original reference keys for recovery comparison only."
+}

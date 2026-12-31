@@ -1,0 +1,41 @@
+type,current_id,legacy_id,current_file,frozen_source_locator,note
+table,S1,S1,NUMBERED_TABLES/Table_S01.csv,SI_tables/S1.csv,exact displayed Word table; frozen source retained
+table,S2,S15,NUMBERED_TABLES/Table_S02.csv,SI_tables/S15.csv,exact displayed Word table; frozen source retained
+table,S3,S9a,NUMBERED_TABLES/Table_S03.csv,SI_tables/S9a.csv,exact displayed Word table; frozen source retained
+table,S4,S3,NUMBERED_TABLES/Table_S04.csv,SI_tables/S3.csv,exact displayed Word table; frozen source retained
+table,S5,S4_complete,NUMBERED_TABLES/Table_S05.csv,SI_tables/S4_complete.csv,exact displayed Word table; frozen source retained
+table,S6,S8a,NUMBERED_TABLES/Table_S06.csv,SI_tables/S8a.csv,exact displayed Word table; frozen source retained
+table,S7,S8b,NUMBERED_TABLES/Table_S07.csv,SI_tables/S8b.csv,exact displayed Word table; frozen source retained
+table,S8,S8c,NUMBERED_TABLES/Table_S08.csv,SI_tables/S8c.csv,exact displayed Word table; frozen source retained
+table,S9,S9b,NUMBERED_TABLES/Table_S09.csv,SI_tables/S9b.csv,exact displayed Word table; frozen source retained
+table,S10,S9c,NUMBERED_TABLES/Table_S10.csv,SI_tables/S9c.csv,exact displayed Word table; frozen source retained
+table,S11,S16a,NUMBERED_TABLES/Table_S11.csv,SI_tables/S16a.csv,exact displayed Word table; frozen source retained
+table,S12,S5,NUMBERED_TABLES/Table_S12.csv,SI_tables/S5.csv,exact displayed Word table; frozen source retained
+table,S13,S5b,NUMBERED_TABLES/Table_S13.csv,SI_tables/S5b.csv,exact displayed Word table; frozen source retained
+table,S14,S6a,NUMBERED_TABLES/Table_S14.csv,SI_tables/S6a.csv,exact displayed Word table; frozen source retained
+table,S15,S6b,NUMBERED_TABLES/Table_S15.csv,SI_tables/S6b.csv,exact displayed Word table; frozen source retained
+table,S16,S7_moderation,NUMBERED_TABLES/Table_S16.csv,SI_tables/S7_moderation.csv,exact displayed Word table; frozen source retained
+table,S17,S14c,NUMBERED_TABLES/Table_S17.csv,SI_tables/S14c.csv,exact displayed Word table; frozen source retained
+data table,D1,GBIF_campaign_counts_anonymous.csv,NUMBERED_TABLES/Data_table_D1.csv,GBIF_campaign_counts_anonymous.csv,byte-identical copy
+data table,D2,Table_S2_H1_traitwise.csv,NUMBERED_TABLES/Data_table_D2.csv,Table_S2_H1_traitwise.csv,byte-identical copy
+data table,D3,SI_tables/S2b.csv,NUMBERED_TABLES/Data_table_D3.csv,SI_tables/S2b.csv,byte-identical copy
+data table,D4,SI_tables/S8f.csv,NUMBERED_TABLES/Data_table_D4.csv,SI_tables/S8f.csv,byte-identical copy
+data table,D5,SI_tables/S8g.csv,NUMBERED_TABLES/Data_table_D5.csv,SI_tables/S8g.csv,byte-identical copy
+data table,D6,SI_tables/S8h.csv,NUMBERED_TABLES/Data_table_D6.csv,SI_tables/S8h.csv,byte-identical copy
+data table,D7,SI_tables/S14a.csv,NUMBERED_TABLES/Data_table_D7.csv,SI_tables/S14a.csv,byte-identical copy
+data table,D8,SI_tables/S14b.csv,NUMBERED_TABLES/Data_table_D8.csv,SI_tables/S14b.csv,byte-identical copy
+data table,D9,SI_tables/S17a.csv,NUMBERED_TABLES/Data_table_D9.csv,SI_tables/S17a.csv,byte-identical copy
+figure,S1,S1,NUMBERED_FIGURES/Figure_S01.png,COMPLETE_SUPPLEMENTARY_RECORD.md,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S2,S9,NUMBERED_FIGURES/Figure_S02.png,trait_source_doi_index.tsv; source_register_anonymous.tsv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S3,S7,NUMBERED_FIGURES/Figure_S03.png,Table_S2_H1_traitwise.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S4,S11,NUMBERED_FIGURES/Figure_S04.png,Table_S2_H1_traitwise.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S5,S3,NUMBERED_FIGURES/Figure_S05.png,COMPLETE_SUPPLEMENTARY_RECORD.md,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S6,S12,NUMBERED_FIGURES/Figure_S06.png,Table_S3a_H2_all_finite_cluster.csv; Table_S3b_H2_direct_finite_cluster.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S7,S4,NUMBERED_FIGURES/Figure_S07.png,COMPLETE_SUPPLEMENTARY_RECORD.md,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S8,S8,NUMBERED_FIGURES/Figure_S08.png,SI_tables/S8a.csv; SI_tables/S8c.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S9,S13,NUMBERED_FIGURES/Figure_S09.png,SI_tables/S8b.csv; SI_tables/S9b.csv; SI_tables/S9c.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S10,S5,NUMBERED_FIGURES/Figure_S10.png,Table_S5_H3_pollen_limitation.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S11,S6,NUMBERED_FIGURES/Figure_S11.png,Table_S6b_H3b_atomic.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+figure,S12,S14,NUMBERED_FIGURES/Figure_S12.png,H4_MATCHED_LINK_PANELS.json; SI_tables/S14c.csv,"frozen artwork; only legacy title numbering edited where necessary; source locators are associated evidence, not necessarily full plotting inputs"
+archived exhibit,A1,S2,Archived_Figure_S2.png,Archived_figure_captions.md,"historical artwork and numbering unchanged, not cited as current SI"
+archived exhibit,A2,S10,Archived_Figure_S10.png,Archived_figure_captions.md,"historical artwork and numbering unchanged, not cited as current SI"

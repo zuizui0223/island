@@ -1,0 +1,30 @@
+{
+  "source_doi": "10.1126/sciadv.adg2555",
+  "source_sha256": "c381206d3f99825fc766e66425a123cea055682432e448358727ecf831d5c45b",
+  "public_reference_cells": 46274,
+  "wang_source_pairs": 262473,
+  "candidate_status": {
+    "single_state": 21143,
+    "missing": 12
+  },
+  "scores": {
+    "eligible": 21155,
+    "exact_state_set": 21136,
+    "no_candidate": 12,
+    "partial_overlap": 1,
+    "disjoint": 6
+  },
+  "public_trait_row_counts": {
+    "floral_symmetry": 21759,
+    "flower_primary_color": 18067,
+    "inflorescence_display": 4525,
+    "flower_size_class": 1193,
+    "floral_form": 1453,
+    "self_incompatibility": 1137,
+    "tube_depth_class": 1322,
+    "mating_system": 93,
+    "autonomous_selfing_capacity": 172
+  },
+  "full_original_matrix_reconstructed": false,
+  "note": "Public scaffold includes names with Wang-linked resolved symmetry. Candidate values come only from independent original Wang file. Source membership and trait presence are taken from public reference, so not independent discovery of coverage, coding quality or complete trait axis."
+}

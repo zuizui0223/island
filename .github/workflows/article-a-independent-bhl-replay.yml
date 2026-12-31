@@ -1,0 +1,65 @@
+name: Article A independent BHL title replay
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-independent-bhl-replay.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_bhl_holdout_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-species-treatment-receipt
+          run-id: 51227627079
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/previous
+      - name: Reconstruct baseline and WFO from identical OCR
+        run: |
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_bhl_holdout_20261223
+          python "$d/replay.py" "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/wang/wang_public_namehash_symmetry.tsv.gz" "$RUNNER_TEMP/previous/bhl_treatment_receipts.json"
+      - name: Compare with published rights-filtered reference
+        run: |
+          set -euo pipefail
+          d=submission/prsb_current/coauthor_review_20261208/source_reconstruction_bhl_holdout_20261223
+          for cohort in development holdout; do
+            for method in baseline wfo; do
+              p="$RUNNER_TEMP/receipt/$cohort/$method"
+              python "$d/public_compare.py" "$p" "$RUNNER_TEMP/wang/wang_public_namehash_symmetry.tsv.gz" "$p/bhl_treatment_candidates.tsv"
+              python -c 'import json,sys; j=json.load(open(sys.argv[1])); assert "error" not in j,j; assert j["bhl_linked_public_cells"]["eligible"]>0' "$p/public_comparison.json"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-independent-bhl-replay-receipt
+          path: |
+            ${{ runner.temp }}/receipt/**/*.json
+            ${{ runner.temp }}/receipt/**/*.tsv
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: article-a-wfo-pinned-archive-diagnostic
+          path: ${{ runner.temp }}/receipt/_DwC_backbone_R.zip
+          if-no-files-found: warn
+          retention-days: 7

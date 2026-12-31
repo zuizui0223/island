@@ -1,3 +1,58 @@
+# Article A — submission preflight + source reconstruction (22 December 2026)
+
+**Current author-review pack:** [PRSB preflight](prsb_preflight_20261222/README.md) · [updated manuscript](prsb_preflight_20261222/01_Manuscript.pdf) · [source reconstruction register](prsb_preflight_20261222/source_register.tsv). Layout and length tightened; scientific results unchanged. No external release, submission, or restricted-source redistribution cleared.
+
+# Article A — final response-scale coauthor review (22 December 2026)
+
+**Current review package:** [Word/PDF, five main figures, source-recovery receipt and updated text](figure_response_scale_final_20261222/README.md). This supersedes the provisional response-scale candidate. Fig. 4/5 original inputs and displayed estimates were exactly recovered; redistribution rights and author approval remain pending.
+
+# Article A — two-route focus revision (21 December 2026)
+
+**Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md).
+
+The primary Direct-only reproductive-assurance and generalized-accessibility scores now anchor the Abstract and opening Discussion (−0.29830 and −0.29566, respectively; same 0–1 scale, separate species/publication samples), with H3b atomic-trait estimates retained in Results. H4 is focused on the northern shallow/open-tube association with native bee richness; the December expanded tests remain in Appendices S10/S14/S17, with their unsupported incremental explanation summarised in the body. No new analysis, model selector, effect estimate, reference or supplementary text changed. H1–H3 methods and H1–H3a results are identical; H3b existing paragraphs are reordered. Main whitespace count 7240 → 6704; abstract 191 words. Neither coefficient equivalence nor historical mechanism is established. Earlier Word/PDF render is historical until regenerated.
+
+---
+
+# Article A — one constraint, two responses (author-review revision, 21 December 2026)
+
+**Current empirical manuscript:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative and figure guide](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md).
+
+The manuscript now leads with the positive biological question: whether a common reproductive constraint is associated with two potentially complementary routes to reproduction. H3a/b are the functional centre, H1/H2 locate these responses in island floras, and H4 evaluates animal-side context. The title, abstract (189 whitespace-delimited words), introduction, discussion order and conclusion are revised; the H1–H4 Methods and Results are byte-identical, as are the reference list and data availability. The supplement title is synchronized. The two associations are not causal proof of distinct mechanisms, region-specific dominance, or an isolation-buffering interaction. The old reading ZIP is historical, and the new text has not yet been rendered to Word/PDF.
+
+---
+
+# Article A — standalone narrative revision (author review, 21 December 2026)
+
+**Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supplement](SUPPLEMENTARY_INFORMATION.md) · [standalone narrative and figure sequence](ARTICLE_A_STANDALONE_NARRATIVE_20261221.md). Article A must stand entirely on its own empirical evidence and cited literature. The new text does not require, cite or present results from any companion study. Previous cross-project framing is historical author-side material only, not part of the submission. The previous Word/PDF ZIP remains historical; a revised render is outstanding. No new fits, numerical changes, permission approvals or submission.
+
+---
+
+# Article A — 21 December 2026 conceptual impact revision (author review)
+
+**Current editorial master:** [Manuscript](MANUSCRIPT.md) · [Supporting information](SUPPLEMENTARY_INFORMATION.md) · [Article A × Izu-core conceptual bridge](ARTICLE_A_IZU_CORE_CONCEPT_BRIDGE_20261221.md) · [editorial checks](ARTICLE_A_CONCEPTUAL_REVISION_RECEIPT_20261221.json).
+
+The new narrative asks why recurrent reproductive capacity can coexist with diverse floral architecture. H1 establishes the recurring self-compatibility association; H2 identifies floral organisation beyond measured reproductive traits; H3 links both autonomous reproduction and floral accessibility to contemporary limitation; H4 tests animal-side context and candidate functional replacement. Reproductive assurance, matching and investment are distinct theoretical dimensions, not a one-to-one mapping between Izu-core coordinates and empirical flower traits. The two papers remain standalone. No results from the unpublished model manuscript were inserted or cited as established field evidence.
+
+Rewritten title, abstract (183 whitespace-delimited words), introduction, discussion and conclusion; Methods/Results section headings retitled for readability but all non-heading lines are unchanged. All 38 references, numerical results, figure material, data availability, and supplementary body are preserved (only SI title updated). No new fit, selector changes, data rights approval or journal submission.
+
+**The earlier 21 December ZIP and its receipt describe the previous version, not this new text.** A fresh Word/PDF render is needed before sharing the conceptual revision with coauthors. The historical README entries below retain their version-specific status.
+
+---
+
+# Article A — 21 December 2026 regional pollinator context revision (author review)
+
+**Current proposed reading copies on this branch:** [main manuscript](MANUSCRIPT.md) · [supporting information](SUPPLEMENTARY_INFORMATION.md), new Appendix S17. This draft supersedes the 18 December reading text only after author review. The previous rendered Word/PDF and ZIP remain historical and do not contain this revision.
+
+- H1: recurrent trait associations; H2: additional regional floral organization; H3a/b: experimental pollen limitation and trait correspondence (including former October H4). H4: animal-side regional pollinator context. The October hypothesis labels in the separate analysis pause note are historical, not the current manuscript's hypothesis labels.
+- Updated abstract, introduction, H4 methods/results and discussion, limitations, conclusion. Preserved all original numerical results, H1–H3 methods/results, existing main figures, reference list, S1–S16 and frozen scientific selectors.
+- New S17 integrates the December 19–21 global macroecological occurrence, source-retention, three/six-guild, contribution-weighted and morphology-constrained models, including adverse results, coverage failures and exact pinned references. Neither regional functional replacement nor an explanatory regional interaction is demonstrated. The primary positive H4 result remains the northern bee richness–depth association.
+- No new fit, figure, original-data access, submission, journal communication or rights clearance. No raw private data added. Existing source permissions, author review and numerical replay restrictions still apply. The previous delivered Word/PDF must not be forwarded as if revised. New bibliography entries for the S17 source datasets and final typeset/figure integration require author verification prior to submission; pinned source records are provided in the appendix.
+
+The 18 December native bee evidence and December exploratory follow-ups are distinct, overlapping selected-cohort analyses, not independent replication. Article B is unchanged.
+
+---
+
 # Article A — 18 December 2026 coauthor revision
 
 [Main text](MANUSCRIPT.md) · [Supporting information, Appendix S3.1](SUPPLEMENTARY_INFORMATION.md) · [Table S2c](Table_S2c_H1_replay.csv) · [Aggregate check](verify_h1_replay.py)

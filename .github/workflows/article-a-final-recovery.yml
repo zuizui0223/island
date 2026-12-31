@@ -1,0 +1,170 @@
+name: Article A recover last GBIF block and expanded trait join
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-final-recovery.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_final_recovery_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  remaining-block:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: flora-geometry
+          run-id: 51284093795
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/geometry
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_final_recovery_20261223/replay.py "$RUNNER_TEMP/geometry" "$RUNNER_TEMP/shard" 0 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-shard-0
+          path: ${{ runner.temp }}/shard/
+          if-no-files-found: error
+  expanded-trait-support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-meyer
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/meyer
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-raza
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/raza
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-nhm-tube-depth-reconstruction
+          run-id: 51263788879
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/nhm
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-derived-public-symmetry
+          run-id: 51256529290
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang_full
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-breeding-expanded-receipt
+          run-id: 51291445548
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/breeding
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-austraits-source-receipt
+          run-id: 51291445548
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/austraits
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_final_recovery_20261223/join.py baseline "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/traits"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-trait-baseline
+          path: ${{ runner.temp }}/receipt/
+  final-audit:
+    needs: remaining-block
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flora-shard-*
+          run-id: 51284093795
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/primary
+      - uses: actions/download-artifact@v4
+        with:
+          name: flora-shard-0
+          path: ${{ runner.temp }}/primary/flora-shard-0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flora-diagnostic-*
+          run-id: 51290000896
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/diagnostic
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-meyer
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/meyer
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-raza
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/raza
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-nhm-tube-depth-reconstruction
+          run-id: 51263788879
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/nhm
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-derived-public-symmetry
+          run-id: 51256529290
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/wang_full
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-breeding-expanded-receipt
+          run-id: 51291445548
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/breeding
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-austraits-source-receipt
+          run-id: 51291445548
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/traits/austraits
+      - run: |
+          python submission/prsb_current/coauthor_review_20261208/source_reconstruction_final_recovery_20261223/aggregate.py "$RUNNER_TEMP/primary" "$RUNNER_TEMP/diagnostic" "$RUNNER_TEMP/receipt"
+          python submission/prsb_current/coauthor_review_20261208/source_reconstruction_final_recovery_20261223/join.py replay "$RUNNER_TEMP/receipt" "$RUNNER_TEMP/traits" "$RUNNER_TEMP/primary"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-final-recovery-receipt
+          path: ${{ runner.temp }}/receipt/

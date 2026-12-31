@@ -1,0 +1,30 @@
+name: Article A pinned breeding source reconstruction
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-pinned-breeding-replay.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_breeding_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [raza, meyer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 openpyxl==3.1.5
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_breeding_20261223/rebuild.py "$RUNNER_TEMP/receipt" ${{ matrix.source }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-source-reconstruction-${{ matrix.source }}
+          path: ${{ runner.temp }}/receipt/

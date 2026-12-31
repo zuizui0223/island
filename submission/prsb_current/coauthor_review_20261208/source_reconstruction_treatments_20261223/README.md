@@ -1,0 +1,7 @@
+# December 23 source replay: species treatment reconstruction
+
+Prior PMC source replay completed: Wang Data S2 RData SHA256 exact c381206d3f99825fc766e66425a123cea055682432e448358727ecf831d5c45b, 279,877 rows (170,289 RadSymmetry and 109,588 BiSymmetry), 262,473 distinct source name-state pairs. Run 51007506717, artifact 17525867595. Original 103 GBIF archive hashes all exact. No change to frozen results.
+
+Use the same fixed 512 BHL PD-labelled pages. Detect line-start species headings validated with the recovered independent public Wang name universe. Abbreviated genus requires an unambiguous preceding validated name; unrecognized heading syntax terminates a treatment. Extract only explicit organ–descriptor relationships inside treatment boundaries; tube length measurements in mm are distinct from categorical tube depth; no conversion threshold assumed. Tests check boundary, negation, measurement, abbreviation. No OCR text, private source values or source-to-species mappings uploaded.
+
+Compare hashed independent candidates against the exact hash-pinned 46,274-cell public ledger (Zenodo 22704973), separating Wang-linked versus other source symmetry and BHL page-linked traits. Public axis-level lineages do not prove individual source attribution. Public subset is selected by redistribution rights, not representative of the full ledger. A match indicates agreement, not proof of accuracy. Private complete-ledger benchmark and H1–H4 source-rebuilt model refit remain pending. No new redistribution authorization.

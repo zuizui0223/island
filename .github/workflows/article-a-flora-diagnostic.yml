@@ -1,0 +1,67 @@
+name: Article A GBIF eight-block assignment diagnostic
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-flora-diagnostic.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_diagnostic_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e . pandas==2.2.3 numpy==2.3.5 duckdb==1.4.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: flora-geometry
+          run-id: 51284093795
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/geometry
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_diagnostic_20261223/diagnostic.py "$RUNNER_TEMP/geometry" "$RUNNER_TEMP/shard" ${{ matrix.shard }} 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flora-diagnostic-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard/
+          if-no-files-found: warn
+  audit:
+    needs: diagnostic
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flora-shard-*
+          run-id: 51284093795
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/primary
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flora-diagnostic-*
+          path: ${{ runner.temp }}/diagnostic
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_flora_diagnostic_20261223/aggregate.py "$RUNNER_TEMP/primary" "$RUNNER_TEMP/diagnostic" "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flora-assignment-diagnostic-receipt
+          path: ${{ runner.temp }}/receipt/

@@ -1,0 +1,59 @@
+name: Article A integrated source candidate reconstruction
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-integrated-source-reconstruction.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_integrated_20261223/**
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-meyer
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/inputs/meyer
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-reconstruction-raza
+          run-id: 51262816923
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/inputs/raza
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-nhm-tube-depth-reconstruction
+          run-id: 51263788879
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/inputs/nhm
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-source-derived-public-symmetry
+          run-id: 51256529290
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/inputs/wang
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-a-replay-pmc
+          run-id: 51007506717
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/inputs/wang_full
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_integrated_20261223/integrate.py "$RUNNER_TEMP/inputs" "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: article-a-integrated-source-receipt
+          path: ${{ runner.temp }}/receipt/
+          if-no-files-found: error

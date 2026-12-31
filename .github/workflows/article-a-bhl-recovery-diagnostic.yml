@@ -1,0 +1,26 @@
+name: Article A BHL recovery diagnostic
+on:
+  push:
+    branches: [review/article-a-regional-pollinator-context-20261221]
+    paths:
+      - .github/workflows/article-a-bhl-recovery-diagnostic.yml
+      - submission/prsb_current/coauthor_review_20261208/source_reconstruction_bhl_diagnostic_20261222/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - run: python submission/prsb_current/coauthor_review_20261208/source_reconstruction_bhl_diagnostic_20261222/bhl_diagnostic.py "$RUNNER_TEMP/receipt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-a-bhl-diagnostic
+          path: ${{ runner.temp }}/receipt/
