@@ -1,0 +1,356 @@
+{
+  "scoped_source_receipt": {
+    "revision": "734a3e2d1e7d874b90a76a0f37d0f5226e48bfd5",
+    "descriptions": {
+      "url": "https://raw.githubusercontent.com/Flora-of-the-World/FotW-POWO-distribution/734a3e2d1e7d874b90a76a0f37d0f5226e48bfd5/fotw_powo_descriptions_long.csv",
+      "bytes": 26050248,
+      "sha256": "4879bd1e5b87adda9f5e76cd17f7e5cd9780ddbf847338aa691ef5b196b5655b"
+    },
+    "status": "retrieved",
+    "eligible_field_counts": {
+      "morphologyReproductiveFlowerCorolla": 1358,
+      "morphologyReproductiveFlowerPerianth": 106,
+      "morphologyReproductiveFlower": 1844
+    },
+    "candidate_rows": 118,
+    "candidate_species": 84,
+    "by_trait": {
+      "tube_depth_class": 103,
+      "flower_primary_color": 14,
+      "floral_form": 1
+    }
+  },
+  "targeted_census": {
+    "target_count": 500,
+    "batches": [
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 3,
+        "retrieved": 3,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 1,
+        "retrieved": 1,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 2,
+        "retrieved": 2,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 2,
+        "retrieved": 2,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 1,
+        "retrieved": 1,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 1,
+        "retrieved": 1,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      },
+      {
+        "names": 10,
+        "hits": 0,
+        "retrieved": 0,
+        "truncated": false
+      }
+    ],
+    "unique_papers": 10,
+    "candidate_species_papers": 10,
+    "candidate_species": 9,
+    "candidate_papers": 10,
+    "status": "literature candidates only; exact species and biological evidence require review",
+    "candidate_sha256": "ddffea59a5a89a5394ab6d0956267b95b09195cd7f78af985023766004fb49e4"
+  },
+  "targeted_fulltext_census": {
+    "target_species": 500,
+    "search_groups": 50,
+    "successful_groups": 50,
+    "group_hits_sum": 80,
+    "truncated_groups": 0,
+    "unique_pmc_candidates": 71,
+    "retrieval_attempts": 71,
+    "retrieval": {
+      "retrieved": 71
+    },
+    "windows": 10,
+    "species": 4,
+    "candidate_papers": 4,
+    "status": "review queue only"
+  },
+  "madidi_source_receipt": {
+    "doi": "10.5281/zenodo.17428714",
+    "files": [],
+    "status": "failed",
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://zenodo.org/api/records/17428714"
+  }
+}
