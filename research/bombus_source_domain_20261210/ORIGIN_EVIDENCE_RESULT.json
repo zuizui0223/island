@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-10",
+  "status": "completed_explicit_origin_feasibility_sparse_support",
+  "initial_run": 48497454630,
+  "corrected_run": 48497850830,
+  "job_id": 148984477965,
+  "artifact_id": 16379530349,
+  "artifact_digest": "sha256:92e1c94f61c8b87dba0d13d11a129fcd15bf6ce78c7411921f0c1ece8139dd63",
+  "source_commit": "34873cceb7f937327639181b2dee8005732192b1",
+  "griis": {
+    "source": {
+      "doi": "10.5281/zenodo.6348164",
+      "title": "Country Compendium of the Global Register of Introduced and Invasive Species. Dataset.",
+      "file": "GRIIS - Country Compendium V1_0.csv",
+      "size": 23964428,
+      "md5": "6cdbed57a49f49d696ece545908baf1f",
+      "sha256": "eb64e37cc08b27696fc4a2e9691958af8cef14ef361b91eb97b790dae2cd218b",
+      "licence": {
+        "id": "cc-by-4.0"
+      },
+      "datacite_rights": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc-by-4.0",
+          "rightsIdentifierScheme": "SPDX"
+        },
+        {
+          "rights": "Open Access",
+          "rightsUri": "info:eu-repo/semantics/openAccess"
+        }
+      ]
+    },
+    "result": {
+      "dataset": "GRIIS",
+      "all_rows": 101104,
+      "fields": [
+        "recordID",
+        "scientificName",
+        "reportedTaxon",
+        "species",
+        "kingdom",
+        "phylum",
+        "class",
+        "order",
+        "family",
+        "taxonRank",
+        "isHybrid",
+        "country",
+        "countryCode_alpha2",
+        "countryCode_alpha3",
+        "habitat",
+        "occurrenceStatus",
+        "establishmentMeans",
+        "isInvasive"
+      ],
+      "bombus_label_rows": 18,
+      "bombus_raw_labels": 8,
+      "exact_species_rows": 18,
+      "exact_species": 8,
+      "exact_species_location_pairs": 18,
+      "location_count": 10,
+      "origin_field": "establishmentMeans",
+      "occurrence_field": "occurrenceStatus",
+      "rank_field": "taxonRank",
+      "country_code_field": "countryCode_alpha3",
+      "source_field_value_counts": {},
+      "state_sets": {
+        "alien": 18
+      },
+      "native_only_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "alien_only_annotations": {
+        "pairs": 18,
+        "species": 8,
+        "locations": 10
+      },
+      "mixed_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "other_or_uncertain_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "native_only_occurrence_sets": {},
+      "alien_only_occurrence_sets": {
+        "present": 18
+      },
+      "beebdc_pairs": 2444,
+      "beebdc_overlap_any_explicit_origin": {
+        "pairs": 14,
+        "species": 7,
+        "locations": 6
+      },
+      "beebdc_overlap_alien_only": {
+        "pairs": 14,
+        "species": 7,
+        "locations": 6
+      },
+      "beebdc_overlap_mixed": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "beebdc_overlap_other": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "beebdc_no_griis_match": 2430,
+      "negative_control_country_counts": [
+        {
+          "country": "AUS",
+          "beebdc_listed": 3,
+          "griis_exact_alien_only": 1,
+          "shared_exact_alien_only": 1
+        },
+        {
+          "country": "NZL",
+          "beebdc_listed": 4,
+          "griis_exact_alien_only": 4,
+          "shared_exact_alien_only": 4
+        },
+        {
+          "country": "ZAF",
+          "beebdc_listed": 2,
+          "griis_exact_alien_only": 0,
+          "shared_exact_alien_only": 0
+        }
+      ],
+      "native_state_assigned": false,
+      "plant_outcomes_opened": false
+    }
+  },
+  "sinas": {
+    "source": {
+      "doi": "10.5281/zenodo.21933976",
+      "title": "SInAS: A global dataset of native and alien distributions of alien species",
+      "file": "SInAS_3.2.csv",
+      "size": 125378169,
+      "md5": "dcbf54c9e23def1694ab0d1fd70784e0",
+      "sha256": "9061b49bebacf763241cca3be7bacffeb748ad3b43a51da59324981de3d0cdd5",
+      "licence": {
+        "id": "cc-by-4.0"
+      },
+      "datacite_rights": [
+        {
+          "rights": "Creative Commons Attribution 4.0 International",
+          "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+          "schemeUri": "https://spdx.org/licenses/",
+          "rightsIdentifier": "cc-by-4.0",
+          "rightsIdentifierScheme": "SPDX"
+        }
+      ]
+    },
+    "result": {
+      "dataset": "SInAS",
+      "all_rows": 425601,
+      "fields": [
+        "location",
+        "locationID",
+        "taxon",
+        "taxonID",
+        "eventDate",
+        "habitat",
+        "occurrenceStatus",
+        "establishmentMeans",
+        "degreeOfEstablishment",
+        "pathway",
+        "datasetName",
+        "bibliographicCitation"
+      ],
+      "bombus_label_rows": 20,
+      "bombus_raw_labels": 8,
+      "exact_species_rows": 20,
+      "exact_species": 8,
+      "exact_species_location_pairs": 20,
+      "location_count": 11,
+      "origin_field": "establishmentMeans",
+      "occurrence_field": "occurrenceStatus",
+      "rank_field": null,
+      "country_code_field": null,
+      "source_field_value_counts": {
+        "degreeOfEstablishment": 3,
+        "datasetName": 4,
+        "bibliographicCitation": 4
+      },
+      "state_sets": {
+        "introduced": 19,
+        "native": 1
+      },
+      "native_only_annotations": {
+        "pairs": 1,
+        "species": 1,
+        "locations": 1
+      },
+      "alien_only_annotations": {
+        "pairs": 19,
+        "species": 8,
+        "locations": 11
+      },
+      "mixed_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "other_or_uncertain_annotations": {
+        "pairs": 0,
+        "species": 0,
+        "locations": 0
+      },
+      "native_only_occurrence_sets": {
+        "": 1
+      },
+      "alien_only_occurrence_sets": {
+        "present": 18,
+        "": 1
+      },
+      "country_overlap": "Not calculated: SInAS includes distinct subnational locations; no verified spatial crosswalk.",
+      "native_state_assigned": false,
+      "plant_outcomes_opened": false
+    }
+  },
+  "parser_correction": "Actual 12-column quoted space-delimited source file; verify all row widths. Exact original bytes, no outcome selection. GRIIS result reused rather than refitted. Duplicate triggered run 48497825750 is not separate evidence.",
+  "decision": "GRIIS 14/2444 matched explicitly alien; SInAS only 1 native annotation with blank occurrence. SInAS overlaps GRIIS and incorporates other sources; do not sum or call independent confirmations. Neither source establishes genus-wide native source pools or island absence. Stop these global invasion-data routes. A targeted regional expert checklist comparison is a distinct feasible next gate, not a completed result. IUCN key and supplemental rights unresolved.",
+  "protected_inputs_accessed": false,
+  "article_a_changed": false,
+  "plant_outcomes_opened": false
+}

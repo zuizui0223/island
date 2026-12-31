@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-10",
+  "status": "completed_country_occurrence_checklist_preflight_native_status_gate_failed",
+  "run_id": 48495562859,
+  "job_id": 148976847371,
+  "source_commit": "cc10c8fb4f2402c345ca016f69c29108d8532383",
+  "artifact_id": 16377042319,
+  "artifact_digest": "sha256:24761c169cb24ab3a5f92c1699a3a5cdf42bafb3bf2e85a83b2fe757984aad35",
+  "source": {
+    "article_id": 21709757,
+    "file_id": 60945823,
+    "version": 11,
+    "doi": "10.25451/flinders.21709757.v11",
+    "title": "<b>Dataset for a globally synthesised and flagged bee occurrence dataset and cleaning workflow</b>",
+    "published_date": "2026-09-22T06:33:00Z",
+    "file": {
+      "name": "beesChecklist_2026-01-12.Rda",
+      "bytes": 854120,
+      "md5": "7618c7585534ab24c10056f06d9a38df",
+      "download_url": "https://ndownloader.figshare.com/files/60945823"
+    },
+    "figshare_licence": {
+      "value": 129,
+      "name": "Reusable for any purpose (CC-BY)",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "exact_datacite_rights": [
+      {
+        "rights": "Creative Commons Attribution 4.0 International",
+        "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "schemeUri": "https://spdx.org/licenses/",
+        "rightsIdentifier": "cc-by-4.0",
+        "rightsIdentifierScheme": "SPDX"
+      }
+    ],
+    "licence_gate": true,
+    "source_sha256": "3738deec6430cf31f017bd3d67c2a8b6621aa853e8785c200e976c8a4b76c97e",
+    "source_md5_verified": true
+  },
+  "all_bee_rows": 68212,
+  "fields": 22,
+  "bombus_related_rows": 2496,
+  "bombus_unique_canonical_labels": 303,
+  "exact_reference_species_rows": 2446,
+  "exact_reference_names": 276,
+  "reference_universe": 289,
+  "model_exact_names": 148,
+  "model_checklist_intersection": 148,
+  "checklist_only_names": 128,
+  "union_exact_names": 276,
+  "missing_reference_names": 13,
+  "reference_coverage": 0.9550173010380623,
+  "valid_three_letter_country_code_rows": 2446,
+  "unique_exact_species_country_code_pairs": 2444,
+  "country_codes": 130,
+  "official_pairs": 2376,
+  "official_country_codes": 117,
+  "exact_species_nonblank_notes": 111,
+  "origin_word_candidates_notes": 0,
+  "origin_word_candidates_canonical_flags": 0,
+  "dedicated_origin_field_candidates": 0,
+  "all_bombus_canonical_flag_differences": 24,
+  "focus_country_counts": [
+    {
+      "code": "AUS",
+      "exact_species": 3,
+      "official_exact_species": 3,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "NZL",
+      "exact_species": 4,
+      "official_exact_species": 4,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "ZAF",
+      "exact_species": 2,
+      "official_exact_species": 2,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "JPN",
+      "exact_species": 14,
+      "official_exact_species": 14,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "USA",
+      "exact_species": 45,
+      "official_exact_species": 45,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "CAN",
+      "exact_species": 39,
+      "official_exact_species": 39,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "GBR",
+      "exact_species": 25,
+      "official_exact_species": 25,
+      "nonblank_notes_rows": 27
+    },
+    {
+      "code": "CHL",
+      "exact_species": 4,
+      "official_exact_species": 4,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "ARG",
+      "exact_species": 12,
+      "official_exact_species": 12,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "BRA",
+      "exact_species": 7,
+      "official_exact_species": 7,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "IND",
+      "exact_species": 62,
+      "official_exact_species": 62,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "CHN",
+      "exact_species": 119,
+      "official_exact_species": 119,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "IDN",
+      "exact_species": 2,
+      "official_exact_species": 2,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "MEX",
+      "exact_species": 17,
+      "official_exact_species": 17,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "CRI",
+      "exact_species": 5,
+      "official_exact_species": 5,
+      "nonblank_notes_rows": 0
+    },
+    {
+      "code": "ECU",
+      "exact_species": 14,
+      "official_exact_species": 14,
+      "nonblank_notes_rows": 0
+    }
+  ],
+  "negative_native_domain_controls": {
+    "source": "Cameron and Sadd 2020, Annu Rev Entomol 65:209–232, doi:10.1146/annurev-ento-011118-111847",
+    "country_codes": [
+      "AUS",
+      "NZL",
+      "ZAF"
+    ],
+    "exact_listed_species_country_pairs": 9,
+    "interpretation": "The review documents no native Bombus in Australia, New Zealand, and sub-Saharan Africa. Positive country-checklist names in these controls demonstrate occurrence listing cannot be substituted for nativeness. Do not infer that every listed species is currently established or that each record is valid."
+  },
+  "source_definition": "Dorey et al. 2023 Scientific Data 10:747, doi:10.1038/s41597-023-02626-w, Country Checklist section explicitly includes established introductions. Notes are geographical labels in the inspected data. No native-status field, no origin-word candidates; this does not rule out every undocumented symbol convention. No native assignment.",
+  "decision": "Use only country-level documentary context and name coverage. No sole native-source/absence classifier; no island mapping or new biological regression. Next independent documented native-range source and actual island comparison support required.",
+  "article_a_changed": false,
+  "protected_inputs_accessed": false
+}

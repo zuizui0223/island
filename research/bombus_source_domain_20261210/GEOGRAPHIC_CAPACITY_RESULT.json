@@ -1,0 +1,1219 @@
+{
+  "qualification_sha256": "c643b8432e04de0392867028810606f0f60f5a1d45b94bca1e28a1696ffc292d",
+  "geography_sha256": "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7",
+  "historical_islands": 587,
+  "corrected_matched_islands": 587,
+  "unmatched_historical_islands": 0,
+  "historical_source_labels": 12,
+  "groups": [
+    {
+      "group": 1,
+      "historical_n": 35,
+      "corrected_n": 35,
+      "regime_counts": {
+        "northern_midlatitude": 0,
+        "northern_high_latitude": 0,
+        "tropical": 26,
+        "southern_extratropical": 9
+      },
+      "all": {
+        "islands": 35,
+        "blocks": 7,
+        "detected_qualified": 0,
+        "nondetected_qualified": 2,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 33,
+        "positive_block_upper_bound": 7,
+        "negative_block_upper_bound": 7,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 9,
+        "blocks": 5,
+        "detected_qualified": 0,
+        "nondetected_qualified": 2,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 7,
+        "positive_block_upper_bound": 4,
+        "negative_block_upper_bound": 5,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        10,
+        9,
+        6,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "group": 2,
+      "historical_n": 69,
+      "corrected_n": 69,
+      "regime_counts": {
+        "northern_midlatitude": 0,
+        "northern_high_latitude": 0,
+        "tropical": 69,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 69,
+        "blocks": 3,
+        "detected_qualified": 0,
+        "nondetected_qualified": 5,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 64,
+        "positive_block_upper_bound": 2,
+        "negative_block_upper_bound": 3,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 23,
+        "blocks": 2,
+        "detected_qualified": 0,
+        "nondetected_qualified": 5,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 18,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 2,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        44,
+        24,
+        1
+      ]
+    },
+    {
+      "group": 3,
+      "historical_n": 97,
+      "corrected_n": 97,
+      "regime_counts": {
+        "northern_midlatitude": 95,
+        "northern_high_latitude": 0,
+        "tropical": 2,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 97,
+        "blocks": 8,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 9,
+        "unknown_candidates": 87,
+        "positive_block_upper_bound": 7,
+        "negative_block_upper_bound": 8,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 4,
+        "blocks": 4,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 3,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 3,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        40,
+        26,
+        22,
+        4,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "group": 4,
+      "historical_n": 188,
+      "corrected_n": 188,
+      "regime_counts": {
+        "northern_midlatitude": 87,
+        "northern_high_latitude": 0,
+        "tropical": 101,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 188,
+        "blocks": 4,
+        "detected_qualified": 1,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 3,
+        "unknown_candidates": 183,
+        "positive_block_upper_bound": 4,
+        "negative_block_upper_bound": 4,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 17,
+        "blocks": 3,
+        "detected_qualified": 1,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 3,
+        "unknown_candidates": 12,
+        "positive_block_upper_bound": 3,
+        "negative_block_upper_bound": 3,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        119,
+        66,
+        2,
+        1
+      ]
+    },
+    {
+      "group": 5,
+      "historical_n": 3,
+      "corrected_n": 3,
+      "regime_counts": {
+        "northern_midlatitude": 3,
+        "northern_high_latitude": 0,
+        "tropical": 0,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 3,
+        "blocks": 1,
+        "detected_qualified": 1,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 1,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 3,
+        "blocks": 1,
+        "detected_qualified": 1,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 1,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        3
+      ]
+    },
+    {
+      "group": 6,
+      "historical_n": 14,
+      "corrected_n": 14,
+      "regime_counts": {
+        "northern_midlatitude": 0,
+        "northern_high_latitude": 0,
+        "tropical": 14,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 14,
+        "blocks": 4,
+        "detected_qualified": 0,
+        "nondetected_qualified": 3,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 11,
+        "positive_block_upper_bound": 4,
+        "negative_block_upper_bound": 4,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 8,
+        "blocks": 2,
+        "detected_qualified": 0,
+        "nondetected_qualified": 3,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 5,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 2,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        9,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "group": 7,
+      "historical_n": 21,
+      "corrected_n": 21,
+      "regime_counts": {
+        "northern_midlatitude": 0,
+        "northern_high_latitude": 0,
+        "tropical": 21,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 21,
+        "blocks": 3,
+        "detected_qualified": 0,
+        "nondetected_qualified": 4,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 17,
+        "positive_block_upper_bound": 3,
+        "negative_block_upper_bound": 3,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 8,
+        "blocks": 1,
+        "detected_qualified": 0,
+        "nondetected_qualified": 4,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 4,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        12,
+        8,
+        1
+      ]
+    },
+    {
+      "group": 8,
+      "historical_n": 13,
+      "corrected_n": 13,
+      "regime_counts": {
+        "northern_midlatitude": 13,
+        "northern_high_latitude": 0,
+        "tropical": 0,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 13,
+        "blocks": 3,
+        "detected_qualified": 4,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 6,
+        "unknown_candidates": 2,
+        "positive_block_upper_bound": 3,
+        "negative_block_upper_bound": 2,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 9,
+        "blocks": 2,
+        "detected_qualified": 4,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 4,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        10,
+        2,
+        1
+      ]
+    },
+    {
+      "group": 9,
+      "historical_n": 27,
+      "corrected_n": 27,
+      "regime_counts": {
+        "northern_midlatitude": 27,
+        "northern_high_latitude": 0,
+        "tropical": 0,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 27,
+        "blocks": 1,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 4,
+        "unknown_candidates": 22,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 4,
+        "blocks": 1,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 2,
+        "unknown_candidates": 1,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        27
+      ]
+    },
+    {
+      "group": 10,
+      "historical_n": 14,
+      "corrected_n": 14,
+      "regime_counts": {
+        "northern_midlatitude": 14,
+        "northern_high_latitude": 0,
+        "tropical": 0,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 14,
+        "blocks": 1,
+        "detected_qualified": 1,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 2,
+        "unknown_candidates": 10,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 5,
+        "blocks": 1,
+        "detected_qualified": 1,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 1,
+        "unknown_candidates": 2,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        14
+      ]
+    },
+    {
+      "group": 11,
+      "historical_n": 22,
+      "corrected_n": 22,
+      "regime_counts": {
+        "northern_midlatitude": 0,
+        "northern_high_latitude": 0,
+        "tropical": 22,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 22,
+        "blocks": 2,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 21,
+        "positive_block_upper_bound": 2,
+        "negative_block_upper_bound": 2,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 3,
+        "blocks": 2,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 2,
+        "positive_block_upper_bound": 2,
+        "negative_block_upper_bound": 2,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        19,
+        3
+      ]
+    },
+    {
+      "group": 12,
+      "historical_n": 84,
+      "corrected_n": 84,
+      "regime_counts": {
+        "northern_midlatitude": 0,
+        "northern_high_latitude": 0,
+        "tropical": 84,
+        "southern_extratropical": 0
+      },
+      "all": {
+        "islands": 84,
+        "blocks": 4,
+        "detected_qualified": 0,
+        "nondetected_qualified": 2,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 82,
+        "positive_block_upper_bound": 4,
+        "negative_block_upper_bound": 4,
+        "count_10_each": true,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "near": {
+        "islands": 6,
+        "blocks": 3,
+        "detected_qualified": 0,
+        "nondetected_qualified": 2,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 4,
+        "positive_block_upper_bound": 3,
+        "negative_block_upper_bound": 3,
+        "count_10_each": false,
+        "block_10_each": false,
+        "full_50_islands_10_blocks_each": false
+      },
+      "block_sizes": [
+        60,
+        22,
+        1,
+        1
+      ]
+    }
+  ],
+  "previous_69_island_priority": {
+    "group": 2,
+    "historical_n": 69,
+    "corrected_n": 69,
+    "regime_counts": {
+      "northern_midlatitude": 0,
+      "northern_high_latitude": 0,
+      "tropical": 69,
+      "southern_extratropical": 0
+    },
+    "all": {
+      "islands": 69,
+      "blocks": 3,
+      "detected_qualified": 0,
+      "nondetected_qualified": 5,
+      "known_low_effort_positive": 0,
+      "unknown_candidates": 64,
+      "positive_block_upper_bound": 2,
+      "negative_block_upper_bound": 3,
+      "count_10_each": true,
+      "block_10_each": false,
+      "full_50_islands_10_blocks_each": false
+    },
+    "near": {
+      "islands": 23,
+      "blocks": 2,
+      "detected_qualified": 0,
+      "nondetected_qualified": 5,
+      "known_low_effort_positive": 0,
+      "unknown_candidates": 18,
+      "positive_block_upper_bound": 1,
+      "negative_block_upper_bound": 2,
+      "count_10_each": true,
+      "block_10_each": false,
+      "full_50_islands_10_blocks_each": false
+    },
+    "block_sizes": [
+      44,
+      24,
+      1
+    ]
+  },
+  "regional_panels": [
+    {
+      "region": "northern_midlatitude",
+      "scope": "all",
+      "all_candidate_counts": {
+        "islands": 239,
+        "blocks": 14,
+        "detected_qualified": 7,
+        "nondetected_qualified": 5,
+        "known_low_effort_positive": 24,
+        "unknown_candidates": 203,
+        "positive_block_upper_bound": 14,
+        "negative_block_upper_bound": 13
+      },
+      "source_strata": [
+        {
+          "group": 3,
+          "islands": 95,
+          "blocks": 6,
+          "detected_qualified": 0,
+          "nondetected_qualified": 0,
+          "known_low_effort_positive": 9,
+          "unknown_candidates": 86,
+          "positive_block_upper_bound": 6,
+          "negative_block_upper_bound": 6,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 4,
+          "islands": 87,
+          "blocks": 2,
+          "detected_qualified": 1,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 3,
+          "unknown_candidates": 82,
+          "positive_block_upper_bound": 2,
+          "negative_block_upper_bound": 2,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 5,
+          "islands": 3,
+          "blocks": 1,
+          "detected_qualified": 1,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 1,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 8,
+          "islands": 13,
+          "blocks": 3,
+          "detected_qualified": 4,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 6,
+          "unknown_candidates": 2,
+          "positive_block_upper_bound": 3,
+          "negative_block_upper_bound": 2,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 9,
+          "islands": 27,
+          "blocks": 1,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 4,
+          "unknown_candidates": 22,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 10,
+          "islands": 14,
+          "blocks": 1,
+          "detected_qualified": 1,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 2,
+          "unknown_candidates": 10,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        }
+      ],
+      "count_feasible_source_strata": 3,
+      "pooled_count_feasible_strata": {
+        "islands": 209,
+        "blocks": 9,
+        "detected_qualified": 1,
+        "nondetected_qualified": 2,
+        "known_low_effort_positive": 16,
+        "unknown_candidates": 190,
+        "positive_block_upper_bound": 9,
+        "negative_block_upper_bound": 9
+      },
+      "pooled_50_and_10_each_blocks": false
+    },
+    {
+      "region": "northern_midlatitude",
+      "scope": "near",
+      "all_candidate_counts": {
+        "islands": 40,
+        "blocks": 10,
+        "detected_qualified": 7,
+        "nondetected_qualified": 5,
+        "known_low_effort_positive": 13,
+        "unknown_candidates": 15,
+        "positive_block_upper_bound": 9,
+        "negative_block_upper_bound": 6
+      },
+      "source_strata": [
+        {
+          "group": 3,
+          "islands": 3,
+          "blocks": 3,
+          "detected_qualified": 0,
+          "nondetected_qualified": 0,
+          "known_low_effort_positive": 3,
+          "unknown_candidates": 0,
+          "positive_block_upper_bound": 3,
+          "negative_block_upper_bound": 0,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 4,
+          "islands": 16,
+          "blocks": 2,
+          "detected_qualified": 1,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 3,
+          "unknown_candidates": 11,
+          "positive_block_upper_bound": 2,
+          "negative_block_upper_bound": 2,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 5,
+          "islands": 3,
+          "blocks": 1,
+          "detected_qualified": 1,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 1,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 8,
+          "islands": 9,
+          "blocks": 2,
+          "detected_qualified": 4,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 4,
+          "unknown_candidates": 0,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 9,
+          "islands": 4,
+          "blocks": 1,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 2,
+          "unknown_candidates": 1,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 10,
+          "islands": 5,
+          "blocks": 1,
+          "detected_qualified": 1,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 1,
+          "unknown_candidates": 2,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        }
+      ],
+      "count_feasible_source_strata": 0,
+      "pooled_count_feasible_strata": {
+        "islands": 0,
+        "blocks": 0,
+        "detected_qualified": 0,
+        "nondetected_qualified": 0,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 0,
+        "negative_block_upper_bound": 0
+      },
+      "pooled_50_and_10_each_blocks": false
+    },
+    {
+      "region": "northern_high_latitude",
+      "scope": "all",
+      "all_candidate_counts": {
+        "islands": 0,
+        "blocks": 0,
+        "detected_qualified": 0,
+        "nondetected_qualified": 0,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 0,
+        "negative_block_upper_bound": 0
+      },
+      "source_strata": [],
+      "count_feasible_source_strata": 0,
+      "pooled_count_feasible_strata": {
+        "islands": 0,
+        "blocks": 0,
+        "detected_qualified": 0,
+        "nondetected_qualified": 0,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 0,
+        "negative_block_upper_bound": 0
+      },
+      "pooled_50_and_10_each_blocks": false
+    },
+    {
+      "region": "northern_high_latitude",
+      "scope": "near",
+      "all_candidate_counts": {
+        "islands": 0,
+        "blocks": 0,
+        "detected_qualified": 0,
+        "nondetected_qualified": 0,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 0,
+        "negative_block_upper_bound": 0
+      },
+      "source_strata": [],
+      "count_feasible_source_strata": 0,
+      "pooled_count_feasible_strata": {
+        "islands": 0,
+        "blocks": 0,
+        "detected_qualified": 0,
+        "nondetected_qualified": 0,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 0,
+        "negative_block_upper_bound": 0
+      },
+      "pooled_50_and_10_each_blocks": false
+    },
+    {
+      "region": "tropical",
+      "scope": "all",
+      "all_candidate_counts": {
+        "islands": 339,
+        "blocks": 23,
+        "detected_qualified": 0,
+        "nondetected_qualified": 17,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 322,
+        "positive_block_upper_bound": 21,
+        "negative_block_upper_bound": 23
+      },
+      "source_strata": [
+        {
+          "group": 1,
+          "islands": 26,
+          "blocks": 6,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 25,
+          "positive_block_upper_bound": 6,
+          "negative_block_upper_bound": 6,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 2,
+          "islands": 69,
+          "blocks": 3,
+          "detected_qualified": 0,
+          "nondetected_qualified": 5,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 64,
+          "positive_block_upper_bound": 2,
+          "negative_block_upper_bound": 3,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 3,
+          "islands": 2,
+          "blocks": 2,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 1,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 2,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 4,
+          "islands": 101,
+          "blocks": 4,
+          "detected_qualified": 0,
+          "nondetected_qualified": 0,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 101,
+          "positive_block_upper_bound": 4,
+          "negative_block_upper_bound": 4,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 6,
+          "islands": 14,
+          "blocks": 4,
+          "detected_qualified": 0,
+          "nondetected_qualified": 3,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 11,
+          "positive_block_upper_bound": 4,
+          "negative_block_upper_bound": 4,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 7,
+          "islands": 21,
+          "blocks": 3,
+          "detected_qualified": 0,
+          "nondetected_qualified": 4,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 17,
+          "positive_block_upper_bound": 3,
+          "negative_block_upper_bound": 3,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 11,
+          "islands": 22,
+          "blocks": 2,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 21,
+          "positive_block_upper_bound": 2,
+          "negative_block_upper_bound": 2,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 12,
+          "islands": 84,
+          "blocks": 4,
+          "detected_qualified": 0,
+          "nondetected_qualified": 2,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 82,
+          "positive_block_upper_bound": 4,
+          "negative_block_upper_bound": 4,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        }
+      ],
+      "count_feasible_source_strata": 6,
+      "pooled_count_feasible_strata": {
+        "islands": 323,
+        "blocks": 17,
+        "detected_qualified": 0,
+        "nondetected_qualified": 13,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 310,
+        "positive_block_upper_bound": 16,
+        "negative_block_upper_bound": 17
+      },
+      "pooled_50_and_10_each_blocks": true
+    },
+    {
+      "region": "tropical",
+      "scope": "near",
+      "all_candidate_counts": {
+        "islands": 57,
+        "blocks": 14,
+        "detected_qualified": 0,
+        "nondetected_qualified": 17,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 40,
+        "positive_block_upper_bound": 10,
+        "negative_block_upper_bound": 14
+      },
+      "source_strata": [
+        {
+          "group": 1,
+          "islands": 7,
+          "blocks": 4,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 6,
+          "positive_block_upper_bound": 3,
+          "negative_block_upper_bound": 4,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 2,
+          "islands": 23,
+          "blocks": 2,
+          "detected_qualified": 0,
+          "nondetected_qualified": 5,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 18,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 2,
+          "count_10_each": true,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 3,
+          "islands": 1,
+          "blocks": 1,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 0,
+          "positive_block_upper_bound": 0,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 4,
+          "islands": 1,
+          "blocks": 1,
+          "detected_qualified": 0,
+          "nondetected_qualified": 0,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 1,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 6,
+          "islands": 8,
+          "blocks": 2,
+          "detected_qualified": 0,
+          "nondetected_qualified": 3,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 5,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 2,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 7,
+          "islands": 8,
+          "blocks": 1,
+          "detected_qualified": 0,
+          "nondetected_qualified": 4,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 4,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 11,
+          "islands": 3,
+          "blocks": 2,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 2,
+          "positive_block_upper_bound": 2,
+          "negative_block_upper_bound": 2,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        },
+        {
+          "group": 12,
+          "islands": 6,
+          "blocks": 3,
+          "detected_qualified": 0,
+          "nondetected_qualified": 2,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 4,
+          "positive_block_upper_bound": 3,
+          "negative_block_upper_bound": 3,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        }
+      ],
+      "count_feasible_source_strata": 1,
+      "pooled_count_feasible_strata": {
+        "islands": 23,
+        "blocks": 2,
+        "detected_qualified": 0,
+        "nondetected_qualified": 5,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 18,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 2
+      },
+      "pooled_50_and_10_each_blocks": false
+    },
+    {
+      "region": "southern_extratropical",
+      "scope": "all",
+      "all_candidate_counts": {
+        "islands": 9,
+        "blocks": 1,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 8,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1
+      },
+      "source_strata": [
+        {
+          "group": 1,
+          "islands": 9,
+          "blocks": 1,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 8,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        }
+      ],
+      "count_feasible_source_strata": 0,
+      "pooled_count_feasible_strata": {
+        "islands": 0,
+        "blocks": 0,
+        "detected_qualified": 0,
+        "nondetected_qualified": 0,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 0,
+        "negative_block_upper_bound": 0
+      },
+      "pooled_50_and_10_each_blocks": false
+    },
+    {
+      "region": "southern_extratropical",
+      "scope": "near",
+      "all_candidate_counts": {
+        "islands": 2,
+        "blocks": 1,
+        "detected_qualified": 0,
+        "nondetected_qualified": 1,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 1,
+        "positive_block_upper_bound": 1,
+        "negative_block_upper_bound": 1
+      },
+      "source_strata": [
+        {
+          "group": 1,
+          "islands": 2,
+          "blocks": 1,
+          "detected_qualified": 0,
+          "nondetected_qualified": 1,
+          "known_low_effort_positive": 0,
+          "unknown_candidates": 1,
+          "positive_block_upper_bound": 1,
+          "negative_block_upper_bound": 1,
+          "count_10_each": false,
+          "block_10_each": false,
+          "full_50_islands_10_blocks_each": false
+        }
+      ],
+      "count_feasible_source_strata": 0,
+      "pooled_count_feasible_strata": {
+        "islands": 0,
+        "blocks": 0,
+        "detected_qualified": 0,
+        "nondetected_qualified": 0,
+        "known_low_effort_positive": 0,
+        "unknown_candidates": 0,
+        "positive_block_upper_bound": 0,
+        "negative_block_upper_bound": 0
+      },
+      "pooled_50_and_10_each_blocks": false
+    }
+  ],
+  "full_group_pass_all": 0,
+  "full_group_pass_near": 0,
+  "pooled_region_passes": 1,
+  "native_source_status_verified": false,
+  "new_occurrences_retrieved": false,
+  "plant_outcomes_opened": false,
+  "biological_fit": false,
+  "warning": "Optimistic geographic/count feasibility only; no actual new state, native source applicability, detection probability or statistical power. Fixed historical states are not recoded. Geography/source labels do not establish independent sampling.",
+  "run_id": 48581978179,
+  "job_id": 149277909784,
+  "artifact_id": 16421617677,
+  "artifact_digest": "sha256:5cfc103f25e3056b0ef81538ee429b1d2d6f580a4a25fd294996d74d95707402",
+  "source_commit": "c7a939a9571e611d76c422340b71b737131b73b1",
+  "record_status": "parsed from completed actual CI result; not original artifact bytes"
+}

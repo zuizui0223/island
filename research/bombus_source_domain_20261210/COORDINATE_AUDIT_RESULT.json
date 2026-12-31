@@ -1,0 +1,60 @@
+{
+  "grid_source_sha256": "60fd013b1d12c476b80a03affbba9c7e97dd43e75e53eb36262a2576fb097b50",
+  "matrix_cells": 7035,
+  "old_invalid": 21,
+  "old_invalid_positive": 11,
+  "source_centre_invalid": 0,
+  "positive_cells": 1981,
+  "pairs": 7838,
+  "raw_bombus_labels": 171,
+  "source_geometry_invalid": 0,
+  "wgs84_transformed_geometry_invalid": 26,
+  "centroid_point_transform_valid": 7035,
+  "centre_vs_transformed_centroid_km": {
+    "median": 0.46452582495183226,
+    "p95": 1.5818944047454633,
+    "max": 25.34319410156712
+  },
+  "centre_vs_old_representative_km": {
+    "median": 1.3477257532155458,
+    "p95": 6.775495307104676,
+    "max": 14509.676397697072
+  },
+  "valid_old_band_changes": 4,
+  "model_cells_by_source_centre_latitude_band": [
+    {
+      "latitude_band": "southern_extratropical",
+      "matrix_cells": 1792,
+      "bombus_positive_model_cells": 73,
+      "previously_invalid_rows": 4
+    },
+    {
+      "latitude_band": "tropical",
+      "matrix_cells": 2753,
+      "bombus_positive_model_cells": 522,
+      "previously_invalid_rows": 8
+    },
+    {
+      "latitude_band": "northern_midlatitude",
+      "matrix_cells": 1864,
+      "bombus_positive_model_cells": 1018,
+      "previously_invalid_rows": 3
+    },
+    {
+      "latitude_band": "northern_high",
+      "matrix_cells": 626,
+      "bombus_positive_model_cells": 368,
+      "previously_invalid_rows": 6
+    }
+  ],
+  "geometry_overlay_certified": false,
+  "native_range_classifier": false,
+  "plant_outcomes_opened": false,
+  "note": "Source-provided geographic centres used consistently for latitude summaries only. A finite centre does not certify polygon geometry or native occupancy.",
+  "run_id": 48493322698,
+  "job_id": 148969357276,
+  "artifact_id": 16375264254,
+  "artifact_sha256": "99a1e8c181876d5923b432d015f2a8d3af3bdc2ee8b70ea291be662db1fcf713",
+  "artifact_crc_verified_locally": true,
+  "centre_csv_sha256": "9a3fd0ffb8438fc5b32d300f568d30a7e9da9adf8201b34b2fd8e9c54e812b96"
+}

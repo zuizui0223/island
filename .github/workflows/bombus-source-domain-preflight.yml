@@ -1,0 +1,26 @@
+name: Bombus native source-domain public preflight
+on:
+  push:
+    branches: [research/bombus-source-domain-20261210]
+    paths: ['.github/workflows/bombus-source-domain-preflight.yml','research/bombus_source_domain_20261210/source_metadata.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    if: github.ref == 'refs/heads/research/bombus-source-domain-20261210'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research/bombus_source_domain_20261210
+      - name: Inspect exact public record metadata
+        run: python research/bombus_source_domain_20261210/source_metadata.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bombus-source-domain-public-metadata
+          path: source_metadata.json
+          if-no-files-found: error
+          retention-days: 7

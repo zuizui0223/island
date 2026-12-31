@@ -1,0 +1,860 @@
+{
+  "input_sha256": {
+    "qualification": "c643b8432e04de0392867028810606f0f60f5a1d45b94bca1e28a1696ffc292d",
+    "concordance": "a5865560646c1d565f542a90312dd8ee7b380443e19e51382e1738c3f9f7a0e4"
+  },
+  "concordance_run_id": 48502105054,
+  "concordance_artifact_id": 16381911517,
+  "panel_count": 90,
+  "maximum_new_positive": 33,
+  "new_qualified_panels": 0,
+  "discordant_panels": 0,
+  "count_block_gate_passes": 0,
+  "source_mixed_gate_passes": 0,
+  "primary": [
+    {
+      "mutual_overlap": 0.9,
+      "scope": "accepted_strict",
+      "qualifier": "all_eligible",
+      "region": "global",
+      "islands": 225,
+      "blocks": 79,
+      "documented_native_positive": {
+        "islands": 55,
+        "blocks": 27,
+        "source_labels": 25
+      },
+      "exact_native_total_reconciles": 95,
+      "positive_total_reconciles": 14,
+      "cross_tab": [
+        {
+          "source_state": "available",
+          "observation_state": "adequate_non_detection",
+          "islands": 14,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 14
+        },
+        {
+          "source_state": "available",
+          "observation_state": "detected",
+          "islands": 36,
+          "native_positive_islands": 24,
+          "introduced_positive_islands": 6,
+          "unresolved_label_islands": 14,
+          "symmetric_effort_islands": 22
+        },
+        {
+          "source_state": "available",
+          "observation_state": "insufficient_effort",
+          "islands": 56,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 0
+        },
+        {
+          "source_state": "available",
+          "observation_state": "unresolved",
+          "islands": 76,
+          "native_positive_islands": 31,
+          "introduced_positive_islands": 4,
+          "unresolved_label_islands": 11,
+          "symmetric_effort_islands": 0
+        },
+        {
+          "source_state": "unresolved",
+          "observation_state": "unresolved",
+          "islands": 43,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 0
+        }
+      ],
+      "new_positive_source_available_previously_unresolved_or_insufficient": {
+        "islands": 31,
+        "blocks": 22,
+        "source_labels": 19
+      },
+      "new_positive_with_same_effort": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "native_positive_in_old_qualified_nondetection": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "old_symmetric_comparison": {
+        "retained": {
+          "islands": 22,
+          "blocks": 10,
+          "source_labels": 13
+        },
+        "nondetected": {
+          "islands": 14,
+          "blocks": 8,
+          "source_labels": 7
+        },
+        "mixed_source_groups": 1,
+        "mixed_retained": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_nondetected": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_group_size_pairs": [
+          [
+            1,
+            1
+          ]
+        ],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "positive_union_upper_bound": {
+        "retained": {
+          "islands": 22,
+          "blocks": 10,
+          "source_labels": 13
+        },
+        "nondetected": {
+          "islands": 14,
+          "blocks": 8,
+          "source_labels": 7
+        },
+        "mixed_source_groups": 1,
+        "mixed_retained": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_nondetected": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_group_size_pairs": [
+          [
+            1,
+            1
+          ]
+        ],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "checklist_zeros_not_nondetections": true
+    },
+    {
+      "mutual_overlap": 0.9,
+      "scope": "accepted_strict",
+      "qualifier": "all_eligible",
+      "region": "northern_midlatitude",
+      "islands": 91,
+      "blocks": 27,
+      "documented_native_positive": {
+        "islands": 46,
+        "blocks": 20,
+        "source_labels": 22
+      },
+      "exact_native_total_reconciles": 22,
+      "positive_total_reconciles": 11,
+      "cross_tab": [
+        {
+          "source_state": "available",
+          "observation_state": "adequate_non_detection",
+          "islands": 2,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 2
+        },
+        {
+          "source_state": "available",
+          "observation_state": "detected",
+          "islands": 36,
+          "native_positive_islands": 24,
+          "introduced_positive_islands": 6,
+          "unresolved_label_islands": 14,
+          "symmetric_effort_islands": 22
+        },
+        {
+          "source_state": "available",
+          "observation_state": "insufficient_effort",
+          "islands": 23,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 0
+        },
+        {
+          "source_state": "available",
+          "observation_state": "unresolved",
+          "islands": 30,
+          "native_positive_islands": 22,
+          "introduced_positive_islands": 3,
+          "unresolved_label_islands": 10,
+          "symmetric_effort_islands": 0
+        }
+      ],
+      "new_positive_source_available_previously_unresolved_or_insufficient": {
+        "islands": 22,
+        "blocks": 15,
+        "source_labels": 16
+      },
+      "new_positive_with_same_effort": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "native_positive_in_old_qualified_nondetection": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "old_symmetric_comparison": {
+        "retained": {
+          "islands": 22,
+          "blocks": 10,
+          "source_labels": 13
+        },
+        "nondetected": {
+          "islands": 2,
+          "blocks": 2,
+          "source_labels": 2
+        },
+        "mixed_source_groups": 1,
+        "mixed_retained": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_nondetected": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_group_size_pairs": [
+          [
+            1,
+            1
+          ]
+        ],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "positive_union_upper_bound": {
+        "retained": {
+          "islands": 22,
+          "blocks": 10,
+          "source_labels": 13
+        },
+        "nondetected": {
+          "islands": 2,
+          "blocks": 2,
+          "source_labels": 2
+        },
+        "mixed_source_groups": 1,
+        "mixed_retained": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_nondetected": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_group_size_pairs": [
+          [
+            1,
+            1
+          ]
+        ],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "checklist_zeros_not_nondetections": true
+    },
+    {
+      "mutual_overlap": 0.9,
+      "scope": "accepted_strict",
+      "qualifier": "all_eligible",
+      "region": "northern_high_latitude",
+      "islands": 3,
+      "blocks": 3,
+      "documented_native_positive": {
+        "islands": 3,
+        "blocks": 3,
+        "source_labels": 1
+      },
+      "exact_native_total_reconciles": 2,
+      "positive_total_reconciles": 2,
+      "cross_tab": [
+        {
+          "source_state": "available",
+          "observation_state": "unresolved",
+          "islands": 3,
+          "native_positive_islands": 3,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 1,
+          "symmetric_effort_islands": 0
+        }
+      ],
+      "new_positive_source_available_previously_unresolved_or_insufficient": {
+        "islands": 3,
+        "blocks": 3,
+        "source_labels": 1
+      },
+      "new_positive_with_same_effort": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "native_positive_in_old_qualified_nondetection": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "old_symmetric_comparison": {
+        "retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_source_groups": 0,
+        "mixed_retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_group_size_pairs": [],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "positive_union_upper_bound": {
+        "retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_source_groups": 0,
+        "mixed_retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_group_size_pairs": [],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "checklist_zeros_not_nondetections": true
+    },
+    {
+      "mutual_overlap": 0.9,
+      "scope": "accepted_strict",
+      "qualifier": "all_eligible",
+      "region": "tropical",
+      "islands": 128,
+      "blocks": 47,
+      "documented_native_positive": {
+        "islands": 6,
+        "blocks": 4,
+        "source_labels": 3
+      },
+      "exact_native_total_reconciles": 71,
+      "positive_total_reconciles": 1,
+      "cross_tab": [
+        {
+          "source_state": "available",
+          "observation_state": "adequate_non_detection",
+          "islands": 11,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 11
+        },
+        {
+          "source_state": "available",
+          "observation_state": "insufficient_effort",
+          "islands": 33,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 0
+        },
+        {
+          "source_state": "available",
+          "observation_state": "unresolved",
+          "islands": 41,
+          "native_positive_islands": 6,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 0
+        },
+        {
+          "source_state": "unresolved",
+          "observation_state": "unresolved",
+          "islands": 43,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 0
+        }
+      ],
+      "new_positive_source_available_previously_unresolved_or_insufficient": {
+        "islands": 6,
+        "blocks": 4,
+        "source_labels": 3
+      },
+      "new_positive_with_same_effort": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "native_positive_in_old_qualified_nondetection": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "old_symmetric_comparison": {
+        "retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "nondetected": {
+          "islands": 11,
+          "blocks": 5,
+          "source_labels": 4
+        },
+        "mixed_source_groups": 0,
+        "mixed_retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_group_size_pairs": [],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "positive_union_upper_bound": {
+        "retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "nondetected": {
+          "islands": 11,
+          "blocks": 5,
+          "source_labels": 4
+        },
+        "mixed_source_groups": 0,
+        "mixed_retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_group_size_pairs": [],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "checklist_zeros_not_nondetections": true
+    },
+    {
+      "mutual_overlap": 0.9,
+      "scope": "accepted_strict",
+      "qualifier": "all_eligible",
+      "region": "southern_extratropical",
+      "islands": 3,
+      "blocks": 3,
+      "documented_native_positive": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "exact_native_total_reconciles": 0,
+      "positive_total_reconciles": 0,
+      "cross_tab": [
+        {
+          "source_state": "available",
+          "observation_state": "adequate_non_detection",
+          "islands": 1,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 0,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 1
+        },
+        {
+          "source_state": "available",
+          "observation_state": "unresolved",
+          "islands": 2,
+          "native_positive_islands": 0,
+          "introduced_positive_islands": 1,
+          "unresolved_label_islands": 0,
+          "symmetric_effort_islands": 0
+        }
+      ],
+      "new_positive_source_available_previously_unresolved_or_insufficient": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "new_positive_with_same_effort": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "native_positive_in_old_qualified_nondetection": {
+        "islands": 0,
+        "blocks": 0,
+        "source_labels": 0
+      },
+      "old_symmetric_comparison": {
+        "retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "nondetected": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_source_groups": 0,
+        "mixed_retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_group_size_pairs": [],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "positive_union_upper_bound": {
+        "retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "nondetected": {
+          "islands": 1,
+          "blocks": 1,
+          "source_labels": 1
+        },
+        "mixed_source_groups": 0,
+        "mixed_retained": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_nondetected": {
+          "islands": 0,
+          "blocks": 0,
+          "source_labels": 0
+        },
+        "mixed_group_size_pairs": [],
+        "minimum_count_block_gate": false,
+        "source_mixed_gate_10_each": false
+      },
+      "checklist_zeros_not_nondetections": true
+    }
+  ],
+  "checklist_audits": [
+    {
+      "scope": "accepted_strict",
+      "focal_unique_pairs": 390,
+      "focal_conflicting_pairs": 0,
+      "native_positive_pairs": 316,
+      "native_positive_labels": 62,
+      "introduced_positive_pairs": 24
+    },
+    {
+      "scope": "accepted_inclusive",
+      "focal_unique_pairs": 390,
+      "focal_conflicting_pairs": 0,
+      "native_positive_pairs": 363,
+      "native_positive_labels": 74,
+      "introduced_positive_pairs": 24
+    },
+    {
+      "scope": "raw_genus_strict",
+      "focal_unique_pairs": 401,
+      "focal_conflicting_pairs": 0,
+      "native_positive_pairs": 325,
+      "native_positive_labels": 68,
+      "introduced_positive_pairs": 24
+    }
+  ],
+  "survey_capacity": {
+    "effort_gate": {
+      "background_record_count": 50,
+      "background_spatial_units": 3,
+      "background_temporal_units": 2,
+      "distinct_dataset_count": 2,
+      "latest_background_year": 2006
+    },
+    "negative_bearing_source_labels": 12,
+    "candidate_islands": 557,
+    "candidate_failure_count_histogram": {
+      "1": 28,
+      "2": 41,
+      "3": 34,
+      "4": 38,
+      "5": 416
+    },
+    "one_failure_by_criterion": {
+      "background_record_count": 18,
+      "background_spatial_units": 8,
+      "background_temporal_units": 0,
+      "distinct_dataset_count": 2,
+      "latest_background_year": 0
+    },
+    "one_failure_by_old_state": {
+      "insufficient_effort": 22,
+      "detected": 6
+    },
+    "count_feasible_groups": 8,
+    "count_feasible_preserving_old_positives": 8,
+    "near_gate_capacity_groups": 1,
+    "count_feasible_groups_positive_deficit_filled_by_old_detections": 0,
+    "minimum_additional_count": 15,
+    "anonymous_groups": [
+      {
+        "retained": 0,
+        "nondetected": 5,
+        "candidate": 64,
+        "low_effort_detected": 0,
+        "unknown": 64,
+        "one_fail": 10,
+        "two_fail": 8,
+        "positive_deficit": 10,
+        "negative_deficit": 5,
+        "min_additional": 15,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 10,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": true
+      },
+      {
+        "retained": 4,
+        "nondetected": 1,
+        "candidate": 8,
+        "low_effort_detected": 6,
+        "unknown": 2,
+        "one_fail": 1,
+        "two_fail": 3,
+        "positive_deficit": 6,
+        "negative_deficit": 9,
+        "min_additional": 15,
+        "capacity": false,
+        "minimum_new_positive_beyond_known": 0,
+        "capacity_preserving_known_positive": false,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 0,
+        "nondetected": 4,
+        "candidate": 17,
+        "low_effort_detected": 0,
+        "unknown": 17,
+        "one_fail": 0,
+        "two_fail": 4,
+        "positive_deficit": 10,
+        "negative_deficit": 6,
+        "min_additional": 16,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 10,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 0,
+        "nondetected": 3,
+        "candidate": 11,
+        "low_effort_detected": 0,
+        "unknown": 11,
+        "one_fail": 2,
+        "two_fail": 3,
+        "positive_deficit": 10,
+        "negative_deficit": 7,
+        "min_additional": 17,
+        "capacity": false,
+        "minimum_new_positive_beyond_known": 10,
+        "capacity_preserving_known_positive": false,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 1,
+        "nondetected": 1,
+        "candidate": 186,
+        "low_effort_detected": 3,
+        "unknown": 183,
+        "one_fail": 7,
+        "two_fail": 8,
+        "positive_deficit": 9,
+        "negative_deficit": 9,
+        "min_additional": 18,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 6,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 0,
+        "nondetected": 2,
+        "candidate": 82,
+        "low_effort_detected": 0,
+        "unknown": 82,
+        "one_fail": 1,
+        "two_fail": 3,
+        "positive_deficit": 10,
+        "negative_deficit": 8,
+        "min_additional": 18,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 10,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 0,
+        "nondetected": 2,
+        "candidate": 33,
+        "low_effort_detected": 0,
+        "unknown": 33,
+        "one_fail": 3,
+        "two_fail": 4,
+        "positive_deficit": 10,
+        "negative_deficit": 8,
+        "min_additional": 18,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 10,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 1,
+        "nondetected": 1,
+        "candidate": 12,
+        "low_effort_detected": 2,
+        "unknown": 10,
+        "one_fail": 1,
+        "two_fail": 2,
+        "positive_deficit": 9,
+        "negative_deficit": 9,
+        "min_additional": 18,
+        "capacity": false,
+        "minimum_new_positive_beyond_known": 7,
+        "capacity_preserving_known_positive": false,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 1,
+        "nondetected": 1,
+        "candidate": 1,
+        "low_effort_detected": 0,
+        "unknown": 1,
+        "one_fail": 0,
+        "two_fail": 1,
+        "positive_deficit": 9,
+        "negative_deficit": 9,
+        "min_additional": 18,
+        "capacity": false,
+        "minimum_new_positive_beyond_known": 9,
+        "capacity_preserving_known_positive": false,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 0,
+        "nondetected": 1,
+        "candidate": 96,
+        "low_effort_detected": 9,
+        "unknown": 87,
+        "one_fail": 1,
+        "two_fail": 2,
+        "positive_deficit": 10,
+        "negative_deficit": 9,
+        "min_additional": 19,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 1,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 0,
+        "nondetected": 1,
+        "candidate": 26,
+        "low_effort_detected": 4,
+        "unknown": 22,
+        "one_fail": 2,
+        "two_fail": 1,
+        "positive_deficit": 10,
+        "negative_deficit": 9,
+        "min_additional": 19,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 6,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": false
+      },
+      {
+        "retained": 0,
+        "nondetected": 1,
+        "candidate": 21,
+        "low_effort_detected": 0,
+        "unknown": 21,
+        "one_fail": 0,
+        "two_fail": 2,
+        "positive_deficit": 10,
+        "negative_deficit": 9,
+        "min_additional": 19,
+        "capacity": true,
+        "minimum_new_positive_beyond_known": 10,
+        "capacity_preserving_known_positive": true,
+        "near_gate_capacity": false
+      }
+    ]
+  },
+  "warning": "No native-source status, true absence, equal detectability, new fit, or survey outcome inferred. Source labels are not spatial blocks. Capacity is an arithmetic upper bound, before native/source, location, 50-island and block support. No raw identifiers exported."
+}
