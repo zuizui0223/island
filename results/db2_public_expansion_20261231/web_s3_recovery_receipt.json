@@ -1,0 +1,18 @@
+{
+  "status": "provisional_explicit_source_statements",
+  "queue_pmc": 1082,
+  "attempted": 120,
+  "manual_reviewed_records": 4,
+  "retrieval": {
+    "s3_retrieved": 119,
+    "s3_no_article_xml": 1
+  },
+  "evidence_rows": 1,
+  "papers_with_evidence": 1,
+  "species": 1,
+  "atomic_keys": 1,
+  "conflicts": 0,
+  "traits": {
+    "self_incompatibility": 1
+  }
+}
