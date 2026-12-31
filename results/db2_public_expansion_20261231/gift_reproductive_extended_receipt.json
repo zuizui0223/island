@@ -1,0 +1,19 @@
+{
+  "raw_rows": 8361,
+  "matched_raw_rows": 5885,
+  "matched_species": 3754,
+  "unique_species_trait": {
+    "gift_self_fertilization": 2998,
+    "gift_sexual_system": 1685
+  },
+  "source_rows_by_trait": {
+    "gift_self_fertilization": 4046,
+    "gift_sexual_system": 1839
+  },
+  "conflicting_species_trait": {
+    "gift_self_fertilization": 248,
+    "gift_sexual_system": 64
+  },
+  "unrestricted_reference_count": 12,
+  "policy": "GIFT raw species-level records, exact binomial, resolved, non-derived, no uncertain ID, unrestricted source only. Keep self fertilization and sexual system distinct from H1 SC/SI and H3 autonomy. Exclude from comparable DB1 coverage."
+}
