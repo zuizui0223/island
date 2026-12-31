@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "Flora_of_China": {
+      "url": "https://files.worldfloraonline.org/files/eFloras/Flora_Of_China/Flora_Of_China.zip",
+      "source_link": "https://prod.worldfloraonline.org/resource/33516",
+      "status": "failed",
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://files.worldfloraonline.org/files/eFloras/Flora_Of_China/Flora_Of_China.zip"
+    },
+    "Flora_of_North_America": {
+      "url": "https://files.worldfloraonline.org/files/eFloras/FNA/FNA.zip",
+      "source_link": "https://worldfloraonline.org/resource/33517",
+      "status": "failed",
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://files.worldfloraonline.org/files/eFloras/FNA/FNA.zip"
+    },
+    "Flora_of_Pakistan": {
+      "url": "https://files.worldfloraonline.org/files/MBG/Flora_of_Pakistan/Flora_of_Pakistan.zip",
+      "source_link": "https://worldfloraonline.org/resource/33518",
+      "status": "failed",
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://files.worldfloraonline.org/files/MBG/Flora_of_Pakistan/Flora_of_Pakistan.zip"
+    },
+    "Flora_of_Australia": {
+      "url": "https://files.worldfloraonline.org/files/Australia/FoA/WFO_FoA_2020_12_03.zip",
+      "source_link": "https://www.worldfloraonline.org/resource/33515",
+      "status": "failed",
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://files.worldfloraonline.org/files/Australia/FoA/WFO_FoA_2020_12_03.zip"
+    }
+  },
+  "candidate_rows": 0,
+  "candidate_species": 0,
+  "by_trait": {},
+  "candidate_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}
