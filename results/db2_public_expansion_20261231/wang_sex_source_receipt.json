@@ -1,0 +1,19 @@
+{
+  "doi": "10.5061/dryad.s1rn8pk7n",
+  "zenodo_record": 4895147,
+  "url": "https://zenodo.org/records/4895147/files/SplistWithSexSyst.csv?download=1",
+  "sha256": "78614338d279b5d465741e829a0b3fb74f7bd52feb9e84ecdde17a90348eb370",
+  "md5": "ed60b0c9f548173b1c92cd4d3e44741f",
+  "rows": 72459,
+  "columns": [
+    "Genus_species",
+    "SexSyst"
+  ],
+  "low_cardinality_values": {
+    "SexSyst": {
+      "hermaphroditism": 55270,
+      "monoecy": 11546,
+      "dioecy": 5643
+    }
+  }
+}
