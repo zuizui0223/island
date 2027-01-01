@@ -1,0 +1,25 @@
+name: DB2 V16 global floral symmetry schema and conversion
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v16-symmetry-convert.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pandas pyreadr
+      - run: python analysis/db2_v16_symmetry_convert.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-v16-symmetry-conversion
+          path: symmetry_receipt/
+          retention-days: 7

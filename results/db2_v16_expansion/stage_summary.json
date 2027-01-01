@@ -1,0 +1,43 @@
+{
+  "orchid_version": "18208949",
+  "orchid_rows": 3175,
+  "orchid_blank_genus_crosscheck": 2290,
+  "austraits_all_relevant_rows": 119674,
+  "source_candidate_rows": 3192,
+  "distinct_candidate_keys": 2793,
+  "auxiliary_held_rows": 1968,
+  "new_atomic": 108,
+  "new_species": 108,
+  "new_atomic_by_trait": {
+    "self_incompatibility": 108
+  },
+  "new_4_379_island_occurrences": 1949,
+  "provisional_direct_additions": 163,
+  "v15_axis_cells": 231974,
+  "v16_axis_cells": 231980,
+  "axis_gain": 6,
+  "denominator": 318885,
+  "dispositions": {
+    "AusTraits_v7": {
+      "corroborates_direct": 741,
+      "conflict_source_sets_retained": 40,
+      "conflict_existing_retained": 12,
+      "source_conflict": 24
+    },
+    "Ackerman_orchids_18208949": {
+      "corroborates_direct": 400,
+      "conflict_existing_retained": 52,
+      "new_atomic": 82,
+      "corroborates_non_direct": 54,
+      "conflict_source_sets_retained": 5,
+      "source_conflict": 9
+    },
+    "Meyer_2025": {
+      "conflict_existing_retained": 232,
+      "corroborates_direct": 1394,
+      "source_conflict": 119,
+      "new_atomic": 27,
+      "corroborates_non_direct": 1
+    }
+  }
+}
