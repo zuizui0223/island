@@ -2,7 +2,7 @@ name: H4 BeeBDC island occurrence richness
 on:
   push:
     branches: [analysis/db2-public-trait-expansion-20261231]
-    paths: ['.github/workflows/db2-h4-beebdc-aggregate.yml']
+    paths: ['.github/workflows/db2-h4-beebdc-aggregate.yml', 'analysis/db2_h4_beebdc_aggregate.py']
   workflow_dispatch:
 permissions:
   contents: read

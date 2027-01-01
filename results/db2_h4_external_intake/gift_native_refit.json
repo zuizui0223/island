@@ -1,0 +1,356 @@
+{
+  "support": {
+    "gift_native_pairs": 106777,
+    "gift_islands": 86
+  },
+  "models": [
+    {
+      "scope": "v9_all",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "northern_midlatitude",
+      "n": 90,
+      "blocks": 26,
+      "median_depth_n": 73.0,
+      "status": "fit",
+      "beta": -0.027871842743611826,
+      "se": 0.015524554805963223,
+      "p": 0.08469893828040975,
+      "ci": [
+        -0.05984526188082457,
+        0.004101576393600918
+      ]
+    },
+    {
+      "scope": "v9_all",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "tropical",
+      "n": 115,
+      "blocks": 45,
+      "median_depth_n": 76.0,
+      "status": "fit",
+      "beta": -0.023133109657020083,
+      "se": 0.028398748569755723,
+      "p": 0.41969874034000276,
+      "ci": [
+        -0.08036702667928697,
+        0.03410080736524681
+      ]
+    },
+    {
+      "scope": "v9_all",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "northern_midlatitude",
+      "n": 90,
+      "blocks": 26,
+      "median_depth_n": 73.0,
+      "status": "fit",
+      "beta": -0.027871842743611826,
+      "se": 0.015524554805963223,
+      "p": 0.08469893828040975,
+      "ci": [
+        -0.05984526188082457,
+        0.004101576393600918
+      ]
+    },
+    {
+      "scope": "v9_all",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "tropical",
+      "n": 115,
+      "blocks": 45,
+      "median_depth_n": 76.0,
+      "status": "fit",
+      "beta": -0.023133109657020083,
+      "se": 0.028398748569755723,
+      "p": 0.41969874034000276,
+      "ci": [
+        -0.08036702667928697,
+        0.03410080736524681
+      ]
+    },
+    {
+      "scope": "v9_all",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "northern_midlatitude",
+      "n": 49,
+      "blocks": 15,
+      "median_depth_n": 57.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "v9_all",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "tropical",
+      "n": 28,
+      "blocks": 13,
+      "median_depth_n": 60.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "v9_all",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "northern_midlatitude",
+      "n": 49,
+      "blocks": 15,
+      "median_depth_n": 57.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "v9_all",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "tropical",
+      "n": 28,
+      "blocks": 13,
+      "median_depth_n": 60.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "northern_midlatitude",
+      "n": 89,
+      "blocks": 26,
+      "median_depth_n": 68.0,
+      "status": "fit",
+      "beta": -0.04547690122147757,
+      "se": 0.01475693272028968,
+      "p": 0.004957397876196566,
+      "ci": [
+        -0.07586937307930075,
+        -0.015084429363654388
+      ]
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "tropical",
+      "n": 115,
+      "blocks": 45,
+      "median_depth_n": 71.0,
+      "status": "fit",
+      "beta": -0.0055213438710304055,
+      "se": 0.027698842289914594,
+      "p": 0.8429191712670543,
+      "ci": [
+        -0.061344692471755925,
+        0.050302004729695114
+      ]
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "northern_midlatitude",
+      "n": 89,
+      "blocks": 26,
+      "median_depth_n": 68.0,
+      "status": "fit",
+      "beta": -0.04547690122147757,
+      "se": 0.01475693272028968,
+      "p": 0.004957397876196566,
+      "ci": [
+        -0.07586937307930075,
+        -0.015084429363654388
+      ]
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "tropical",
+      "n": 115,
+      "blocks": 45,
+      "median_depth_n": 71.0,
+      "status": "fit",
+      "beta": -0.0055213438710304055,
+      "se": 0.027698842289914594,
+      "p": 0.8429191712670543,
+      "ci": [
+        -0.061344692471755925,
+        0.050302004729695114
+      ]
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "northern_midlatitude",
+      "n": 48,
+      "blocks": 15,
+      "median_depth_n": 51.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "tropical",
+      "n": 28,
+      "blocks": 13,
+      "median_depth_n": 56.5,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "northern_midlatitude",
+      "n": 48,
+      "blocks": 15,
+      "median_depth_n": 51.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "v9_direct_plus_source",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "tropical",
+      "n": 28,
+      "blocks": 13,
+      "median_depth_n": 56.5,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "northern_midlatitude",
+      "n": 88,
+      "blocks": 25,
+      "median_depth_n": 60.0,
+      "status": "fit",
+      "beta": -0.04361819152184227,
+      "se": 0.014735711034634866,
+      "p": 0.006822569439866859,
+      "ci": [
+        -0.07403120433079138,
+        -0.013205178712893163
+      ]
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "tropical",
+      "n": 112,
+      "blocks": 45,
+      "median_depth_n": 61.0,
+      "status": "fit",
+      "beta": -0.007489349320356428,
+      "se": 0.029273937455725662,
+      "p": 0.7992691750194731,
+      "ci": [
+        -0.0664870936449207,
+        0.05150839500420784
+      ]
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "northern_midlatitude",
+      "n": 88,
+      "blocks": 25,
+      "median_depth_n": 60.0,
+      "status": "fit",
+      "beta": -0.04361819152184227,
+      "se": 0.014735711034634866,
+      "p": 0.006822569439866859,
+      "ci": [
+        -0.07403120433079138,
+        -0.013205178712893163
+      ]
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GBIF",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "tropical",
+      "n": 112,
+      "blocks": 45,
+      "median_depth_n": 61.0,
+      "status": "fit",
+      "beta": -0.007489349320356428,
+      "se": 0.029273937455725662,
+      "p": 0.7992691750194731,
+      "ci": [
+        -0.0664870936449207,
+        0.05150839500420784
+      ]
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "northern_midlatitude",
+      "n": 47,
+      "blocks": 14,
+      "median_depth_n": 44.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "all_eligible",
+      "region": "tropical",
+      "n": 28,
+      "blocks": 13,
+      "median_depth_n": 48.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "northern_midlatitude",
+      "n": 47,
+      "blocks": 14,
+      "median_depth_n": 44.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "scope": "public_expanded",
+      "flora": "GIFT_native",
+      "bee": "Marshall_native",
+      "cohort": "Marshall_matched",
+      "region": "tropical",
+      "n": 28,
+      "blocks": 13,
+      "median_depth_n": 48.0,
+      "status": "insufficient_original_gate"
+    }
+  ]
+}
