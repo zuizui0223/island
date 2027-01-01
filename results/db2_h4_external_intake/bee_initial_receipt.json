@@ -1,0 +1,284 @@
+{
+  "bee_figshare": {
+    "id": 21709757,
+    "title": "<b>Dataset for a globally synthesised and flagged bee occurrence dataset and cleaning workflow</b>",
+    "doi": "10.25451/flinders.21709757.v11",
+    "version": 11,
+    "license": {
+      "value": 129,
+      "name": "Reusable for any purpose (CC-BY)",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "files": [
+      {
+        "id": 44554424,
+        "name": "README.txt",
+        "size": 417,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/44554424",
+        "supplied_md5": "f7000b1eb6ae5da7d786c4a77aecb220",
+        "computed_md5": "f7000b1eb6ae5da7d786c4a77aecb220",
+        "mimetype": "text/plain"
+      },
+      {
+        "id": 44554373,
+        "name": "05_cleaned_database_2024-02-15.csv.zip",
+        "size": 546884574,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/44554373",
+        "supplied_md5": "bbbae5245bcb69eebb49e12346caefeb",
+        "computed_md5": "bbbae5245bcb69eebb49e12346caefeb",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 44554382,
+        "name": "05_unCleaned_database_2024-02-15.csv.zip",
+        "size": 1569972514,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/44554382",
+        "supplied_md5": "ba78dd580cdbbb978aa74b3bb6203aae",
+        "computed_md5": "ba78dd580cdbbb978aa74b3bb6203aae",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 44847592,
+        "name": "04_2_dup_database_2024-02-15.csv.zip",
+        "size": 1567834269,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/44847592",
+        "supplied_md5": "0338acc841b3479bd6250bec28f1ec71",
+        "computed_md5": "0338acc841b3479bd6250bec28f1ec71",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 42269067,
+        "name": "ExtraTables.zip",
+        "size": 60106,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42269067",
+        "supplied_md5": "507b333b51ef2bc632e39ab1c88b5456",
+        "computed_md5": "507b333b51ef2bc632e39ab1c88b5456",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 42320595,
+        "name": "beesTaxonomy.Rda",
+        "size": 1104632,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42320595",
+        "supplied_md5": "5f4dc35b355c3d6a4e8ab87ce195029c",
+        "computed_md5": "5f4dc35b355c3d6a4e8ab87ce195029c",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 42320598,
+        "name": "beesChecklist.Rda",
+        "size": 764612,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42320598",
+        "supplied_md5": "ca9286cf4f6e21c70eb6945daa886961",
+        "computed_md5": "ca9286cf4f6e21c70eb6945daa886961",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 43331472,
+        "name": "beesTaxonomy_2023-11-29.Rda",
+        "size": 1105124,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/43331472",
+        "supplied_md5": "9cd3653a3553202eb9a3fdd684a86b6e",
+        "computed_md5": "9cd3653a3553202eb9a3fdd684a86b6e",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 42613126,
+        "name": "beesTaxonomy_2023-10-10.Rda",
+        "size": 1105000,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42613126",
+        "supplied_md5": "d8f490da81acf8586512fc04d01f5780",
+        "computed_md5": "d8f490da81acf8586512fc04d01f5780",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 42402264,
+        "name": "beesTaxonomy_2023-09-20.Rda",
+        "size": 1105212,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42402264",
+        "supplied_md5": "e98cdde17d84224bf7a3ac2f1151a47d",
+        "computed_md5": "e98cdde17d84224bf7a3ac2f1151a47d",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 42592306,
+        "name": "Figures.zip",
+        "size": 5559111,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42592306",
+        "supplied_md5": "4a321f1fcc01aa029e1abd31ff2c7a4f",
+        "computed_md5": "4a321f1fcc01aa029e1abd31ff2c7a4f",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 42592309,
+        "name": "OutputData.zip",
+        "size": 2524041262,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42592309",
+        "supplied_md5": "2c5870c4f370418d1614a6f2ff01bb08",
+        "computed_md5": "2c5870c4f370418d1614a6f2ff01bb08",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 42592312,
+        "name": "InputData.zip",
+        "size": 8549872208,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/42592312",
+        "supplied_md5": "8e4a7aa5d5746e27c3b41ce6a270a67c",
+        "computed_md5": "8e4a7aa5d5746e27c3b41ce6a270a67c",
+        "mimetype": "undefined"
+      },
+      {
+        "id": 47089969,
+        "name": "beesTaxonomy_2024-06-17.Rda",
+        "size": 1106932,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/47089969",
+        "supplied_md5": "ba8367c196acf17b8ffb79773a7a67be",
+        "computed_md5": "ba8367c196acf17b8ffb79773a7a67be",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 47092720,
+        "name": "beesChecklist_2024-06-17.Rda",
+        "size": 797948,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/47092720",
+        "supplied_md5": "343bd222f89b341556fddcfa9af04d62",
+        "computed_md5": "343bd222f89b341556fddcfa9af04d62",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 59343656,
+        "name": "BDE_R_worklow.zip",
+        "size": 2701369448,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/59343656",
+        "supplied_md5": "64741a5f08789ae04ac3bfd43abf1db5",
+        "computed_md5": "64741a5f08789ae04ac3bfd43abf1db5",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 60945820,
+        "name": "beesTaxonomy_2026-01-12.Rda",
+        "size": 1123496,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/60945820",
+        "supplied_md5": "3c2fdf849cde1254d2e1748923f18ebe",
+        "computed_md5": "3c2fdf849cde1254d2e1748923f18ebe",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 60945823,
+        "name": "beesChecklist_2026-01-12.Rda",
+        "size": 854120,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/60945823",
+        "supplied_md5": "7618c7585534ab24c10056f06d9a38df",
+        "computed_md5": "7618c7585534ab24c10056f06d9a38df",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 64193728,
+        "name": "beesTaxonomy_2026-05-04.Rda",
+        "size": 1128040,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/64193728",
+        "supplied_md5": "ef3051158978e3b18ddc30fa26c9a1ac",
+        "computed_md5": "ef3051158978e3b18ddc30fa26c9a1ac",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 64193731,
+        "name": "beesTaxonomy_2026-05-04.Rda",
+        "size": 1128040,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/64193731",
+        "supplied_md5": "ef3051158978e3b18ddc30fa26c9a1ac",
+        "computed_md5": "ef3051158978e3b18ddc30fa26c9a1ac",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 66453893,
+        "name": "beesTaxonomy_2026-07-09.Rda",
+        "size": 1148544,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/66453893",
+        "supplied_md5": "4942bc828a72a0eb67cebbd6004c8010",
+        "computed_md5": "4942bc828a72a0eb67cebbd6004c8010",
+        "mimetype": "application/x-xz"
+      },
+      {
+        "id": 69213001,
+        "name": "05_cleaned_database_2024-02-15_v1_3_4.csv.zip",
+        "size": 560748598,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/69213001",
+        "supplied_md5": "0547be49ed212328c2d37a8c91679d16",
+        "computed_md5": "0547be49ed212328c2d37a8c91679d16",
+        "mimetype": "application/zip"
+      },
+      {
+        "id": 69213007,
+        "name": "05_unCleaned_database_2024-02-15_v1_3_4.csv.zip",
+        "size": 1642881439,
+        "is_link_only": false,
+        "download_url": "https://ndownloader.figshare.com/files/69213007",
+        "supplied_md5": "8e5087fbea118df385c61f993c598fd6",
+        "computed_md5": "8e5087fbea118df385c61f993c598fd6",
+        "mimetype": "application/zip"
+      }
+    ],
+    "url_public_html": "https://open.flinders.edu.au/articles/dataset/_b_Dataset_for_a_globally_synthesised_and_flagged_bee_occurrence_dataset_and_cleaning_workflow_b_/21709757"
+  },
+  "cleaned_candidates": [
+    {
+      "id": 44554373,
+      "name": "05_cleaned_database_2024-02-15.csv.zip",
+      "size": 546884574,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/44554373",
+      "supplied_md5": "bbbae5245bcb69eebb49e12346caefeb",
+      "computed_md5": "bbbae5245bcb69eebb49e12346caefeb",
+      "mimetype": "application/zip"
+    },
+    {
+      "id": 69213001,
+      "name": "05_cleaned_database_2024-02-15_v1_3_4.csv.zip",
+      "size": 560748598,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/69213001",
+      "supplied_md5": "0547be49ed212328c2d37a8c91679d16",
+      "computed_md5": "0547be49ed212328c2d37a8c91679d16",
+      "mimetype": "application/zip"
+    }
+  ],
+  "bee_download": {
+    "bytes": 546884574,
+    "md5": "bbbae5245bcb69eebb49e12346caefeb"
+  },
+  "bee_zip_members": [
+    {
+      "name": "05_cleaned_database_2024-02-15.csv",
+      "size": 6856156680
+    },
+    {
+      "name": "__MACOSX/._05_cleaned_database_2024-02-15.csv",
+      "size": 163
+    }
+  ],
+  "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xa3 in position 45: invalid start byte",
+  "status": "blocked"
+}
