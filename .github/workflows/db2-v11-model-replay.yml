@@ -1,0 +1,26 @@
+name: DB2 v11 fixed-flora model replay
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v11-model-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy typer pyyaml geopandas shapely requests
+      - run: |
+          mkdir -p /tmp/db2-input
+          cat results/db2_v11_model_input/bundle.part.* | tar xz -C /tmp/db2-input
+          PYTHONPATH=src python analysis/db2_v11_remote_refit.py /tmp/db2-input results/db2_v11_remote_refit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-v11-fixed-flora-refit
+          path: results/db2_v11_remote_refit/

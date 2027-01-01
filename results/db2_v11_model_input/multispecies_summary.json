@@ -1,0 +1,67 @@
+{
+  "primary_table_rows": 169,
+  "primary_table_named_matched_species": 58,
+  "balsam_A5_rows": 87,
+  "balsam_A5_valid_auto": 81,
+  "balsam_A5_valid_self": 71,
+  "balsam_A5_unique_named": 66,
+  "razan_rows": 1890,
+  "razan_species": 1752,
+  "razan_matched_rows": 1153,
+  "razan_matched_species": 1037,
+  "all_matched_species": 732,
+  "new_atomic": 20,
+  "new_species": 17,
+  "outside_priority": 17,
+  "new_by_trait": {
+    "self_incompatibility": 4,
+    "autonomous_selfing_capacity": 16
+  },
+  "synonyms": 93,
+  "source_decisions": {
+    "bawa": {
+      "corroborates_direct": 18,
+      "quantitative_only": 30,
+      "unmatched": 6,
+      "new_atomic": 1,
+      "corroborates_non_direct": 1
+    },
+    "lachenalia": {
+      "quantitative_only": 2,
+      "new_atomic": 6,
+      "unmatched": 46
+    },
+    "balsam_A2": {
+      "corroborates_direct": 11,
+      "new_atomic": 5,
+      "conflict_existing_retained": 3,
+      "unmatched": 18,
+      "quantitative_only": 1
+    },
+    "werauhia": {
+      "unmatched": 8
+    },
+    "sincoraea": {
+      "unmatched": 8
+    },
+    "balsam_A5": {
+      "quantitative_only": 33,
+      "corroborates_direct": 8,
+      "unmatched": 116,
+      "corroborates_non_direct": 7,
+      "new_atomic": 9,
+      "conflict_existing_retained": 1
+    },
+    "razan": {
+      "unmatched": 855,
+      "corroborates_direct": 422,
+      "conflict_existing_retained": 30,
+      "quantitative_only": 705,
+      "conflict_source_sets_retained": 1,
+      "new_atomic": 1
+    }
+  },
+  "new_species_in_fixed_flora": 17,
+  "new_species_island_pairs": 167,
+  "islands_with_new_species": 119
+}
