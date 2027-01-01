@@ -1,0 +1,23 @@
+{
+  "rows": 588,
+  "new_atomic": 120,
+  "new_species": 111,
+  "new_by_trait": {
+    "tube_depth_class": 91,
+    "floral_form": 16,
+    "self_incompatibility": 6,
+    "autonomous_selfing_capacity": 7
+  },
+  "new_priority_species": 103,
+  "new_northern_species": 110,
+  "new_northern_occurrences": 30390,
+  "disposition": {
+    "corroborates_direct": 394,
+    "new_atomic": 120,
+    "conflict_existing_retained": 30,
+    "conflict_source_sets_retained": 38,
+    "conflicting_source_states_retained": 2,
+    "quantitative_only": 2,
+    "unmatched": 2
+  }
+}
