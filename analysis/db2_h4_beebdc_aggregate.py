@@ -28,10 +28,10 @@ try:
  A={k:C.defaultdict(C.Counter) for k in ['known_precision','including_unknown_precision']};flow=C.Counter();sources=C.Counter()
  with zipfile.ZipFile(f) as z:
   member=next(i for i in z.infolist() if i.filename=='05_cleaned_database_2024-02-15.csv');
-  with z.open(member) as inp: head=list(pd.read_csv(inp,nrows=0,encoding='utf-8-sig').columns)
+  with z.open(member) as inp: head=list(pd.read_csv(inp,nrows=0,encoding='utf-8-sig',encoding_errors='surrogateescape').columns)
   R['columns']=head;save();names={x.casefold():x for x in head};lat=field(names,['decimalLatitude']);lon=field(names,['decimalLongitude']);sp=field(names,['scientificName','species']);year=field(names,['year']);prec=field(names,['coordinateUncertaintyInMeters']);source=next((names[k] for k in ['datasource','datasetname','datasetkey','source'] if k in names),None);R['chosen_fields']={'species':sp,'lat':lat,'lon':lon,'year':year,'precision':prec,'source':source};save();cols=[lat,lon,sp,year,prec]+([source] if source else [])
   with z.open(member) as inp:
-   for d in pd.read_csv(inp,usecols=cols,dtype=str,encoding='utf-8-sig',chunksize=100000,low_memory=False):
+   for d in pd.read_csv(inp,usecols=cols,dtype=str,encoding='utf-8-sig',encoding_errors='surrogateescape',chunksize=100000,low_memory=False):
     flow['raw']+=len(d)
     for k in [lat,lon,year,prec]:d[k]=pd.to_numeric(d[k],errors='coerce')
     # The source is cleaned and deduplicated. Require exact binomial label; no genus-only counts or trinomial splitting.
