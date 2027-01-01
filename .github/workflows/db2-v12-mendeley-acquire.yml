@@ -1,0 +1,26 @@
+name: DB2 v12 Convolvulaceae experimental data archive
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v12-mendeley-acquire.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python analysis/db2_v12_acquire_mendeley.py
+      - run: |
+          tar -cf /tmp/db2-v12.tar private_sources
+          openssl cms -encrypt -binary -aes256 -in /tmp/db2-v12.tar -outform DER -out audit/private_sources.cms config/db2_owner_replay_public_20270101.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-v12-mendeley
+          path: audit/
