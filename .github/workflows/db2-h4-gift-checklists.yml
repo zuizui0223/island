@@ -1,0 +1,32 @@
+name: H4 GIFT native checklist retrieval
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-h4-gift-checklists.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pandas
+      - run: python analysis/db2_h4_gift_checklists.py /tmp/source results/db2_h4_external_intake/gift_list_ids.json
+      - name: Protect owner checklist file
+        if: always()
+        run: |
+          mkdir -p /tmp/report
+          cp /tmp/source/receipt.json /tmp/report/receipt.json
+          if test -f /tmp/source/gift_native_checklists.csv.gz; then
+            openssl cms -encrypt -binary -aes256 -outform DER -in /tmp/source/gift_native_checklists.csv.gz -out /tmp/report/gift-checklists.cms config/db2_owner_replay_public_20270101.pem
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h4-gift-native-checklists
+          path: /tmp/report/
