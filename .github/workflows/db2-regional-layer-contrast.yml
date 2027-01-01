@@ -1,0 +1,42 @@
+name: DB2 regional and depth-layer contrasts
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-regional-layer-contrast.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy scipy
+      - run: |
+          mkdir -p /tmp/receipt /tmp/model_input
+          cat results/db2_regional_layer/moments.part.* > /tmp/model_input/moments.json
+          cat results/db2_regional_layer/layer_moments.part.* > /tmp/model_input/layer_moments.json
+          cp results/db2_regional_layer/layer_results.json /tmp/model_input/
+          python analysis/db2_regional_contrasts.py --moments /tmp/model_input/moments.json --out /tmp/receipt/regional.json
+          python analysis/db2_replay_layers.py /tmp/model_input /tmp/receipt/layers.json
+          python - <<'PY'
+          import json
+          a=json.load(open('/tmp/receipt/regional.json')); b=json.load(open('results/db2_regional_layer/results.json'))
+          assert len(a)==len(b)
+          ds=[]
+          for x,y in zip(a,b):
+            assert (x['version'],x['scope'],x['scenario'])==(y['version'],y['scope'],y['scenario'])
+            for key in ['regional_slopes','pairwise']:
+              for i,j in zip(x[key],y[key]):
+                ds.extend(abs(i[k]-j[k]) for k in ['beta','se','p'])
+            ds.append(abs(x['omnibus']['p']-y['omnibus']['p']))
+          assert max(ds)<1e-8
+          print('regional maximum absolute difference',max(ds))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-regional-layer-contrast-receipt
+          path: /tmp/receipt/
