@@ -1,0 +1,34 @@
+[
+  {
+    "scope": "all",
+    "region": "northern_midlatitude",
+    "status": "insufficient_common_genus_support",
+    "n": 9,
+    "blocks": 7,
+    "median_shared_genera": 14.0
+  },
+  {
+    "scope": "all",
+    "region": "tropical",
+    "status": "insufficient_common_genus_support",
+    "n": 1,
+    "blocks": 1,
+    "median_shared_genera": 10.0
+  },
+  {
+    "scope": "direct",
+    "region": "northern_midlatitude",
+    "status": "insufficient_common_genus_support",
+    "n": 9,
+    "blocks": 6,
+    "median_shared_genera": 14.0
+  },
+  {
+    "scope": "direct",
+    "region": "tropical",
+    "status": "insufficient_common_genus_support",
+    "n": 1,
+    "blocks": 1,
+    "median_shared_genera": 10.0
+  }
+]
