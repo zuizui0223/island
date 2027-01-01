@@ -1,0 +1,29 @@
+name: DB2 V16 multi-source floral and reproductive data intake
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v16-large-source-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [regional, morphology, experiments]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pandas openpyxl xlrd
+      - run: python analysis/db2_v16_large_source_intake.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-v16-intake-${{ matrix.group }}
+          path: source_receipt/
+          retention-days: 7
