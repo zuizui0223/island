@@ -1,0 +1,47 @@
+name: H4 independent flora and bee data intake
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-h4-external-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [gift, bee]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scipy requests geopandas shapely pyogrio pyyaml typer
+      - name: Retrieve and profile external sources
+        run: python analysis/db2_h4_external_intake.py ${{ matrix.source }} /tmp/source
+      - name: Preserve authorized owner-side GIFT inputs
+        if: always() && matrix.source == 'gift'
+        run: |
+          mkdir -p /tmp/report
+          cd /tmp/source
+          files=()
+          for f in regions.csv lists.csv taxonomy.csv gift_crosswalk.csv matched_lists.csv marshall_match.csv target.gpkg; do
+            if test -f "$f"; then files+=("$f"); fi
+          done
+          if ((${#files[@]})); then
+            tar czf /tmp/gift-owner.tar.gz "${files[@]}"
+            openssl cms -encrypt -binary -aes256 -outform DER -in /tmp/gift-owner.tar.gz -out /tmp/report/gift-owner.cms "$GITHUB_WORKSPACE/config/db2_owner_replay_public_20270101.pem"
+          fi
+      - name: Collect receipt
+        if: always()
+        run: |
+          mkdir -p /tmp/report
+          cp /tmp/source/receipt.json /tmp/report/receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h4-external-intake-${{ matrix.source }}
+          path: /tmp/report/
