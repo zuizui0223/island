@@ -1,0 +1,30 @@
+name: DB2 V17 article-first bulk experimental and morphology evidence
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v17-article-first.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests lxml
+      - run: python analysis/db2_v17_article_bulk.py
+      - name: Encrypt private review candidates
+        run: |
+          openssl rand -hex 32 > /tmp/db2_v17_key
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -pass file:/tmp/db2_v17_key -in db2_v17_articles/candidates.jsonl.gz -out db2_v17_articles/candidates.enc
+          openssl pkeyutl -encrypt -pubin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/db2_v17_key -out db2_v17_articles/key.enc
+          rm -f /tmp/db2_v17_key db2_v17_articles/candidates.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-v17-article-first
+          path: db2_v17_articles/
+          retention-days: 14
