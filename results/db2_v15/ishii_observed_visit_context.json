@@ -1,0 +1,127 @@
+{
+  "matched_site_taxa": 487,
+  "visits": 26285,
+  "models": [
+    {
+      "site": "JPAP",
+      "trait": "Tube_length",
+      "n": 83,
+      "rho": 0.5364448092568668,
+      "p_permutation": 0.0001,
+      "bee_visit_share_pooled": 0.27932203389830507,
+      "visits": 5900,
+      "bh12": 0.0012
+    },
+    {
+      "site": "JPAP",
+      "trait": "bilateral",
+      "n": 82,
+      "rho": 0.04606632793489089,
+      "p_permutation": 0.6795,
+      "bee_visit_share_pooled": 0.27932203389830507,
+      "visits": 5900,
+      "bh12": 0.6795
+    },
+    {
+      "site": "JPGL",
+      "trait": "Tube_length",
+      "n": 103,
+      "rho": 0.36822124473427026,
+      "p_permutation": 0.0003,
+      "bee_visit_share_pooled": 0.358077318829928,
+      "visits": 6803,
+      "bh12": 0.0012
+    },
+    {
+      "site": "JPGL",
+      "trait": "bilateral",
+      "n": 101,
+      "rho": 0.3458856892309749,
+      "p_permutation": 0.0006,
+      "bee_visit_share_pooled": 0.358077318829928,
+      "visits": 6803,
+      "bh12": 0.0018
+    },
+    {
+      "site": "MGGL",
+      "trait": "Tube_length",
+      "n": 124,
+      "rho": 0.22872457970789445,
+      "p_permutation": 0.0113,
+      "bee_visit_share_pooled": 0.3681880628911616,
+      "visits": 6551,
+      "bh12": 0.015333333333333334
+    },
+    {
+      "site": "MGGL",
+      "trait": "bilateral",
+      "n": 131,
+      "rho": 0.22382197753410016,
+      "p_permutation": 0.0115,
+      "bee_visit_share_pooled": 0.3681880628911616,
+      "visits": 6551,
+      "bh12": 0.015333333333333334
+    },
+    {
+      "site": "NZAP",
+      "trait": "Tube_length",
+      "n": 60,
+      "rho": 0.3513483823582952,
+      "p_permutation": 0.0063,
+      "bee_visit_share_pooled": 0.0534288074910493,
+      "visits": 3631,
+      "bh12": 0.011314285714285712
+    },
+    {
+      "site": "NZAP",
+      "trait": "bilateral",
+      "n": 60,
+      "rho": 0.1024154176367503,
+      "p_permutation": 0.5941,
+      "bee_visit_share_pooled": 0.0534288074910493,
+      "visits": 3631,
+      "bh12": 0.6481090909090909
+    },
+    {
+      "site": "SWAP",
+      "trait": "Tube_length",
+      "n": 51,
+      "rho": 0.3785984610978859,
+      "p_permutation": 0.0066,
+      "bee_visit_share_pooled": 0.1285444234404537,
+      "visits": 1587,
+      "bh12": 0.011314285714285712
+    },
+    {
+      "site": "SWAP",
+      "trait": "bilateral",
+      "n": 52,
+      "rho": 0.2146022825200733,
+      "p_permutation": 0.1582,
+      "bee_visit_share_pooled": 0.1285444234404537,
+      "visits": 1587,
+      "bh12": 0.18984
+    },
+    {
+      "site": "SWSA",
+      "trait": "Tube_length",
+      "n": 53,
+      "rho": 0.41128647822575554,
+      "p_permutation": 0.0027,
+      "bee_visit_share_pooled": 0.2796469939327082,
+      "visits": 1813,
+      "bh12": 0.00648
+    },
+    {
+      "site": "SWSA",
+      "trait": "bilateral",
+      "n": 53,
+      "rho": 0.4839432906250513,
+      "p_permutation": 0.0002,
+      "bee_visit_share_pooled": 0.2796469939327082,
+      "visits": 1813,
+      "bh12": 0.0012
+    }
+  ],
+  "note": "Descriptive, observed bee visitation share, not fitness, pollination efficiency or island bee richness. Shared morphology lineage with Keasar; no independent H4 confirmation."
+}

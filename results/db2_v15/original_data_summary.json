@@ -1,0 +1,15 @@
+{
+  "ishii_rows": 689,
+  "ishii_species_labels": 593,
+  "exact_species_rows": 508,
+  "exact_species_unique": 429,
+  "same_lineage_comparable_species": 536,
+  "same_scale_with_at_least_one_equal_measurement": 536,
+  "candidate_rows_by_trait": {
+    "floral_symmetry": 508,
+    "tube_depth_class": 492
+  },
+  "pedicularis_rows": 117,
+  "pedicularis_exact_names": 4,
+  "pedicularis_disposition": "held: supplement gives tube range/mean, not explicit units, no numeric entries added"
+}
