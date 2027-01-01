@@ -1,0 +1,23 @@
+{
+  "rows": 3230,
+  "new_atomic": 918,
+  "new_species": 722,
+  "new_by_trait": {
+    "tube_depth_class": 64,
+    "floral_form": 574,
+    "floral_symmetry": 29,
+    "self_incompatibility": 129,
+    "autonomous_selfing_capacity": 122
+  },
+  "new_priority_species": 203,
+  "new_northern_species": 569,
+  "new_northern_occurrences": 22152,
+  "disposition": {
+    "corroborates_direct": 1721,
+    "new_atomic": 973,
+    "conflict_source_sets_retained": 56,
+    "conflicting_source_states_retained": 25,
+    "conflict_existing_retained": 399,
+    "corroborates_non_direct": 56
+  }
+}
