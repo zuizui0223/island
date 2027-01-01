@@ -1,0 +1,34 @@
+{
+  "n": 57,
+  "maximum": {
+    "beta": 2.9992259648059516e-09,
+    "se": 1.5262153741923967e-06,
+    "p": 1.2401733965102663e-06
+  },
+  "worst": [
+    {
+      "label": "h1__v13_all__northern_high_latitude__self_compatibility",
+      "beta": 2.1075638456657941e-10,
+      "se": 1.5262153741923967e-06,
+      "p": 1.2401733965102663e-06
+    },
+    {
+      "label": "h1__v13_direct__northern_high_latitude__self_compatibility",
+      "beta": 1.376773389738517e-09,
+      "se": 3.4805580993724217e-07,
+      "p": 5.299165822189589e-07
+    },
+    {
+      "label": "h1__v13_all__northern_high_latitude__autonomous_selfing",
+      "beta": 1.3334697235301007e-09,
+      "se": 7.692793221880656e-08,
+      "p": 3.4572117504211297e-07
+    },
+    {
+      "label": "h1__v13_direct__northern_high_latitude__autonomous_selfing",
+      "beta": 4.773751394182568e-10,
+      "se": 1.2555130140395887e-07,
+      "p": 2.0416131638577306e-07
+    }
+  ]
+}
