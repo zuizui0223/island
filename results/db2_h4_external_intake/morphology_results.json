@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "https://doi.org/10.5281/zenodo.17157828": {
+      "species_with_any_depth": 1256,
+      "binary_eligible": 878,
+      "ambiguous": 67
+    },
+    "https://doi.org/10.5281/zenodo.6963646": {
+      "species_with_any_depth": 69,
+      "binary_eligible": 44,
+      "ambiguous": 1
+    },
+    "https://doi.org/10.6084/m9.figshare.25303339.v1": {
+      "species_with_any_depth": 413,
+      "binary_eligible": 308,
+      "ambiguous": 9
+    }
+  },
+  "models": [
+    {
+      "source": "https://doi.org/10.5281/zenodo.17157828",
+      "endpoint": "binary_shallow",
+      "region": "northern_midlatitude",
+      "n": 91,
+      "blocks": 27,
+      "median_depth_species": 54.0,
+      "status": "fit",
+      "beta": 0.03149987978052414,
+      "se": 0.017523387386943087,
+      "p": 0.08386646050497656,
+      "ci": [
+        -0.00451995885808059,
+        0.06751971841912888
+      ]
+    },
+    {
+      "source": "https://doi.org/10.5281/zenodo.17157828",
+      "endpoint": "binary_shallow",
+      "region": "tropical",
+      "n": 107,
+      "blocks": 44,
+      "median_depth_species": 40.0,
+      "status": "fit",
+      "beta": -0.024826322104847906,
+      "se": 0.019111298241588127,
+      "p": 0.20085320027196202,
+      "ci": [
+        -0.06336792818577511,
+        0.013715283976079296
+      ]
+    },
+    {
+      "source": "https://doi.org/10.5281/zenodo.17157828",
+      "endpoint": "continuous_log1p_mm",
+      "region": "northern_midlatitude",
+      "n": 91,
+      "blocks": 27,
+      "median_depth_species": 81.0,
+      "status": "fit",
+      "beta": -0.04397796248041995,
+      "se": 0.041468493116291735,
+      "p": 0.29866305493706585,
+      "ci": [
+        -0.12921767085711697,
+        0.04126174589627707
+      ]
+    },
+    {
+      "source": "https://doi.org/10.5281/zenodo.17157828",
+      "endpoint": "continuous_log1p_mm",
+      "region": "tropical",
+      "n": 109,
+      "blocks": 46,
+      "median_depth_species": 49.0,
+      "status": "fit",
+      "beta": 0.09547030496371123,
+      "se": 0.05879136471961305,
+      "p": 0.11138600201399963,
+      "ci": [
+        -0.022941581954991228,
+        0.2138821918824137
+      ]
+    },
+    {
+      "source": "https://doi.org/10.5281/zenodo.6963646",
+      "endpoint": "binary_shallow",
+      "region": "northern_midlatitude",
+      "n": 24,
+      "blocks": 14,
+      "median_depth_species": 15.5,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "source": "https://doi.org/10.5281/zenodo.6963646",
+      "endpoint": "binary_shallow",
+      "region": "tropical",
+      "n": 0,
+      "blocks": 0,
+      "median_depth_species": null,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "source": "https://doi.org/10.5281/zenodo.6963646",
+      "endpoint": "continuous_log1p_mm",
+      "region": "northern_midlatitude",
+      "n": 48,
+      "blocks": 20,
+      "median_depth_species": 20.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "source": "https://doi.org/10.5281/zenodo.6963646",
+      "endpoint": "continuous_log1p_mm",
+      "region": "tropical",
+      "n": 6,
+      "blocks": 6,
+      "median_depth_species": 11.5,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "source": "https://doi.org/10.6084/m9.figshare.25303339.v1",
+      "endpoint": "binary_shallow",
+      "region": "northern_midlatitude",
+      "n": 32,
+      "blocks": 15,
+      "median_depth_species": 43.5,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "source": "https://doi.org/10.6084/m9.figshare.25303339.v1",
+      "endpoint": "binary_shallow",
+      "region": "tropical",
+      "n": 3,
+      "blocks": 3,
+      "median_depth_species": 13.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "source": "https://doi.org/10.6084/m9.figshare.25303339.v1",
+      "endpoint": "continuous_log1p_mm",
+      "region": "northern_midlatitude",
+      "n": 37,
+      "blocks": 17,
+      "median_depth_species": 49.0,
+      "status": "insufficient_original_gate"
+    },
+    {
+      "source": "https://doi.org/10.6084/m9.figshare.25303339.v1",
+      "endpoint": "continuous_log1p_mm",
+      "region": "tropical",
+      "n": 4,
+      "blocks": 4,
+      "median_depth_species": 13.5,
+      "status": "insufficient_original_gate"
+    }
+  ]
+}
