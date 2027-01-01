@@ -1,0 +1,64 @@
+{
+  "table_rows": 181,
+  "table_species_rows": 168,
+  "matched_species": 109,
+  "new_atomic": 26,
+  "new_species": 24,
+  "new_priority_species": 0,
+  "new_outside_priority_species": 24,
+  "new_by_trait": {
+    "self_incompatibility": 3,
+    "autonomous_selfing_capacity": 23
+  },
+  "sources": {
+    "meadow": {
+      "decisions": 92,
+      "quantitative_only": 30,
+      "corroborates_direct": 31,
+      "conflict_existing_retained": 20,
+      "new_atomic": 7,
+      "unmatched": 4
+    },
+    "brom": {
+      "decisions": 80,
+      "unmatched": 46,
+      "conflict_existing_retained": 13,
+      "quantitative_only": 3,
+      "corroborates_direct": 16,
+      "new_atomic": 2
+    },
+    "gesner": {
+      "decisions": 47,
+      "unmatched": 21,
+      "new_atomic": 10,
+      "quantitative_only": 13,
+      "corroborates_direct": 3
+    },
+    "pohnpei": {
+      "decisions": 22,
+      "corroborates_direct": 17,
+      "quantitative_only": 1,
+      "new_atomic": 1,
+      "conflict_existing_retained": 3
+    },
+    "aegilops": {
+      "decisions": 2,
+      "new_atomic": 2
+    },
+    "souza": {
+      "decisions": 32,
+      "unmatched": 18,
+      "corroborates_direct": 7,
+      "new_atomic": 2,
+      "quantitative_only": 3,
+      "conflict_existing_retained": 2
+    },
+    "cameroon": {
+      "decisions": 14,
+      "quantitative_only": 8,
+      "unmatched": 4,
+      "new_atomic": 2
+    }
+  },
+  "mapped_synonyms": 3
+}
