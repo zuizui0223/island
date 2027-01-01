@@ -1,0 +1,38 @@
+{
+  "n": 57,
+  "maximum": {
+    "beta": 4.654252719338281e-9,
+    "se": 4.893239605244237e-7,
+    "p": 5.830429788931946e-7
+  },
+  "worst": [
+    {
+      "label": "h1__v15_all__northern_high_latitude__autonomous_selfing",
+      "beta": 4.654252719338281e-9,
+      "se": 1.2915856124548486e-7,
+      "p": 5.830429788931946e-7
+    },
+    {
+      "label": "h1__v15_all__northern_high_latitude__self_compatibility",
+      "beta": 3.881877652656129e-9,
+      "se": 4.893239605244237e-7,
+      "p": 3.7535700742226397e-7
+    },
+    {
+      "label": "h1__v15_direct__northern_high_latitude__autonomous_selfing",
+      "beta": 3.81277648342504e-10,
+      "se": 8.128542717394938e-8,
+      "p": 1.35615175684764e-7
+    },
+    {
+      "label": "h1__v15_direct__northern_high_latitude__self_compatibility",
+      "beta": 1.9294927044999355e-9,
+      "se": 1.0829458364780553e-8,
+      "p": 1.680241485182976e-8
+    }
+  ],
+  "workflow_run": 53136100893,
+  "artifact_id": 18400511077,
+  "head": "9407fa1bef83d18d2c3fb246849b40ba291760ca",
+  "note": "Anonymous fixed-flora model replay; 16 H1 fits and 41 other model fits from sufficient statistics. Not a raw-source reconstruction."
+}
