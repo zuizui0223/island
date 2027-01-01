@@ -1,0 +1,40 @@
+{
+  "https://files.dnr.state.mn.us/eco/mcbs/pollinators/pollination-guide.xlsx": {
+    "candidate_rows": 1189,
+    "new_keys": 308,
+    "new_species": 279,
+    "dispositions": {
+      "new_atomic": 308,
+      "corroborates_direct": 588,
+      "conflict_existing_retained": 211,
+      "conflicting_source_states_retained": 20,
+      "conflict_source_sets_retained": 12,
+      "corroborates_non_direct": 50
+    }
+  },
+  "https://doi.org/10.5281/zenodo.17157828": {
+    "candidate_rows": 4130,
+    "new_keys": 1220,
+    "new_species": 947,
+    "dispositions": {
+      "new_atomic": 1449,
+      "corroborates_direct": 1615,
+      "corroborates_non_direct": 51,
+      "conflicting_source_states_retained": 234,
+      "conflict_existing_retained": 707,
+      "conflict_source_sets_retained": 74
+    }
+  },
+  "https://doi.org/10.5281/zenodo.6963646": {
+    "candidate_rows": 72,
+    "new_keys": 27,
+    "new_species": 27,
+    "dispositions": {
+      "conflicting_source_states_retained": 19,
+      "new_atomic": 27,
+      "conflict_existing_retained": 12,
+      "corroborates_direct": 13,
+      "corroborates_non_direct": 1
+    }
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "scope": "all",
+    "version": "v13",
+    "region": "northern_midlatitude",
+    "n": 1935,
+    "beta": 0.021255558702513902,
+    "se": 0.01110602764320632,
+    "p_t": 0.05904156287926931
+  },
+  {
+    "scope": "all",
+    "version": "v13",
+    "region": "northern_high_latitude",
+    "n": 328,
+    "beta": 0.09413406841979054,
+    "se": 0.029505594766386294,
+    "p_t": 0.0022935130461516993
+  },
+  {
+    "scope": "all",
+    "version": "v13",
+    "region": "tropical",
+    "n": 1078,
+    "beta": 0.03427466795052816,
+    "se": 0.02034100500025163,
+    "p_t": 0.09501553632150025
+  },
+  {
+    "scope": "all",
+    "version": "v13",
+    "region": "southern_extratropical",
+    "n": 229,
+    "beta": 0.0646200805844393,
+    "se": 0.042341329412937403,
+    "p_t": 0.13547120313209893
+  },
+  {
+    "scope": "all",
+    "version": "v14",
+    "region": "northern_midlatitude",
+    "n": 1935,
+    "beta": 0.02484901699284431,
+    "se": 0.010125802198346405,
+    "p_t": 0.016192411165695517
+  },
+  {
+    "scope": "all",
+    "version": "v14",
+    "region": "northern_high_latitude",
+    "n": 328,
+    "beta": 0.07993934406881924,
+    "se": 0.027667267044999957,
+    "p_t": 0.005421432561328599
+  },
+  {
+    "scope": "all",
+    "version": "v14",
+    "region": "tropical",
+    "n": 1078,
+    "beta": 0.03850509874872568,
+    "se": 0.020869399971882266,
+    "p_t": 0.06790327380655198
+  },
+  {
+    "scope": "all",
+    "version": "v14",
+    "region": "southern_extratropical",
+    "n": 229,
+    "beta": 0.07455737288370232,
+    "se": 0.04153788236679699,
+    "p_t": 0.0808383847209252
+  },
+  {
+    "scope": "direct",
+    "version": "v13",
+    "region": "northern_midlatitude",
+    "n": 1913,
+    "beta": 0.01991513609239773,
+    "se": 0.010396515087348011,
+    "p_t": 0.058864801860498785
+  },
+  {
+    "scope": "direct",
+    "version": "v13",
+    "region": "northern_high_latitude",
+    "n": 319,
+    "beta": 0.08571830312883182,
+    "se": 0.030925077075235927,
+    "p_t": 0.0075167916382679854
+  },
+  {
+    "scope": "direct",
+    "version": "v13",
+    "region": "tropical",
+    "n": 1035,
+    "beta": 0.03642408691374487,
+    "se": 0.02151149878055272,
+    "p_t": 0.09343261472561938
+  },
+  {
+    "scope": "direct",
+    "version": "v13",
+    "region": "southern_extratropical",
+    "n": 217,
+    "beta": 0.08580650886506656,
+    "se": 0.031309217148626514,
+    "p_t": 0.009385792016192798
+  },
+  {
+    "scope": "direct",
+    "version": "v14",
+    "region": "northern_midlatitude",
+    "n": 1913,
+    "beta": 0.024117136405902004,
+    "se": 0.009719179656829925,
+    "p_t": 0.015104989474377873
+  },
+  {
+    "scope": "direct",
+    "version": "v14",
+    "region": "northern_high_latitude",
+    "n": 319,
+    "beta": 0.07182470343777472,
+    "se": 0.02931840254571136,
+    "p_t": 0.017387922807134127
+  },
+  {
+    "scope": "direct",
+    "version": "v14",
+    "region": "tropical",
+    "n": 1035,
+    "beta": 0.04129183520421241,
+    "se": 0.021319108396349058,
+    "p_t": 0.0555038690368178
+  },
+  {
+    "scope": "direct",
+    "version": "v14",
+    "region": "southern_extratropical",
+    "n": 217,
+    "beta": 0.09833992215849373,
+    "se": 0.029004009539656126,
+    "p_t": 0.0016713266225887415
+  }
+]
