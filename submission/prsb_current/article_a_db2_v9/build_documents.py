@@ -56,8 +56,13 @@ for source,base in [('MANUSCRIPT.md','01_Manuscript'),('SUPPLEMENTARY_INFORMATIO
  if source=='MANUSCRIPT.md':
   references=False
   for par in D.paragraphs:
+   if par.text.strip()=='Figure captions':
+    par.paragraph_format.page_break_before=True
+    par.paragraph_format.keep_with_next=True
    if re.match(r'^Figure [1-6]\.',par.text):
     par.paragraph_format.keep_with_next=True
+    par.paragraph_format.keep_together=True
+   if par._p.xpath('.//w:drawing'):
     par.paragraph_format.keep_together=True
    if par.text.strip()=='References':
     references=True

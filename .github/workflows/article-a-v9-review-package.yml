@@ -27,6 +27,7 @@ jobs:
           python render_figures.py
           python make_si.py
           python build_documents.py
+          python validate_review.py
           test "$(find figures -name 'Figure_*.pdf' | wc -l)" -eq 6
           test "$(find REVIEWER_FILES -name '*.pdf' | wc -l)" -eq 2
           test "$(find REVIEWER_FILES -name '*.docx' | wc -l)" -eq 2
@@ -41,5 +42,12 @@ jobs:
             submission/prsb_current/article_a_db2_v9/figures/
             submission/prsb_current/article_a_db2_v9/REVIEWER_FILES/
             submission/prsb_current/article_a_db2_v9/results/
+            submission/prsb_current/article_a_db2_v9/REVIEW_VALIDATION.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Article-A-V9-author-only-checklist
+          path: |
+            submission/prsb_current/article_a_db2_v9/AUTHOR_REVIEW_CHECKLIST.md
             submission/prsb_current/article_a_db2_v9/raw_recovery_20270102.json
           if-no-files-found: error
