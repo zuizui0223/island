@@ -1,0 +1,229 @@
+{
+  "definition": "Equal-island mean of within-island colour proportions, valid named colour signatures only; no model adjustment. White-only = exact white; white-any = includes white. Regions use frozen analysis_regime.",
+  "primary_minimum_species": 10,
+  "hashes": {
+    "roster": "0bed2b646dc80785ca0e74dfdfcba117164cc4bd0bf5b6d8b2f70f945d38b91c",
+    "occurrences": "ae33ad190a3f029bc625525a547b50dee532a0ab4137f98efc3d8f84b6a1216d",
+    "geography": "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7",
+    "All": "bd119cd0d0ff1f92935c003d06e147dbab3d57a18226529884a8979127387429",
+    "Direct + source": "9230354d31cf4f69ce59a5c44d980e0dc96b95218c131604f8f359596fc2af52"
+  },
+  "rows": [
+    {
+      "scope": "All",
+      "region": "northern_midlatitude",
+      "minimum_species": 5,
+      "islands": 1863,
+      "classifiable_pairs": 526778,
+      "white_only_mean": 0.1407252126359369,
+      "white_any_mean": 0.47366550424529025
+    },
+    {
+      "scope": "All",
+      "region": "northern_high_latitude",
+      "minimum_species": 5,
+      "islands": 297,
+      "classifiable_pairs": 34652,
+      "white_only_mean": 0.16927590432767828,
+      "white_any_mean": 0.4999312737117796
+    },
+    {
+      "scope": "All",
+      "region": "tropical",
+      "minimum_species": 5,
+      "islands": 1071,
+      "classifiable_pairs": 233503,
+      "white_only_mean": 0.2371993641897402,
+      "white_any_mean": 0.5883327673984854
+    },
+    {
+      "scope": "All",
+      "region": "southern_extratropical",
+      "minimum_species": 5,
+      "islands": 206,
+      "classifiable_pairs": 46935,
+      "white_only_mean": 0.26130228629797286,
+      "white_any_mean": 0.49250427494401744
+    },
+    {
+      "scope": "All",
+      "region": "northern_midlatitude",
+      "minimum_species": 10,
+      "islands": 1735,
+      "classifiable_pairs": 525919,
+      "white_only_mean": 0.14072643046399777,
+      "white_any_mean": 0.47277774637725145
+    },
+    {
+      "scope": "All",
+      "region": "northern_high_latitude",
+      "minimum_species": 10,
+      "islands": 263,
+      "classifiable_pairs": 34416,
+      "white_only_mean": 0.17001457214528262,
+      "white_any_mean": 0.4936124124824134
+    },
+    {
+      "scope": "All",
+      "region": "tropical",
+      "minimum_species": 10,
+      "islands": 945,
+      "classifiable_pairs": 232666,
+      "white_only_mean": 0.23889859242419317,
+      "white_any_mean": 0.5897967886903169
+    },
+    {
+      "scope": "All",
+      "region": "southern_extratropical",
+      "minimum_species": 10,
+      "islands": 186,
+      "classifiable_pairs": 46809,
+      "white_only_mean": 0.25511657890212425,
+      "white_any_mean": 0.49039686637851665
+    },
+    {
+      "scope": "All",
+      "region": "northern_midlatitude",
+      "minimum_species": 20,
+      "islands": 1582,
+      "classifiable_pairs": 523706,
+      "white_only_mean": 0.13881690043601802,
+      "white_any_mean": 0.47113576556637254
+    },
+    {
+      "scope": "All",
+      "region": "northern_high_latitude",
+      "minimum_species": 20,
+      "islands": 214,
+      "classifiable_pairs": 33714,
+      "white_only_mean": 0.1618183339708574,
+      "white_any_mean": 0.4754278339377903
+    },
+    {
+      "scope": "All",
+      "region": "tropical",
+      "minimum_species": 20,
+      "islands": 800,
+      "classifiable_pairs": 230673,
+      "white_only_mean": 0.23806845310439254,
+      "white_any_mean": 0.58960450607535
+    },
+    {
+      "scope": "All",
+      "region": "southern_extratropical",
+      "minimum_species": 20,
+      "islands": 163,
+      "classifiable_pairs": 46497,
+      "white_only_mean": 0.2565689417042338,
+      "white_any_mean": 0.492860599840563
+    },
+    {
+      "scope": "Direct + source",
+      "region": "northern_midlatitude",
+      "minimum_species": 5,
+      "islands": 1848,
+      "classifiable_pairs": 480234,
+      "white_only_mean": 0.15005453638427707,
+      "white_any_mean": 0.4697308819069235
+    },
+    {
+      "scope": "Direct + source",
+      "region": "northern_high_latitude",
+      "minimum_species": 5,
+      "islands": 288,
+      "classifiable_pairs": 31358,
+      "white_only_mean": 0.18349712369802842,
+      "white_any_mean": 0.49997634133336416
+    },
+    {
+      "scope": "Direct + source",
+      "region": "tropical",
+      "minimum_species": 5,
+      "islands": 1037,
+      "classifiable_pairs": 170611,
+      "white_only_mean": 0.2642990711768945,
+      "white_any_mean": 0.5575035650953527
+    },
+    {
+      "scope": "Direct + source",
+      "region": "southern_extratropical",
+      "minimum_species": 5,
+      "islands": 195,
+      "classifiable_pairs": 40191,
+      "white_only_mean": 0.2958059865097695,
+      "white_any_mean": 0.47855022917407225
+    },
+    {
+      "scope": "Direct + source",
+      "region": "northern_midlatitude",
+      "minimum_species": 10,
+      "islands": 1717,
+      "classifiable_pairs": 479375,
+      "white_only_mean": 0.149583061486009,
+      "white_any_mean": 0.4685003207433754
+    },
+    {
+      "scope": "Direct + source",
+      "region": "northern_high_latitude",
+      "minimum_species": 10,
+      "islands": 256,
+      "classifiable_pairs": 31139,
+      "white_only_mean": 0.18525680880313913,
+      "white_any_mean": 0.496845283801622
+    },
+    {
+      "scope": "Direct + source",
+      "region": "tropical",
+      "minimum_species": 10,
+      "islands": 903,
+      "classifiable_pairs": 169714,
+      "white_only_mean": 0.2656444588419149,
+      "white_any_mean": 0.5548812672264319
+    },
+    {
+      "scope": "Direct + source",
+      "region": "southern_extratropical",
+      "minimum_species": 10,
+      "islands": 173,
+      "classifiable_pairs": 40047,
+      "white_only_mean": 0.29349037015070367,
+      "white_any_mean": 0.4812817290947315
+    },
+    {
+      "scope": "Direct + source",
+      "region": "northern_midlatitude",
+      "minimum_species": 20,
+      "islands": 1562,
+      "classifiable_pairs": 477176,
+      "white_only_mean": 0.14745756096415932,
+      "white_any_mean": 0.4661459130453601
+    },
+    {
+      "scope": "Direct + source",
+      "region": "northern_high_latitude",
+      "minimum_species": 20,
+      "islands": 202,
+      "classifiable_pairs": 30365,
+      "white_only_mean": 0.17340961321471948,
+      "white_any_mean": 0.4770903587795918
+    },
+    {
+      "scope": "Direct + source",
+      "region": "tropical",
+      "minimum_species": 20,
+      "islands": 749,
+      "classifiable_pairs": 167589,
+      "white_only_mean": 0.2647998388178641,
+      "white_any_mean": 0.5554018678491737
+    },
+    {
+      "scope": "Direct + source",
+      "region": "southern_extratropical",
+      "minimum_species": 20,
+      "islands": 145,
+      "classifiable_pairs": 39620,
+      "white_only_mean": 0.288899920355088,
+      "white_any_mean": 0.48530859061563153
+    }
+  ]
+}

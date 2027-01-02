@@ -6,7 +6,7 @@ Reproductive assurance increases with island isolation while floral architecture
 
 The 4,379-flora union is a fixed subset of the 4,505 recorded floras; 1,037,175 unique island–species pairs are retained. The original geography comprises 8,264 units. The recovered owner V9 checkpoint (1 January 2027) contains the complete versioned All and Direct + source state tables, candidate ledger and reviewed evidence. Exact original occurrence, geography and roster hashes were verified by the replay. All contains 326,805 atomic rows and Direct + source 180,662; 231,879 of 318,885 target species-axes were resolved in the original V9 receipt. Of 326,805 All atomic rows, 2,532 signatures fail the allowed-state ontology; Direct + source has none. The frozen analysis is reproduced without silently modifying those rows. Focal classifiers exclude unrecognised values. The original prospective evidence grades and any rights restrictions are retained and no new permission is inferred.
 
-The source-augmented V9 is an author-selected, retrospectively chosen checkpoint after several DB2 versions were examined. V10–V24 are retained in the legacy archive, with mixed and null findings. Later expansions changed some estimates, including attenuation of the northern bee-depth association. These are not independent samples or confirmatory replications, and V9 is not claimed to be the only admissible database. The prior mixed-version review comparison remains archived in PR #393. The historical Actions replay of 57 focal aggregate inputs agreed with its local parent at tolerance 10⁻⁶; in this turn the full original V9 input tables were recovered and the local 56 H1, 16 H2, 12 H3b and 12 bee models rerun, plus the unchanged H3a gradient. H1 point estimates differed by at most 2.08 × 10⁻⁶; H2, H3b and H4 coefficients matched to floating-point precision. The new paired-depth comparison uses V9 source states, not later versions.
+The source-augmented V9 is an author-selected, retrospectively chosen checkpoint after several DB2 versions were examined. V10–V24 are retained in the legacy archive, with mixed and null findings. Later expansions changed some estimates, including attenuation of the northern bee-depth association. These are not independent samples or confirmatory replications, and V9 is not claimed to be the only admissible database. The prior mixed-version review comparison remains archived in PR #393. The historical Actions replay of 57 focal aggregate inputs agreed with its local parent at tolerance 10⁻⁶; the full original V9 input tables were recovered and the local 56 H1, 16 H2, 12 H3b and 12 bee models rerun, plus the unchanged H3a gradient. H1 point estimates differed by at most 2.08 × 10⁻⁶; H2, H3b and H4 coefficients matched to floating-point precision. The new paired-depth comparison uses V9 source states, not later versions.
 
 ## S2. Reproductive assurance and individual floral traits
 
@@ -138,11 +138,26 @@ Each row uses identical islands before and after adjustment; minimum ten informa
 | Direct + source | SC | 341 | 0.03345 | 0.0295 | 0.02076 to 0.03825 | 3.369e-09 |
 | Direct + source | autonomy | 340 | 0.03392 | 0.02919 | 0.01971 to 0.03868 | 4.002e-08 |
 
+### Table S6. Regional white-flower composition
+
+The frozen V9 colour states were joined once per species to the original 4,379-island roster. The denominator consists of island–species records with colour signatures made up solely of recognised named states: white, yellow/orange, green/brown inconspicuous, red/pink, and blue/purple. Unresolved or non-specific multicolour signatures are excluded; combinations of recognised states are retained. White-only means the exact single recorded state white, whereas white-containing includes any eligible signature containing white. Both endpoints are proportions of classifiable species within an island and then equally weighted across islands in each original geographic stratum. No covariate adjustment, floral abundance weighting, causal inference or ancestral-state reconstruction is involved. Primary eligibility is at least 10 classifiable species per island. White-only rankings are unchanged with minimum five or twenty species in both scopes; white-containing prevalence is highest in the tropics at each threshold. All thresholds, denominators and original hashes are in results/white_colour_v9.json; the reconstruction script is summarize_v9_white.py. This is not the plain-colour trait used in table S1 and does not indicate pollinator identity.
+
+| Scope | Region | Islands | Classifiable pairs | White-only (%) | White-containing (%) |
+| --- | --- | --- | --- | --- | --- |
+| All | N mid | 1735 | 525919 | 14.07 | 47.28 |
+| All | N high | 263 | 34416 | 17 | 49.36 |
+| All | Tropical | 945 | 232666 | 23.89 | 58.98 |
+| All | S extra | 186 | 46809 | 25.51 | 49.04 |
+| Direct + source | N mid | 1717 | 479375 | 14.96 | 46.85 |
+| Direct + source | N high | 256 | 31139 | 18.53 | 49.68 |
+| Direct + source | Tropical | 903 | 169714 | 26.56 | 55.49 |
+| Direct + source | S extra | 173 | 40047 | 29.35 | 48.13 |
+
 ## S4. Experimental pollen limitation
 
 GloPL distance association β = 0.09191, SE = 0.03806, normal-reference p = 0.01575 (1,408 measurement cells; 1,248 sites; 919 publications). Scores are matched by exact normalised accepted names and converted to 0–1. Distinct eligible samples are used for the two trait axes. Publication total weight equals one within each model; effect type and measurement conditions are considered. Supplemental-only and no-zero-constant sensitivities follow the V9 replay.
 
-### Table S6. Score–pollen limitation associations
+### Table S7. Score–pollen limitation associations
 | Scope | Score | Subset | Species | Cells | β | SE | p |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | All | reproductive | primary | 490 | 776 | -0.3148 | 0.0975 | 0.001246 |
@@ -162,7 +177,7 @@ GloPL distance association β = 0.09191, SE = 0.03806, normal-reference p = 0.01
 
 Geometry-matched bee richness is an animal-community correlate, not a measure of effective pollen delivery or of the loss of a functional guild. The matched model includes log isolation, area, four climate PCs and the original effort covariate. SC-adjusted models use the same eligible cohort as the common-cohort unadjusted model. In the northern Direct + source analysis, the conditional slope is negative; the corresponding All estimate is weaker and tropical estimates are not clear. In the archived post-V9 comparison, adding structural-absence records weakened the bee-depth slope on a common island cohort; this is material version dependence rather than unnoticed independent replication.
 
-### Table S7. Bee-richness associations with shallow/open prevalence
+### Table S8. Bee-richness associations with shallow/open prevalence
 | Scope | Region | SC | Common | Islands | β | 95% CI | p |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | All | N mid | False | False | 90 | -0.0298 | -0.0607 to 0.001098 | 0.05806 |

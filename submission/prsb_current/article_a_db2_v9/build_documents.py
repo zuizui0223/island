@@ -53,6 +53,19 @@ for source,base in [('MANUSCRIPT.md','01_Manuscript'),('SUPPLEMENTARY_INFORMATIO
   subprocess.run(['pandoc',str(tmp),'-f','markdown','-t','docx','--reference-doc',str(ref),'-o',str(dest)],check=True)
  # Native table paragraph style and spacing; row repeat, no split where practical.
  D=Document(dest)
+ if source=='MANUSCRIPT.md':
+  references=False
+  for par in D.paragraphs:
+   if re.match(r'^Figure [1-6]\.',par.text):
+    par.paragraph_format.keep_with_next=True
+    par.paragraph_format.keep_together=True
+   if par.text.strip()=='References':
+    references=True
+    continue
+   if references:
+    par.paragraph_format.space_after=Pt(3)
+    par.paragraph_format.line_spacing=1.0
+    for run in par.runs:run.font.size=Pt(10)
  for tab in D.tables:
   tab.autofit=False
   n=len(tab.columns)

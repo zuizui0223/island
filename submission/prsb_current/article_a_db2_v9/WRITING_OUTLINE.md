@@ -18,3 +18,6 @@ Across the world's island floras, recurrent reproductive assurance contrasts wit
 
 ## Writing direction
 Retain the existing clear narrative from the editorial parent; update every numerical statement and dataset definition from V9. Avoid repeated caveats but report material scope dependence and post-hoc selection transparently. No new version-dependent selection, no new acquisition, and no claim of whole-manuscript V9 reproduction until the specialized models and figure inputs are verified. Final review manuscript, six figures, SI and DOCX/PDF were rebuilt 2027-01-02. See README and the Article A V9 review package workflow.
+
+## Regional pollination-context revision
+V9 white-only descriptive shares (All): 14.1%, 17.0%, 23.9%, 25.5%; Direct + source: 15.0%, 18.5%, 26.6%, 29.3% (N mid, N high, tropics, S extra). White-containing highest in tropics. Add literature on tropical butterfly and bird opportunities and New Zealand fly-rich generalized visitation, distinguish current composition from ancestral/source-pool configurations; no guild effect estimated by V9. New Table S6 (pollen and bee tables now S7–S8). Figures and primary fits unchanged.
