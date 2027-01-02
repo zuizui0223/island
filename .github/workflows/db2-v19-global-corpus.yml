@@ -1,4 +1,4 @@
-name: DB2 V19 global taxonomy-linked multi-trait corpus
+name: DB2 V19b global taxonomy-linked multi-trait corpus
 on:
   push:
     branches: [analysis/db2-public-trait-expansion-20261231]
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: db2-v19-aggregate
+          name: db2-v19b-aggregate
           path: db2_v19_bulk/summary.json
       - name: Encrypt candidate fragments
         run: |
@@ -42,6 +42,6 @@ jobs:
           rm -f /tmp/db2_v19_key db2_v19_bulk/candidates.jsonl.gz
       - uses: actions/upload-artifact@v4
         with:
-          name: db2-v19-global-corpus
+          name: db2-v19b-global-corpus
           path: db2_v19_bulk/
           retention-days: 14

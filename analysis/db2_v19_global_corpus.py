@@ -1,5 +1,5 @@
 """One-pass roster-first floral/reproductive candidate extraction. No automatic evidence promotion."""
-import csv,collections as C,hashlib,io,json,os,pathlib as P,re,sys,zipfile,unicodedata,requests
+import itertools,csv,collections as C,hashlib,io,json,os,pathlib as P,re,sys,zipfile,unicodedata,requests
 REC='20027402'
 OUT=P.Path('db2_v19_bulk');OUT.mkdir(exist_ok=True)
 ROSTER=P.Path('data/v2/staging/gbif/collected/island_species_occurrences.csv.gz')
@@ -136,18 +136,20 @@ def alias_map(roster):
  with p.open('rb') as g:
   for b in iter(lambda:g.read(1<<20),b''):h.update(b)
  assert p.stat().st_size==f['size'] and 'md5:'+h.hexdigest()==f['checksum']
- name_to_ids=defaultdict(set)
+ name_to_ids=defaultdict(set); status_counts=C.Counter(); rank_counts=C.Counter()
  with zipfile.ZipFile(p) as z:
   member=next((n for n in z.namelist() if n.lower().endswith(('classification.txt','taxon.txt','taxa.txt','classification.csv'))),None)
   if not member:raise RuntimeError('Unknown backbone archive members '+str(z.namelist()[:20]))
   with z.open(member) as g:
-   rd=csv.DictReader(io.TextIOWrapper(g,encoding='utf-8-sig',errors='replace'),delimiter=',' if member.endswith('.csv') else '\t')
+   wrapper=io.TextIOWrapper(g,encoding='utf-8-sig',errors='replace'); first=wrapper.readline()
+   rd=csv.DictReader(itertools.chain([first],wrapper),delimiter='\t' if '\t' in first else ',')
    fields=rd.fieldnames
    # WFO standard Darwin Core labels; require all identity/status fields.
    assert {'taxonID','acceptedNameUsageID','taxonRank','taxonomicStatus'}<=set(fields),fields
    for row in rd:
-    if row['taxonRank'].lower()!='species':continue
-    status=row['taxonomicStatus'].lower()
+    rank=row['taxonRank'].strip().lower();rank_counts[rank]+=1
+    if rank!='species':continue
+    status=row['taxonomicStatus'].strip().lower();status_counts[status]+=1
     if status not in ('accepted','synonym'):continue
     n=(row.get('genus','')+' '+row.get('specificEpithet','')).strip()
     if not re.fullmatch(r'[A-Z][a-zA-Z-]+ [a-z][a-z-]+',n):
@@ -165,6 +167,8 @@ def alias_map(roster):
   links=by_id.get(next(iter(ss)),set())
   if len(links)==1 and n not in roster:a[n]=next(iter(links))
  rec=dict(record=18007552,doi=j.get('doi'),archive=f['key'],archive_md5=h.hexdigest(),unique_aliases=len(a),roster_unique_taxon_matches=sum(len(v) for v in by_id.values()),ambiguous_roster_taxa=sum(len(v)>1 for v in by_id.values()))
+ rec.update(status_counts=dict(status_counts),rank_counts=dict(rank_counts))
+ if len(a)<1000 or rec['roster_unique_taxon_matches']<10000: raise RuntimeError('Insufficient taxonomy matches: '+str(rec))
  return a,rec
 old_extract=extract
 # Explicit organs, adjectives or phrases only; broad candidates require owner-side evaluation.
