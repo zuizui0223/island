@@ -1,10 +1,14 @@
-# Article A — frozen DB2.0 V9 writing route
+# Article A — frozen DB2.0 V9 author-review revision
 
-**Active author-review baseline, 2 January 2027.** DB2.0 V9 is fixed for the manuscript, with the original 4,379-flora universe. The previous Article A review package ([PR #393](https://github.com/zuizui0223/island/pull/393)) is an editorial/figure-design parent, not the V9 numerical source. Use the version lock and replayed tables below. No further data expansion for this manuscript.
+The manuscript, six figures and supplementary information are based on the exact recovered V9 owner checkpoint (2027-01-01); this is not a new database release. V10–V24 remain legacy. The full V9 H1–H4 refit, new tropical paired-depth analysis and public rendering aggregates are in `results/`. The raw owner database and island-species inputs are not published by this revision.
 
-- [Version lock](../../../config/article_a_db2_v9_lock.json): exact archived input hashes, 16 H1 fits and 41 H2–H4 models replayed locally. [Original successful Actions run](https://github.com/zuizui0223/island/actions/runs/53075617408).
-- [H1](results/h1.json) · [H2–H4](results/h2_h3_h4.json) · [V9 North–South contrasts](results/regional_contrasts_v9.json) (from verified aggregate PR393, not rerun in this replay).
-- [Writing outline](WRITING_OUTLINE.md).
-- [Archived V10–V24 development](../../../legacy/db2-v10-v24/README.md). Selection occurred after exploratory versions were compared; preserve later-version sensitivity in audit and disclose material version dependence, particularly bee-depth. Do not promote later estimates or claim universal robustness.
+- `MANUSCRIPT.md`: primary English manuscript; six figures, plus bibliography.
+- `SUPPLEMENTARY_INFORMATION.md`: seven complete model-result tables, recovery and version-sensitivity notes.
+- `render_figures.py`, `make_si.py`, `build_documents.py`: regenerate the figures and Word/PDF from the versioned aggregates.
+- `rebuild_private.py`: owner-side reconstruction of per-island analytical inputs and paired-depth/plot aggregates; expects the recovered directory structure and original island_v2 code. Private input locations recorded in the recovery manifest.
+- `results/regional_contrasts_v9.json`: original V9 common-unit North–South contrast receipt (PR #393), not a new fit.
+- `results/world_outline.json`: simplified geographic context from https://github.com/johan/world.geo.json (country outlines, Natural Earth-derived); analytical island locations are shown only as 10° grid counts.
 
-The frozen V9 replay covers the focal endpoints, not every specialized analysis or plot required by the original manuscript. Recover the private V9 ledger and plotting inputs before rebuilding the six figures, tropical joint analysis, SI and Word/PDF. Do not combine V9 numerical results with prior unlabelled DB1 figures. Original scientific selector/history stays intact; this is an author-selected writing baseline, not a final submission.
+The GitHub Actions workflow Article A V9 review package regenerates the public figure PDFs/PNGs, manuscript and SI DOCX/PDF, and archives them as a downloadable review package. For local rendering install numpy, scipy, matplotlib, python-docx, pandoc and LibreOffice, then run `python render_figures.py; python make_si.py; python build_documents.py` in this directory.
+
+The retrospective V9 choice and material sensitivity of later expansions are documented in SI S1 and S5. The review draft does not assert a causal pollinator mechanism or a universal H2 hemisphere interaction; source-specific rights, author information, data access and author review of AI-assisted drafting remain pending before submission.

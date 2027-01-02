@@ -1,0 +1,69 @@
+import json,pathlib
+P=pathlib.Path(__file__).parent;R=P/'results'
+h1=json.load(open(R/'h1_full.json'));h2=json.load(open(R/'h2_full.json'));h3=json.load(open(R/'h3_full.json'));h4=json.load(open(R/'h4_full.json'));pair=json.load(open(R/'paired_v9.json'));con=json.load(open(R/'regional_contrasts_v9.json'))
+def f(x):return '—' if x is None else f'{x:.4g}'
+def tbl(head,rows):return '| '+' | '.join(head)+' |\n| '+' | '.join(['---']*len(head))+' |\n'+'\n'.join('| '+' | '.join(map(str,row))+' |' for row in rows)+'\n\n'
+reg={'northern_midlatitude':'N mid','northern_high_latitude':'N high','tropical':'Tropical','southern_extratropical':'S extra'}
+sc={'v9_partial_all':'All','v9_partial_direct':'Direct + source'}
+s='''# Supplementary information
+
+Reproductive assurance increases with island isolation while floral architecture diverges across regions
+
+## S1. Sampling, source material and frozen input
+
+The 4,379-flora union is a fixed subset of the 4,505 recorded floras; 1,037,175 unique island–species pairs are retained. The original geography comprises 8,264 units. The recovered owner V9 checkpoint (1 January 2027) contains the complete versioned All and Direct + source state tables, candidate ledger and reviewed evidence. Exact original occurrence, geography and roster hashes were verified by the replay. All contains 326,805 atomic rows and Direct + source 180,662; 231,879 of 318,885 target species-axes were resolved in the original V9 receipt. Of 326,805 All atomic rows, 2,532 signatures fail the allowed-state ontology; Direct + source has none. The frozen analysis is reproduced without silently modifying those rows. Focal classifiers exclude unrecognised values. The original prospective evidence grades and any rights restrictions are retained and no new permission is inferred.
+
+The source-augmented V9 is an author-selected, retrospectively chosen checkpoint after several DB2 versions were examined. V10–V24 are retained in the legacy archive, with mixed and null findings. Later expansions changed some estimates, including attenuation of the northern bee-depth association. These are not independent samples or confirmatory replications, and V9 is not claimed to be the only admissible database. The prior mixed-version review comparison remains archived in PR #393. The historical Actions replay of 57 focal aggregate inputs agreed with its local parent at tolerance 10⁻⁶; in this turn the full original V9 input tables were recovered and the local 56 H1, 16 H2, 12 H3b and 12 bee models rerun, plus the unchanged H3a gradient. H1 point estimates differed by at most 2.08 × 10⁻⁶; H2, H3b and H4 coefficients matched to floating-point precision. The new paired-depth comparison uses V9 source states, not later versions.
+
+## S2. Reproductive assurance and individual floral traits
+
+SC is compatibility, mating system is realised predominantly or obligately selfing versus outcrossing, and autonomous/delayed selfing is visitor-independent capacity versus absent. Binary trait definitions and denominators follow the frozen original configuration; intermediate depth and unclassifiable trait states are not in the shallow/open-versus-deep denominator. Seven traits × four regions per evidence scope are reproduced. Individual tests are nominal two-sided with cluster-t intervals; dependence among traits and geographic blocks is not equivalent to 28 independent trials. The All and Direct + source scopes share records.
+
+### Table S1. Complete V9 traitwise estimates
+
+'''
+s+=tbl(['Scope','Region','Outcome','Islands','β','95% CI','p'],[[sc[r['scope']],reg[r['context']],r['outcome'].replace('_',' '),r['n_islands'],f(r.get('estimate')),f(r.get('ci_low'))+' to '+f(r.get('ci_high')),f(r.get('p_two_sided'))] for r in h1])
+s+='''## S3. Regional accessibility and morphological reassembly
+
+Scores use the fixed three components and at least two informative states. Composite accessibility slopes are conditional on measured reproductive assurance, climate and area. Normal-reference p values match the V9 replay. The All northern-midlatitude p value lies near the conventional threshold; a finite-cluster t reference is slightly more conservative. Positive southern composite estimates coexist with an opposite binary-depth response. A difference in the p values of two regional slopes is not evidence that the slopes differ.
+
+### Table S2. Adjusted and unadjusted accessibility
+
+'''
+s+=tbl(['Scope','Region','Adjusted','Islands','β','SE','p'],[[sc[r['scope']],reg[r['context']],str(r['conditional']),r['n_islands'],f(r['coefficients']['z_log_distance_to_continent_km']['estimate']),f(r['coefficients']['z_log_distance_to_continent_km']['se']),f(r['coefficients']['z_log_distance_to_continent_km']['p'])] for r in h2])
+s+='''### Table S3. Common-unit northern-minus-southern slopes
+
+Original V9 aggregate contrasts from PR #393; not refitted in this supplement. Regional coefficients and errors are divided by within-cohort distance standard deviations. Holm within four-comparison families.
+'''
+s+=tbl(['Scope','Endpoint','North','Difference','95% CI','Holm p'],[[r['scope'],r['endpoint'].replace('_',' '),reg[r['north']],f(r['difference']),f(r['ci_low'])+' to '+f(r['ci_high']),f(r['p_holm_four'])] for r in con])
+s+='''### Table S4. Within-island depth-conditioned radial symmetry
+
+Single-state radial or bilateral symmetry, shallow/open or deep tube; ≥5 species per class and ≥10 paired species. The paired fraction of flora is included in the model alongside log carrier number, geographical and climate covariates. A paired marginal contrast (radial prevalence minus shallow/open prevalence) provides the second endpoint for the eight-slot Holm family. Insufficient support is not a biological null. Points in figure 4 are binned observations; adjusted comparisons are whole-flora estimates, not carrier-specific reproduction.
+'''
+s+=tbl(['Scope','Region','Islands','Deep β','Shallow β','Difference','95% CI','Holm p'],[[r['scope'],reg[r['region']],r.get('n',r.get('difference',{}).get('n')),f(r.get('pdeep',{}).get('beta')),f(r.get('pshallow',{}).get('beta')),f(r.get('difference',{}).get('beta')), ' to '.join(map(f,r.get('difference',{}).get('ci',[]))) or '—',f(r.get('difference',{}).get('holm8'))] for r in pair])
+s+='''### Table S5. Tropical paired slopes before/after reproductive adjustment
+
+Each row uses identical islands before and after adjustment; minimum ten informative reproductive species. The 95% intervals and p values are spatial-cluster t references. The three adjustments are overlapping diagnostic fits, not independent replication.
+'''
+s+=tbl(['Scope','Adjustment','Islands','Before β','After β','After 95% CI','After p'],[[r['scope'],k,r[k]['after']['n'],f(r[k]['before']['beta']),f(r[k]['after']['beta']),' to '.join(map(f,r[k]['after']['ci'])),f(r[k]['after']['p'])] for r in pair if r['region']=='tropical' for k in ['min2','SC','autonomy'] if k in r])
+s+='''## S4. Experimental pollen limitation
+
+GloPL distance association β = 0.09191, SE = 0.03806, normal-reference p = 0.01575 (1,408 measurement cells; 1,248 sites; 919 publications). Scores are matched by exact normalised accepted names and converted to 0–1. Distinct eligible samples are used for the two trait axes. Publication total weight equals one within each model; effect type and measurement conditions are considered. Supplemental-only and no-zero-constant sensitivities follow the V9 replay.
+
+### Table S6. Score–pollen limitation associations
+'''
+s+=tbl(['Scope','Score','Subset','Species','Cells','β','SE','p'],[[sc[r['scope']],r['family'],r['analysis'].replace('_',' '),r['n_species'],r['n_cells'],f(r['estimate']),f(r['se']),f(r['two_sided_p'])] for r in h3['h3b']])
+s+='''## S5. Native bee richness and flower depth
+
+Geometry-matched bee richness is an animal-community correlate, not a measure of effective pollen delivery or of the loss of a functional guild. The matched model includes log isolation, area, four climate PCs and the original effort covariate. SC-adjusted models use the same eligible cohort as the common-cohort unadjusted model. In the northern Direct + source analysis, the conditional slope is negative; the corresponding All estimate is weaker and tropical estimates are not clear. In the archived post-V9 comparison, adding structural-absence records weakened the bee-depth slope on a common island cohort; this is material version dependence rather than unnoticed independent replication.
+
+### Table S7. Bee-richness associations with shallow/open prevalence
+'''
+s+=tbl(['Scope','Region','SC','Common','Islands','β','95% CI','p'],[[sc[r['scope']],reg[r['region']],str(r['sc']),str(r['common']),r['n'],f(r['bee_given_distance']['beta']),f(r['bee_given_distance']['ci_low'])+' to '+f(r['bee_given_distance']['ci_high']),f(r['bee_given_distance']['p'])] for r in h4])
+s+='''## S6. Figure data and reproducibility
+
+The source-to-figure pipeline re-joins the V9 owner state tables and fixed roster, with island-level counts and score tables retained in owner custody. Only aggregate values, curves and bins (at least ten observations per bin) are deposited here. Geographic grid counts contain no trait states. Models are displayed at mean standardised covariates or as marginal predictions over the observed covariate distribution, with pointwise intervals on explicit coefficient panels. The main figures do not use the former DB1 point estimates. This package is an author-review manuscript, not a final journal typeset proof. The original native-compatible and grade-specific specialised sensitivities from DB1 have not been represented as V9 replications; they remain in the historical SI and may be used only with their version disclosed.
+
+The frozen-source and reconstruction manifest, original input references and rendering scripts are provided in the repository. The private owner ledger and island-level trait data are not automatically redistributed; review-access arrangements remain to be verified. Final author details, funding, conflicts, author contributions and journal-specific generative AI disclosure are pending owner confirmation.
+'''
+(P/'SUPPLEMENTARY_INFORMATION.md').write_text(s)

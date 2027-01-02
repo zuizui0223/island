@@ -1,0 +1,26 @@
+{
+  "checkpoint": "island_DB2_v9_fulltext_refit_checkpoint_20270101.zip",
+  "frozen_version": "DB2.0 V9",
+  "all_atomic_records": 326805,
+  "direct_plus_source_atomic_records": 180662,
+  "resolved_species_axis_cells": 231879,
+  "target_species_axis_cells": 318885,
+  "target_angiosperm_species": 106295,
+  "frozen_islands": 4379,
+  "frozen_island_species_pairs": 1037175,
+  "sha256_all": "bd119cd0d0ff1f92935c003d06e147dbab3d57a18226529884a8979127387429",
+  "sha256_direct_plus_source": "9230354d31cf4f69ce59a5c44d980e0dc96b95218c131604f8f359596fc2af52",
+  "invalid_all_atomic_signatures": 2532,
+  "invalid_direct_plus_source_atomic_signatures": 0,
+  "refit": {"traitwise":56,"accessibility":16,"pollen_score":12,"bee":12,"pollen_gradient":1,"largest_h1_beta_difference":0.0000020747325,"other_focal_coefficients":"float precision agreement"},
+  "owner_inputs": [
+    "run42/restore/run19/work/owner_all_candidate.json",
+    "run42/restore/run19/work/owner_direct_plus_source.json",
+    "run38/replay/owner/data/v2/staging/gbif/collected/island_species_occurrences.csv.gz",
+    "run38/replay/owner/results/geography_20260924/corrected_geography_covariates.csv",
+    "run38/replay/owner/config/db2_frozen_h1_islands.txt",
+    "run38/replay/source/GloPL.csv",
+    "run38/bee/match"
+  ],
+  "scope": "V9 primary replay and paired-depth analysis; no claim to rerun native-compatible or all historical DB1 specialised analyses"
+}

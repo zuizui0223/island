@@ -1,0 +1,45 @@
+name: Article A V9 review package
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'submission/prsb_current/article_a_db2_v9/**'
+      - '.github/workflows/article-a-v9-review-package.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: submission/prsb_current/article_a_db2_v9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pandoc libreoffice-writer poppler-utils fonts-liberation
+          python -m pip install numpy scipy matplotlib python-docx
+      - run: |
+          python render_figures.py
+          python make_si.py
+          python build_documents.py
+          test "$(find figures -name 'Figure_*.pdf' | wc -l)" -eq 6
+          test "$(find REVIEWER_FILES -name '*.pdf' | wc -l)" -eq 2
+          test "$(find REVIEWER_FILES -name '*.docx' | wc -l)" -eq 2
+          pdfinfo REVIEWER_FILES/01_Manuscript.pdf
+          pdfinfo REVIEWER_FILES/02_Supplementary_information.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Article-A-V9-author-review
+          path: |
+            submission/prsb_current/article_a_db2_v9/MANUSCRIPT.md
+            submission/prsb_current/article_a_db2_v9/SUPPLEMENTARY_INFORMATION.md
+            submission/prsb_current/article_a_db2_v9/figures/
+            submission/prsb_current/article_a_db2_v9/REVIEWER_FILES/
+            submission/prsb_current/article_a_db2_v9/results/
+            submission/prsb_current/article_a_db2_v9/raw_recovery_20270102.json
+          if-no-files-found: error
