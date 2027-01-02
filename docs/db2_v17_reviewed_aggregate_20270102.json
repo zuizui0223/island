@@ -1,0 +1,57 @@
+{
+  "all_v16": 329549,
+  "all_v17": 329671,
+  "direct_v16": 183620,
+  "direct_v17": 183652,
+  "new_by_trait": {
+    "floral_form": 77,
+    "tube_depth_class": 35,
+    "autonomous_selfing_capacity": 10
+  },
+  "direct_added_by_trait": {
+    "tube_depth_class": 11,
+    "floral_form": 11,
+    "autonomous_selfing_capacity": 10
+  },
+  "axis_v16": 231980,
+  "axis_v17": 231981,
+  "axis_denominator": 318885,
+  "reviewed_dispositions": {
+    "conflict_source_sets": 4,
+    "new": 122,
+    "corroborates": 10,
+    "conflict_existing": 4
+  },
+  "trait_counts": {
+    "floral_form": {
+      "all_v16": 18152,
+      "all_v17": 18229,
+      "direct_v16": 9031,
+      "direct_v17": 9042
+    },
+    "tube_depth_class": {
+      "all_v16": 12247,
+      "all_v17": 12282,
+      "direct_v16": 6049,
+      "direct_v17": 6060
+    },
+    "self_incompatibility": {
+      "all_v16": 30418,
+      "all_v17": 30418,
+      "direct_v16": 8021,
+      "direct_v17": 8021
+    },
+    "autonomous_selfing_capacity": {
+      "all_v16": 19819,
+      "all_v17": 19829,
+      "direct_v16": 4622,
+      "direct_v17": 4632
+    },
+    "floral_symmetry": {
+      "all_v16": 88507,
+      "all_v17": 88507,
+      "direct_v16": 77992,
+      "direct_v17": 77992
+    }
+  }
+}

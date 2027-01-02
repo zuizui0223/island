@@ -1,0 +1,39 @@
+name: DB2 V18 OA supplemental tables bulk retrieval
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v18-supplement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests openpyxl
+      - name: Verify certificate
+        run: |
+          openssl x509 -in config/db2_owner_replay_public_20270101.pem -noout
+          printf probe | openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out /tmp/db2_probe.enc
+      - run: python analysis/db2_v18_supplement.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-v18-supplement-aggregate
+          path: db2_v18_supplement/summary.json
+      - name: Seal source fragments
+        run: |
+          openssl rand -hex 32 > /tmp/db2_v18_key
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -pass file:/tmp/db2_v18_key -in db2_v18_supplement/candidates.jsonl.gz -out db2_v18_supplement/candidates.enc
+          openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/db2_v18_key -out db2_v18_supplement/key.enc
+          rm -f /tmp/db2_v18_key db2_v18_supplement/candidates.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-v18-supplement
+          path: db2_v18_supplement/
+          retention-days: 14
