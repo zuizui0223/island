@@ -16,12 +16,22 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests lxml
+      - name: Verify certificate before any acquisition
+        run: |
+          openssl x509 -in config/db2_owner_replay_public_20270101.pem -noout
+          printf probe | openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out /tmp/db2_probe.enc
       - run: python analysis/db2_v17_article_bulk.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-v17-articles-aggregate
+          path: db2_v17_articles/summary.json
+          retention-days: 30
       - name: Encrypt private review candidates
         run: |
           openssl rand -hex 32 > /tmp/db2_v17_key
           openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -pass file:/tmp/db2_v17_key -in db2_v17_articles/candidates.jsonl.gz -out db2_v17_articles/candidates.enc
-          openssl pkeyutl -encrypt -pubin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/db2_v17_key -out db2_v17_articles/key.enc
+          openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/db2_v17_key -out db2_v17_articles/key.enc
           rm -f /tmp/db2_v17_key db2_v17_articles/candidates.jsonl.gz
       - uses: actions/upload-artifact@v4
         with:

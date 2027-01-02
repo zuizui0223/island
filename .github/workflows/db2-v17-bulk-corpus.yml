@@ -20,13 +20,23 @@ jobs:
         with:
           path: /tmp/db2-corpus-20027402.zip
           key: db2-corpus-20027402-e2b6abdf
+      - name: Verify certificate before any acquisition
+        run: |
+          openssl x509 -in config/db2_owner_replay_public_20270101.pem -noout
+          printf probe | openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out /tmp/db2_probe.enc
       - run: python analysis/db2_v17_bulk_corpus.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-v17-corpus-aggregate
+          path: db2_v17_receipt/summary.json
+          retention-days: 30
       - name: Seal source fragments for owner-side review
         if: success()
         run: |
           openssl rand -hex 32 > /tmp/db2_v17_key
           openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -pass file:/tmp/db2_v17_key -in db2_v17_receipt/candidates.jsonl.gz -out db2_v17_receipt/candidates.enc
-          openssl pkeyutl -encrypt -pubin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/db2_v17_key -out db2_v17_receipt/key.enc
+          openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/db2_v17_key -out db2_v17_receipt/key.enc
           rm -f /tmp/db2_v17_key db2_v17_receipt/candidates.jsonl.gz
       - uses: actions/upload-artifact@v4
         if: success()
