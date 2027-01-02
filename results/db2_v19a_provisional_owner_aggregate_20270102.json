@@ -1,0 +1,18 @@
+{
+  "version": "V19a provisional owner overlay",
+  "all_before": 329671,
+  "all_after": 329755,
+  "direct_plus_source_unchanged": 183652,
+  "new_by_trait": {
+    "inflorescence_display": 74,
+    "flower_primary_color": 10
+  },
+  "axis_before": 231981,
+  "axis_after": 231992,
+  "axis_denominator": 318885,
+  "review_candidates": 197,
+  "source_held": 113,
+  "new_species_axis": 11,
+  "skipped": {},
+  "policy": "Only non-conflicting exact focal source excerpts, manual fragment review; provisional All only, no Direct upgrade; original snapshot preserved. No model reanalysis."
+}
