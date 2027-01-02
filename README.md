@@ -1,4 +1,6 @@
-# Island — Chapter 1 corrected submission baseline
+# Island — Article A: DB2.0 V9 frozen writing baseline
+
+**2 January 2027 — active writing route:** [Article A DB2.0 V9](submission/prsb_current/article_a_db2_v9/README.md). The author has fixed V9 for manuscript development, using the 4,379-flora union. [Version lock](config/article_a_db2_v9_lock.json) and replayed aggregate results are authoritative for the V9 focal endpoints. [V10–V24 legacy archive](legacy/db2-v10-v24/README.md) retains all exploratory work. The older manuscript packages and scientific baseline below remain historical/editorial parents, not regenerated V9 products. No new acquisition is planned for this paper.
 
 **Article B code transfer (8 December):** [Island-B](https://github.com/zuizui0223/island-B) is the separate manuscript/analysis home. The general six-pair prediction scripts and three dedicated workflows are no longer active here; [exact handoff and custody boundary](docs/ARTICLE_B_CODE_HANDOFF_20261208.md).
 

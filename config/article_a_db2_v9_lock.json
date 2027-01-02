@@ -1,0 +1,53 @@
+{
+  "status": "author_selected_frozen_writing_baseline_not_submission",
+  "version": "DB2.0 V9 (v9_partial_all / v9_partial_direct)",
+  "date_jst": "2027-01-02",
+  "target_island_union": 4379,
+  "axis_coverage": {
+    "resolved": 231879,
+    "eligible": 318885,
+    "source": "PR393 SOURCE/SUPPLEMENTARY_INFORMATION.md section S4.6"
+  },
+  "input_source": {
+    "repository": "zuizui0223/island",
+    "commit": "b55d4781e19a15214ac1324e1c6606d33494c0b1",
+    "input_path": "results/db2_v9_model_input",
+    "bundle_sha256": "6a186be762df760200cc61d8bc245035a703d722aebcf6695cd4fa2f6e839def",
+    "parts": {
+      "bundle.part.000": "467468379865e3529fc0bf6204388b003ebf6eae89ad9dbdb0fecc23e2fc0bec",
+      "bundle.part.001": "111d60f18eab4f631c313d71cf690e1bb3935c5fc8f1bb51032ea83eee40521f",
+      "bundle.part.002": "b7c23ca79aba932eee4057847b7ddb47645f8490b07aa6d1721084a732b852c8",
+      "bundle.part.003": "dbfb163271e099d29adcb451d88249ad6c73375d15e85bbe6b655e29fb7fc00f",
+      "bundle.part.004": "6ab0dcd507b067ef9dbc7fb5247922f4f02c21f06646e5b4ef941155192fc80d",
+      "bundle.part.005": "e464752d1c22c7dfe7ebad407daf76cae78894d73897b292552b9862f436f032",
+      "bundle.part.006": "79623f0604050395dcff01d110a0e875c1e80d7e6851a62fa18c2e97e0f69d82",
+      "bundle.part.007": "39069da212c2aa76ec5f2669485ddc9e708d184f15e069ebd631e86748538266",
+      "bundle.part.008": "c6e95910a9a48ee5a40c788c783beb1ec6f0b8611b35bb191feda71fbc153972",
+      "bundle.part.009": "c94ce73cd6ab2b7a6e2d26c5d50243280d432ca18b77fa8e69672cd85fc4b5cf"
+    },
+    "historical_actions_run": 53075617408,
+    "script": "analysis/db2_v9_remote_refit.py"
+  },
+  "replay": {
+    "execution": "local replay of published anonymized H1 likelihood designs and H2-H4 normal equations, not original private raw-data reconstruction",
+    "h1_models": 16,
+    "other_models": 41,
+    "results_sha256": {
+      "h1.json": "ff728940661c6bb03fa5d937da9c0386b61e775a066d9f59d5bf87bfb2a235a8",
+      "h2_h3_h4.json": "d90a26b93ad57bbf9e073d7a9f810ab6a3fbc8809da8050af0726e82e4debd20"
+    }
+  },
+  "primary_scope": {
+    "H1": "v9_partial_all, species-direct-plus-source sensitivity",
+    "H2": "v9_partial_all reproductive-adjusted composite; species-direct-plus-source sensitivity",
+    "H3a": "fixed independent GloPL gradient",
+    "H3b": "v9_partial_direct minimum-two scores; All sensitivity",
+    "H4": "v9_partial_direct single-state depth; All sensitivity"
+  },
+  "legacy": {
+    "branch": "legacy/db2-v10-v24-20270102",
+    "commit": "b55d4781e19a15214ac1324e1c6606d33494c0b1",
+    "policy": "post-v9 acquisitions and results archived; selection made after versions evaluated, disclose version sensitivity and retain contradictory results. Do not mix later versions with v9 primary estimates."
+  },
+  "unreplayed": "Original specialized tropical depth x symmetry, seven-trait complete H1, native-compatible and auxiliary models, per-island plotting data, full private V9 trait ledger and corresponding Word/PDF not yet verified/rebuilt from V9. No silent reuse of DB1 figures or statistics."
+}

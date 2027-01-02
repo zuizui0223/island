@@ -1,0 +1,258 @@
+[
+  {
+    "version": 9,
+    "scope": "all",
+    "endpoint": "shallow_open_tube",
+    "north": "northern_midlatitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 1808,
+      "G": 83,
+      "beta": 0.010537882939338649,
+      "se": 0.013574888662376834,
+      "regional_beta": 0.023029107047173786,
+      "regional_p": 0.43981842906053176,
+      "distance_sd": 2.1853637186654002
+    },
+    "south_stats": {
+      "n": 208,
+      "G": 36,
+      "beta": -0.0795508179834939,
+      "se": 0.020888020712742695,
+      "regional_beta": -0.22424263583113524,
+      "regional_p": 0.0005412918959752818,
+      "distance_sd": 2.8188602143307144
+    },
+    "difference": 0.09008870092283254,
+    "se": 0.024911583881638173,
+    "df": 65.79845090767205,
+    "p": 0.000579919382131341,
+    "ci_low": 0.040348275064121766,
+    "ci_high": 0.1398291267815433,
+    "p_holm_four": 0.002319677528525364
+  },
+  {
+    "version": 9,
+    "scope": "all",
+    "endpoint": "shallow_open_tube",
+    "north": "northern_high_latitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 206,
+      "G": 49,
+      "beta": 0.14940518642820072,
+      "se": 0.06937379318649876,
+      "regional_beta": 0.3638749932791595,
+      "regional_p": 0.036321174421571435,
+      "distance_sd": 2.435491042702363
+    },
+    "south_stats": {
+      "n": 208,
+      "G": 36,
+      "beta": -0.0795508179834939,
+      "se": 0.020888020712742695,
+      "regional_beta": -0.22424263583113524,
+      "regional_p": 0.0005412918959752818,
+      "distance_sd": 2.8188602143307144
+    },
+    "difference": 0.2289560044116946,
+    "se": 0.07245020766277396,
+    "df": 56.461219644371525,
+    "p": 0.0025343659254522645,
+    "ci_low": 0.0838469564302271,
+    "ci_high": 0.3740650523931621,
+    "p_holm_four": 0.007603097776356794
+  },
+  {
+    "version": 9,
+    "scope": "all",
+    "endpoint": "adjusted_accessibility",
+    "north": "northern_midlatitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 1922,
+      "G": 85,
+      "beta": 0.009768412744015366,
+      "se": 0.0049678021709107885,
+      "regional_beta": 0.021637628630973616,
+      "regional_p": 0.04925877703880959,
+      "distance_sd": 2.215060849494709
+    },
+    "south_stats": {
+      "n": 229,
+      "G": 38,
+      "beta": 0.01852331469845033,
+      "se": 0.015133768820282043,
+      "regional_beta": 0.05204658925679027,
+      "regional_p": 0.22096265556418815,
+      "distance_sd": 2.8097881024039673
+    },
+    "difference": -0.008754901954434966,
+    "se": 0.015928277280203497,
+    "df": 45.17239258190393,
+    "p": 0.5852700860096077,
+    "ci_low": -0.04083272033902745,
+    "ci_high": 0.02332291643015752,
+    "p_holm_four": 0.5852700860096077
+  },
+  {
+    "version": 9,
+    "scope": "all",
+    "endpoint": "adjusted_accessibility",
+    "north": "northern_high_latitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 324,
+      "G": 59,
+      "beta": 0.04537012768773292,
+      "se": 0.012010484697137393,
+      "regional_beta": 0.11480378838714914,
+      "regional_p": 0.00015838288543504477,
+      "distance_sd": 2.5303827482546306
+    },
+    "south_stats": {
+      "n": 229,
+      "G": 38,
+      "beta": 0.01852331469845033,
+      "se": 0.015133768820282043,
+      "regional_beta": 0.05204658925679027,
+      "regional_p": 0.22096265556418815,
+      "distance_sd": 2.8097881024039673
+    },
+    "difference": 0.02684681298928259,
+    "se": 0.019320525390524774,
+    "df": 78.43617375578114,
+    "p": 0.16859775565469884,
+    "ci_low": -0.011614029576286121,
+    "ci_high": 0.0653076555548513,
+    "p_holm_four": 0.3371955113093977
+  },
+  {
+    "version": 9,
+    "scope": "direct",
+    "endpoint": "shallow_open_tube",
+    "north": "northern_midlatitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 1804,
+      "G": 83,
+      "beta": 0.011303029689623715,
+      "se": 0.013592378361961038,
+      "regional_beta": 0.02471731353286067,
+      "regional_p": 0.40806609500071167,
+      "distance_sd": 2.1867865706440983
+    },
+    "south_stats": {
+      "n": 196,
+      "G": 36,
+      "beta": -0.061814093105636916,
+      "se": 0.02642106877545013,
+      "regional_beta": -0.17692312571887125,
+      "regional_p": 0.025138330916483792,
+      "distance_sd": 2.8621810469097926
+    },
+    "difference": 0.07311712279526063,
+    "se": 0.02971238167451025,
+    "df": 54.35285813869032,
+    "p": 0.017068011993659624,
+    "ci_low": 0.013556239800256352,
+    "ci_high": 0.1326780057902649,
+    "p_holm_four": 0.051204035980978876
+  },
+  {
+    "version": 9,
+    "scope": "direct",
+    "endpoint": "shallow_open_tube",
+    "north": "northern_high_latitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 201,
+      "G": 46,
+      "beta": 0.14512767570361632,
+      "se": 0.07021871373674164,
+      "regional_beta": 0.3513319990865126,
+      "regional_p": 0.04453576913774181,
+      "distance_sd": 2.4208476941642223
+    },
+    "south_stats": {
+      "n": 196,
+      "G": 36,
+      "beta": -0.061814093105636916,
+      "se": 0.02642106877545013,
+      "regional_beta": -0.17692312571887125,
+      "regional_p": 0.025138330916483792,
+      "distance_sd": 2.8621810469097926
+    },
+    "difference": 0.20694176880925325,
+    "se": 0.07502493341602867,
+    "df": 57.17063432315739,
+    "p": 0.0077891599201381405,
+    "ci_low": 0.056716648324858204,
+    "ci_high": 0.35716688929364826,
+    "p_holm_four": 0.031156639680552562
+  },
+  {
+    "version": 9,
+    "scope": "direct",
+    "endpoint": "adjusted_accessibility",
+    "north": "northern_midlatitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 1899,
+      "G": 84,
+      "beta": 0.0077892065593154125,
+      "se": 0.00469409579980482,
+      "regional_beta": 0.01724352365961339,
+      "regional_p": 0.09704276726759314,
+      "distance_sd": 2.213771521951898
+    },
+    "south_stats": {
+      "n": 217,
+      "G": 38,
+      "beta": 0.023872475685291532,
+      "se": 0.011154563091245618,
+      "regional_beta": 0.06804890486233439,
+      "regional_p": 0.032342374927859574,
+      "distance_sd": 2.8505172969664447
+    },
+    "difference": -0.01608326912597612,
+    "se": 0.012102016903571251,
+    "df": 50.55835161796172,
+    "p": 0.18982311740374325,
+    "ci_low": -0.040384235956938436,
+    "ci_high": 0.008217697704986197,
+    "p_holm_four": 0.3796462348074865
+  },
+  {
+    "version": 9,
+    "scope": "direct",
+    "endpoint": "adjusted_accessibility",
+    "north": "northern_high_latitude",
+    "south": "southern_extratropical",
+    "north_stats": {
+      "n": 305,
+      "G": 56,
+      "beta": 0.03957854536151983,
+      "se": 0.012528785522069636,
+      "regional_beta": 0.09996273106252263,
+      "regional_p": 0.0015830663895384667,
+      "distance_sd": 2.5256797628472527
+    },
+    "south_stats": {
+      "n": 217,
+      "G": 38,
+      "beta": 0.023872475685291532,
+      "se": 0.011154563091245618,
+      "regional_beta": 0.06804890486233439,
+      "regional_p": 0.032342374927859574,
+      "distance_sd": 2.8505172969664447
+    },
+    "difference": 0.015706069676228295,
+    "se": 0.016774824720830937,
+    "df": 91.39193318149161,
+    "p": 0.35159239074709014,
+    "ci_low": -0.017613133887091407,
+    "ci_high": 0.049025273239548,
+    "p_holm_four": 0.3796462348074865
+  }
+]
