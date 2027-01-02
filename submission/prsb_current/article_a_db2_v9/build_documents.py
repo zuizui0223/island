@@ -44,6 +44,13 @@ for source,base in [('MANUSCRIPT.md','01_Manuscript'),('SUPPLEMENTARY_INFORMATIO
      for ci,v in enumerate(row):
       tab.cell(ri,ci).text=v
     continue
+   elif re.match(r'^### Figure S[12]\.',line):
+    n=re.match(r'^### Figure S([12])\.',line)[1]; h=D.add_heading(line[4:],level=3);h.paragraph_format.keep_with_next=True
+    i+=1
+    while i<len(lines) and not lines[i].strip():i+=1
+    if i<len(lines):
+     par=D.add_paragraph(lines[i]);par.paragraph_format.keep_with_next=True;i+=1
+    D.add_picture(str(P/'figures'/f'Supp_Figure_{n}.png'),width=Inches(6.45));continue
    elif line.startswith('#'):
     level=len(line)-len(line.lstrip('#'));D.add_heading(line[level:].strip(),level=min(level,3))
    elif line.strip():D.add_paragraph(line)

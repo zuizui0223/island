@@ -29,6 +29,7 @@ jobs:
           python build_documents.py
           python validate_review.py
           test "$(find figures -name 'Figure_*.pdf' | wc -l)" -eq 6
+          test "$(find figures -name 'Supp_Figure_*.pdf' | wc -l)" -eq 2
           test "$(find REVIEWER_FILES -name '*.pdf' | wc -l)" -eq 2
           test "$(find REVIEWER_FILES -name '*.docx' | wc -l)" -eq 2
           pdfinfo REVIEWER_FILES/01_Manuscript.pdf
