@@ -1,0 +1,1263 @@
+{
+  "version": "DB2 V24 independent-source candidate",
+  "acquisition_run": 53247465076,
+  "artifact_id": 18445497228,
+  "source_commit": "654ecf886f6e8bf7670a42c499af6ac125040f44",
+  "refit_execution": "local checkpoint replay; not GitHub Actions",
+  "permutation_and_focal": {
+    "version": "V24 provisional permutation repair + focal treatment acquisition",
+    "all_before": 330057,
+    "all_after": 330138,
+    "invalid_before": 2532,
+    "invalid_after": 0,
+    "closed_permutation_species": 900,
+    "original_primary_provenance_status": "historical snapshot downloaded in prior turn; full historical row lineage artifact unavailable (404); permutation is structural reconstruction, not source-certified species measurement",
+    "source_crosscheck": {
+      "no_independent_source_set": 2404,
+      "existing_source_exact": 27,
+      "existing_source_nonidentical": 101
+    },
+    "direct_plus_source_unchanged": 183652,
+    "new_species": 80,
+    "new_by_trait": {
+      "autonomous_selfing_capacity": 23,
+      "self_incompatibility": 2,
+      "cleistogamy": 1,
+      "tube_depth_class": 55
+    },
+    "source_backed_repaired_by_trait": {},
+    "candidate_review_dispositions": {
+      "unchanged_direct": 21,
+      "new_source_backed_candidate": 81,
+      "existing_valid_preserved": 1,
+      "historical_source_conflict_hold": 6
+    },
+    "axis_denominator": 318885,
+    "axis_before": 232036,
+    "axis_after": 232038,
+    "strict_axis_after": 231694,
+    "priority_candidate_keys": 512,
+    "policy": "All inferred permutations are low/provisional; original Direct never replaced; source-only sensitivity excludes unverified repaired cells. No API; manually reviewed focal treatments. Existing valid observations retained."
+  },
+  "independent": {
+    "source_raw_claims": {
+      "Keasar_Bodner:tube_depth_class": 2772,
+      "Keasar_Bodner:floral_symmetry": 4691,
+      "Keasar_Bodner:floral_form": 3446,
+      "PROTEUS:floral_symmetry": 316,
+      "PROTEUS:mating_system": 88,
+      "PROTEUS:self_incompatibility": 323,
+      "PROTEUS:autonomous_selfing_capacity": 195
+    },
+    "source_matched_claims": {
+      "Keasar_Bodner:floral_symmetry": 2862,
+      "Keasar_Bodner:floral_form": 2093,
+      "Keasar_Bodner:tube_depth_class": 1650,
+      "PROTEUS:floral_symmetry": 267,
+      "PROTEUS:mating_system": 79,
+      "PROTEUS:self_incompatibility": 272,
+      "PROTEUS:autonomous_selfing_capacity": 162
+    },
+    "matched_unique_keys": 6042,
+    "matched_species": 2752,
+    "new_cells_by_trait": {
+      "floral_form": 388,
+      "floral_symmetry": 63,
+      "tube_depth_class": 37,
+      "mating_system": 3,
+      "autonomous_selfing_capacity": 7,
+      "self_incompatibility": 4
+    },
+    "source_backed_repairs_by_trait": {
+      "floral_form": 5,
+      "floral_symmetry": 2,
+      "tube_depth_class": 1
+    },
+    "source_augmented_by_trait": {
+      "floral_form": 406,
+      "floral_symmetry": 90,
+      "tube_depth_class": 38,
+      "mating_system": 3,
+      "autonomous_selfing_capacity": 7,
+      "self_incompatibility": 4
+    },
+    "dispositions": {
+      "floral_form:new_cell": 388,
+      "floral_symmetry:direct_corroborated": 2151,
+      "autonomous_selfing_capacity:direct_conflict_preserved": 26,
+      "self_incompatibility:direct_corroborated": 158,
+      "tube_depth_class:direct_corroborated": 1058,
+      "floral_form:direct_conflict_preserved": 578,
+      "floral_form:direct_corroborated": 759,
+      "tube_depth_class:direct_conflict_preserved": 147,
+      "autonomous_selfing_capacity:direct_corroborated": 92,
+      "self_incompatibility:direct_conflict_preserved": 47,
+      "floral_symmetry:new_cell": 63,
+      "tube_depth_class:new_cell": 37,
+      "floral_form:existing_conflict_preserved": 45,
+      "floral_symmetry:direct_conflict_preserved": 312,
+      "floral_symmetry:historical_source_conflict_preserved": 16,
+      "mating_system:direct_corroborated": 55,
+      "floral_symmetry:existing_corroborated": 25,
+      "floral_form:existing_corroborated": 13,
+      "mating_system:direct_conflict_preserved": 18,
+      "tube_depth_class:existing_conflict_preserved": 10,
+      "mating_system:new_cell": 3,
+      "tube_depth_class:historical_source_conflict_preserved": 16,
+      "floral_form:source_backed_repair": 5,
+      "floral_symmetry:source_backed_repair": 2,
+      "autonomous_selfing_capacity:new_cell": 7,
+      "autonomous_selfing_capacity:historical_source_conflict_preserved": 3,
+      "self_incompatibility:new_cell": 4,
+      "tube_depth_class:source_backed_repair": 1,
+      "floral_symmetry:existing_conflict_preserved": 3
+    },
+    "remaining_provisional": 2524,
+    "all_count": 330640,
+    "strict_count": 328116,
+    "source_augmented_count": 184200,
+    "all_axes": 232049,
+    "strict_axes": 231708,
+    "source_augmented_axes": 133780,
+    "axis_denominator": 318885,
+    "source_sha256": {
+      "17157828_Flower_trait_lookup.csv": "c785c94dff5a4b1aaa8e0fba767f9985cb1ea1608f565c1af17e698f21c7261e",
+      "qryDiveRS_Data_2024-11-21.csv": "6ad0c2f3bb8ab75c646b328edb1c27ee7cefd36d461f0647859fb42fa11f57ca"
+    },
+    "policy": "Exact normalized species name; source rows retained, variable states set-valued; historical direct unchanged; conflicts held, no hypothesis-based selection. Tube measurement mm verified in DOI 10.1002/ajb2.70125 Fig 1. Author-coded floral form and symmetry not asserted as primary measurement."
+  },
+  "refit_status": {
+    "scope": "fixed original H1 4379-island union; scope labels distinguish cleared or owner baseline, provisional candidates",
+    "flora_pairs": 1037175,
+    "flora_islands": 4379,
+    "covariate_islands": 8264,
+    "h1_rows": 140,
+    "h2_rows": 40,
+    "h3b_rows": 30,
+    "h4_rows": 30
+  },
+  "h1_self_compatibility": [
+    {
+      "scope": "v23_all",
+      "context": "northern_midlatitude",
+      "outcome": "self_compatibility",
+      "n_islands": 2091,
+      "n_species_trials": 339536,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.05994496066593495,
+      "se": 0.02126669692257009,
+      "df": 84,
+      "ci_low": 0.017653801581069523,
+      "ci_high": 0.10223611975080038,
+      "p_two_sided": 0.00601142504308964,
+      "n_clusters": 85,
+      "effective_clusters": 10.756913534927788,
+      "maximum_cluster_variance_share": 0.21703123487710374
+    },
+    {
+      "scope": "v23_all",
+      "context": "northern_high_latitude",
+      "outcome": "self_compatibility",
+      "n_islands": 390,
+      "n_species_trials": 24088,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.14316414950223633,
+      "se": 0.048768079617797194,
+      "df": 62,
+      "ci_low": 0.045678147405843667,
+      "ci_high": 0.240650151598629,
+      "p_two_sided": 0.004664636999751459,
+      "n_clusters": 63,
+      "effective_clusters": 1.7656040854060044,
+      "maximum_cluster_variance_share": 0.7450048747562323
+    },
+    {
+      "scope": "v23_all",
+      "context": "tropical",
+      "outcome": "self_compatibility",
+      "n_islands": 1298,
+      "n_species_trials": 79951,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.1112852772753784,
+      "se": 0.041341347357460326,
+      "df": 109,
+      "ci_low": 0.029348070830988796,
+      "ci_high": 0.19322248371976802,
+      "p_two_sided": 0.0082264085967602,
+      "n_clusters": 110,
+      "effective_clusters": 9.671015769279059,
+      "maximum_cluster_variance_share": 0.26620351248001783
+    },
+    {
+      "scope": "v23_all",
+      "context": "southern_extratropical",
+      "outcome": "self_compatibility",
+      "n_islands": 261,
+      "n_species_trials": 23734,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.15392225478161067,
+      "se": 0.0662708128855574,
+      "df": 40,
+      "ci_low": 0.019983945763018762,
+      "ci_high": 0.2878605638002026,
+      "p_two_sided": 0.025371538952496248,
+      "n_clusters": 41,
+      "effective_clusters": 6.29277624977003,
+      "maximum_cluster_variance_share": 0.2885456540287152
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "northern_midlatitude",
+      "outcome": "self_compatibility",
+      "n_islands": 2091,
+      "n_species_trials": 339540,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.05994285387495688,
+      "se": 0.02126564061371998,
+      "df": 84,
+      "ci_low": 0.017653795376082096,
+      "ci_high": 0.10223191237383167,
+      "p_two_sided": 0.006010725726587886,
+      "n_clusters": 85,
+      "effective_clusters": 10.756309513144611,
+      "maximum_cluster_variance_share": 0.21707715208751802
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "northern_high_latitude",
+      "outcome": "self_compatibility",
+      "n_islands": 390,
+      "n_species_trials": 24088,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.14316414950223633,
+      "se": 0.048768079617797194,
+      "df": 62,
+      "ci_low": 0.045678147405843667,
+      "ci_high": 0.240650151598629,
+      "p_two_sided": 0.004664636999751459,
+      "n_clusters": 63,
+      "effective_clusters": 1.7656040854060044,
+      "maximum_cluster_variance_share": 0.7450048747562323
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "tropical",
+      "outcome": "self_compatibility",
+      "n_islands": 1299,
+      "n_species_trials": 80106,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.11309636418856994,
+      "se": 0.04150196737223595,
+      "df": 109,
+      "ci_low": 0.03084081409669405,
+      "ci_high": 0.19535191428044585,
+      "p_two_sided": 0.007490742702486754,
+      "n_clusters": 110,
+      "effective_clusters": 9.575934275005105,
+      "maximum_cluster_variance_share": 0.2681546043565779
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "southern_extratropical",
+      "outcome": "self_compatibility",
+      "n_islands": 261,
+      "n_species_trials": 23736,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.15392888432347168,
+      "se": 0.06627300493964076,
+      "df": 40,
+      "ci_low": 0.01998614499831769,
+      "ci_high": 0.2878716236486257,
+      "p_two_sided": 0.02537016318800791,
+      "n_clusters": 41,
+      "effective_clusters": 6.2925996217735936,
+      "maximum_cluster_variance_share": 0.28856652371023533
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "northern_midlatitude",
+      "outcome": "self_compatibility",
+      "n_islands": 2091,
+      "n_species_trials": 339540,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.05994285387495688,
+      "se": 0.02126564061371998,
+      "df": 84,
+      "ci_low": 0.017653795376082096,
+      "ci_high": 0.10223191237383167,
+      "p_two_sided": 0.006010725726587886,
+      "n_clusters": 85,
+      "effective_clusters": 10.756309513144611,
+      "maximum_cluster_variance_share": 0.21707715208751802
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "northern_high_latitude",
+      "outcome": "self_compatibility",
+      "n_islands": 390,
+      "n_species_trials": 24088,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.14316414950223633,
+      "se": 0.048768079617797194,
+      "df": 62,
+      "ci_low": 0.045678147405843667,
+      "ci_high": 0.240650151598629,
+      "p_two_sided": 0.004664636999751459,
+      "n_clusters": 63,
+      "effective_clusters": 1.7656040854060044,
+      "maximum_cluster_variance_share": 0.7450048747562323
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "tropical",
+      "outcome": "self_compatibility",
+      "n_islands": 1299,
+      "n_species_trials": 80106,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.11309636418856994,
+      "se": 0.04150196737223595,
+      "df": 109,
+      "ci_low": 0.03084081409669405,
+      "ci_high": 0.19535191428044585,
+      "p_two_sided": 0.007490742702486754,
+      "n_clusters": 110,
+      "effective_clusters": 9.575934275005105,
+      "maximum_cluster_variance_share": 0.2681546043565779
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "southern_extratropical",
+      "outcome": "self_compatibility",
+      "n_islands": 261,
+      "n_species_trials": 23736,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.15392888432347168,
+      "se": 0.06627300493964076,
+      "df": 40,
+      "ci_low": 0.01998614499831769,
+      "ci_high": 0.2878716236486257,
+      "p_two_sided": 0.02537016318800791,
+      "n_clusters": 41,
+      "effective_clusters": 6.2925996217735936,
+      "maximum_cluster_variance_share": 0.28856652371023533
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "northern_midlatitude",
+      "outcome": "self_compatibility",
+      "n_islands": 2053,
+      "n_species_trials": 296051,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.04197865107431088,
+      "se": 0.029127282684302296,
+      "df": 84,
+      "ci_low": -0.01594414484442682,
+      "ci_high": 0.09990144699304859,
+      "p_two_sided": 0.15324174578961133,
+      "n_clusters": 85,
+      "effective_clusters": 7.724921201225809,
+      "maximum_cluster_variance_share": 0.28916426589468247
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "northern_high_latitude",
+      "outcome": "self_compatibility",
+      "n_islands": 375,
+      "n_species_trials": 20298,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.14208603646756124,
+      "se": 0.05500807196662843,
+      "df": 61,
+      "ci_low": 0.032090598397992096,
+      "ci_high": 0.25208147453713037,
+      "p_two_sided": 0.012208072126142357,
+      "n_clusters": 62,
+      "effective_clusters": 1.7114635640555893,
+      "maximum_cluster_variance_share": 0.755993288023526
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "tropical",
+      "outcome": "self_compatibility",
+      "n_islands": 1260,
+      "n_species_trials": 56865,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.10598765813699872,
+      "se": 0.031152969897053094,
+      "df": 107,
+      "ci_low": 0.04423052868149676,
+      "ci_high": 0.16774478759250067,
+      "p_two_sided": 0.000941264154763725,
+      "n_clusters": 108,
+      "effective_clusters": 13.949777694415431,
+      "maximum_cluster_variance_share": 0.17319326203332955
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "southern_extratropical",
+      "outcome": "self_compatibility",
+      "n_islands": 253,
+      "n_species_trials": 16046,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.11106184679888055,
+      "se": 0.050927292650568945,
+      "df": 39,
+      "ci_low": 0.008051674372519885,
+      "ci_high": 0.21407201922524122,
+      "p_two_sided": 0.03529429527167756,
+      "n_clusters": 40,
+      "effective_clusters": 6.4174106296116165,
+      "maximum_cluster_variance_share": 0.2623504223892229
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "northern_midlatitude",
+      "outcome": "self_compatibility",
+      "n_islands": 2053,
+      "n_species_trials": 296050,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.041979682701362174,
+      "se": 0.02912746334804346,
+      "df": 84,
+      "ci_low": -0.01594347248703768,
+      "ci_high": 0.09990283788976204,
+      "p_two_sided": 0.15323428681940487,
+      "n_clusters": 85,
+      "effective_clusters": 7.7248388050571375,
+      "maximum_cluster_variance_share": 0.289166070981852
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "northern_high_latitude",
+      "outcome": "self_compatibility",
+      "n_islands": 375,
+      "n_species_trials": 20298,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.14208603646756124,
+      "se": 0.05500807196662843,
+      "df": 61,
+      "ci_low": 0.032090598397992096,
+      "ci_high": 0.25208147453713037,
+      "p_two_sided": 0.012208072126142357,
+      "n_clusters": 62,
+      "effective_clusters": 1.7114635640555893,
+      "maximum_cluster_variance_share": 0.755993288023526
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "tropical",
+      "outcome": "self_compatibility",
+      "n_islands": 1257,
+      "n_species_trials": 56716,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.10418536246777985,
+      "se": 0.030876001831810666,
+      "df": 107,
+      "ci_low": 0.04297728989888422,
+      "ci_high": 0.16539343503667547,
+      "p_two_sided": 0.0010315840442414567,
+      "n_clusters": 108,
+      "effective_clusters": 14.049895588723281,
+      "maximum_cluster_variance_share": 0.1707263142609367
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "southern_extratropical",
+      "outcome": "self_compatibility",
+      "n_islands": 253,
+      "n_species_trials": 16046,
+      "optimizer_success": true,
+      "retry_used": false,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "status": "ok",
+      "estimate": 0.11106184679888055,
+      "se": 0.050927292650568945,
+      "df": 39,
+      "ci_low": 0.008051674372519885,
+      "ci_high": 0.21407201922524122,
+      "p_two_sided": 0.03529429527167756,
+      "n_clusters": 40,
+      "effective_clusters": 6.4174106296116165,
+      "maximum_cluster_variance_share": 0.2623504223892229
+    }
+  ],
+  "h2_conditioned": [
+    {
+      "scope": "v23_all",
+      "context": "northern_midlatitude",
+      "n_islands": 1945,
+      "isolation": {
+        "estimate": 0.0245573995287489,
+        "se": 0.010275252718674393,
+        "p": 0.016850401919485607
+      }
+    },
+    {
+      "scope": "v23_all",
+      "context": "northern_high_latitude",
+      "n_islands": 333,
+      "isolation": {
+        "estimate": 0.07387525338706984,
+        "se": 0.028329738276937237,
+        "p": 0.009115473111926118
+      }
+    },
+    {
+      "scope": "v23_all",
+      "context": "tropical",
+      "n_islands": 1093,
+      "isolation": {
+        "estimate": 0.039124133687209524,
+        "se": 0.021303797579359546,
+        "p": 0.06628575747350715
+      }
+    },
+    {
+      "scope": "v23_all",
+      "context": "southern_extratropical",
+      "n_islands": 229,
+      "isolation": {
+        "estimate": 0.07477527289963314,
+        "se": 0.04130316352327376,
+        "p": 0.07023368304400042
+      }
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "northern_midlatitude",
+      "n_islands": 1949,
+      "isolation": {
+        "estimate": 0.027305488432452597,
+        "se": 0.009760006560715663,
+        "p": 0.005146922941041348
+      }
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "northern_high_latitude",
+      "n_islands": 333,
+      "isolation": {
+        "estimate": 0.07754508976688668,
+        "se": 0.027857755448861734,
+        "p": 0.0053757849738213775
+      }
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "tropical",
+      "n_islands": 1095,
+      "isolation": {
+        "estimate": 0.03864173391403401,
+        "se": 0.02112879460654896,
+        "p": 0.06741968591018875
+      }
+    },
+    {
+      "scope": "v24_independent_all",
+      "context": "southern_extratropical",
+      "n_islands": 233,
+      "isolation": {
+        "estimate": 0.07771207345469787,
+        "se": 0.04756172110378636,
+        "p": 0.10227553437195028
+      }
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "northern_midlatitude",
+      "n_islands": 1949,
+      "isolation": {
+        "estimate": 0.027314817182345654,
+        "se": 0.009760052734519869,
+        "p": 0.005131924214318138
+      }
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "northern_high_latitude",
+      "n_islands": 333,
+      "isolation": {
+        "estimate": 0.0774974754968947,
+        "se": 0.027847930116272613,
+        "p": 0.005387856441585852
+      }
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "tropical",
+      "n_islands": 1095,
+      "isolation": {
+        "estimate": 0.03866542255453337,
+        "se": 0.021124470476797916,
+        "p": 0.06719586473146909
+      }
+    },
+    {
+      "scope": "v24_independent_strict",
+      "context": "southern_extratropical",
+      "n_islands": 233,
+      "isolation": {
+        "estimate": 0.07755674512540657,
+        "se": 0.047572197572064545,
+        "p": 0.10303903377779534
+      }
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "northern_midlatitude",
+      "n_islands": 1926,
+      "isolation": {
+        "estimate": 0.02949470440279077,
+        "se": 0.009530617436339591,
+        "p": 0.001969909696153529
+      }
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "northern_high_latitude",
+      "n_islands": 327,
+      "isolation": {
+        "estimate": 0.07404221770121208,
+        "se": 0.026990456665725467,
+        "p": 0.0060829906703984
+      }
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "tropical",
+      "n_islands": 1055,
+      "isolation": {
+        "estimate": 0.03888796220854117,
+        "se": 0.0213876192711785,
+        "p": 0.06902647773384572
+      }
+    },
+    {
+      "scope": "v24_public_augmented",
+      "context": "southern_extratropical",
+      "n_islands": 224,
+      "isolation": {
+        "estimate": 0.09000706404470418,
+        "se": 0.036454941862045794,
+        "p": 0.013549316501006605
+      }
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "northern_midlatitude",
+      "n_islands": 1922,
+      "isolation": {
+        "estimate": 0.026627622726895683,
+        "se": 0.009976508716202604,
+        "p": 0.007607016345628095
+      }
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "northern_high_latitude",
+      "n_islands": 327,
+      "isolation": {
+        "estimate": 0.06811599439257006,
+        "se": 0.02806366717048911,
+        "p": 0.015216072291894055
+      }
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "tropical",
+      "n_islands": 1053,
+      "isolation": {
+        "estimate": 0.038282225777503884,
+        "se": 0.021574450987253704,
+        "p": 0.07599302639519158
+      }
+    },
+    {
+      "scope": "direct_plus_source",
+      "context": "southern_extratropical",
+      "n_islands": 217,
+      "isolation": {
+        "estimate": 0.09890025134065139,
+        "se": 0.028630686051130897,
+        "p": 0.0005516323402600745
+      }
+    }
+  ],
+  "h3a": {
+    "evaluable": true,
+    "distance_slope": 0.0919104359669981,
+    "distance_slope_se": 0.03806314152539246,
+    "two_sided_p": 0.015748892218472046,
+    "one_sided_positive_p": 0.007874446109236023,
+    "n_cells": 1408,
+    "n_publications": 919,
+    "n_sites": 1248
+  },
+  "h3b_primary": [
+    {
+      "scope": "v23_all",
+      "family": "reproductive",
+      "analysis": "primary",
+      "score_species": 8253,
+      "evaluable": true,
+      "estimate": -0.3313269280045801,
+      "se": 0.09773428060916417,
+      "z": -3.3900789563238756,
+      "two_sided_p": 0.000698724961111894,
+      "one_sided_negative_p": 0.000349362480555947,
+      "n_cells": 786,
+      "n_publications": 438,
+      "n_sites": 606,
+      "n_species": 495
+    },
+    {
+      "scope": "v23_all",
+      "family": "accessibility",
+      "analysis": "primary",
+      "score_species": 14690,
+      "evaluable": true,
+      "estimate": -0.28785208107685434,
+      "se": 0.1095256902016688,
+      "z": -2.6281695239430545,
+      "two_sided_p": 0.008584572277413096,
+      "one_sided_negative_p": 0.004292286138706548,
+      "n_cells": 428,
+      "n_publications": 236,
+      "n_sites": 330,
+      "n_species": 244
+    },
+    {
+      "scope": "v24_independent_all",
+      "family": "reproductive",
+      "analysis": "primary",
+      "score_species": 8277,
+      "evaluable": true,
+      "estimate": -0.3377025805456473,
+      "se": 0.09708953442065171,
+      "z": -3.4782593464967246,
+      "two_sided_p": 0.0005046813777753134,
+      "one_sided_negative_p": 0.0002523406888876567,
+      "n_cells": 787,
+      "n_publications": 439,
+      "n_sites": 606,
+      "n_species": 496
+    },
+    {
+      "scope": "v24_independent_all",
+      "family": "accessibility",
+      "analysis": "primary",
+      "score_species": 14990,
+      "evaluable": true,
+      "estimate": -0.31386214603240115,
+      "se": 0.10834119730086302,
+      "z": -2.896978747251679,
+      "two_sided_p": 0.0037677527868803327,
+      "one_sided_negative_p": 0.0018838763934401663,
+      "n_cells": 452,
+      "n_publications": 249,
+      "n_sites": 350,
+      "n_species": 257
+    },
+    {
+      "scope": "v24_independent_strict",
+      "family": "reproductive",
+      "analysis": "primary",
+      "score_species": 8277,
+      "evaluable": true,
+      "estimate": -0.3377025805456473,
+      "se": 0.09708953442065171,
+      "z": -3.4782593464967246,
+      "two_sided_p": 0.0005046813777753134,
+      "one_sided_negative_p": 0.0002523406888876567,
+      "n_cells": 787,
+      "n_publications": 439,
+      "n_sites": 606,
+      "n_species": 496
+    },
+    {
+      "scope": "v24_independent_strict",
+      "family": "accessibility",
+      "analysis": "primary",
+      "score_species": 14955,
+      "evaluable": true,
+      "estimate": -0.31386214603240115,
+      "se": 0.10834119730086302,
+      "z": -2.896978747251679,
+      "two_sided_p": 0.0037677527868803327,
+      "one_sided_negative_p": 0.0018838763934401663,
+      "n_cells": 452,
+      "n_publications": 249,
+      "n_sites": 350,
+      "n_species": 257
+    },
+    {
+      "scope": "v24_public_augmented",
+      "family": "reproductive",
+      "analysis": "primary",
+      "score_species": 3305,
+      "evaluable": true,
+      "estimate": -0.33779736509263025,
+      "se": 0.09708044915625422,
+      "z": -3.4795612095792237,
+      "two_sided_p": 0.0005022356255652981,
+      "one_sided_negative_p": 0.00025111781278264905,
+      "n_cells": 785,
+      "n_publications": 439,
+      "n_sites": 606,
+      "n_species": 494
+    },
+    {
+      "scope": "v24_public_augmented",
+      "family": "accessibility",
+      "analysis": "primary",
+      "score_species": 7897,
+      "evaluable": true,
+      "estimate": -0.31015976112343324,
+      "se": 0.10900474556197152,
+      "z": -2.845378515627109,
+      "two_sided_p": 0.004435867641640243,
+      "one_sided_negative_p": 0.0022179338208201216,
+      "n_cells": 448,
+      "n_publications": 245,
+      "n_sites": 346,
+      "n_species": 254
+    },
+    {
+      "scope": "direct_plus_source",
+      "family": "reproductive",
+      "analysis": "primary",
+      "score_species": 3301,
+      "evaluable": true,
+      "estimate": -0.3314197114018156,
+      "se": 0.09772470381129332,
+      "z": -3.3913606127861793,
+      "two_sided_p": 0.0006954652855531548,
+      "one_sided_negative_p": 0.0003477326427765774,
+      "n_cells": 784,
+      "n_publications": 438,
+      "n_sites": 606,
+      "n_species": 493
+    },
+    {
+      "scope": "direct_plus_source",
+      "family": "accessibility",
+      "analysis": "primary",
+      "score_species": 7628,
+      "evaluable": true,
+      "estimate": -0.28545937614981215,
+      "se": 0.11045638794908733,
+      "z": -2.5843627647989806,
+      "two_sided_p": 0.009755912108784232,
+      "one_sided_negative_p": 0.004877956054392116,
+      "n_cells": 424,
+      "n_publications": 232,
+      "n_sites": 326,
+      "n_species": 241
+    }
+  ],
+  "h4_northern_midlatitude": [
+    {
+      "scope": "v23_all",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": false,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 0.0008174438718708439,
+        "se": 0.011121590458102102,
+        "ci_low": -0.022043312719287708,
+        "ci_high": 0.023678200463029396,
+        "p": 0.9419702997326594
+      },
+      "distance_with_bee": {
+        "beta": 0.006459783761900029,
+        "se": 0.007846037331288101,
+        "ci_low": -0.009667976949253632,
+        "ci_high": 0.02258754447305369,
+        "p": 0.4178153309664418
+      }
+    },
+    {
+      "scope": "v23_all",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 0.0008174438718708439,
+        "se": 0.011121590458102102,
+        "ci_low": -0.022043312719287708,
+        "ci_high": 0.023678200463029396,
+        "p": 0.9419702997326594
+      },
+      "distance_with_bee": {
+        "beta": 0.006459783761900029,
+        "se": 0.007846037331288101,
+        "ci_low": -0.009667976949253632,
+        "ci_high": 0.02258754447305369,
+        "p": 0.4178153309664418
+      }
+    },
+    {
+      "scope": "v23_all",
+      "region": "northern_midlatitude",
+      "sc": true,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 0.002443449863778105,
+        "se": 0.010871431268410559,
+        "ci_low": -0.019903097148622432,
+        "ci_high": 0.02478999687617864,
+        "p": 0.8239239881109489
+      },
+      "distance_with_bee": {
+        "beta": 0.007733979752035233,
+        "se": 0.007801416305026391,
+        "ci_low": -0.008302061126055025,
+        "ci_high": 0.02377002063012549,
+        "p": 0.33064885015951373
+      }
+    },
+    {
+      "scope": "v24_independent_all",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": false,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 5.455546697102887e-05,
+        "se": 0.010636239573032629,
+        "ci_low": -0.021808548091855846,
+        "ci_high": 0.021917659025797905,
+        "p": 0.9959466568707256
+      },
+      "distance_with_bee": {
+        "beta": 0.0062345060139433455,
+        "se": 0.007428532159023666,
+        "ci_low": -0.009035060524835103,
+        "ci_high": 0.021504072552721794,
+        "p": 0.40897142626129335
+      }
+    },
+    {
+      "scope": "v24_independent_all",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 5.455546697102887e-05,
+        "se": 0.010636239573032629,
+        "ci_low": -0.021808548091855846,
+        "ci_high": 0.021917659025797905,
+        "p": 0.9959466568707256
+      },
+      "distance_with_bee": {
+        "beta": 0.0062345060139433455,
+        "se": 0.007428532159023666,
+        "ci_low": -0.009035060524835103,
+        "ci_high": 0.021504072552721794,
+        "p": 0.40897142626129335
+      }
+    },
+    {
+      "scope": "v24_independent_all",
+      "region": "northern_midlatitude",
+      "sc": true,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 0.0015559091930211636,
+        "se": 0.010445771120340086,
+        "ci_low": -0.019915680854163436,
+        "ci_high": 0.02302749924020576,
+        "p": 0.8827415272999545
+      },
+      "distance_with_bee": {
+        "beta": 0.007411129815271566,
+        "se": 0.007387549785505225,
+        "ci_low": -0.00777419624827427,
+        "ci_high": 0.022596455878817402,
+        "p": 0.3250140014934757
+      }
+    },
+    {
+      "scope": "v24_independent_strict",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": false,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 0.00033471133761417177,
+        "se": 0.010743234504053123,
+        "ci_low": -0.021748323451710894,
+        "ci_high": 0.022417746126939236,
+        "p": 0.9753834269887138
+      },
+      "distance_with_bee": {
+        "beta": 0.006201338710178372,
+        "se": 0.007428434802904866,
+        "ci_low": -0.009068027710231852,
+        "ci_high": 0.021470705130588595,
+        "p": 0.41142956298307237
+      }
+    },
+    {
+      "scope": "v24_independent_strict",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 0.00033471133761417177,
+        "se": 0.010743234504053123,
+        "ci_low": -0.021748323451710894,
+        "ci_high": 0.022417746126939236,
+        "p": 0.9753834269887138
+      },
+      "distance_with_bee": {
+        "beta": 0.006201338710178372,
+        "se": 0.007428434802904866,
+        "ci_low": -0.009068027710231852,
+        "ci_high": 0.021470705130588595,
+        "p": 0.41142956298307237
+      }
+    },
+    {
+      "scope": "v24_independent_strict",
+      "region": "northern_midlatitude",
+      "sc": true,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": 0.0018314236935416852,
+        "se": 0.010550511106500836,
+        "ci_low": -0.019855462478599383,
+        "ci_high": 0.023518309865682752,
+        "p": 0.8635350608023373
+      },
+      "distance_with_bee": {
+        "beta": 0.007374325029904266,
+        "se": 0.0073897410347917,
+        "ci_low": -0.007815505211057325,
+        "ci_high": 0.022564155270865856,
+        "p": 0.32751851598069753
+      }
+    },
+    {
+      "scope": "v24_public_augmented",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": false,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.0012061059744750786,
+        "se": 0.01096530326461611,
+        "ci_low": -0.023745609638540298,
+        "ci_high": 0.02133339768959014,
+        "p": 0.9132595853310246
+      },
+      "distance_with_bee": {
+        "beta": 0.005072175252643387,
+        "se": 0.00753153169874784,
+        "ci_low": -0.010409109872204768,
+        "ci_high": 0.02055346037749154,
+        "p": 0.5065985489708569
+      }
+    },
+    {
+      "scope": "v24_public_augmented",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.0012061059744750786,
+        "se": 0.01096530326461611,
+        "ci_low": -0.023745609638540298,
+        "ci_high": 0.02133339768959014,
+        "p": 0.9132595853310246
+      },
+      "distance_with_bee": {
+        "beta": 0.005072175252643387,
+        "se": 0.00753153169874784,
+        "ci_low": -0.010409109872204768,
+        "ci_high": 0.02055346037749154,
+        "p": 0.5065985489708569
+      }
+    },
+    {
+      "scope": "v24_public_augmented",
+      "region": "northern_midlatitude",
+      "sc": true,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.0005854483904731737,
+        "se": 0.010621938911499198,
+        "ci_low": -0.022419156518526016,
+        "ci_high": 0.02124825973757967,
+        "p": 0.9564666881499927
+      },
+      "distance_with_bee": {
+        "beta": 0.006307695988332539,
+        "se": 0.007750697604113244,
+        "ci_low": -0.00962409110694102,
+        "ci_high": 0.0222394830836061,
+        "p": 0.4231373500820082
+      }
+    },
+    {
+      "scope": "direct_plus_source",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": false,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.00232090350158289,
+        "se": 0.010863537581225585,
+        "ci_low": -0.024651224807595275,
+        "ci_high": 0.020009417804429497,
+        "p": 0.832493058320198
+      },
+      "distance_with_bee": {
+        "beta": 0.005089857097668936,
+        "se": 0.007786089285404056,
+        "ci_low": -0.010914678640380957,
+        "ci_high": 0.021094392835718827,
+        "p": 0.519037890021312
+      }
+    },
+    {
+      "scope": "direct_plus_source",
+      "region": "northern_midlatitude",
+      "sc": false,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.00232090350158289,
+        "se": 0.010863537581225585,
+        "ci_low": -0.024651224807595275,
+        "ci_high": 0.020009417804429497,
+        "p": 0.832493058320198
+      },
+      "distance_with_bee": {
+        "beta": 0.005089857097668936,
+        "se": 0.007786089285404056,
+        "ci_low": -0.010914678640380957,
+        "ci_high": 0.021094392835718827,
+        "p": 0.519037890021312
+      }
+    },
+    {
+      "scope": "direct_plus_source",
+      "region": "northern_midlatitude",
+      "sc": true,
+      "common": true,
+      "n": 91,
+      "blocks": 27,
+      "status": "fit",
+      "bee_given_distance": {
+        "beta": -0.0016861803154832936,
+        "se": 0.010512086582213753,
+        "ci_low": -0.023294083746786414,
+        "ci_high": 0.019921723115819825,
+        "p": 0.8738026335097167
+      },
+      "distance_with_bee": {
+        "beta": 0.0063535810063623036,
+        "se": 0.00802741955898778,
+        "ci_low": -0.010147016213474674,
+        "ci_high": 0.02285417822619928,
+        "p": 0.435822680882169
+      }
+    }
+  ],
+  "decision": "Retain candidate and sensitivity; original main manuscript not replaced. H4 not reproduced under this exact replay; compare original bee input and model before interpreting."
+}
