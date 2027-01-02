@@ -12,7 +12,15 @@
   "sha256_direct_plus_source": "9230354d31cf4f69ce59a5c44d980e0dc96b95218c131604f8f359596fc2af52",
   "invalid_all_atomic_signatures": 2532,
   "invalid_direct_plus_source_atomic_signatures": 0,
-  "refit": {"traitwise":56,"accessibility":16,"pollen_score":12,"bee":12,"pollen_gradient":1,"largest_h1_beta_difference":0.0000020747325,"other_focal_coefficients":"float precision agreement"},
+  "refit": {
+    "traitwise": 56,
+    "accessibility": 16,
+    "pollen_score": 12,
+    "bee": 12,
+    "pollen_gradient": 1,
+    "largest_h1_beta_difference": 0.0000020747325,
+    "other_focal_coefficients": "float precision agreement"
+  },
   "owner_inputs": [
     "run42/restore/run19/work/owner_all_candidate.json",
     "run42/restore/run19/work/owner_direct_plus_source.json",
@@ -22,5 +30,8 @@
     "run38/replay/source/GloPL.csv",
     "run38/bee/match"
   ],
-  "scope": "V9 primary replay and paired-depth analysis; no claim to rerun native-compatible or all historical DB1 specialised analyses"
+  "scope": "V9 primary replay and paired-depth analysis; no claim to rerun native-compatible or all historical DB1 specialised analyses",
+  "sha256_occurrences": "ae33ad190a3f029bc625525a547b50dee532a0ab4137f98efc3d8f84b6a1216d",
+  "sha256_geography": "08218617b5880153986012e79817de65a74dd4e44b5a65e8a537dab8cb2cd0a7",
+  "sha256_roster": "0bed2b646dc80785ca0e74dfdfcba117164cc4bd0bf5b6d8b2f70f945d38b91c"
 }
