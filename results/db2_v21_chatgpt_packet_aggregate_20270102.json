@@ -1,0 +1,19 @@
+{
+  "missing_candidate_rows": {
+    "floral_form": 3792,
+    "inflorescence_display": 8477,
+    "tube_depth_class": 505,
+    "floral_symmetry": 207,
+    "flower_primary_color": 1201,
+    "cleistogamy": 332,
+    "flower_size_class": 458,
+    "mating_system": 431,
+    "autonomous_selfing_capacity": 149,
+    "self_incompatibility": 100
+  },
+  "high_nonwiki_keys": 2898,
+  "high_nonwiki_species": 2582,
+  "candidate_rows_in_packet": 3582,
+  "roster_only_held": 187,
+  "policy": "Existing values and source sets excluded; target owner-name species only. WFO aliases held separately for manual review."
+}
