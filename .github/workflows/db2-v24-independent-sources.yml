@@ -1,0 +1,77 @@
+name: DB2 V24 independent floral measurement and reproduction source acquisition
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v24-independent-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Acquire original article data and comparative reproductive data
+        run: |
+          mkdir -p /tmp/v24_sources
+          python - <<'PY'
+          import requests,pathlib,hashlib,json
+          from urllib.parse import quote
+          P=pathlib.Path('/tmp/v24_sources')
+          summary={}
+          for rid in ['17157828']:
+            try:
+              r=requests.get('https://zenodo.org/api/records/'+rid,timeout=60);r.raise_for_status();j=r.json()
+              manifest={'record':rid,'title':j['metadata']['title'],'license':j['metadata'].get('license'),'files':[]}
+              for f in j.get('files',[]):
+                if f['size']>60_000_000: continue
+                name=pathlib.Path(f['key']).name
+                x=requests.get('https://zenodo.org/api/records/'+rid+'/files/'+quote(f['key'],safe='')+'/content',timeout=90);x.raise_for_status()
+                md5=hashlib.md5(x.content).hexdigest()
+                assert len(x.content)==f['size'] and f['checksum']=='md5:'+md5
+                (P/(rid+'_'+name)).write_bytes(x.content)
+                manifest['files'].append({'name':name,'bytes':len(x.content),'sha256':hashlib.sha256(x.content).hexdigest()})
+              summary['zenodo']=manifest
+            except Exception as e: summary['zenodo_error']=str(e)
+          try:
+            r=requests.get('https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12640470/supplementaryFiles',timeout=90);r.raise_for_status()
+            if r.content.startswith(b'PK'):
+              (P/'PMC12640470_supplementary.zip').write_bytes(r.content)
+              summary['pmc']={'bytes':len(r.content),'sha256':hashlib.sha256(r.content).hexdigest()}
+            else: summary['pmc_error']='not a zip'
+          except Exception as e:summary['pmc_error']=str(e)
+          (P/'receipt.json').write_text(json.dumps(summary,indent=2))
+          PY
+          if timeout 120 git clone --depth 1 https://github.com/divers-it/rs-traitspace.git /tmp/rs-traitspace; then
+            git -C /tmp/rs-traitspace rev-parse HEAD > /tmp/v24_sources/rs-traitspace_commit.txt
+            git -C /tmp/rs-traitspace ls-files > /tmp/v24_sources/rs-traitspace_files.txt
+            python - <<'PY'
+          import pathlib,shutil
+          src=pathlib.Path('/tmp/rs-traitspace');dest=pathlib.Path('/tmp/v24_sources/rs-traitspace')
+          for f in src.rglob('*'):
+            if not f.is_file() or '.git' in f.parts or f.stat().st_size>60000000: continue
+            if f.suffix.lower() in ('.csv','.tsv','.txt','.xlsx','.rds','.rdata','.r','.md','.yml','.json','.zip') or f.name.lower().startswith(('license','readme')):
+              d=dest/f.relative_to(src);d.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,d)
+          PY
+          fi
+          cat /tmp/v24_sources/receipt.json
+          du -sh /tmp/v24_sources
+      - name: Encrypt original-source package for owner-only review
+        run: |
+          mkdir -p v24_out
+          cp /tmp/v24_sources/receipt.json v24_out/receipt.json
+          tar -czf /tmp/v24.tar.gz -C /tmp/v24_sources .
+          openssl rand -hex 32 > /tmp/v24_key
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -pass file:/tmp/v24_key -in /tmp/v24.tar.gz -out v24_out/sources.enc
+          openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/v24_key -out v24_out/key.enc
+          rm -f /tmp/v24_key /tmp/v24.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-v24-independent-sources
+          path: v24_out/
+          retention-days: 14
