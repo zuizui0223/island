@@ -114,7 +114,7 @@ Generative AI assisted source-text trait extraction, coding, analysis and figure
 
 ## Figure captions
 
-**Figure 1.** Global sampling, source-to-database workflow and linked ecological analyses. The map shows counts of recorded floras in 10° geography cells; panels show four region counts and the data joins.
+**Figure 1.** Global sampling, source-to-database workflow and linked ecological analyses. The map shows counts of recorded floras in 10° geography cells; panels show regional counts and the island-level and species-level data joins. GloPL experiments are matched to species scores independently of the island roster.
 
 **Figure 2.** A recurrent response in breeding systems. Three traits and four regions, All evidence. Points are equal-island means within isolation quantile bins; curves are beta-binomial predictions at average standardised covariates over central 90% isolation support. Insets give standardised logit slopes. Full uncertainty and Direct + source comparisons are in table S1.
 
@@ -124,7 +124,7 @@ Generative AI assisted source-text trait extraction, coding, analysis and figure
 
 **Figure 5.** Isolation increases experimental pollen limitation; higher reproductive assurance and accessibility correspond to lower limitation. Publication-weighted binned means and model predictions marginalised over the observed covariate distribution. Scores range from 0 to 1 and use distinct eligible species cohorts.
 
-**Figure 6.** Native bee richness and shallow/open floral prevalence. Observed equal-island binned means and model slopes marginalised over covariates including SC in northern midlatitudes and tropics. Panel (c) gives spatial-cluster 95% intervals. All and Direct + source use their respective eligible cohorts.
+**Figure 6.** Native bee richness and shallow/open floral prevalence. Observed equal-island binned means and model slopes marginalised over covariates including SC in northern midlatitudes and tropics. Panel (c) gives spatial-cluster 95% intervals (pp, percentage points). All and Direct + source use their respective eligible cohorts.
 
 ## References
 
