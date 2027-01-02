@@ -1,0 +1,47 @@
+name: DB2 V19 global taxonomy-linked multi-trait corpus
+on:
+  push:
+    branches: [analysis/db2-public-trait-expansion-20261231]
+    paths: ['.github/workflows/db2-v19-global-corpus.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/db2-corpus-20027402.zip
+          key: db2-corpus-20027402-e2b6abdf
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/wfo-18007552.zip
+          key: db2-wfo-18007552-v1
+      - name: Verify certificate
+        run: |
+          openssl x509 -in config/db2_owner_replay_public_20270101.pem -noout
+          printf probe | openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out /tmp/db2_probe.enc
+      - run: python analysis/db2_v19_global_corpus.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: db2-v19-aggregate
+          path: db2_v19_bulk/summary.json
+      - name: Encrypt candidate fragments
+        run: |
+          openssl rand -hex 32 > /tmp/db2_v19_key
+          openssl enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -pass file:/tmp/db2_v19_key -in db2_v19_bulk/candidates.jsonl.gz -out db2_v19_bulk/candidates.enc
+          openssl pkeyutl -encrypt -certin -inkey config/db2_owner_replay_public_20270101.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/db2_v19_key -out db2_v19_bulk/key.enc
+          rm -f /tmp/db2_v19_key db2_v19_bulk/candidates.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db2-v19-global-corpus
+          path: db2_v19_bulk/
+          retention-days: 14
